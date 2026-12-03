@@ -1,4 +1,8 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+type Extra = Record<string, { weeks_at_1: number; weeks_top10: number }>;
+let extraCache: Promise<Extra> | null = null;
+const loadExtra = () => (extraCache ??= fetch("./extra_stats.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
 import type { Album } from "../types";
 
 /** Swipeable panels: chart stats, then the daily AI blurb (if there is one). */
@@ -6,6 +10,9 @@ export function InfoPanels({ album, blurb }: { album: Album; blurb?: string | nu
   const ref = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
   const pages = blurb ? 2 : 1;
+  const [extra, setExtra] = useState<Extra>({});
+  useEffect(() => { loadExtra().then(setExtra); }, []);
+  const x = extra[album.id];
 
   const go = (i: number) => ref.current?.scrollTo({ left: i * ref.current.clientWidth, behavior: "smooth" });
 
@@ -22,6 +29,8 @@ export function InfoPanels({ album, blurb }: { album: Album; blurb?: string | nu
             <div><dt>Peak</dt><dd>#{album.peak}</dd></div>
             <div><dt>Weeks Charted</dt><dd>{album.weeks_charted}</dd></div>
             <div><dt>Weeks Top 100</dt><dd>{album.weeks_top100}</dd></div>
+            <div><dt>Weeks Top 10</dt><dd>{x ? x.weeks_top10 : "–"}</dd></div>
+            <div><dt>Weeks at #1</dt><dd>{x ? x.weeks_at_1 : "–"}</dd></div>
           </dl>
         </section>
         {blurb && (
