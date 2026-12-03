@@ -45,7 +45,6 @@ export default function App() {
   const currentId = state.order[state.queueIndex];
   const shownId = openId ?? currentId;
   const album = byId.get(shownId)!;
-  const dayNum = state.queueIndex + 1;
   const finished = state.queueIndex === state.order.length - 1 && isDone(state, currentId);
 
   const rate = (id: number, stars: number, review: string) =>
@@ -78,7 +77,7 @@ export default function App() {
               {openId !== null && openId !== currentId ? (
                 <button className="link" onClick={() => setOpenId(null)}>← back to today</button>
               ) : (
-                <>Album {dayNum} of {state.order.length}</>
+                <>{new Date(`${today()}T00:00:00`).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</>
               )}
             </p>
             <AlbumDetail
