@@ -2074,3 +2074,10 @@ header.topbar {
     transition: none;
   }
 }
+
+/* Home Screen app: the opaque status bar already sits above the page, so less top padding */
+@media (display-mode: standalone) and (max-width: 640px) {
+  header.topbar {
+    padding-top: calc(6px + env(safe-area-inset-top)) !important;
+  }
+}
