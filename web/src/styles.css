@@ -148,3 +148,26 @@ th { color: var(--muted); font-weight: 500; }
   .settings .row { display: grid; grid-template-columns: 1fr; }
   .settings .row > *, .settings > button { width: 100%; display: flex; align-items: center; justify-content: center; }
 }
+
+/* Cover links to the user's music provider */
+.cover-link { position: relative; display: block; border-radius: 8px; color: inherit; text-decoration: none; }
+.cover-link .cover { display: grid; transition: filter 0.15s; }
+.cover-play {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.72); color: #fff; padding: 6px 14px; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity 0.15s;
+}
+.cover-link:hover .cover, .cover-link:focus-visible .cover { filter: brightness(0.8); }
+.cover-link:hover .cover-play, .cover-link:focus-visible .cover-play { opacity: 1; }
+@media (hover: none) { .cover-play { opacity: 1; } }
+
+/* Onboarding */
+.onboarding { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 4px; }
+.onboarding h1 { font-size: 2rem; }
+.onboarding h2 { font-size: 1.15rem; font-weight: 600; margin: 36px 0 16px; }
+.provider-choices { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 320px; margin-bottom: 16px; }
+.provider-choice { min-height: 56px; font-size: 1.05rem; font-weight: 600; border-radius: 14px; border: 0; color: #fff; }
+.provider-choice.spotify { background: #1db954; color: #000; }
+.provider-choice.apple { background: linear-gradient(135deg, #fa233b, #fb5c74); }
+.provider-choice:hover { filter: brightness(1.08); }
+button.selected { border-color: var(--accent); color: var(--accent); }

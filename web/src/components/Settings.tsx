@@ -1,19 +1,30 @@
 import { useState } from "react";
-import type { AppState } from "../types";
+import { PROVIDERS, type AppState, type Provider } from "../types";
 import { exportJson, importJson } from "../lib/storage";
 
 interface Props {
   state: AppState;
+  onProvider: (p: Provider) => void;
   onImport: (s: AppState) => void;
   onReset: () => void;
 }
 
-export function Settings({ state, onImport, onReset }: Props) {
+export function Settings({ state, onProvider, onImport, onReset }: Props) {
   const [msg, setMsg] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
 
   return (
     <div className="settings">
+      <h3>Music provider</h3>
+      <p className="muted small">Tapping the album cover opens it here.</p>
+      <div className="row provider-row">
+        {(Object.keys(PROVIDERS) as Provider[]).map((p) => (
+          <button key={p} className={state.provider === p ? "selected" : "secondary"} onClick={() => onProvider(p)}>
+            {PROVIDERS[p].label}
+          </button>
+        ))}
+      </div>
+
       <h3>Backup</h3>
       <p className="muted small">Your ratings live only in this browser. Export them to move to another device.</p>
       <div className="row">

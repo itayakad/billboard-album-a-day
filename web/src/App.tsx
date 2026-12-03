@@ -3,6 +3,7 @@ import type { Album, AppState } from "./types";
 import { albumForDate, dayNumber, formatDate, today } from "./lib/schedule";
 import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
+import { ProviderPicker } from "./components/ProviderPicker";
 import { History } from "./components/History";
 import { Stats } from "./components/Stats";
 import { Settings } from "./components/Settings";
@@ -50,6 +51,10 @@ export default function App() {
   const entry = state.days[shownDate];
   const album = (entry && byId.get(entry.albumId)) || albumForDate(albums, shownDate);
 
+  if (!state.provider) {
+    return <ProviderPicker onPick={(provider) => setState((s) => ({ ...s, provider }))} />;
+  }
+
   const rate = (d: string, albumId: string, stars: number, review: string) =>
     setState((s) => ({ ...s, days: { ...s.days, [d]: { albumId, stars, review: review || undefined } } }));
 
@@ -83,7 +88,7 @@ export default function App() {
               <span className="date">{formatDate(shownDate)}</span>
               <span className="muted"> · #{dayNumber(shownDate)}</span>
             </p>
-            <AlbumDetail album={album} entry={entry} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
+            <AlbumDetail album={album} entry={entry} provider={state.provider} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
             {!openDate && entry?.stars && <p className="done">Come back tomorrow for a new album.</p>}
           </>
         )}
@@ -92,7 +97,12 @@ export default function App() {
         )}
         {tab === "stats" && <Stats state={state} byId={byId} todayDate={date} />}
         {tab === "settings" && (
-          <Settings state={state} onImport={setState} onReset={() => { setState(emptyState()); setOpenDate(null); }} />
+          <Settings
+            state={state}
+            onProvider={(provider) => setState((s) => ({ ...s, provider }))}
+            onImport={(s) => setState((cur) => ({ ...s, provider: s.provider ?? cur.provider }))}
+            onReset={() => { setState((s) => ({ ...emptyState(), provider: s.provider })); setOpenDate(null); }}
+          />
         )}
       </main>
     </div>

@@ -1,7 +1,7 @@
 import type { Album } from "../types";
 
 /** Day 1. Everyone gets the same album on the same local calendar date. */
-export const EPOCH = "2026-12-03";
+export const EPOCH = "2026-12-02";
 
 /** The user's local date as YYYY-MM-DD. Dev override: ?date=YYYY-MM-DD */
 export function today(): string {

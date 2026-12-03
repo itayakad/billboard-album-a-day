@@ -1,26 +1,36 @@
 import { useEffect, useState } from "react";
-import type { Album, DayEntry } from "../types";
+import { PROVIDERS, type Album, type DayEntry, type Provider } from "../types";
 import { RatingStars } from "./RatingStars";
 
 interface Props {
   album: Album;
   entry?: DayEntry;
+  provider?: Provider;
   onRate: (stars: number, review: string) => void;
 }
 
-export function AlbumDetail({ album, entry, onRate }: Props) {
+export function AlbumDetail({ album, entry, provider, onRate }: Props) {
   const [review, setReview] = useState(entry?.review ?? "");
   useEffect(() => setReview(entry?.review ?? ""), [album.id, entry?.review]);
 
   return (
     <article className="album">
-      {album.artwork ? (
-        <img className="cover" src={album.artwork} alt={`${album.title} cover`} />
-      ) : (
-        <div className="cover placeholder">
-          <span>{album.title}</span>
-        </div>
-      )}
+      <a
+        className="cover-link"
+        href={PROVIDERS[provider ?? "spotify"].url(album)}
+        target="_blank"
+        rel="noreferrer"
+        title={`Listen on ${PROVIDERS[provider ?? "spotify"].label}`}
+      >
+        {album.artwork ? (
+          <img className="cover" src={album.artwork} alt={`${album.title} cover`} />
+        ) : (
+          <div className="cover placeholder">
+            <span>{album.title}</span>
+          </div>
+        )}
+        <span className="cover-play" aria-hidden="true">▶ {PROVIDERS[provider ?? "spotify"].label}</span>
+      </a>
       <div className="info">
         <h2>{album.title}</h2>
         <p className="artist">{album.performer}, {album.releaseYear}</p>
