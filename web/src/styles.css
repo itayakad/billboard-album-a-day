@@ -2114,3 +2114,8 @@ header.topbar {
     padding-top: calc(21px + env(safe-area-inset-top)) !important;
   }
 }
+
+/* Album title pure white (looked grey) */
+.info h2 {
+  color: #fff !important;
+}
