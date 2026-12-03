@@ -10,6 +10,7 @@ Everything the app reads lives in `web/public/` and is produced by these scripts
 | `top_songs.py` | `web/public/top_songs.json` | daily job (a few days ahead) or you (full backfill) |
 | `spotify_ids.py` | `spotifyUrl` fields in `albums.json` | daily job (a few days ahead) or you (full backfill) |
 | `daily_blurb.py` | `web/public/blurbs/YYYY-MM-DD.json` | daily job |
+| `validate_data.py` | nothing (exit 1 on problems) | CI and the daily job, before committing data |
 
 Tests for each script are in `tests/test_<script>.py` (run `python3 -m pytest -q` from the repo
 root). They mock every network call and write only to temp dirs.
@@ -94,10 +95,20 @@ python3 scripts/daily_blurb.py --date 2026-12-25 --dry-run # print the prompt, n
 Without `--date`, it also runs the Spotify and top-song lookups for the next few days. Neither can fail
 the run.
 
+## `validate_data.py`
+
+Checks every data file the app loads: valid JSON, required album fields and types, unique ids and
+ranks, https artwork, real Spotify links, stats and songs keyed by known album ids, sane chart dates,
+and blurbs whose date matches the file name, whose album id exists, that have no markdown, a Wikipedia
+source, and at most 60 words (`MAX_WORDS` in `daily_blurb.py`). Add a check here when you add a new
+data file or field.
+
 ## The daily job (`.github/workflows/daily-blurb.yml`)
 
-Runs at 06:00 UTC (before any time zone reaches the new date) and on manual dispatch. It runs
-`daily_blurb.py`, commits `blurbs/`, `albums.json` and `top_songs.json` as "album-a-day bot", then
+Runs at 06:00 UTC (before any time zone reaches the new date) and on manual dispatch. It runs the
+Python tests, then `daily_blurb.py`, then `validate_data.py`, and only then commits `blurbs/`, `albums.json` and `top_songs.json` as "album-a-day bot", then
 starts the Pages deploy explicitly (pushes made with `GITHUB_TOKEN` don't trigger other workflows).
+
+If any step fails, it opens a "Daily blurb job failed" issue (or comments on the open one).
 
 To redo a bad blurb: GitHub → Actions → "Daily album blurb" → Run workflow → enter the date.

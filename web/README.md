@@ -7,6 +7,8 @@ React 19 + Vite 7 + TypeScript. Fully static: no backend, no accounts. Data come
 npm install
 npm run dev        # http://localhost:5173 (?date=YYYY-MM-DD to view any day)
 npm test           # Vitest, once (npm run test:watch to keep running)
+npm run check      # typecheck + ESLint + Prettier check + tests (what CI runs)
+npm run format     # apply Prettier
 npm run build      # type-check + build to dist/
 ```
 
@@ -47,7 +49,7 @@ Every `.ts`/`.tsx` with logic has a `*.test.ts(x)` next to it.
 ## Key concepts
 
 **Schedule.** `albumForDate(albums, date)` = `albums[(days since EPOCH) mod albums.length]`, with
-`EPOCH = "2026-12-02"`. `albums.json` is pre-shuffled, so everyone gets the same album on the same *local*
+`EPOCH = "2026-12-02"`. `albums.json` is pre-shuffled, so everyone gets the same album on the same _local_
 calendar date. Changing `EPOCH`, the file order or its length changes everyone's album.
 
 **User state** (`localStorage["albumADay.v2"]`):

@@ -1,4 +1,5 @@
 """Shared pytest setup: import paths and small fixtures. Tests never touch the network or real data files."""
+
 import sys
 from pathlib import Path
 

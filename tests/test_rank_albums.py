@@ -24,13 +24,16 @@ def test_weekly_points_censors_ranks_past_listed_positions():
     assert ra.weekly_points([50, 150], [100, 100])[1] == 0
 
 
-@pytest.mark.parametrize("title,base", [
-    ("Rumours (Deluxe)", "Rumours"),
-    ("Nevermind: 20th Anniversary Edition", "Nevermind"),
-    ("Abbey Road - Remastered", "Abbey Road"),
-    ("21 Deluxe", "21"),
-    ("Thriller", "Thriller"),
-])
+@pytest.mark.parametrize(
+    "title,base",
+    [
+        ("Rumours (Deluxe)", "Rumours"),
+        ("Nevermind: 20th Anniversary Edition", "Nevermind"),
+        ("Abbey Road - Remastered", "Abbey Road"),
+        ("21 Deluxe", "21"),
+        ("Thriller", "Thriller"),
+    ],
+)
 def test_base_title_strips_rerelease_suffixes(title, base):
     assert ra.base_title(title) == base
 
@@ -44,12 +47,14 @@ def _albums(rows):
 
 
 def test_rerelease_mask_only_flags_when_original_exists():
-    a = _albums([
-        ("Rumours", "Fleetwood Mac", 5),
-        ("Rumours (Deluxe)", "Fleetwood Mac", 1),      # original present -> re-release
-        ("Lonely Album (Deluxe)", "Somebody", 1),       # no original -> kept
-        ("Red (Taylor's Version)", "Taylor Swift", 3),  # always a re-release
-    ])
+    a = _albums(
+        [
+            ("Rumours", "Fleetwood Mac", 5),
+            ("Rumours (Deluxe)", "Fleetwood Mac", 1),  # original present -> re-release
+            ("Lonely Album (Deluxe)", "Somebody", 1),  # no original -> kept
+            ("Red (Taylor's Version)", "Taylor Swift", 3),  # always a re-release
+        ]
+    )
     assert list(ra.rerelease_mask(a)) == [False, True, False, True]
 
 
@@ -57,14 +62,16 @@ def test_filter_compilations_rules_keep_list_and_report(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)  # excluded.csv is written to the cwd
     (tmp_path / "ex.csv").write_text("title,performer\nManual Drop,Band\n")
     (tmp_path / "keep.csv").write_text("title,performer\nThe Collection Of Songs,Real Band\n")
-    a = _albums([
-        ("Greatest Hits", "Queen", 9),                  # title rule
-        ("Now That's What I Call Music! 5", "Various Artists", 4),  # various-artists rule
-        ("Manual Drop", "Band", 2),                     # manual rule
-        ("The Collection Of Songs", "Real Band", 2),    # title rule, rescued by keep list
-        ("Hamilton Greatest Hits", "Original Broadway Cast", 2),  # cast albums are exempt
-        ("Thriller", "Michael Jackson", 10),
-    ])
+    a = _albums(
+        [
+            ("Greatest Hits", "Queen", 9),  # title rule
+            ("Now That's What I Call Music! 5", "Various Artists", 4),  # various-artists rule
+            ("Manual Drop", "Band", 2),  # manual rule
+            ("The Collection Of Songs", "Real Band", 2),  # title rule, rescued by keep list
+            ("Hamilton Greatest Hits", "Original Broadway Cast", 2),  # cast albums are exempt
+            ("Thriller", "Michael Jackson", 10),
+        ]
+    )
     kept = ra.filter_compilations(a, "ex.csv", "keep.csv")
     assert sorted(kept["title"]) == ["Hamilton Greatest Hits", "The Collection Of Songs", "Thriller"]
     report = pd.read_csv(tmp_path / "excluded.csv")
@@ -81,8 +88,22 @@ def test_main_end_to_end(tmp_path, monkeypatch):
     pd.DataFrame(rows, columns=["chart_week", "current_week", "title", "performer"]).to_csv("chart.csv", index=False)
     (tmp_path / "ex.csv").write_text("title,performer\n")
     (tmp_path / "keep.csv").write_text("title,performer\n")
-    monkeypatch.setattr("sys.argv", ["rank_albums.py", "--csv", "chart.csv", "--out", "out.csv",
-                                     "--exclusions", "ex.csv", "--keep-list", "keep.csv", "--top-k", "2"])
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "rank_albums.py",
+            "--csv",
+            "chart.csv",
+            "--out",
+            "out.csv",
+            "--exclusions",
+            "ex.csv",
+            "--keep-list",
+            "keep.csv",
+            "--top-k",
+            "2",
+        ],
+    )
     ra.main()
     out = pd.read_csv("out.csv")
     assert list(out["title"]) == ["Big Album", "Mid Album"]  # compilation and zero-score albums dropped

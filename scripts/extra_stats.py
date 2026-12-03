@@ -4,6 +4,7 @@
 Kept separate from albums.json so it can be rebuilt independently. Keyed by album id
 (same hash as build_app_data.py: sha1 of normalized "title|performer").
 """
+
 import hashlib
 import json
 import sys
@@ -33,8 +34,9 @@ def chart_stats(df: pd.DataFrame) -> pd.DataFrame:
     df["id"] = key.map(lambda k: hashlib.sha1(k.encode()).hexdigest()[:10])
     rank = df["current_week"].astype(int)
     g = df.assign(no1=rank == 1, top10=rank <= 10).groupby("id")
-    return g.agg(weeks_at_1=("no1", "sum"), weeks_top10=("top10", "sum"),
-                 first=("chart_week", "min"), last=("chart_week", "max"))
+    return g.agg(
+        weeks_at_1=("no1", "sum"), weeks_top10=("top10", "sum"), first=("chart_week", "min"), last=("chart_week", "max")
+    )
 
 
 def track_counts(cache: dict) -> dict:
@@ -53,8 +55,12 @@ def build(albums: list, stats: pd.DataFrame, tracks_by_url: dict) -> dict:
         if a["id"] not in stats.index:
             continue
         r = stats.loc[a["id"]]
-        out[a["id"]] = {"weeks_at_1": int(r.weeks_at_1), "weeks_top10": int(r.weeks_top10),
-                        "first": r["first"].strftime("%Y-%m-%d"), "last": r["last"].strftime("%Y-%m-%d")}
+        out[a["id"]] = {
+            "weeks_at_1": int(r.weeks_at_1),
+            "weeks_top10": int(r.weeks_top10),
+            "first": r["first"].strftime("%Y-%m-%d"),
+            "last": r["last"].strftime("%Y-%m-%d"),
+        }
         t = tracks_by_url.get((a.get("appleUrl") or "").split("?")[0])
         if t:
             out[a["id"]]["tracks"] = int(t)

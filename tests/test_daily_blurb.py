@@ -1,9 +1,8 @@
 import datetime as dt
 import json
 
-import pytest
-
 import daily_blurb as db
+import pytest
 
 
 def test_album_for_cycles_from_epoch():
@@ -39,7 +38,10 @@ def test_is_album_article():
 
 def test_wikipedia_context_skips_artist_page(monkeypatch):
     pages = {
-        "Loose (Nelly Furtado album)": ("Loose is the third studio album by Nelly Furtado.", "Loose (Nelly Furtado album)"),
+        "Loose (Nelly Furtado album)": (
+            "Loose is the third studio album by Nelly Furtado.",
+            "Loose (Nelly Furtado album)",
+        ),
     }
     monkeypatch.setattr(db, "http_json", lambda url, *a, **k: {"query": {"search": [{"title": "Nelly Furtado"}]}})
     monkeypatch.setattr(db, "_extract", lambda page: pages.get(page, ("", page)))
@@ -75,7 +77,9 @@ def test_main_writes_blurb_and_skips_existing(tmp_path, monkeypatch):
     monkeypatch.setattr(db, "wikipedia_context", lambda t, p: ("ctx", "https://en.wikipedia.org/wiki/Tattoo_You"))
     monkeypatch.setattr(db, "artist_context", lambda p: "")
     calls = []
-    monkeypatch.setattr(db, "gemini", lambda prompt, key: calls.append(prompt) or ("Short. Listen for Start Me Up.", "m"))
+    monkeypatch.setattr(
+        db, "gemini", lambda prompt, key: calls.append(prompt) or ("Short. Listen for Start Me Up.", "m")
+    )
     monkeypatch.setenv("GEMINI_API_KEY", "k")
     argv = ["x", "--date", "2026-12-02", "--out-dir", str(tmp_path)]
     monkeypatch.setattr("sys.argv", argv)

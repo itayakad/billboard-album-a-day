@@ -2,9 +2,19 @@ import { vi } from "vitest";
 import type { Album } from "../types";
 
 export const album = (over: Partial<Album> = {}): Album => ({
-  id: "a1", rank: 546, title: "Tattoo You", performer: "The Rolling Stones", peak: 1,
-  weeks_charted: 59, weeks_top100: 42, artwork: null, appleUrl: "https://music.apple.com/x",
-  releaseYear: "1981", genre: "Rock", spotifySearchUrl: "https://open.spotify.com/search/x", ...over,
+  id: "a1",
+  rank: 546,
+  title: "Tattoo You",
+  performer: "The Rolling Stones",
+  peak: 1,
+  weeks_charted: 59,
+  weeks_top100: 42,
+  artwork: null,
+  appleUrl: "https://music.apple.com/x",
+  releaseYear: "1981",
+  genre: "Rock",
+  spotifySearchUrl: "https://open.spotify.com/search/x",
+  ...over,
 });
 
 export const ALBUMS: Album[] = [
@@ -23,9 +33,12 @@ export function resetFetch() {
     "extra_stats.json": { a1: { weeks_at_1: 9, weeks_top10: 22, first: "1981-09-12", last: "2021-11-13", tracks: 11 } },
     "top_songs.json": { a1: "Start Me Up" },
   });
-  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
-    const key = Object.keys(routes).find((k) => String(url).includes(k));
-    const body = key === undefined ? undefined : routes[key];
-    return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => body } as Response;
-  }));
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) => {
+      const key = Object.keys(routes).find((k) => String(url).includes(k));
+      const body = key === undefined ? undefined : routes[key];
+      return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => body } as Response;
+    }),
+  );
 }

@@ -6,6 +6,7 @@ Results are cached in .deezer_cache.json so re-runs only fetch albums not seen b
 
     python3 scripts/top_songs.py
 """
+
 import json
 import re
 import time
@@ -86,7 +87,9 @@ def main():
         if a["id"] in cache:
             continue
         cache[a["id"]] = top_song(a["title"], a["performer"])
-        print(f"{i + 1}/{len(albums)} {a['title']} — {a['performer']}: {(cache[a['id']] or {}).get('song', 'no match')}")
+        print(
+            f"{i + 1}/{len(albums)} {a['title']} — {a['performer']}: {(cache[a['id']] or {}).get('song', 'no match')}"
+        )
         if i % 25 == 0:
             CACHE.write_text(json.dumps(cache))
         time.sleep(0.15)

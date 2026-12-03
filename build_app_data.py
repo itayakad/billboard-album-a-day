@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build web/public/albums.json: top-N albums from rankings.csv, enriched with iTunes art and links."""
+
 import argparse
 import hashlib
 import json
@@ -26,7 +27,8 @@ def itunes_search(term: str, cache: dict, delay: float) -> list:
     if term in cache:
         return cache[term]
     url = "https://itunes.apple.com/search?" + urllib.parse.urlencode(
-        {"term": term, "entity": "album", "limit": 10, "country": "US"})
+        {"term": term, "entity": "album", "limit": 10, "country": "US"}
+    )
     for attempt in range(4):
         try:
             with urllib.request.urlopen(url, timeout=20) as r:
@@ -82,17 +84,23 @@ def main():
             unmatched.append((row.rank, title, performer, best.get("collectionName") if best else None, round(s, 2)))
         q = urllib.parse.quote(f"{title} {performer}")
         art = best.get("artworkUrl100", "").replace("100x100bb", "600x600bb") if ok else None
-        albums.append({
-            # stable id that doesn't reveal the model rank
-            "id": hashlib.sha1(f"{norm1(title)}|{norm1(performer)}".encode()).hexdigest()[:10],
-            "rank": int(row.rank), "title": title, "performer": performer,
-            "peak": int(row.peak), "weeks_charted": int(row.weeks_charted), "weeks_top100": int(row.weeks_top100),
-            "artwork": art,
-            "appleUrl": best.get("collectionViewUrl") if ok else f"https://music.apple.com/us/search?term={q}",
-            "releaseYear": str(row.debut_week)[:4],  # iTunes dates are often reissues
-            "genre": best.get("primaryGenreName") if ok else None,
-            "spotifySearchUrl": f"https://open.spotify.com/search/{q}",
-        })
+        albums.append(
+            {
+                # stable id that doesn't reveal the model rank
+                "id": hashlib.sha1(f"{norm1(title)}|{norm1(performer)}".encode()).hexdigest()[:10],
+                "rank": int(row.rank),
+                "title": title,
+                "performer": performer,
+                "peak": int(row.peak),
+                "weeks_charted": int(row.weeks_charted),
+                "weeks_top100": int(row.weeks_top100),
+                "artwork": art,
+                "appleUrl": best.get("collectionViewUrl") if ok else f"https://music.apple.com/us/search?term={q}",
+                "releaseYear": str(row.debut_week)[:4],  # iTunes dates are often reissues
+                "genre": best.get("primaryGenreName") if ok else None,
+                "spotifySearchUrl": f"https://open.spotify.com/search/{q}",
+            }
+        )
         if i % 25 == 0:
             print(f"{i}/{len(df)} processed")
 

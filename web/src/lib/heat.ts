@@ -1,5 +1,9 @@
 /** Heat rating: 0 (ice cold) → 100 (scorching). Shown as degrees. */
-export interface Tier { min: number; label: string; emoji: string }
+export interface Tier {
+  min: number;
+  label: string;
+  emoji: string;
+}
 
 export const TIERS: Tier[] = [
   { min: 0, label: "Ice cold", emoji: "🥶" },
@@ -13,11 +17,11 @@ export const TIERS: Tier[] = [
 export const tierFor = (heat: number) => [...TIERS].reverse().find((t) => heat >= t.min)!;
 
 const STOPS: [number, [number, number, number]][] = [
-  [0, [64, 156, 255]],   // icy blue
+  [0, [64, 156, 255]], // icy blue
   [40, [150, 190, 230]], // pale
   [55, [235, 225, 200]], // neutral
-  [75, [255, 150, 40]],  // orange
-  [100, [255, 45, 45]],  // red
+  [75, [255, 150, 40]], // orange
+  [100, [255, 45, 45]], // red
 ];
 
 export function heatColor(heat: number): string {

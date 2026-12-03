@@ -8,17 +8,26 @@ const byId = new Map(ALBUMS.map((a) => [a.id, a]));
 
 describe("Stats", () => {
   it("prompts when nothing is rated", () => {
-    render(<Stats state={{ version: 2, days: { "2026-12-02": { albumId: "a1" } } }} byId={byId} todayDate="2026-12-02" />);
+    render(
+      <Stats state={{ version: 2, days: { "2026-12-02": { albumId: "a1" } } }} byId={byId} todayDate="2026-12-02" />,
+    );
     expect(screen.getByText(/Rate a few albums/)).toBeInTheDocument();
   });
 
   it("averages rated days up to today in the chosen unit", () => {
-    const state = { version: 2 as const, days: {
-      "2026-12-01": { albumId: "a1", heat: 40 },
-      "2026-12-02": { albumId: "a2", heat: 80 },
-      "2026-12-09": { albumId: "a3", heat: 0 }, // future: ignored
-    } };
-    render(<UnitContext.Provider value="F"><Stats state={state} byId={byId} todayDate="2026-12-02" /></UnitContext.Provider>);
+    const state = {
+      version: 2 as const,
+      days: {
+        "2026-12-01": { albumId: "a1", heat: 40 },
+        "2026-12-02": { albumId: "a2", heat: 80 },
+        "2026-12-09": { albumId: "a3", heat: 0 }, // future: ignored
+      },
+    };
+    render(
+      <UnitContext.Provider value="F">
+        <Stats state={state} byId={byId} todayDate="2026-12-02" />
+      </UnitContext.Provider>,
+    );
     const kpi = screen.getByText("avg temp").parentElement!;
     expect(kpi).toHaveTextContent("75°F"); // avg heat 60
     expect(screen.getByText("rated").parentElement).toHaveTextContent("2");

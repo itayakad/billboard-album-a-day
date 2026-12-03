@@ -15,29 +15,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements.txt
-      - run: python -m pytest -q
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-      - run: npm ci
-        working-directory: web
-      - run: npm test
-        working-directory: web
+  ci:
+    uses: ./.github/workflows/ci.yml
 
   build:
-    needs: test
+    needs: ci
     runs-on: ubuntu-latest
+    outputs:
+      build_id: ${{ steps.version.outputs.build_id }}
     defaults:
       run:
         working-directory: web
@@ -50,6 +35,8 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run build
+      - id: version
+        run: echo "build_id=$(jq -r .build dist/version.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
@@ -60,6 +47,36 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  smoke:
+    # After deploy: the live site serves this build and its data files load.
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    env:
+      SITE: ${{ needs.deploy.outputs.page_url }}
+      BUILD_ID: ${{ needs.build.outputs.build_id }}
+    steps:
+      - name: Live site serves the new build
+        run: |
+          for i in $(seq 1 20); do
+            live=$(curl -fsS "${SITE}version.json?t=$(date +%s)" | jq -r .build || true)
+            if [ "$live" = "$BUILD_ID" ]; then echo "live build $live"; exit 0; fi
+            echo "waiting for CDN (live=$live, expected=$BUILD_ID)"; sleep 15
+          done
+          echo "::error::Live site still serves build '$live', expected '$BUILD_ID'"; exit 1
+      - name: Page and data files load
+        run: |
+          curl -fsS "$SITE" | grep -q '<div id="root">'
+          n=$(curl -fsS "${SITE}albums.json" | jq length); echo "albums: $n"; [ "$n" -gt 0 ]
+          curl -fsS "${SITE}extra_stats.json" | jq -e 'type == "object"' > /dev/null
+          curl -fsS "${SITE}top_songs.json" | jq -e 'type == "object"' > /dev/null
+      - name: Today's blurb is live (warning only)
+        run: |
+          d=$(date -u +%F)
+          curl -fsS "${SITE}blurbs/$d.json" | jq -e .blurb > /dev/null \
+            || echo "::warning::No blurb live for $d yet"

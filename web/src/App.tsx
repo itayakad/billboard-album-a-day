@@ -13,15 +13,47 @@ import { Settings } from "./components/Settings";
 type Tab = "today" | "history" | "stats" | "settings";
 
 function MenuIcon({ tab }: { tab: Tab }) {
-  const p = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  if (tab === "today") return <svg {...p}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /></svg>;
-  if (tab === "history") return <svg {...p}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>;
-  if (tab === "stats") return <svg {...p}><path d="M5 20V11M12 20V4M19 20v-6" /></svg>;
-  return <svg {...p}><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>;
+  const p = {
+    width: 20,
+    height: 20,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+  if (tab === "today")
+    return (
+      <svg {...p}>
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="2.5" />
+      </svg>
+    );
+  if (tab === "history")
+    return (
+      <svg {...p}>
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+    );
+  if (tab === "stats")
+    return (
+      <svg {...p}>
+        <path d="M5 20V11M12 20V4M19 20v-6" />
+      </svg>
+    );
+  return (
+    <svg {...p}>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+    </svg>
+  );
 }
 
 const TAB_LABEL: Record<Tab, string> = { today: "Today", history: "History", stats: "Stats", settings: "Settings" };
-const NAV_ICONS: Record<Tab, string> = { today: "◉", history: "▦", stats: "▮▮", settings: "⚙" };
 
 export default function App() {
   const [albums, setAlbums] = useState<Album[] | null>(null);
@@ -51,6 +83,8 @@ export default function App() {
   useEffect(() => {
     if (!albums) return;
     const albumId = albumForDate(albums, date).id;
+    // Intentional: writes the visit into persisted user state (no-op if the day is already recorded).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setState((s) => (s.days[date] ? s : { ...s, days: { ...s.days, [date]: { albumId } } }));
   }, [albums, date]);
 
@@ -59,8 +93,18 @@ export default function App() {
   const blurbAlbumId = albums ? (state.days[blurbDate]?.albumId ?? albumForDate(albums, blurbDate).id) : undefined;
   const blurb = useBlurb(blurbDate, blurbAlbumId);
 
-  if (error) return <main className="center"><p>Couldn't load today's album ({error}).</p></main>;
-  if (!albums) return <main className="center"><p className="muted">Loading…</p></main>;
+  if (error)
+    return (
+      <main className="center">
+        <p>Couldn't load today's album ({error}).</p>
+      </main>
+    );
+  if (!albums)
+    return (
+      <main className="center">
+        <p className="muted">Loading…</p>
+      </main>
+    );
 
   const shownDate = openDate ?? date;
   const entry = state.days[shownDate];
@@ -77,70 +121,110 @@ export default function App() {
   const daysSeen = Object.keys(state.days).filter((d) => d <= date).length;
   const todayAlbum = albumForDate(albums, date);
   const menuSub = (t: Tab) =>
-    t === "today" ? todayAlbum.title
-    : t === "history" ? `${daysSeen} ${daysSeen === 1 ? "day" : "days"}`
-    : t === "stats" ? `${rated} rated`
-    : state.provider === "apple" ? "Apple Music" : "Spotify";
+    t === "today"
+      ? todayAlbum.title
+      : t === "history"
+        ? `${daysSeen} ${daysSeen === 1 ? "day" : "days"}`
+        : t === "stats"
+          ? `${rated} rated`
+          : state.provider === "apple"
+            ? "Apple Music"
+            : "Spotify";
 
   return (
     <UnitContext.Provider value={state.unit ?? defaultUnit()}>
-    <div className="app">
-      <header className="topbar">
-        <div className="topbar-title">
-          {tab === "today" && openDate && openDate !== date && (
-            <button className="link back" onClick={() => setOpenDate(null)} aria-label="Back to today">←</button>
+      <div className="app">
+        <header className="topbar">
+          <div className="topbar-title">
+            {tab === "today" && openDate && openDate !== date && (
+              <button className="link back" onClick={() => setOpenDate(null)} aria-label="Back to today">
+                ←
+              </button>
+            )}
+            <span className="date" key={tab === "today" ? shownDate : tab}>
+              {tab === "today" ? compactDate(shownDate) : TAB_LABEL[tab]}
+            </span>
+          </div>
+          <div className={`menu${menuOpen ? " open" : ""}`}>
+            <button
+              className="menu-btn"
+              aria-label="Menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+            <div className="menu-scrim" onClick={() => setMenuOpen(false)} />
+            <div className="menu-list" role="menu" aria-hidden={!menuOpen}>
+              {(["today", "history", "stats", "settings"] as Tab[]).map((t, i) => {
+                const active = tab === t && !(t === "today" && openDate);
+                return (
+                  <button
+                    key={t}
+                    role="menuitem"
+                    tabIndex={menuOpen ? 0 : -1}
+                    style={{ "--i": i } as CSSProperties}
+                    className={active ? "active" : ""}
+                    onClick={() => {
+                      setTab(t);
+                      setOpenDate(null);
+                      setMenuOpen(false);
+                    }}
+                  >
+                    <span className="menu-icon">
+                      <MenuIcon tab={t} />
+                    </span>
+                    <span className="menu-text">
+                      <span className="menu-label">{TAB_LABEL[t]}</span>
+                      <span className="menu-sub">{menuSub(t)}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </header>
+        <main className={`tab-${tab}`}>
+          {tab === "today" && (
+            <div className="today">
+              <AlbumDetail
+                album={album}
+                entry={entry}
+                provider={state.provider}
+                blurb={blurb?.blurb}
+                source={blurb?.source}
+                onRate={(s, r) => rate(shownDate, album.id, s, r)}
+              />
+            </div>
           )}
-          <span className="date" key={tab === "today" ? shownDate : tab}>{tab === "today" ? compactDate(shownDate) : TAB_LABEL[tab]}</span>
-        </div>
-        <div className={`menu${menuOpen ? " open" : ""}`}>
-          <button className="menu-btn" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
-            <span /><span /><span />
-          </button>
-          <div className="menu-scrim" onClick={() => setMenuOpen(false)} />
-          <div className="menu-list" role="menu" aria-hidden={!menuOpen}>
-            {(["today", "history", "stats", "settings"] as Tab[]).map((t, i) => {
-              const active = tab === t && !(t === "today" && openDate);
-              return (
-                <button
-                  key={t}
-                  role="menuitem"
-                  tabIndex={menuOpen ? 0 : -1}
-                  style={{ "--i": i } as CSSProperties}
-                  className={active ? "active" : ""}
-                  onClick={() => { setTab(t); setOpenDate(null); setMenuOpen(false); }}
-                >
-                  <span className="menu-icon"><MenuIcon tab={t} /></span>
-                  <span className="menu-text">
-                    <span className="menu-label">{TAB_LABEL[t]}</span>
-                    <span className="menu-sub">{menuSub(t)}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </header>
-      <main className={`tab-${tab}`}>
-        {tab === "today" && (
-          <div className="today">
-            <AlbumDetail album={album} entry={entry} provider={state.provider} blurb={blurb?.blurb} source={blurb?.source} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
-          </div>
-        )}
-        {tab === "history" && (
-          <History state={state} byId={byId} todayDate={date} onOpen={(d) => { setOpenDate(d); setTab("today"); }} />
-        )}
-        {tab === "stats" && <Stats state={state} byId={byId} todayDate={date} />}
-        {tab === "settings" && (
-          <Settings
-            state={state}
-            onProvider={(provider) => setState((s) => ({ ...s, provider }))}
-            onUnit={(unit) => setState((s) => ({ ...s, unit }))}
-            onImport={(s) => setState((cur) => ({ ...s, provider: s.provider ?? cur.provider }))}
-            onReset={() => { setState((s) => ({ ...emptyState(), provider: s.provider })); setOpenDate(null); }}
-          />
-        )}
-      </main>
-    </div>
+          {tab === "history" && (
+            <History
+              state={state}
+              byId={byId}
+              todayDate={date}
+              onOpen={(d) => {
+                setOpenDate(d);
+                setTab("today");
+              }}
+            />
+          )}
+          {tab === "stats" && <Stats state={state} byId={byId} todayDate={date} />}
+          {tab === "settings" && (
+            <Settings
+              state={state}
+              onProvider={(provider) => setState((s) => ({ ...s, provider }))}
+              onUnit={(unit) => setState((s) => ({ ...s, unit }))}
+              onImport={(s) => setState((cur) => ({ ...s, provider: s.provider ?? cur.provider }))}
+              onReset={() => {
+                setState((s) => ({ ...emptyState(), provider: s.provider }));
+                setOpenDate(null);
+              }}
+            />
+          )}
+        </main>
+      </div>
     </UnitContext.Provider>
   );
 }

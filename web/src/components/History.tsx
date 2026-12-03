@@ -10,7 +10,10 @@ interface Props {
 }
 
 export function History({ state, byId, todayDate, onOpen }: Props) {
-  const dates = Object.keys(state.days).filter((d) => d <= todayDate).sort().reverse();
+  const dates = Object.keys(state.days)
+    .filter((d) => d <= todayDate)
+    .sort()
+    .reverse();
   if (dates.length === 0) return <p className="muted">Your past albums will show up here.</p>;
   return (
     <div className="grid">
@@ -23,7 +26,9 @@ export function History({ state, byId, todayDate, onOpen }: Props) {
             {a.artwork ? (
               <img src={a.artwork.replace("600x600", "300x300")} alt="" loading="lazy" />
             ) : (
-              <div className="cover placeholder small"><span>{a.title}</span></div>
+              <div className="cover placeholder small">
+                <span>{a.title}</span>
+              </div>
             )}
             <span className="tile-date">{shortDate(date)}</span>
             <span className="tile-title">{a.title}</span>

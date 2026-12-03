@@ -9,9 +9,15 @@ type Extra = Record<string, { weeks_at_1: number; weeks_top10: number; first: st
 const AVG_TEMP = 60;
 type Songs = Record<string, string>;
 let songsCache: Promise<Songs> | null = null;
-const loadSongs = () => (songsCache ??= fetch("./top_songs.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+const loadSongs = () =>
+  (songsCache ??= fetch("./top_songs.json")
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({})));
 let extraCache: Promise<Extra> | null = null;
-const loadExtra = () => (extraCache ??= fetch("./extra_stats.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+const loadExtra = () =>
+  (extraCache ??= fetch("./extra_stats.json")
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({})));
 import type { Album } from "../types";
 
 /** Swipeable panels: chart stats, then the daily AI blurb (if there is one). */
@@ -20,9 +26,13 @@ export function InfoPanels({ album, blurb, source }: { album: Album; blurb?: str
   const [page, setPage] = useState(0);
   const pages = blurb ? 2 : 1;
   const [extra, setExtra] = useState<Extra>({});
-  useEffect(() => { loadExtra().then(setExtra); }, []);
+  useEffect(() => {
+    loadExtra().then(setExtra);
+  }, []);
   const [songs, setSongs] = useState<Songs>({});
-  useEffect(() => { loadSongs().then(setSongs); }, []);
+  useEffect(() => {
+    loadSongs().then(setSongs);
+  }, []);
   const song = songs[album.id];
   const unit = useUnit();
   const x = extra[album.id];
@@ -39,19 +49,41 @@ export function InfoPanels({ album, blurb, source }: { album: Album; blurb?: str
       >
         <section className="panel" aria-label="Chart stats">
           <dl className="stats">
-            <div><dt>Model Rank</dt><dd>#{album.rank}</dd></div>
-            <div><dt>Peak</dt><dd>#{album.peak}</dd></div>
-            <div><dt>Tracks</dt><dd>{x?.tracks ?? "–"}</dd></div>
-            <div><dt>Time on Chart</dt><dd>{x ? chartTime(x.first, x.last) : "–"}</dd></div>
-            <div className="stat-song"><dt>Most Popular Song</dt><dd title={song}>{song ?? "–"}</dd></div>
-            <div><dt>Average Temperature</dt><dd style={{ color: heatColor(AVG_TEMP) }}>{tierFor(AVG_TEMP).emoji} {formatTemp(AVG_TEMP, unit)}</dd></div>
+            <div>
+              <dt>Model Rank</dt>
+              <dd>#{album.rank}</dd>
+            </div>
+            <div>
+              <dt>Peak</dt>
+              <dd>#{album.peak}</dd>
+            </div>
+            <div>
+              <dt>Tracks</dt>
+              <dd>{x?.tracks ?? "–"}</dd>
+            </div>
+            <div>
+              <dt>Time on Chart</dt>
+              <dd>{x ? chartTime(x.first, x.last) : "–"}</dd>
+            </div>
+            <div className="stat-song">
+              <dt>Most Popular Song</dt>
+              <dd title={song}>{song ?? "–"}</dd>
+            </div>
+            <div>
+              <dt>Average Temperature</dt>
+              <dd style={{ color: heatColor(AVG_TEMP) }}>
+                {tierFor(AVG_TEMP).emoji} {formatTemp(AVG_TEMP, unit)}
+              </dd>
+            </div>
           </dl>
         </section>
         {blurb && (
           <section className="panel blurb-panel" aria-label="About this album">
             <p className="blurb">{blurb}</p>
             {source && (
-              <a className="learn-more" href={source} target="_blank" rel="noopener noreferrer">Learn More</a>
+              <a className="learn-more" href={source} target="_blank" rel="noopener noreferrer">
+                Learn More
+              </a>
             )}
           </section>
         )}
@@ -59,7 +91,14 @@ export function InfoPanels({ album, blurb, source }: { album: Album; blurb?: str
       {pages > 1 && (
         <div className="dots" role="tablist">
           {["Stats", "About"].map((label, i) => (
-            <button key={label} role="tab" aria-selected={page === i} aria-label={label} className={page === i ? "dot on" : "dot"} onClick={() => go(i)} />
+            <button
+              key={label}
+              role="tab"
+              aria-selected={page === i}
+              aria-label={label}
+              className={page === i ? "dot on" : "dot"}
+              onClick={() => go(i)}
+            />
           ))}
         </div>
       )}

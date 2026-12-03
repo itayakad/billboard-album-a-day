@@ -7,7 +7,8 @@ const noop = () => {};
 
 describe("Settings", () => {
   it("switches provider and temperature unit", () => {
-    const onProvider = vi.fn(), onUnit = vi.fn();
+    const onProvider = vi.fn(),
+      onUnit = vi.fn();
     render(<Settings state={state} onProvider={onProvider} onUnit={onUnit} onImport={noop} onReset={noop} />);
     expect(screen.getByRole("button", { name: "Fahrenheit (°F)" })).toHaveClass("selected");
     fireEvent.click(screen.getByRole("button", { name: "Celsius (°C)" }));

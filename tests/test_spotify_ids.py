@@ -22,7 +22,10 @@ def test_pick_requires_artist_and_prefers_exact_album():
 
 def test_pick_ignores_bracketed_suffixes_and_keeps_first_on_tie():
     # "(Remastered)" etc. normalize away, so ties go to Spotify's own top result
-    items = [_item("Rumours (2004 Remaster)", "Fleetwood Mac", url="first"), _item("Rumours", "Fleetwood Mac", url="second")]
+    items = [
+        _item("Rumours (2004 Remaster)", "Fleetwood Mac", url="first"),
+        _item("Rumours", "Fleetwood Mac", url="second"),
+    ]
     assert sp.pick(items, "Rumours", "Fleetwood Mac")["external_urls"]["spotify"] == "first"
 
 
@@ -30,8 +33,10 @@ def test_resolve_only_fills_missing(monkeypatch):
     monkeypatch.setattr(sp, "token", lambda: "t")
     searched = []
     monkeypatch.setattr(sp, "search", lambda tok, q: searched.append(q) or [_item("Loose", "Nelly Furtado", url="L")])
-    albums = [{"title": "Loose", "performer": "Nelly Furtado"},
-              {"title": "Done", "performer": "X", "spotifyUrl": "already"}]
+    albums = [
+        {"title": "Loose", "performer": "Nelly Furtado"},
+        {"title": "Done", "performer": "X", "spotifyUrl": "already"},
+    ]
     assert sp.resolve(albums, [0, 1]) == 1
     assert albums[0]["spotifyUrl"] == "L" and albums[1]["spotifyUrl"] == "already"
     assert len(searched) == 1

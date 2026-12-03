@@ -39,12 +39,16 @@ export function formatDate(date: string): string {
 export function compactDate(date: string): string {
   const d = new Date(`${date}T00:00:00`);
   const n = d.getDate();
-  const sfx = n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th";
+  const sfx = n % 100 >= 11 && n % 100 <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
   const wd = d.toLocaleDateString("en-US", { weekday: "short" });
   const mo = d.toLocaleDateString("en-US", { month: "short" });
   return `${wd}, ${mo} ${n}${sfx}`;
 }
 
 export function shortDate(date: string): string {
-  return new Date(`${date}T00:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  return new Date(`${date}T00:00:00`).toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 }

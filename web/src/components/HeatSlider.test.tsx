@@ -28,9 +28,17 @@ describe("HeatSlider", () => {
 
 describe("HeatChip", () => {
   it("uses the selected unit", () => {
-    const { rerender } = render(<UnitContext.Provider value="F"><HeatChip heat={60} /></UnitContext.Provider>);
+    const { rerender } = render(
+      <UnitContext.Provider value="F">
+        <HeatChip heat={60} />
+      </UnitContext.Provider>,
+    );
     expect(screen.getByText(/75°F/)).toBeInTheDocument();
-    rerender(<UnitContext.Provider value="C"><HeatChip heat={60} /></UnitContext.Provider>);
+    rerender(
+      <UnitContext.Provider value="C">
+        <HeatChip heat={60} />
+      </UnitContext.Provider>,
+    );
     expect(screen.getByText(/26°C/)).toBeInTheDocument();
   });
 });

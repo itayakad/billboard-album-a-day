@@ -29,7 +29,11 @@ export function Settings({ state, onProvider, onUnit, onImport, onReset }: Props
       <h3>Temperature</h3>
       <div className="row provider-row">
         {(["F", "C"] as const).map((u) => (
-          <button key={u} className={(state.unit ?? defaultUnit()) === u ? "selected" : "secondary"} onClick={() => onUnit(u)}>
+          <button
+            key={u}
+            className={(state.unit ?? defaultUnit()) === u ? "selected" : "secondary"}
+            onClick={() => onUnit(u)}
+          >
             {u === "F" ? "Fahrenheit (°F)" : "Celsius (°C)"}
           </button>
         ))}
@@ -64,11 +68,23 @@ export function Settings({ state, onProvider, onUnit, onImport, onReset }: Props
       <h3>Reset</h3>
       {confirmReset ? (
         <div className="row">
-          <button className="danger" onClick={() => { onReset(); setConfirmReset(false); }}>Yes, erase my ratings</button>
-          <button className="secondary" onClick={() => setConfirmReset(false)}>Cancel</button>
+          <button
+            className="danger"
+            onClick={() => {
+              onReset();
+              setConfirmReset(false);
+            }}
+          >
+            Yes, erase my ratings
+          </button>
+          <button className="secondary" onClick={() => setConfirmReset(false)}>
+            Cancel
+          </button>
         </div>
       ) : (
-        <button className="secondary" onClick={() => setConfirmReset(true)}>Erase my ratings…</button>
+        <button className="secondary" onClick={() => setConfirmReset(true)}>
+          Erase my ratings…
+        </button>
       )}
     </div>
   );

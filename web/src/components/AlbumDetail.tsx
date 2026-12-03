@@ -13,7 +13,6 @@ interface Props {
 }
 
 export function AlbumDetail({ album, entry, provider, blurb, source, onRate }: Props) {
-
   return (
     <article className="album">
       <a
@@ -30,11 +29,15 @@ export function AlbumDetail({ album, entry, provider, blurb, source, onRate }: P
             <span>{album.title}</span>
           </div>
         )}
-        <span className="cover-badge"><ProviderLogo provider={provider ?? "spotify"} /></span>
+        <span className="cover-badge">
+          <ProviderLogo provider={provider ?? "spotify"} />
+        </span>
       </a>
       <div className="info">
         <h2>{album.title}</h2>
-        <p className="artist">{album.performer}, {album.releaseYear}</p>
+        <p className="artist">
+          {album.performer}, {album.releaseYear}
+        </p>
         <div className="rate">
           <HeatSlider value={entry?.heat} onChange={(h) => onRate(h, entry?.review ?? "")} />
         </div>

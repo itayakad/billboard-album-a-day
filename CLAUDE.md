@@ -39,16 +39,31 @@ in the same change, and run both suites before saying the work is done.
   it can be tested without rendering or I/O.
 - Visual layout (no scrolling, panel sizes, iPhone fit) can't be covered by jsdom tests; still check it
   in a browser at the three sizes below.
-- The deploy workflow runs both suites first: a failing test blocks the deploy.
+- CI (`.github/workflows/ci.yml`) runs lint, format checks, type check, both test suites, data
+  validation and the build. It runs on PRs and branches, and before every deploy of `main`; any
+  failure blocks the deploy.
+
+Before saying a change is done, run the same checks CI runs:
+
+```sh
+cd web && npm run check && npm run build      # typecheck + eslint + prettier + vitest, then build
+ruff check . && ruff format --check . && python3 -m pytest -q && python3 scripts/validate_data.py
+```
+
+Fix formatting with `cd web && npm run format` and `ruff format .` rather than by hand.
 
 ## Commands
 
 ```sh
 cd web && npm run dev      # dev server, http://localhost:5173 (?date=YYYY-MM-DD for any day)
 cd web && npm test         # app tests (Vitest); npm run test:watch while working
+cd web && npm run check    # typecheck + lint + format check + tests (what CI runs)
+cd web && npm run format   # apply Prettier
+ruff check . && ruff format .     # Python lint + format
+python3 scripts/validate_data.py  # check web/public data files
 cd web && npm run build    # type-check (tests included) + build
 python3 -m pytest -q       # Python tests, from the repo root
-pip install -r requirements.txt   # Python deps (pandas, numpy, scipy, pytest)
+pip install -r requirements.txt   # Python deps (pandas, numpy, scipy, pytest, ruff)
 python3 scripts/daily_blurb.py --date YYYY-MM-DD --dry-run   # inspect the blurb prompt
 ```
 

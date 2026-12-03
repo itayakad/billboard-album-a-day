@@ -5,6 +5,7 @@ Run by .github/workflows/daily-blurb.yml. Writes web/public/blurbs/YYYY-MM-DD.js
 today and tomorrow (UTC) if missing, so every time zone has its blurb before its day starts.
 Existing files are never regenerated, so a normal day costs exactly one request.
 """
+
 import argparse
 import datetime as dt
 import json
@@ -25,8 +26,17 @@ EPOCH = dt.date(2026, 12, 2)  # must match web/src/lib/schedule.ts
 UA = "album-a-day-blurbs/1.0 (GitHub Actions)"
 # Tried in order; "latest" aliases keep working as Google retires versions.
 # flash-lite first: reliable when the bigger Flash models are overloaded.
-MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-3.5-flash-lite", "gemini-flash-lite-latest",
-                      "gemini-flash-latest", "gemini-3.5-flash"] if m]
+MODELS = [
+    m
+    for m in [
+        os.environ.get("GEMINI_MODEL"),
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-flash-latest",
+        "gemini-3.5-flash",
+    ]
+    if m
+]
 MAX_WORDS = 60
 
 PROMPT = """You are writing the daily note for a music app that recommends one album a day.
@@ -89,9 +99,21 @@ def _norm(s: str) -> str:
 
 def _extract(page: str) -> tuple[str, str]:
     api = "https://en.wikipedia.org/w/api.php?"
-    ext = http_json(api + urllib.parse.urlencode({
-        "action": "query", "prop": "extracts", "explaintext": 1, "exsectionformat": "plain",
-        "exchars": 6000, "titles": page, "format": "json", "redirects": 1}))
+    ext = http_json(
+        api
+        + urllib.parse.urlencode(
+            {
+                "action": "query",
+                "prop": "extracts",
+                "explaintext": 1,
+                "exsectionformat": "plain",
+                "exchars": 6000,
+                "titles": page,
+                "format": "json",
+                "redirects": 1,
+            }
+        )
+    )
     p = next(iter(ext["query"]["pages"].values()))
     return p.get("extract", "") or "", p.get("title", page)
 
@@ -99,18 +121,32 @@ def _extract(page: str) -> tuple[str, str]:
 def _is_album_article(text: str, title: str, performer: str) -> bool:
     lead = _norm(text[:400])
     first_artist_word = _norm(performer).split(" ")[-1] if performer else ""
-    return ("album" in lead or "soundtrack" in lead or "cast recording" in lead) and \
-        _norm(title).split(" ")[0] in lead and (not first_artist_word or first_artist_word in _norm(text[:800]))
+    return (
+        ("album" in lead or "soundtrack" in lead or "cast recording" in lead)
+        and _norm(title).split(" ")[0] in lead
+        and (not first_artist_word or first_artist_word in _norm(text[:800]))
+    )
 
 
 def wikipedia_context(title: str, performer: str) -> tuple[str, str | None]:
     """Find the album's own Wikipedia article (not the artist's) and return (text, url)."""
     base = re.sub(r"\s*\(.*?\)\s*$", "", title).strip()
     candidates = [f"{base} ({performer} album)", f"{base} (album)", base]
-    res = http_json("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
-        {"action": "query", "list": "search", "srsearch": f"{base} {performer} album", "srlimit": 6, "format": "json"}))
-    candidates += [h["title"] for h in res.get("query", {}).get("search", [])
-                   if _norm(base) in _norm(h["title"])]  # the page title must contain the album title
+    res = http_json(
+        "https://en.wikipedia.org/w/api.php?"
+        + urllib.parse.urlencode(
+            {
+                "action": "query",
+                "list": "search",
+                "srsearch": f"{base} {performer} album",
+                "srlimit": 6,
+                "format": "json",
+            }
+        )
+    )
+    candidates += [
+        h["title"] for h in res.get("query", {}).get("search", []) if _norm(base) in _norm(h["title"])
+    ]  # the page title must contain the album title
     seen = set()
     for page in candidates:
         if page in seen:
@@ -132,7 +168,10 @@ def artist_context(performer: str) -> str:
         except Exception:
             continue
         lead = _norm(text[:500])
-        if any(w in lead for w in ("band", "singer", "rapper", "musician", "songwriter", "group", "duo", "artist", "composer")):
+        if any(
+            w in lead
+            for w in ("band", "singer", "rapper", "musician", "songwriter", "group", "duo", "artist", "composer")
+        ):
             return re.sub(r"\n{2,}", "\n", text[:3000]).strip()
     return ""
 
@@ -142,10 +181,14 @@ def gemini(prompt: str, key: str) -> tuple[str, str]:
     for model in MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         try:
-            res = http_json(url, {
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.9, "maxOutputTokens": 600},
-            }, headers={"x-goog-api-key": key})
+            res = http_json(
+                url,
+                {
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"temperature": 0.9, "maxOutputTokens": 600},
+                },
+                headers={"x-goog-api-key": key},
+            )
             text = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"]).strip()
             if text:
                 return text, model
@@ -175,7 +218,7 @@ def main():
     args = ap.parse_args()
 
     albums = json.loads(ALBUMS.read_text())
-    today = dt.datetime.now(dt.timezone.utc).date()
+    today = dt.datetime.now(dt.UTC).date()
     dates = [dt.date.fromisoformat(d) for d in args.date] if args.date else [today, today + dt.timedelta(days=1)]
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -189,19 +232,35 @@ def main():
         a = album_for(date, albums)
         context, wiki_url = wikipedia_context(a["title"], a["performer"])
         print(f"{date}: {a['title']} — {a['performer']} | wikipedia: {wiki_url or 'not found'}")
-        prompt = PROMPT.format(title=a["title"], performer=a["performer"], year=a["releaseYear"],
-                               context=context[:5000], artist_context=artist_context(a["performer"]))
+        prompt = PROMPT.format(
+            title=a["title"],
+            performer=a["performer"],
+            year=a["releaseYear"],
+            context=context[:5000],
+            artist_context=artist_context(a["performer"]),
+        )
         if args.dry_run:
             print(prompt)
             continue
         if not key:
             sys.exit("GEMINI_API_KEY is not set (add it as a repository secret)")
         text, model = gemini(prompt, key)
-        out.write_text(json.dumps({
-            "date": str(date), "albumId": a["id"], "title": a["title"], "performer": a["performer"],
-            "blurb": clean(text), "source": wiki_url, "model": model,
-            "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        }, indent=1, ensure_ascii=False))
+        out.write_text(
+            json.dumps(
+                {
+                    "date": str(date),
+                    "albumId": a["id"],
+                    "title": a["title"],
+                    "performer": a["performer"],
+                    "blurb": clean(text),
+                    "source": wiki_url,
+                    "model": model,
+                    "generatedAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+                },
+                indent=1,
+                ensure_ascii=False,
+            )
+        )
         print(f"  wrote {out} ({len(text.split())} words, {model})")
 
     if not args.date and not args.dry_run:
@@ -216,6 +275,7 @@ def spotify_links(albums: list, today: dt.date):
         return
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import spotify_ids
+
     idx = [(today + dt.timedelta(days=d) - EPOCH).days % len(albums) for d in range(SPOTIFY_DAYS_AHEAD + 1)]
     try:
         if spotify_ids.resolve(albums, idx):
@@ -228,6 +288,7 @@ def top_songs(albums: list, today: dt.date):
     """Most popular track (Deezer) for the next few days' albums. Never fails the run."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import top_songs as ts
+
     idx = [(today + dt.timedelta(days=d) - EPOCH).days % len(albums) for d in range(SPOTIFY_DAYS_AHEAD + 1)]
     try:
         ts.resolve(albums, idx)

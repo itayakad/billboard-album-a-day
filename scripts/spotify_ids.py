@@ -6,11 +6,11 @@ Needs SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET (client-credentials flow).
 
     SPOTIFY_CLIENT_ID=... SPOTIFY_CLIENT_SECRET=... python3 scripts/spotify_ids.py
 """
+
 import base64
 import json
 import os
 import re
-import sys
 import time
 import urllib.error
 import urllib.parse
@@ -25,7 +25,7 @@ if _env.exists():
     for line in _env.read_text().splitlines():
         k, sep, v = line.partition("=")
         if sep and not line.lstrip().startswith("#"):
-            os.environ.setdefault(k.strip(), v.strip().strip('"\''))
+            os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
 
 
 def token() -> str:
@@ -86,8 +86,9 @@ def resolve(albums: list, indices) -> int:
         al = albums[i]
         title, artist = al["title"], al["performer"]
         main_artist = re.split(r"\s+(?:&|featuring|feat\.?|x|with|and)\s+|,", artist, flags=re.I)[0]
-        hit = pick(search(tok, f"album:{title} artist:{main_artist}"), title, main_artist) \
-            or pick(search(tok, f"{title} {main_artist}"), title, main_artist)
+        hit = pick(search(tok, f"album:{title} artist:{main_artist}"), title, main_artist) or pick(
+            search(tok, f"{title} {main_artist}"), title, main_artist
+        )
         if hit:
             al["spotifyUrl"] = hit["external_urls"]["spotify"]
             added += 1

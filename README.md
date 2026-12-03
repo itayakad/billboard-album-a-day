@@ -48,7 +48,22 @@ cd web && npm test                                       # app (Vitest, files ne
 ```
 
 Every change should come with tests: see the testing rules in [`CLAUDE.md`](CLAUDE.md#tests-required-for-every-change).
-The deploy workflow runs both suites first, and a failure blocks the deploy.
+
+## CI/CD
+
+| Workflow | When | What |
+|---|---|---|
+| `ci.yml` | pull requests, pushes to other branches, and before every deploy | Python: ruff lint + format check, pytest, data validation. App: type check, ESLint, Prettier check, Vitest, build |
+| `pages.yml` | push to `main`, manual | runs CI → builds → deploys to Pages → **smoke test**: waits until the live `version.json` matches the new build, then checks the page and data files load (and warns if today's blurb is missing) |
+| `daily-blurb.yml` | 06:00 UTC, manual | runs pytest → writes blurb / Spotify links / top songs → validates the data → commits → triggers a deploy. **On failure it opens (or comments on) a "Daily blurb job failed" issue.** |
+| Dependabot | weekly | grouped update PRs for npm, pip and GitHub Actions; CI must pass before merging |
+
+Run what CI runs, locally:
+
+```sh
+cd web && npm run check && npm run build
+ruff check . && ruff format --check . && python3 -m pytest -q && python3 scripts/validate_data.py
+```
 
 ## Deploys
 
@@ -81,4 +96,4 @@ python3 scripts/top_songs.py           # → web/public/top_songs.json (slow: ~1
 > ⚠️ Rebuilding `albums.json` changes the live schedule if the ranking or seed changed, and it drops the
 > `spotifyUrl` fields the daily job added. Read [`scripts/README.md`](scripts/README.md#rebuilding-albumsjson) first.
 
-Python deps: `pip install -r requirements.txt` (pandas, numpy, scipy, pytest). The app needs Node 22.
+Python deps: `pip install -r requirements.txt` (pandas, numpy, scipy, pytest, ruff). The app needs Node 22.

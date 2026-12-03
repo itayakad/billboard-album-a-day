@@ -13,15 +13,28 @@ describe("storage", () => {
   });
 
   it("round-trips state", () => {
-    const s = { version: 2 as const, provider: "apple" as const, unit: "C" as const, days: { "2026-12-02": { albumId: "a1", heat: 70 } } };
+    const s = {
+      version: 2 as const,
+      provider: "apple" as const,
+      unit: "C" as const,
+      days: { "2026-12-02": { albumId: "a1", heat: 70 } },
+    };
     save(s);
     expect(load()).toEqual(s);
   });
 
   it("migrates 1-5 star ratings to heat without overwriting existing heat", () => {
-    localStorage.setItem(KEY, JSON.stringify({ version: 2, days: {
-      d1: { albumId: "a", stars: 1 }, d2: { albumId: "b", stars: 5 }, d3: { albumId: "c", stars: 2, heat: 90 },
-    } }));
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({
+        version: 2,
+        days: {
+          d1: { albumId: "a", stars: 1 },
+          d2: { albumId: "b", stars: 5 },
+          d3: { albumId: "c", stars: 2, heat: 90 },
+        },
+      }),
+    );
     const days = load().days as Record<string, { heat?: number; stars?: number }>;
     expect(days.d1).toEqual({ albumId: "a", heat: 0 });
     expect(days.d2).toEqual({ albumId: "b", heat: 100 });

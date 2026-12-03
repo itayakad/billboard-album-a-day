@@ -8,7 +8,14 @@ const statOrder = (c: HTMLElement) => [...c.querySelectorAll(".stats dt")].map((
 describe("InfoPanels", () => {
   it("shows the six stats in order with loaded data", async () => {
     const { container } = render(<InfoPanels album={album()} />);
-    expect(statOrder(container)).toEqual(["Model Rank", "Peak", "Tracks", "Time on Chart", "Most Popular Song", "Average Temperature"]);
+    expect(statOrder(container)).toEqual([
+      "Model Rank",
+      "Peak",
+      "Tracks",
+      "Time on Chart",
+      "Most Popular Song",
+      "Average Temperature",
+    ]);
     expect(await screen.findByText("Start Me Up")).toBeInTheDocument();
     expect(screen.getByText("40 yrs, 2 mo")).toBeInTheDocument();
     expect(screen.getByText("11")).toBeInTheDocument();

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Rank every Billboard 200 album with a censored-percentile, era-adjusted, log-normal Z model."""
+
 import argparse
 import re
 
@@ -10,10 +11,14 @@ from scipy.stats import norm
 TOP100_ONLY_FROM = pd.Timestamp("2026-09-26")  # scraper broke: only top 100 listed
 MISSING_WEEK = pd.Timestamp("1976-07-03")
 N = 200
-COMP_TITLE_RE = (r"\b(?:greatest|hits|best of|very best|collection|anthology|essential|chronicle|legend:"
-                 r"|anniversary|number ones|decade|retrospective|definitive|ultimate|the singles)")
-REISSUE_KW = (r"(?:deluxe|remaster(?:ed)?|anniversary edition|expanded edition|reissue"
-              r"|legacy edition|special edition)")
+COMP_TITLE_RE = (
+    r"\b(?:greatest|hits|best of|very best|collection|anthology|essential|chronicle|legend:"
+    r"|anniversary|number ones|decade|retrospective|definitive|ultimate|the singles)"
+)
+REISSUE_KW = (
+    r"(?:deluxe|remaster(?:ed)?|anniversary edition|expanded edition|reissue"
+    r"|legacy edition|special edition)"
+)
 VA_TITLE_RE = r"^now\b|\b(?:tribute|songs of)\b"
 
 
@@ -65,7 +70,8 @@ def filter_compilations(albums, exclusions_path, keep_path, compilations=True):
     if not compilations:
         out = albums[r0].assign(rule="re-release").sort_values("raw", ascending=False)
         out[["title", "performer", "debut_week", "peak", "weeks_charted", "raw", "rule"]].to_csv(
-            "excluded.csv", index=False, float_format="%.3f")
+            "excluded.csv", index=False, float_format="%.3f"
+        )
         print(f"Re-release filter: excluded {r0.sum()} albums -> excluded.csv")
         return albums[~r0]
     is_stage_or_film = p.str.contains(r"soundtrack|\bcast\b", case=False, regex=True)
@@ -82,9 +88,12 @@ def filter_compilations(albums, exclusions_path, keep_path, compilations=True):
         print(f"WARNING: manual exclusions not found: {sorted(k.replace(chr(31), ' / ') for k in missing)}")
     out = albums[hit].assign(rule=rule[hit]).sort_values("raw", ascending=False)
     out[["title", "performer", "debut_week", "peak", "weeks_charted", "raw", "rule"]].to_csv(
-        "excluded.csv", index=False, float_format="%.3f")
-    print(f"Compilation + re-release filter: excluded {hit.sum()} albums "
-          f"({(out['raw'] > 0).sum()} with raw > 0) -> excluded.csv; by rule: {out['rule'].value_counts().to_dict()}")
+        "excluded.csv", index=False, float_format="%.3f"
+    )
+    print(
+        f"Compilation + re-release filter: excluded {hit.sum()} albums "
+        f"({(out['raw'] > 0).sum()} with raw > 0) -> excluded.csv; by rule: {out['rule'].value_counts().to_dict()}"
+    )
     return albums[~hit]
 
 
@@ -119,13 +128,15 @@ def main():
 
     # Step 3: career sums
     g = df.groupby("key")
-    albums = pd.DataFrame({
-        "debut_week": g["chart_week"].min(),
-        "weeks_charted": g["chart_week"].nunique(),
-        "weeks_top100": df[df["rank"] <= 100].groupby("key")["chart_week"].nunique(),
-        "peak": g["rank"].min(),
-        "raw": g["pts_sum"].sum(),
-    })
+    albums = pd.DataFrame(
+        {
+            "debut_week": g["chart_week"].min(),
+            "weeks_charted": g["chart_week"].nunique(),
+            "weeks_top100": df[df["rank"] <= 100].groupby("key")["chart_week"].nunique(),
+            "peak": g["rank"].min(),
+            "raw": g["pts_sum"].sum(),
+        }
+    )
     albums["weeks_top100"] = albums["weeks_top100"].fillna(0).astype(int)
     # (compilation filter applied below, before era benchmarks)
     # display names: most common spelling
@@ -133,16 +144,14 @@ def main():
     names = names.sort_values("n", ascending=False).drop_duplicates("key").set_index("key")
     albums = albums.join(names[["title", "performer"]])
 
-    albums = filter_compilations(albums, args.exclusions, args.keep_list,
-                                 compilations=not args.keep_compilations)
+    albums = filter_compilations(albums, args.exclusions, args.keep_list, compilations=not args.keep_compilations)
 
     start = ((albums["debut_week"].dt.year // 5) * 5).clip(upper=2020)  # 2025+ merged into 2020-29
     end = np.where(start == 2020, 2029, start + 4)
     albums["era"] = start.astype(str) + "-" + pd.Series(end, index=albums.index).astype(str).str[-2:]
 
     pos = albums["raw"] > 0
-    era_norm = (albums[pos].groupby("era")["raw"]
-                .apply(lambda s: s.nlargest(args.top_k).agg(args.era_stat)))
+    era_norm = albums[pos].groupby("era")["raw"].apply(lambda s: s.nlargest(args.top_k).agg(args.era_stat))
     albums["adjusted"] = albums["raw"] / albums["era"].map(era_norm)
 
     # Step 4: log-normal -> Z
@@ -154,8 +163,19 @@ def main():
     ranked = ranked.sort_values("Z", ascending=False).reset_index(drop=True)
     ranked.insert(0, "rank", np.arange(1, len(ranked) + 1))
     ranked["debut_week"] = ranked["debut_week"].dt.date
-    cols = ["rank", "title", "performer", "debut_week", "era", "weeks_charted",
-            "weeks_top100", "peak", "raw", "adjusted", "Z"]
+    cols = [
+        "rank",
+        "title",
+        "performer",
+        "debut_week",
+        "era",
+        "weeks_charted",
+        "weeks_top100",
+        "peak",
+        "raw",
+        "adjusted",
+        "Z",
+    ]
     ranked[cols].to_csv(args.out, index=False, float_format="%.4f")
 
     pd.set_option("display.width", 200)

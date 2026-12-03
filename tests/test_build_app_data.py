@@ -9,18 +9,27 @@ def test_score_prefers_exact_album_and_artist():
     good = {"collectionName": "Rumours", "artistName": "Fleetwood Mac"}
     deluxe = {"collectionName": "Rumours (Super Deluxe)", "artistName": "Fleetwood Mac"}
     wrong = {"collectionName": "Rumours", "artistName": "Some Cover Band"}
-    s = lambda r: bad.score("Rumours", "Fleetwood Mac", r)
+
+    def s(r):
+        return bad.score("Rumours", "Fleetwood Mac", r)
+
     assert s(good) > s(wrong)
     assert s(deluxe) >= 0.95 * 0.6 + 0.4  # prefix match counts as a near-exact title
     assert s(good) >= 0.99
 
 
 def test_main_no_itunes_builds_shuffled_list(tmp_path, monkeypatch):
-    pd.DataFrame({
-        "rank": [1, 2, 3], "title": ["A", "B", "C"], "performer": ["X", "Y", "Z"],
-        "debut_week": ["1999-05-01"] * 3, "peak": [1, 2, 3],
-        "weeks_charted": [10, 9, 8], "weeks_top100": [5, 4, 3],
-    }).to_csv(tmp_path / "r.csv", index=False)
+    pd.DataFrame(
+        {
+            "rank": [1, 2, 3],
+            "title": ["A", "B", "C"],
+            "performer": ["X", "Y", "Z"],
+            "debut_week": ["1999-05-01"] * 3,
+            "peak": [1, 2, 3],
+            "weeks_charted": [10, 9, 8],
+            "weeks_top100": [5, 4, 3],
+        }
+    ).to_csv(tmp_path / "r.csv", index=False)
     out = tmp_path / "albums.json"
     argv = ["x", "--rankings", str(tmp_path / "r.csv"), "--out", str(out), "--no-itunes", "--seed", "1"]
     monkeypatch.setattr("sys.argv", argv)

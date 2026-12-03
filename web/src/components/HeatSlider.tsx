@@ -17,8 +17,15 @@ export function HeatSlider({ value, onChange }: Props) {
   return (
     <div className={`heat ${rated ? "rated" : "unrated"} ${dragging ? "dragging" : ""}`}>
       <div className="heat-track-wrap">
-        <span className="heat-end" aria-hidden="true">🧊</span>
-        <div className="heat-rail" style={{ "--track": HEAT_GRADIENT, "--thumb": rated ? color : "#666", "--pos": v / 100 } as React.CSSProperties}>
+        <span className="heat-end" aria-hidden="true">
+          🧊
+        </span>
+        <div
+          className="heat-rail"
+          style={
+            { "--track": HEAT_GRADIENT, "--thumb": rated ? color : "#666", "--pos": v / 100 } as React.CSSProperties
+          }
+        >
           <input
             type="range"
             min={0}
@@ -28,15 +35,22 @@ export function HeatSlider({ value, onChange }: Props) {
             aria-label="How hot is this album?"
             aria-valuetext={rated ? `${tier.label}, ${v} degrees` : "Not rated"}
             onChange={(e) => onChange(+e.target.value)}
-            onPointerDown={() => { setDragging(true); if (!rated) onChange(v); }}
+            onPointerDown={() => {
+              setDragging(true);
+              if (!rated) onChange(v);
+            }}
             onPointerUp={() => setDragging(false)}
             onPointerCancel={() => setDragging(false)}
           />
           <span className="heat-thumb" aria-hidden="true">
-            <span key={rated ? tier.label : "unrated"} className="heat-thumb-emoji">{rated ? tier.emoji : "🌡️"}</span>
+            <span key={rated ? tier.label : "unrated"} className="heat-thumb-emoji">
+              {rated ? tier.emoji : "🌡️"}
+            </span>
           </span>
         </div>
-        <span className="heat-end" aria-hidden="true">🔥</span>
+        <span className="heat-end" aria-hidden="true">
+          🔥
+        </span>
       </div>
     </div>
   );
