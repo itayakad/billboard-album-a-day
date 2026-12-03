@@ -88,7 +88,6 @@ export default function App() {
               <span className="date">{formatDate(shownDate)}</span>
             </p>
             <AlbumDetail album={album} entry={entry} provider={state.provider} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
-            {!openDate && entry?.heat !== undefined && <p className="done">Come back tomorrow for a new album.</p>}
           </div>
         )}
         {tab === "history" && (
