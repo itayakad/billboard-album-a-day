@@ -23,29 +23,43 @@ OUT_DIR = ROOT / "web/public/blurbs"
 EPOCH = dt.date(2026, 12, 2)  # must match web/src/lib/schedule.ts
 UA = "album-a-day-blurbs/1.0 (GitHub Actions)"
 # Tried in order; "latest" aliases keep working as Google retires versions.
-MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-flash-latest", "gemini-3.8-flash",
-                      "gemini-3.5-flash", "gemini-flash-lite-latest", "gemini-3.5-flash-lite"] if m]
+# flash-lite first: reliable when the bigger Flash models are overloaded.
+MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-3.5-flash-lite", "gemini-flash-lite-latest",
+                      "gemini-flash-latest", "gemini-3.5-flash"] if m]
+MAX_WORDS = 80
 
 PROMPT = """You are writing the daily note for a music app that recommends one album a day.
+The reader is about to listen and wants to understand what they're hearing and why it matters.
 
 Album: "{title}" by {performer} ({year})
 
-Background (from Wikipedia; may be empty):
+About the album (Wikipedia; may be empty):
 \"\"\"
 {context}
 \"\"\"
 
-Write ONE paragraph of 45-60 words that makes someone want to listen today.
-- Be insightful: give the listener something specific to notice or understand — how it was made,
-  what it was reacting to, what makes its sound or songs distinctive, or why it mattered.
-- Match the emotional register of the album itself. A grief-stricken or bleak record gets a quiet,
-  serious, tender voice; a party record gets energy and fun; a swaggering one gets swagger. Never be
-  jokey about a sad album or stiff about a playful one.
-- Only state facts supported by the background text or that you are highly confident about. If unsure, focus on
-  feel and sound instead of inventing details. No made-up quotes, dates, or numbers.
+About the artist (Wikipedia; may be empty):
+\"\"\"
+{artist_context}
+\"\"\"
+
+Write ONE paragraph of 55-75 words (hard limit: 75) built from concrete, specific information:
+- Where this album sits in the artist's story: debut, breakthrough, comeback, reinvention, swan song,
+  or a turn in a new direction — and what was happening to them at the time.
+- What it did for their sound: what changed (producer, lineup, genre, instruments, approach) and why
+  this record defines or departs from what they're known for.
+- One specific thing to listen for: a named song, a sound, a production choice, or a lyric theme.
+Rules:
+- Every sentence must carry a fact or a specific observation. No filler and no stacks of adjectives
+  ("raw", "swaggering", "timeless", "masterpiece", "unforgettable", "iconic" and similar add nothing).
+- Use names: songs, producers, band members, places, years.
+- Only state facts supported by the text above or that you are highly confident about. Never invent
+  quotes, dates, or numbers. If the background is thin, be briefer rather than vague.
+- Let the tone fit the album (quiet and serious for a sad record, lively for a fun one), but keep it
+  informative, like a knowledgeable friend, not an advert.
 - Don't mention chart positions, rankings, sales, or this app. Don't start with the album title.
-- Don't end with a call to action or cliché (no "press play", "crank it up", "let it wash over you"). End on an insight or image.
-- Plain text only: no markdown, no headings, no emojis, no quotation marks around the whole thing.
+  Don't end with a call to action.
+- Plain text only: no markdown, no emojis, no surrounding quotation marks.
 """
 
 
@@ -108,6 +122,20 @@ def wikipedia_context(title: str, performer: str) -> tuple[str, str | None]:
     return "", None
 
 
+def artist_context(performer: str) -> str:
+    if not performer or performer.lower() in ("soundtrack", "various artists") or "cast" in performer.lower():
+        return ""
+    for page in (f"{performer} (band)", performer):
+        try:
+            text, _ = _extract(page)
+        except Exception:
+            continue
+        lead = _norm(text[:500])
+        if any(w in lead for w in ("band", "singer", "rapper", "musician", "songwriter", "group", "duo", "artist", "composer")):
+            return re.sub(r"\n{2,}", "\n", text[:3000]).strip()
+    return ""
+
+
 def gemini(prompt: str, key: str) -> tuple[str, str]:
     last = None
     for model in MODELS:
@@ -128,7 +156,15 @@ def gemini(prompt: str, key: str) -> tuple[str, str]:
 
 def clean(text: str) -> str:
     text = re.sub(r"[*_#`]", "", text).strip().strip('"').strip()
-    return re.sub(r"\s*\n+\s*", " ", text)
+    text = re.sub(r"\s*\n+\s*", " ", text)
+    # Enforce the length so it fits the panel: drop whole trailing sentences past MAX_WORDS.
+    sentences = re.split(r"(?<=[.!?])\s+", text)
+    out = []
+    for sent in sentences:
+        if out and len(" ".join(out + [sent]).split()) > MAX_WORDS:
+            break
+        out.append(sent)
+    return " ".join(out)
 
 
 def main():
@@ -154,7 +190,8 @@ def main():
         a = album_for(date, albums)
         context, wiki_url = wikipedia_context(a["title"], a["performer"])
         print(f"{date}: {a['title']} — {a['performer']} | wikipedia: {wiki_url or 'not found'}")
-        prompt = PROMPT.format(title=a["title"], performer=a["performer"], year=a["releaseYear"], context=context[:5000])
+        prompt = PROMPT.format(title=a["title"], performer=a["performer"], year=a["releaseYear"],
+                               context=context[:5000], artist_context=artist_context(a["performer"]))
         if args.dry_run:
             print(prompt)
             continue
