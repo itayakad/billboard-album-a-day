@@ -82,7 +82,8 @@ Python scripts run from the repo root and read keys from `.env` (gitignored; nev
   panel. After any layout change, check iPhone SE 375×667, iPhone 390×844 and desktop 1280×720.
 - **`styles.css`: later rules win.** Search for every rule on a selector before changing it, and append
   new overrides at the end with a comment.
-- iOS Home Screen height: use `var(--app-h, 100dvh)`, not bare `100dvh`.
+- iOS Home Screen: keep the opaque status bar (`black`, not `black-translucent`, in `web/index.html`);
+  translucent triggers an iOS 26+ bug that cuts off the bottom. Use `var(--app-h, 100dvh)`, not `100dvh`.
 - Album ids are `sha1(normalize(title)|normalize(performer))[:10]`; key new per-album data on them.
 - Blurb prompt changes: test with `--date … --out-dir <scratch dir>` before touching real blurb files.
   Blurbs must stay short enough to fit the panel on an iPhone SE (about 55 words).

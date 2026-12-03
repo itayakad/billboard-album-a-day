@@ -18,7 +18,7 @@ npm run build      # type-check + build to dist/
 
 ```
 src/
-  main.tsx              entry: measured app height (iOS fix), auto-update
+  main.tsx              entry: app height tracking, auto-update
   App.tsx               top bar + menu, tab state, loads albums.json, routes to screens
   types.ts              Album, DayEntry, AppState, PROVIDERS (link builders)
   styles.css            all styles (see "CSS" below)
@@ -37,6 +37,7 @@ src/
     heat.ts             heat tiers, emoji, colors, gradient
     units.ts            °F/°C display of heat, default by locale, UnitContext
     blurb.ts            useBlurb(): fetches blurbs/<date>.json
+    viewport.ts         --app-h from the visible height
     autoUpdate.ts       reloads into a new deploy (compares version.json build ids)
     chart.ts            chartTime(): "Time on Chart" duration text
     colors.ts           useAlbumColors() + tint(): the album-tinted background
@@ -92,8 +93,12 @@ refreshes the cached page and reloads. This is what keeps iPhone Home Screen ins
   width is derived from the available height, and the stats/blurb box flexes to fill what's left.
 - The stats grid and the blurb panel are always exactly the same size, so swiping doesn't jump.
 - Phone layout is `max-width: 640px`, with an extra compact tier at `max-height: 720px` (iPhone SE).
-- iOS Home Screen mode reports a wrong `100dvh`, so `main.tsx` sets `--app-h` from the real screen
-  height in standalone mode. Use `var(--app-h, 100dvh)` rather than `100dvh` for anything height-based.
+- **iOS Home Screen:** `index.html` uses an *opaque* status bar (`apple-mobile-web-app-status-bar-style`
+  = `black`). With `black-translucent`, iOS 26+ reports a viewport shorter than the screen and stops
+  drawing at that edge (WebKit 301108 / 301994), which cut off the bottom. Don't switch back to
+  translucent. `lib/viewport.ts` sets `--app-h` from the visible height; use `var(--app-h, 100dvh)`
+  rather than `100dvh`. iOS reads the status-bar setting when the app is added, so testing a change to it
+  means re-adding the app to the Home Screen.
 
 ## CSS
 
