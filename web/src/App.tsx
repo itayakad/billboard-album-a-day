@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Album, AppState } from "./types";
-import { albumForDate, formatDate, today } from "./lib/schedule";
+import { albumForDate, compactDate, today } from "./lib/schedule";
 import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
 import { useBlurb } from "./lib/blurb";
@@ -11,6 +11,7 @@ import { Settings } from "./components/Settings";
 
 type Tab = "today" | "history" | "stats" | "settings";
 
+const TAB_LABEL: Record<Tab, string> = { today: "Today", history: "History", stats: "Stats", settings: "Settings" };
 const NAV_ICONS: Record<Tab, string> = { today: "◉", history: "▦", stats: "▮▮", settings: "⚙" };
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
   const [date, setDate] = useState(today);
   const [tab, setTab] = useState<Tab>("today");
   const [openDate, setOpenDate] = useState<string | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     fetch("./albums.json")
@@ -64,29 +66,38 @@ export default function App() {
 
   return (
     <div className="app">
-      <header>
-        <nav>
-          {(["today", "history", "stats", "settings"] as Tab[]).map((t) => (
-            <button
-              key={t}
-              className={tab === t && !(t === "today" && openDate) ? "active" : ""}
-              onClick={() => { setTab(t); setOpenDate(null); }}
-            >
-              <span className="nav-icon" aria-hidden="true">{NAV_ICONS[t]}</span>
-              <span className="nav-label">{t[0].toUpperCase() + t.slice(1)}</span>
-            </button>
-          ))}
-        </nav>
+      <header className="topbar">
+        <div className="topbar-title">
+          {tab === "today" && openDate && openDate !== date && (
+            <button className="link back" onClick={() => setOpenDate(null)} aria-label="Back to today">←</button>
+          )}
+          <span className="date">{tab === "today" ? compactDate(shownDate) : TAB_LABEL[tab]}</span>
+        </div>
+        <div className="menu">
+          <button className="menu-btn" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>☰</button>
+          {menuOpen && (
+            <>
+              <div className="menu-scrim" onClick={() => setMenuOpen(false)} />
+              <div className="menu-list" role="menu">
+                {(["today", "history", "stats", "settings"] as Tab[]).map((t) => (
+                  <button
+                    key={t}
+                    role="menuitem"
+                    className={tab === t && !(t === "today" && openDate) ? "active" : ""}
+                    onClick={() => { setTab(t); setOpenDate(null); setMenuOpen(false); }}
+                  >
+                    <span className="nav-icon" aria-hidden="true">{NAV_ICONS[t]}</span>
+                    {TAB_LABEL[t]}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
       </header>
       <main className={`tab-${tab}`}>
         {tab === "today" && (
           <div className="today">
-            <p className="day">
-              {openDate && openDate !== date && (
-                <button className="link back" onClick={() => setOpenDate(null)}>← Today</button>
-              )}
-              <span className="date">{formatDate(shownDate)}</span>
-            </p>
             <AlbumDetail album={album} entry={entry} provider={state.provider} blurb={blurb?.blurb} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
           </div>
         )}

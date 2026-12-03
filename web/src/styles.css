@@ -486,3 +486,32 @@ html, body { height: 100%; }
 @media (max-width: 640px) and (max-height: 720px) {
   .cover-link { width: min(86vw, calc(var(--app-h, 100dvh) - 440px)) !important; }
 }
+
+/* Top bar: date left, menu button right (replaces the bottom tab bar) */
+header.topbar { position: relative; display: flex !important; align-items: center; justify-content: space-between;
+  padding: 18px 2px 12px !important; border: none !important; margin: 0 !important; flex: none; }
+.topbar-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.topbar .date { font-size: 1.7rem !important; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.topbar .back { font-size: 1.4rem; padding: 0 4px; }
+.menu { position: relative; }
+.menu-btn { width: 42px; height: 42px; border-radius: 12px; border: 1px solid #2a2c31; background: #1c1d21;
+  color: inherit; font-size: 1.25rem; display: grid; place-items: center; cursor: pointer; }
+.menu-scrim { position: fixed; inset: 0; z-index: 20; }
+.menu-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 21; min-width: 170px; padding: 6px;
+  background: #1c1d21; border: 1px solid #2a2c31; border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  display: flex; flex-direction: column; }
+.menu-list button { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: none; background: none;
+  color: inherit; font-size: 1rem; text-align: left; border-radius: 9px; cursor: pointer; }
+.menu-list button:hover { background: #26282d; }
+.menu-list button.active { color: #f5b301; }
+.menu-list .nav-icon { width: 20px; text-align: center; opacity: 0.85; }
+@media (max-width: 640px) {
+  header.topbar { position: relative !important; bottom: auto !important; padding-top: calc(10px + env(safe-area-inset-top)) !important; background: none !important; }
+  .app { padding-bottom: calc(12px + env(safe-area-inset-bottom)) !important; padding-top: 0 !important; }
+  .app > main { padding-bottom: 0 !important; }
+  .cover-link { width: min(86vw, calc(var(--app-h, 100dvh) - 360px)) !important; }
+}
+@media (max-width: 640px) and (max-height: 720px) {
+  .cover-link { width: min(86vw, calc(var(--app-h, 100dvh) - 390px)) !important; }
+  .topbar .date { font-size: 1.45rem !important; }
+}
