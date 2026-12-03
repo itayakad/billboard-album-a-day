@@ -5,6 +5,7 @@ import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
 import { useBlurb } from "./lib/blurb";
 import { tint, useAlbumColors } from "./lib/colors";
+import { useStatusTint } from "./lib/statusTint";
 import { UnitContext, defaultUnit } from "./lib/units";
 import { ProviderPicker } from "./components/ProviderPicker";
 import { History } from "./components/History";
@@ -94,6 +95,9 @@ export default function App() {
   const blurbAlbumId = albums ? (state.days[blurbDate]?.albumId ?? albumForDate(albums, blurbDate).id) : undefined;
   const blurb = useBlurb(blurbDate, blurbAlbumId);
   const colors = useAlbumColors(blurbAlbumId);
+  // Status bar / Dynamic Island color: the glow's top color on Today, else the plain background.
+  const topColor = tab === "today" && colors ? tint(colors[0]) : "#111214";
+  useStatusTint(topColor);
 
   if (error)
     return (
@@ -141,6 +145,7 @@ export default function App() {
           aria-hidden="true"
           style={colors ? ({ "--c1": tint(colors[0]), "--c2": tint(colors[1], 0.26) } as CSSProperties) : undefined}
         />
+        <div className="status-tint" aria-hidden="true" style={{ backgroundColor: topColor }} />
         <header className="topbar">
           <div className="topbar-title">
             {tab === "today" && openDate && openDate !== date && (

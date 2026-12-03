@@ -37,7 +37,8 @@ src/
     heat.ts             heat tiers, emoji, colors, gradient
     units.ts            °F/°C display of heat, default by locale, UnitContext
     blurb.ts            useBlurb(): fetches blurbs/<date>.json
-    viewport.ts         --app-h from the visible height
+    viewport.ts         --app-h from the visible height; .standalone class for Home Screen mode
+    statusTint.ts       status bar / Dynamic Island color
     autoUpdate.ts       reloads into a new deploy (compares version.json build ids)
     chart.ts            chartTime(): "Time on Chart" duration text
     colors.ts           useAlbumColors() + tint(): the album-tinted background
@@ -82,6 +83,13 @@ shown album's two cover colors (`colors.json`). `tint()` keeps the hue but clamp
 band so white text always reads; the colors are registered with `@property` so they fade smoothly
 when the album changes. Stat cards and the blurb panel turn translucent while tinted. Other tabs, and
 albums without artwork, fall back to the plain dark background.
+
+**Status bar color.** Since Safari 26, iOS colors the status bar / Dynamic Island area by sampling the
+page: a full-width `position: fixed` element at the top with a solid `background-color`, else the
+page background. The glow is a gradient, so `App` renders a thin `.status-tint` strip in the glow's
+top color, and `lib/statusTint.ts` mirrors that color onto `<html>` (not `<body>`, whose background
+would paint over the glow) and the `theme-color` meta. The glow is solid along its top edge so the
+strip blends in.
 
 **Auto-update.** Each build writes `dist/version.json` with a build id that is also baked into the
 bundle. When the app opens or regains focus it fetches `version.json` (no-store); if the ids differ it
