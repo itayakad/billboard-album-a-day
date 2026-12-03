@@ -10,6 +10,30 @@ interface Props {
   onRate: (heat: number, review: string) => void;
 }
 
+const ctx = document.createElement("canvas").getContext("2d")!;
+
+function textWidth(el: HTMLInputElement, text: string): number {
+  const cs = getComputedStyle(el);
+  ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  return ctx.measureText(text).width;
+}
+
+function available(el: HTMLInputElement): number {
+  const cs = getComputedStyle(el);
+  return el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+}
+
+const fitsOneLine = (el: HTMLInputElement, text: string) => textWidth(el, text) <= available(el);
+
+function trimToFit(el: HTMLInputElement, text: string): string {
+  let lo = 0, hi = text.length;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (fitsOneLine(el, text.slice(0, mid))) lo = mid; else hi = mid - 1;
+  }
+  return text.slice(0, lo);
+}
+
 export function AlbumDetail({ album, entry, provider, onRate }: Props) {
   const [review, setReview] = useState(entry?.review ?? "");
   useEffect(() => setReview(entry?.review ?? ""), [album.id, entry?.review]);
@@ -43,12 +67,20 @@ export function AlbumDetail({ album, entry, provider, onRate }: Props) {
         </dl>
         <div className="rate">
           <HeatSlider value={entry?.heat} onChange={(h) => onRate(h, review)} />
-          <textarea
+          <input
+            type="text"
+            className="note"
             placeholder="Notes (optional)"
             value={review}
-            onChange={(e) => setReview(e.target.value)}
+            enterKeyHint="done"
+            onChange={(e) => {
+              const next = e.target.value.replace(/\s+/g, " ");
+              // Only accept the edit if it still fits on one line (width depends on the letters used).
+              if (next.length <= review.length || fitsOneLine(e.target, next)) setReview(next);
+              else setReview(trimToFit(e.target, next)); // e.g. a long paste: keep what fits
+            }}
+            onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
             onBlur={() => entry?.heat !== undefined && review !== (entry.review ?? "") && onRate(entry.heat, review)}
-            rows={3}
           />
         </div>
       </div>

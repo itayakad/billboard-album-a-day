@@ -354,3 +354,8 @@ html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .heat-rail:has(input:focus-visible) .heat-thumb { outline: 2px solid var(--accent); outline-offset: 3px; }
 .heat-thumb { transition: transform 0.12s, box-shadow 0.2s; }
 .heat-thumb-emoji { font-size: 1.8rem; }
+.rate .note {
+  width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; font: inherit; font-size: 16px; text-overflow: ellipsis;
+}
+.rate .note:focus { outline: none; border-color: var(--muted); }
