@@ -231,3 +231,29 @@ html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; }
   .stats-page h3 { break-after: avoid; margin-top: 16px; }
   .stats-page .bars, .stats-page table, .stats-page ul { break-inside: avoid; }
 }
+
+/* Cover: fixed square, provider logo in the bottom-right corner */
+.cover-play { display: none; }
+.cover-badge {
+  position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6)); transition: transform 0.15s;
+}
+.cover-link:hover .cover-badge { transform: scale(1.08); }
+@media (min-width: 641px) {
+  .cover-link { width: min(320px, 100%); height: auto; aspect-ratio: 1; }
+}
+@media (max-width: 640px) {
+  .today { justify-content: center; }
+  .today .album { flex: none; gap: 14px; }
+  .cover-link { flex: none; width: min(62vw, 34dvh); height: auto; aspect-ratio: 1; min-height: 0; align-self: center; }
+  .cover-link .cover { width: 100%; height: 100%; max-width: none; }
+  .cover-badge { right: 8px; bottom: 8px; }
+}
+@media (min-width: 641px) {
+  .album { grid-template-columns: 320px 1fr; }
+  .cover-link { width: 320px; }
+}
+@media (max-width: 640px) {
+  .today { justify-content: flex-start; }
+  .cover-link { width: min(72vw, 34dvh); }
+}

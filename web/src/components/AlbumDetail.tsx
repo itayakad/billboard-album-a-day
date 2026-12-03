@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { PROVIDERS, type Album, type DayEntry, type Provider } from "../types";
 import { RatingStars } from "./RatingStars";
+import { ProviderLogo } from "./ProviderLogo";
 
 interface Props {
   album: Album;
@@ -29,7 +30,7 @@ export function AlbumDetail({ album, entry, provider, onRate }: Props) {
             <span>{album.title}</span>
           </div>
         )}
-        <span className="cover-play" aria-hidden="true">▶ {PROVIDERS[provider ?? "spotify"].label}</span>
+        <span className="cover-badge"><ProviderLogo provider={provider ?? "spotify"} /></span>
       </a>
       <div className="info">
         <h2>{album.title}</h2>
