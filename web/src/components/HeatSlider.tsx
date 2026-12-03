@@ -15,33 +15,26 @@ export function HeatSlider({ value, onChange }: Props) {
 
   return (
     <div className={`heat ${rated ? "rated" : "unrated"} ${dragging ? "dragging" : ""}`}>
-      <div className="heat-readout" style={{ color: rated ? color : undefined }}>
-        {rated ? (
-          <>
-            <span className="heat-emoji" key={tier.label}>{tier.emoji}</span>
-            <span className="heat-label">{tier.label}</span>
-            <span className="heat-deg">{v}°</span>
-          </>
-        ) : (
-          <span className="heat-hint">Listened? Slide to rate it</span>
-        )}
-      </div>
       <div className="heat-track-wrap">
         <span className="heat-end" aria-hidden="true">🧊</span>
-        <input
-          type="range"
-          min={0}
-          max={100}
-          step={1}
-          value={v}
-          aria-label="How hot is this album?"
-          aria-valuetext={rated ? `${tier.label}, ${v} degrees` : "Not rated"}
-          style={{ "--track": HEAT_GRADIENT, "--thumb": rated ? color : "#888" } as React.CSSProperties}
-          onChange={(e) => onChange(+e.target.value)}
-          onPointerDown={() => { setDragging(true); if (!rated) onChange(v); }}
-          onPointerUp={() => setDragging(false)}
-          onPointerCancel={() => setDragging(false)}
-        />
+        <div className="heat-rail" style={{ "--track": HEAT_GRADIENT, "--thumb": rated ? color : "#666", "--pos": v / 100 } as React.CSSProperties}>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={v}
+            aria-label="How hot is this album?"
+            aria-valuetext={rated ? `${tier.label}, ${v} degrees` : "Not rated"}
+            onChange={(e) => onChange(+e.target.value)}
+            onPointerDown={() => { setDragging(true); if (!rated) onChange(v); }}
+            onPointerUp={() => setDragging(false)}
+            onPointerCancel={() => setDragging(false)}
+          />
+          <span className="heat-thumb" aria-hidden="true">
+            <span key={rated ? tier.label : "unrated"} className="heat-thumb-emoji">{rated ? tier.emoji : "🌡️"}</span>
+          </span>
+        </div>
         <span className="heat-end" aria-hidden="true">🔥</span>
       </div>
     </div>

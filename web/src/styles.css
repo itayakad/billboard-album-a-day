@@ -331,3 +331,26 @@ html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .heat-row span:first-child { font-size: 1rem; }
 .stats-page li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stats-page ul { list-style: none; padding-left: 0; }
+
+/* Emoji thumb: the native thumb is invisible; an emoji bubble rides on top of it */
+.heat-readout { display: none; }
+.heat-rail { --size: 46px; position: relative; flex: 1; height: var(--size); display: flex; align-items: center; }
+.heat-rail input[type="range"] { width: 100%; height: 14px; background: var(--track); }
+.heat.unrated .heat-rail input[type="range"] { filter: saturate(0.35) brightness(0.7); }
+.heat-rail input[type="range"]::-webkit-slider-thumb { width: var(--size); height: var(--size); opacity: 0; transform: none !important; box-shadow: none !important; }
+.heat-rail input[type="range"]::-moz-range-thumb { width: var(--size); height: var(--size); opacity: 0; }
+.heat-thumb {
+  position: absolute; top: 50%; pointer-events: none;
+  left: calc(var(--size) / 2 + (100% - var(--size)) * var(--pos));
+  width: var(--size); height: var(--size); transform: translate(-50%, -50%);
+  display: grid; place-items: center; border-radius: 50%;
+  background: #15161a; border: 3px solid var(--thumb);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+  transition: transform 0.12s, box-shadow 0.2s, border-color 0.1s;
+}
+.heat.dragging .heat-thumb { transform: translate(-50%, -50%) scale(1.25); box-shadow: 0 3px 12px rgba(0,0,0,.55), 0 0 24px 6px var(--thumb); }
+.heat-thumb-emoji { font-size: 1.55rem; line-height: 1; animation: heat-pop 0.25s ease-out; }
+.heat.unrated .heat-thumb-emoji { filter: grayscale(1); opacity: 0.8; }
+.heat-rail:has(input:focus-visible) .heat-thumb { outline: 2px solid var(--accent); outline-offset: 3px; }
+.heat-thumb { transition: transform 0.12s, box-shadow 0.2s; }
+.heat-thumb-emoji { font-size: 1.8rem; }
