@@ -26,7 +26,7 @@ UA = "album-a-day-blurbs/1.0 (GitHub Actions)"
 # flash-lite first: reliable when the bigger Flash models are overloaded.
 MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-3.5-flash-lite", "gemini-flash-lite-latest",
                       "gemini-flash-latest", "gemini-3.5-flash"] if m]
-MAX_WORDS = 80
+MAX_WORDS = 60
 
 PROMPT = """You are writing the daily note for a music app that recommends one album a day.
 The reader is about to listen and wants to understand what they're hearing and why it matters.
@@ -43,12 +43,12 @@ About the artist (Wikipedia; may be empty):
 {artist_context}
 \"\"\"
 
-Write ONE paragraph of 55-75 words (hard limit: 75) built from concrete, specific information:
-- Where this album sits in the artist's story: debut, breakthrough, comeback, reinvention, swan song,
-  or a turn in a new direction — and what was happening to them at the time.
-- What it did for their sound: what changed (producer, lineup, genre, instruments, approach) and why
-  this record defines or departs from what they're known for.
-- One specific thing to listen for: a named song, a sound, a production choice, or a lyric theme.
+Write ONE paragraph of exactly three sentences, 40-55 words total (hard limit: 55):
+1. Where this album sits in the artist's story (debut, breakthrough, comeback, reinvention...) and why
+   it matters to them — compressed into one dense sentence, no scene-setting.
+2. What it did to their sound: the concrete change (producer, lineup, genre, approach) and why it
+   defines or departs from what they're known for.
+3. Start with "Listen for" and name one specific song plus the sound or detail to notice in it.
 Rules:
 - Every sentence must carry a fact or a specific observation. No filler and no stacks of adjectives
   ("raw", "swaggering", "timeless", "masterpiece", "unforgettable", "iconic" and similar add nothing).
@@ -158,13 +158,11 @@ def clean(text: str) -> str:
     text = re.sub(r"[*_#`]", "", text).strip().strip('"').strip()
     text = re.sub(r"\s*\n+\s*", " ", text)
     # Enforce the length so it fits the panel: drop whole trailing sentences past MAX_WORDS.
+    # Keep the closing "Listen for..." sentence; drop middle sentences first if it's too long.
     sentences = re.split(r"(?<=[.!?])\s+", text)
-    out = []
-    for sent in sentences:
-        if out and len(" ".join(out + [sent]).split()) > MAX_WORDS:
-            break
-        out.append(sent)
-    return " ".join(out)
+    while len(sentences) > 2 and len(" ".join(sentences).split()) > MAX_WORDS:
+        del sentences[-2]
+    return " ".join(sentences)
 
 
 def main():
