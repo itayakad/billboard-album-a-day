@@ -359,3 +359,17 @@ html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; }
   padding: 10px 12px; font: inherit; font-size: 16px; text-overflow: ellipsis;
 }
 .rate .note:focus { outline: none; border-color: var(--muted); }
+/* Pin the heat bar + note to the bottom of the Today screen */
+.today .album { flex: 1 !important; min-height: 0; }
+.info { display: flex; flex-direction: column; min-height: 0; }
+.info .rate { margin-top: auto; padding-top: 12px; width: 100%; }
+.rate .note::placeholder { color: var(--muted); }
+@media (max-width: 640px) {
+  .today .album > .info { flex: 1; }
+  .rate .note { font-size: 16px; }
+  .rate .note::placeholder { font-size: 13.5px; }
+}
+@media (min-width: 641px) {
+  .today .album { max-height: none; align-items: stretch; }
+  .today .album > .cover-link { align-self: start; }
+}

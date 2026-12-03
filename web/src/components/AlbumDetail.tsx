@@ -70,7 +70,7 @@ export function AlbumDetail({ album, entry, provider, onRate }: Props) {
           <input
             type="text"
             className="note"
-            placeholder="Notes (optional)"
+            placeholder="Quick Thoughts (No one wants to read an essay!)"
             value={review}
             enterKeyHint="done"
             onChange={(e) => {
