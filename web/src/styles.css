@@ -261,7 +261,7 @@ html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; }
 @media (max-width: 640px) {
   .brand { text-align: center; }
   .day .date { font-size: 1.15rem; }
-  .cover-link { width: min(86vw, calc(100dvh - 460px)); }
+  .cover-link { width: min(86vw, calc(100dvh - 400px)); }
 }
 /* Stats: 2x2 cards, taller */
 .stats { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px; }
