@@ -14,14 +14,15 @@ export function InfoPanels({ album, blurb }: { album: Album; blurb?: string | nu
   useEffect(() => { loadExtra().then(setExtra); }, []);
   const x = extra[album.id];
 
-  const go = (i: number) => ref.current?.scrollTo({ left: i * ref.current.clientWidth, behavior: "smooth" });
+  const GAP = 16; // keep in sync with .panels gap in styles.css
+  const go = (i: number) => ref.current?.scrollTo({ left: i * (ref.current.clientWidth + GAP), behavior: "smooth" });
 
   return (
     <div className="panels-wrap">
       <div
         className="panels"
         ref={ref}
-        onScroll={(e) => setPage(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+        onScroll={(e) => setPage(Math.round(e.currentTarget.scrollLeft / (e.currentTarget.clientWidth + GAP)))}
       >
         <section className="panel" aria-label="Chart stats">
           <dl className="stats">

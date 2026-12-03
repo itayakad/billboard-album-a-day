@@ -463,3 +463,7 @@ header { justify-content: flex-end; }
 .info .panel .stats dt { font-size: 0.72rem !important; }
 .info .panel .stats dd { font-size: 1.15rem !important; margin-top: 1px; }
 @media (min-width: 641px) { .info .panel .stats { gap: 10px !important; } .info .panel .stats dd { font-size: 1.3rem !important; } }
+/* Gap between the stats and blurb panels while swiping; centered blurb */
+.panels { gap: 16px; }
+.info .blurb-panel { justify-content: center; align-items: center; }
+.blurb { text-align: center !important; }
