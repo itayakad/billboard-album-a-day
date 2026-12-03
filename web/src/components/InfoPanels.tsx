@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { heatColor, tierFor } from "../lib/heat";
+import { formatTemp, useUnit } from "../lib/units";
 
 type Extra = Record<string, { weeks_at_1: number; weeks_top10: number; first: string; last: string; tracks?: number }>;
 /** Time between first and last chart week (inclusive of the last week): "40 yrs, 3 mo", "7 mo", "1 wk". */
@@ -36,6 +37,7 @@ export function InfoPanels({ album, blurb, source }: { album: Album; blurb?: str
   const [songs, setSongs] = useState<Songs>({});
   useEffect(() => { loadSongs().then(setSongs); }, []);
   const song = songs[album.id];
+  const unit = useUnit();
   const x = extra[album.id];
 
   const GAP = 16; // keep in sync with .panels gap in styles.css
@@ -51,11 +53,11 @@ export function InfoPanels({ album, blurb, source }: { album: Album; blurb?: str
         <section className="panel" aria-label="Chart stats">
           <dl className="stats">
             <div><dt>Model Rank</dt><dd>#{album.rank}</dd></div>
-            <div><dt>Tracks</dt><dd>{x?.tracks ?? "–"}</dd></div>
             <div><dt>Peak</dt><dd>#{album.peak}</dd></div>
+            <div><dt>Tracks</dt><dd>{x?.tracks ?? "–"}</dd></div>
             <div><dt>Time on Chart</dt><dd>{x ? chartTime(x.first, x.last) : "–"}</dd></div>
             <div className="stat-song"><dt>Most Popular Song</dt><dd title={song}>{song ?? "–"}</dd></div>
-            <div><dt>Average Temperature</dt><dd style={{ color: heatColor(AVG_TEMP) }}>{tierFor(AVG_TEMP).emoji} {AVG_TEMP}°</dd></div>
+            <div><dt>Average Temperature</dt><dd style={{ color: heatColor(AVG_TEMP) }}>{tierFor(AVG_TEMP).emoji} {formatTemp(AVG_TEMP, unit)}</dd></div>
           </dl>
         </section>
         {blurb && (

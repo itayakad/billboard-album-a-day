@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { PROVIDERS, type AppState, type Provider } from "../types";
+import { defaultUnit } from "../lib/units";
 import { exportJson, importJson } from "../lib/storage";
 
 interface Props {
   state: AppState;
   onProvider: (p: Provider) => void;
+  onUnit: (u: "F" | "C") => void;
   onImport: (s: AppState) => void;
   onReset: () => void;
 }
 
-export function Settings({ state, onProvider, onImport, onReset }: Props) {
+export function Settings({ state, onProvider, onUnit, onImport, onReset }: Props) {
   const [msg, setMsg] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
 
@@ -20,6 +22,15 @@ export function Settings({ state, onProvider, onImport, onReset }: Props) {
         {(Object.keys(PROVIDERS) as Provider[]).map((p) => (
           <button key={p} className={state.provider === p ? "selected" : "secondary"} onClick={() => onProvider(p)}>
             {PROVIDERS[p].label}
+          </button>
+        ))}
+      </div>
+
+      <h3>Temperature</h3>
+      <div className="row provider-row">
+        {(["F", "C"] as const).map((u) => (
+          <button key={u} className={(state.unit ?? defaultUnit()) === u ? "selected" : "secondary"} onClick={() => onUnit(u)}>
+            {u === "F" ? "Fahrenheit (°F)" : "Celsius (°C)"}
           </button>
         ))}
       </div>

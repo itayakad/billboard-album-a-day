@@ -1,3 +1,4 @@
+import { formatTemp, useUnit } from "../lib/units";
 import { useState } from "react";
 import { HEAT_GRADIENT, heatColor, tierFor } from "../lib/heat";
 
@@ -43,9 +44,10 @@ export function HeatSlider({ value, onChange }: Props) {
 
 export function HeatChip({ heat }: { heat: number }) {
   const t = tierFor(heat);
+  const unit = useUnit();
   return (
     <span className="heat-chip" style={{ color: heatColor(heat) }}>
-      {t.emoji} {heat}°
+      {t.emoji} {formatTemp(heat, unit)}
     </span>
   );
 }

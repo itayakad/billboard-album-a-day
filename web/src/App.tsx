@@ -4,6 +4,7 @@ import { albumForDate, compactDate, today } from "./lib/schedule";
 import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
 import { useBlurb } from "./lib/blurb";
+import { UnitContext, defaultUnit } from "./lib/units";
 import { ProviderPicker } from "./components/ProviderPicker";
 import { History } from "./components/History";
 import { Stats } from "./components/Stats";
@@ -82,6 +83,7 @@ export default function App() {
     : state.provider === "apple" ? "Apple Music" : "Spotify";
 
   return (
+    <UnitContext.Provider value={state.unit ?? defaultUnit()}>
     <div className="app">
       <header className="topbar">
         <div className="topbar-title">
@@ -132,11 +134,13 @@ export default function App() {
           <Settings
             state={state}
             onProvider={(provider) => setState((s) => ({ ...s, provider }))}
+            onUnit={(unit) => setState((s) => ({ ...s, unit }))}
             onImport={(s) => setState((cur) => ({ ...s, provider: s.provider ?? cur.provider }))}
             onReset={() => { setState((s) => ({ ...emptyState(), provider: s.provider })); setOpenDate(null); }}
           />
         )}
       </main>
     </div>
+    </UnitContext.Provider>
   );
 }

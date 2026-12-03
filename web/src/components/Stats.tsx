@@ -1,3 +1,4 @@
+import { formatTemp, useUnit } from "../lib/units";
 import type { Album, AppState } from "../types";
 import { daysBetween } from "../lib/schedule";
 import { TIERS, heatColor } from "../lib/heat";
@@ -17,6 +18,7 @@ function streaks(dates: string[], todayDate: string) {
 }
 
 export function Stats({ state, byId, todayDate }: { state: AppState; byId: Map<string, Album>; todayDate: string }) {
+  const unit = useUnit();
   const rated = Object.entries(state.days)
     .filter(([d, e]) => e.heat !== undefined && d <= todayDate && byId.has(e.albumId))
     .sort(([a], [b]) => a.localeCompare(b))
@@ -42,7 +44,7 @@ export function Stats({ state, byId, todayDate }: { state: AppState; byId: Map<s
     <div className="stats-page">
       <div className="kpis">
         <div><b>{rated.length}</b><span>rated</span></div>
-        <div><b style={{ color: heatColor(avg) }}>{avg}°</b><span>avg temp</span></div>
+        <div><b style={{ color: heatColor(avg) }}>{formatTemp(avg, unit)}</b><span>avg temp</span></div>
         <div><b>{current}</b><span>current streak</span></div>
         <div><b>{best}</b><span>best streak</span></div>
       </div>
@@ -62,7 +64,7 @@ export function Stats({ state, byId, todayDate }: { state: AppState; byId: Map<s
         <tbody>
           {[...decades.entries()].sort().map(([d, v]) => {
             const m = Math.round(v.reduce((s, x) => s + x, 0) / v.length);
-            return <tr key={d}><td>{d}</td><td>{v.length}</td><td style={{ color: heatColor(m) }}>{m}°</td></tr>;
+            return <tr key={d}><td>{d}</td><td>{v.length}</td><td style={{ color: heatColor(m) }}>{formatTemp(m, unit)}</td></tr>;
           })}
         </tbody>
       </table>

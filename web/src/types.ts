@@ -31,5 +31,6 @@ export const PROVIDERS: Record<Provider, { label: string; url: (a: Album) => str
 export interface AppState {
   version: 2;
   provider?: Provider;
+  unit?: "F" | "C";
   days: Record<string, DayEntry>; // key: local date YYYY-MM-DD
 }
