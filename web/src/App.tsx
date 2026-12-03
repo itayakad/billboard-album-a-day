@@ -9,6 +9,8 @@ import { Settings } from "./components/Settings";
 
 type Tab = "today" | "history" | "stats" | "settings";
 
+const NAV_ICONS: Record<Tab, string> = { today: "◉", history: "▦", stats: "▮▮", settings: "⚙" };
+
 export default function App() {
   const [albums, setAlbums] = useState<Album[] | null>(null);
   const [error, setError] = useState("");
@@ -65,7 +67,8 @@ export default function App() {
               className={tab === t && !(t === "today" && openDate) ? "active" : ""}
               onClick={() => { setTab(t); setOpenDate(null); }}
             >
-              {t[0].toUpperCase() + t.slice(1)}
+              <span className="nav-icon" aria-hidden="true">{NAV_ICONS[t]}</span>
+              <span className="nav-label">{t[0].toUpperCase() + t.slice(1)}</span>
             </button>
           ))}
         </nav>

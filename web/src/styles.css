@@ -77,3 +77,74 @@ th { color: var(--muted); font-weight: 500; }
 .back { margin-right: 12px; }
 .tile-date { color: var(--muted); font-size: 0.75rem; }
 .cover.placeholder { font-weight: 600; font-size: 1.2rem; background: linear-gradient(135deg, #2a2d33, #1b1d21); }
+
+/* Nav icons are mobile-only */
+.nav-icon { display: none; }
+
+/* ───────────── Mobile (≤ 640px) ───────────── */
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { -webkit-tap-highlight-color: transparent; }
+  .app {
+    padding: calc(12px + env(safe-area-inset-top)) 16px calc(84px + env(safe-area-inset-bottom));
+  }
+
+  /* Header: compact brand; nav becomes a bottom tab bar */
+  header { border: 0; margin-bottom: 8px; padding-bottom: 0; }
+  h1 { font-size: 1.15rem; }
+  .brand p { display: none; }
+  nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(17, 18, 20, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+  }
+  nav button {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    min-height: 52px; padding: 6px 0; border-radius: 10px; font-size: 0.7rem;
+  }
+  nav button.active, nav button:hover { background: none; color: var(--accent); }
+  .nav-icon { display: block; font-size: 1.25rem; line-height: 1; }
+
+  /* Today */
+  .day { text-align: center; font-size: 0.85rem; margin-bottom: 14px; }
+  .back { display: block; margin: 0 auto 6px; }
+  .album { grid-template-columns: 1fr; gap: 18px; }
+  .cover { max-width: 420px; margin: 0 auto; border-radius: 12px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+  .cover.placeholder { font-size: 1.4rem; padding: 24px; }
+  .info { text-align: center; }
+  .info h2 { font-size: 1.6rem; }
+  .artist { font-size: 1.05rem; color: var(--muted); margin: 6px 0 18px; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stats > div { background: var(--panel); border-radius: 10px; padding: 10px 8px; }
+  .stats dd { font-size: 1.15rem; }
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .links a { display: flex; align-items: center; justify-content: center; min-height: 46px; font-weight: 600; font-size: 0.95rem; }
+  .rate { align-items: center; gap: 12px; }
+  .stars { gap: 4px; }
+  .star { padding: 4px; }
+  .rate textarea { font-size: 16px; /* prevents iOS zoom on focus */ min-height: 88px; }
+  .done { text-align: center; border-left: 0; border-top: 3px solid var(--accent); }
+
+  /* Buttons: bigger tap targets, no sticky hover */
+  button, .button { min-height: 44px; }
+  .links a:hover, button:hover, .button:hover { border-color: var(--line); }
+  button.link, button.star, .tile { min-height: 0; }
+
+  /* History */
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 14px 12px; }
+  .tile img, .tile .cover { border-radius: 10px; box-shadow: none; }
+  .tile .cover.placeholder { font-size: 0.85rem; padding: 10px; }
+
+  /* Stats */
+  .kpis { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpis div { padding: 14px; border-radius: 12px; }
+  .bars { max-width: none; }
+  table { width: 100%; }
+  .stats-page h3, .settings h3 { margin: 24px 0 10px; }
+
+  /* Settings */
+  .settings .row { display: grid; grid-template-columns: 1fr; }
+  .settings .row > *, .settings > button { width: 100%; display: flex; align-items: center; justify-content: center; }
+}
