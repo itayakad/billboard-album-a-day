@@ -16,7 +16,7 @@ export interface Album {
 /** One entry per calendar day the user opened the app. */
 export interface DayEntry {
   albumId: string;
-  stars?: number; // 1-5
+  heat?: number; // 0 (ice cold) - 100 (scorching)
   review?: string;
 }
 

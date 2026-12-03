@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { PROVIDERS, type Album, type DayEntry, type Provider } from "../types";
-import { RatingStars } from "./RatingStars";
+import { HeatSlider } from "./HeatSlider";
 import { ProviderLogo } from "./ProviderLogo";
 
 interface Props {
   album: Album;
   entry?: DayEntry;
   provider?: Provider;
-  onRate: (stars: number, review: string) => void;
+  onRate: (heat: number, review: string) => void;
 }
 
 export function AlbumDetail({ album, entry, provider, onRate }: Props) {
@@ -42,13 +42,12 @@ export function AlbumDetail({ album, entry, provider, onRate }: Props) {
           <div><dt>Weeks Top 100</dt><dd>{album.weeks_top100}</dd></div>
         </dl>
         <div className="rate">
-          <p className="muted small">{entry?.stars ? "Your rating" : "Listened? Rate it:"}</p>
-          <RatingStars value={entry?.stars ?? 0} onChange={(s) => onRate(s, review)} />
+          <HeatSlider value={entry?.heat} onChange={(h) => onRate(h, review)} />
           <textarea
             placeholder="Notes (optional)"
             value={review}
             onChange={(e) => setReview(e.target.value)}
-            onBlur={() => entry?.stars && review !== (entry.review ?? "") && onRate(entry.stars, review)}
+            onBlur={() => entry?.heat !== undefined && review !== (entry.review ?? "") && onRate(entry.heat, review)}
             rows={3}
           />
         </div>

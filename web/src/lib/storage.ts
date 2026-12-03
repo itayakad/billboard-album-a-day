@@ -8,7 +8,13 @@ export function load(): AppState {
   try {
     const raw = localStorage.getItem(KEY);
     const s = raw ? JSON.parse(raw) : null;
-    return s?.version === 2 && s.days ? (s as AppState) : emptyState();
+    if (s?.version !== 2 || !s.days) return emptyState();
+    // migrate old 1-5 star ratings to heat
+    for (const e of Object.values(s.days) as { stars?: number; heat?: number }[]) {
+      if (e.stars && e.heat === undefined) e.heat = (e.stars - 1) * 25;
+      delete e.stars;
+    }
+    return s as AppState;
   } catch {
     return emptyState();
   }

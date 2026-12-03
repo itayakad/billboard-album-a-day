@@ -55,8 +55,8 @@ export default function App() {
     return <ProviderPicker onPick={(provider) => setState((s) => ({ ...s, provider }))} />;
   }
 
-  const rate = (d: string, albumId: string, stars: number, review: string) =>
-    setState((s) => ({ ...s, days: { ...s.days, [d]: { albumId, stars, review: review || undefined } } }));
+  const rate = (d: string, albumId: string, heat: number, review: string) =>
+    setState((s) => ({ ...s, days: { ...s.days, [d]: { albumId, heat, review: review || undefined } } }));
 
   return (
     <div className="app">
@@ -88,7 +88,7 @@ export default function App() {
               <span className="date">{formatDate(shownDate)}</span>
             </p>
             <AlbumDetail album={album} entry={entry} provider={state.provider} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
-            {!openDate && entry?.stars && <p className="done">Come back tomorrow for a new album.</p>}
+            {!openDate && entry?.heat !== undefined && <p className="done">Come back tomorrow for a new album.</p>}
           </div>
         )}
         {tab === "history" && (

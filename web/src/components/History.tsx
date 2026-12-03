@@ -1,6 +1,6 @@
 import type { Album, AppState } from "../types";
 import { shortDate } from "../lib/schedule";
-import { RatingStars } from "./RatingStars";
+import { HeatChip } from "./HeatSlider";
 
 interface Props {
   state: AppState;
@@ -28,7 +28,7 @@ export function History({ state, byId, todayDate, onOpen }: Props) {
             <span className="tile-date">{shortDate(date)}</span>
             <span className="tile-title">{a.title}</span>
             <span className="tile-artist">{a.performer}</span>
-            {e.stars ? <RatingStars value={e.stars} size={14} /> : <span className="muted small">not rated</span>}
+            {e.heat !== undefined ? <HeatChip heat={e.heat} /> : <span className="muted small">not rated</span>}
           </button>
         );
       })}
