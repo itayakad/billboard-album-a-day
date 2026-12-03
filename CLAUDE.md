@@ -1,0 +1,73 @@
+# CLAUDE.md
+
+Album a Day: a Wordle-style daily album recommender built on a Billboard 200 ranking model.
+Static React app on GitHub Pages, fed by Python data scripts and a daily GitHub Action.
+
+Read first, depending on the task:
+- [`README.md`](README.md): overview, data flow, secrets, deploys
+- [`web/README.md`](web/README.md): app structure, state shape, layout rules, CSS conventions
+- [`scripts/README.md`](scripts/README.md): data scripts, the daily job, rebuilding albums.json
+- [`docs/ranking-model.md`](docs/ranking-model.md): how albums are scored and filtered
+
+## Working with the user
+
+- **Don't commit or push unless asked.** Every push to `main` deploys to the live site. Make the
+  change, verify it on the local dev server, and say it's ready to view at http://localhost:5173.
+- When asked to commit, list **every** change in the commit message body, not just a one-line summary.
+- Only commit files you changed. Other agents may be working in the repo at the same time; leave their
+  uncommitted files alone.
+- The daily bot commits to `main` every day: `git pull --rebase --autostash` before pushing.
+- End commit messages with the `Co-Authored-By` trailer.
+
+## Tests: required for every change
+
+Every change ships with tests. When you add or change behavior, add or update the matching test file
+in the same change, and run both suites before saying the work is done.
+
+| Code | Test file | Runner |
+|---|---|---|
+| `rank_albums.py`, `build_app_data.py` | `tests/test_<module>.py` | pytest |
+| `scripts/<name>.py` | `tests/test_<name>.py` | pytest |
+| `web/src/<path>/<Name>.ts(x)` | `web/src/<path>/<Name>.test.ts(x)` (next to the file) | Vitest + Testing Library |
+
+- New script or module → new test file. New function or component → tests for it. Bug fix → a test
+  that fails without the fix.
+- Tests never touch the network or real data files: monkeypatch `http_json`/`get`/`search`/`token` in
+  Python and use `tmp_path` for outputs; in the app, the fake `fetch` in `web/src/test/fixtures.ts`
+  serves JSON by URL (edit `routes` per test) and `localStorage` is cleared before each test.
+- Prefer pulling logic into small pure functions (like `lib/chart.ts`, `extra_stats.chart_stats`) so
+  it can be tested without rendering or I/O.
+- Visual layout (no scrolling, panel sizes, iPhone fit) can't be covered by jsdom tests; still check it
+  in a browser at the three sizes below.
+- The deploy workflow runs both suites first: a failing test blocks the deploy.
+
+## Commands
+
+```sh
+cd web && npm run dev      # dev server, http://localhost:5173 (?date=YYYY-MM-DD for any day)
+cd web && npm test         # app tests (Vitest); npm run test:watch while working
+cd web && npm run build    # type-check (tests included) + build
+python3 -m pytest -q       # Python tests, from the repo root
+pip install -r requirements.txt   # Python deps (pandas, numpy, scipy, pytest)
+python3 scripts/daily_blurb.py --date YYYY-MM-DD --dry-run   # inspect the blurb prompt
+```
+
+Python scripts run from the repo root and read keys from `.env` (gitignored; never print or commit it).
+
+## Rules that are easy to break
+
+- **Schedule is live data.** The day's album is `albums[(days since EPOCH "2026-12-02") mod 1000]`.
+  Don't change `EPOCH`, reorder `web/public/albums.json`, or rebuild it without the user agreeing to change
+  everyone's schedule. Don't hand-edit `albums.json`, `extra_stats.json`, `top_songs.json` or `blurbs/`;
+  regenerate them with their scripts.
+- **User data is only in localStorage** (`albumADay.v2`). Keep `AppState` backward compatible; add
+  optional fields, and migrate in `lib/storage.ts` if the shape must change.
+- **Heat is stored 0–100.** °F/°C are display-only (`lib/units.ts`).
+- **The Today screen must never scroll**, and the stats grid must stay the same size as the blurb
+  panel. After any layout change, check iPhone SE 375×667, iPhone 390×844 and desktop 1280×720.
+- **`styles.css`: later rules win.** Search for every rule on a selector before changing it, and append
+  new overrides at the end with a comment.
+- iOS Home Screen height: use `var(--app-h, 100dvh)`, not bare `100dvh`.
+- Album ids are `sha1(normalize(title)|normalize(performer))[:10]`; key new per-album data on them.
+- Blurb prompt changes: test with `--date … --out-dir <scratch dir>` before touching real blurb files.
+  Blurbs must stay short enough to fit the panel on an iPhone SE (about 55 words).

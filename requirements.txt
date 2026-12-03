@@ -1,0 +1,7 @@
+# Data scripts (rank_albums.py, build_app_data.py, scripts/)
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+
+# Tests
+pytest>=8.0

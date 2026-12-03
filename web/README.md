@@ -1,0 +1,111 @@
+# Album a Day: web app
+
+React 19 + Vite 7 + TypeScript. Fully static: no backend, no accounts. Data comes from JSON files in
+`public/` (see [`../scripts/README.md`](../scripts/README.md)); user data lives in `localStorage`.
+
+```sh
+npm install
+npm run dev        # http://localhost:5173 (?date=YYYY-MM-DD to view any day)
+npm test           # Vitest, once (npm run test:watch to keep running)
+npm run build      # type-check + build to dist/
+```
+
+`vite.config.ts` uses `base: "./"` so the build works under the GitHub Pages sub-path.
+
+## Layout
+
+```
+src/
+  main.tsx              entry: measured app height (iOS fix), auto-update
+  App.tsx               top bar + menu, tab state, loads albums.json, routes to screens
+  types.ts              Album, DayEntry, AppState, PROVIDERS (link builders)
+  styles.css            all styles (see "CSS" below)
+  components/
+    AlbumDetail.tsx     cover (links to the chosen provider) + title + heat slider + InfoPanels
+    InfoPanels.tsx      swipeable carousel: 6-stat grid ↔ AI blurb with "Learn More"
+    HeatSlider.tsx      cold→hot rating slider (emoji thumb); also exports HeatChip
+    History.tsx         grid of past days with their rating
+    Stats.tsx           rating stats: average, tiers, by decade, hottest
+    Settings.tsx        provider, temperature unit, export/import, reset
+    ProviderPicker.tsx  first-run choice: Spotify or Apple Music
+    ProviderLogo.tsx    SVG logos for the cover badge
+  lib/
+    schedule.ts         EPOCH, today(), albumForDate(), date formatting
+    storage.ts          localStorage load/save/migrate, export/import
+    heat.ts             heat tiers, emoji, colors, gradient
+    units.ts            °F/°C display of heat, default by locale, UnitContext
+    blurb.ts            useBlurb(): fetches blurbs/<date>.json
+    autoUpdate.ts       reloads into a new deploy (compares version.json build ids)
+    chart.ts            chartTime(): "Time on Chart" duration text
+  test/
+    setup.ts            jest-dom matchers, cleanup, fresh localStorage + fake fetch per test
+    fixtures.ts         sample albums and the fake fetch (`routes`: URL substring → JSON)
+```
+
+Every `.ts`/`.tsx` with logic has a `*.test.ts(x)` next to it.
+
+## Key concepts
+
+**Schedule.** `albumForDate(albums, date)` = `albums[(days since EPOCH) mod albums.length]`, with
+`EPOCH = "2026-12-02"`. `albums.json` is pre-shuffled, so everyone gets the same album on the same *local*
+calendar date. Changing `EPOCH`, the file order or its length changes everyone's album.
+
+**User state** (`localStorage["albumADay.v2"]`):
+
+```ts
+{ version: 2, provider?: "spotify" | "apple", unit?: "F" | "C",
+  days: { "YYYY-MM-DD": { albumId, heat?: 0-100, review?: string } } }
+```
+
+A day is recorded when the user opens the app that day; `heat` is added once they rate it. `load()` migrates old 1–5 star ratings to heat. Keep this
+shape backward compatible: there is no server copy, and changing it carelessly wipes people's history.
+Export/Import in Settings is the only backup.
+
+**Heat.** Ratings are stored as integers 0–100 and only converted for display:
+15°F–115°F (`15 + heat`) or −10°C–50°C (`−10 + heat × 0.6`), whole degrees (`lib/units.ts`). Tiers
+(🥶 ❄️ 😐 ☀️ 🔥 🌋) and colors come from `lib/heat.ts`. The slider thumb shows 🌡️ until first rated.
+
+**Stats panel.** Model Rank, Peak / Tracks, Time on Chart / Most Popular Song, Average Temperature.
+Rank and peak come from `albums.json`; tracks and chart span from `extra_stats.json`; the song from
+`top_songs.json`. Average Temperature is a placeholder constant (`AVG_TEMP = 60`) until ratings are
+shared across users. Missing data shows "–".
+
+**Blurb.** `useBlurb(date, albumId)` fetches `blurbs/<date>.json` (no-cache) and ignores it if the
+album id doesn't match. No blurb means no second panel and no dots.
+
+**Auto-update.** Each build writes `dist/version.json` with a build id that is also baked into the
+bundle. When the app opens or regains focus it fetches `version.json` (no-store); if the ids differ it
+refreshes the cached page and reloads. This is what keeps iPhone Home Screen installs current.
+
+## Layout rules
+
+- **The Today screen never scrolls** at any size (History is the only scrolling screen). The cover's
+  width is derived from the available height, and the stats/blurb box flexes to fill what's left.
+- The stats grid and the blurb panel are always exactly the same size, so swiping doesn't jump.
+- Phone layout is `max-width: 640px`, with an extra compact tier at `max-height: 720px` (iPhone SE).
+- iOS Home Screen mode reports a wrong `100dvh`, so `main.tsx` sets `--app-h` from the real screen
+  height in standalone mode. Use `var(--app-h, 100dvh)` rather than `100dvh` for anything height-based.
+
+## CSS
+
+`styles.css` is one file that has grown by appending overrides, so **later rules win** and many use
+`!important`. When changing something, search for every rule that targets the selector, and check the
+`@media (max-width: 640px)` and `(max-height: 720px)` blocks. Add new overrides at the end with a short
+comment saying what they're for.
+
+## Tests
+
+Vitest (configured in `vite.config.ts`, jsdom environment) with Testing Library. Tests live next to
+the code as `Name.test.ts(x)`. `fetch` is faked for every test from `test/fixtures.ts`: set
+`routes["blurbs/2026-12-02.json"] = {...}` to serve a file, and anything unlisted returns 404. Use
+`?date=` via `window.history.replaceState` to pin the day in `App` tests. Module-level caches in
+`InfoPanels.tsx` mean `extra_stats.json` and `top_songs.json` load once per test file.
+
+Tests can't check layout (no real CSS in jsdom), so also do the browser check below.
+
+## Checking a change
+
+Look at it on the dev server at three sizes, at least for anything on the Today screen: iPhone SE
+(375×667), a standard iPhone (390×844) and desktop (1280×720). Confirm nothing scrolls, nothing is
+clipped, and the stats and blurb panels match in size. Chrome device mode doesn't reproduce iOS safe
+areas or Home Screen mode, so bottom-edge issues need a real phone.
