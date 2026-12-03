@@ -93,7 +93,7 @@ refreshes the cached page and reloads. This is what keeps iPhone Home Screen ins
   width is derived from the available height, and the stats/blurb box flexes to fill what's left.
 - The stats grid and the blurb panel are always exactly the same size, so swiping doesn't jump.
 - Phone layout is `max-width: 640px`, with an extra compact tier at `max-height: 720px` (iPhone SE).
-- **iOS Home Screen:** `index.html` uses an *opaque* status bar (`apple-mobile-web-app-status-bar-style`
+- **iOS Home Screen:** `index.html` uses an _opaque_ status bar (`apple-mobile-web-app-status-bar-style`
   = `black`). With `black-translucent`, iOS 26+ reports a viewport shorter than the screen and stops
   drawing at that edge (WebKit 301108 / 301994), which cut off the bottom. Don't switch back to
   translucent. `lib/viewport.ts` sets `--app-h` from the visible height; use `var(--app-h, 100dvh)`
