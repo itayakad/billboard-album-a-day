@@ -61,10 +61,6 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <div className="brand">
-          <h1>Album a Day</h1>
-          <p className="muted small">One album to listen to, every day.</p>
-        </div>
         <nav>
           {(["today", "history", "stats", "settings"] as Tab[]).map((t) => (
             <button
