@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Album, AppState } from "./types";
-import { albumForDate, dayNumber, formatDate, today } from "./lib/schedule";
+import { albumForDate, formatDate, today } from "./lib/schedule";
 import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
 import { ProviderPicker } from "./components/ProviderPicker";
@@ -86,7 +86,6 @@ export default function App() {
                 <button className="link back" onClick={() => setOpenDate(null)}>← Today</button>
               )}
               <span className="date">{formatDate(shownDate)}</span>
-              <span className="muted"> · #{dayNumber(shownDate)}</span>
             </p>
             <AlbumDetail album={album} entry={entry} provider={state.provider} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
             {!openDate && entry?.stars && <p className="done">Come back tomorrow for a new album.</p>}

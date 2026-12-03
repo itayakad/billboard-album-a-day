@@ -257,3 +257,9 @@ html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; }
   .today { justify-content: flex-start; }
   .cover-link { width: min(72vw, 34dvh); }
 }
+.day .date { font-size: 1.1rem; }
+@media (max-width: 640px) {
+  .brand { text-align: center; }
+  .day .date { font-size: 1.15rem; }
+  .cover-link { width: min(86vw, calc(100dvh - 445px)); }
+}
