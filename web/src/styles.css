@@ -467,3 +467,11 @@ header { justify-content: flex-end; }
 .panels { gap: 16px; }
 .info .blurb-panel { justify-content: center; align-items: center; }
 .blurb { text-align: center !important; }
+
+/* Real iPhones report ~34px of bottom safe area (home indicator). Using all of it left a tall
+   empty strip under the tab bar; keep just enough to clear the indicator. */
+:root { --sab: max(0px, calc(env(safe-area-inset-bottom) - 20px)); }
+@media (max-width: 640px) {
+  nav { padding-bottom: calc(4px + var(--sab)) !important; }
+  .app { padding-bottom: calc(68px + var(--sab)) !important; }
+}
