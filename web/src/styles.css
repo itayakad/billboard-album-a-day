@@ -594,3 +594,4 @@ header.topbar { padding-top: 23px !important; }
   .info { margin-top: -8px !important; }
   .info .rate { margin-top: 2px !important; }
 }
+@media (max-width: 640px) { .info .rate { margin-top: -3px !important; } }
