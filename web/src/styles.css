@@ -261,7 +261,7 @@ html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; }
 @media (max-width: 640px) {
   .brand { text-align: center; }
   .day .date { font-size: 1.15rem; }
-  .cover-link { width: min(86vw, calc(100dvh - 415px)); }
+  .cover-link { width: min(86vw, calc(100dvh - 445px)); }
 }
 /* Stats: 2x2 cards, taller */
 .stats { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 16px; }
@@ -380,4 +380,14 @@ header { justify-content: flex-end; }
   header { display: contents; }
   .day .date { font-size: 1.45rem !important; }
   .day { margin: 4px 0 10px !important; }
+}
+/* More breathing room around the date */
+.day { margin: 20px 0 22px !important; }
+@media (max-width: 640px) {
+  .app { padding-top: calc(20px + env(safe-area-inset-top)) !important; }
+  .day { margin: 8px 0 18px !important; }
+}
+@media (max-width: 640px) and (max-height: 720px) {
+  .app { padding-top: calc(12px + env(safe-area-inset-top)) !important; }
+  .day { margin: 4px 0 12px !important; }
 }
