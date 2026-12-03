@@ -39,6 +39,7 @@ src/
     blurb.ts            useBlurb(): fetches blurbs/<date>.json
     autoUpdate.ts       reloads into a new deploy (compares version.json build ids)
     chart.ts            chartTime(): "Time on Chart" duration text
+    colors.ts           useAlbumColors() + tint(): the album-tinted background
   test/
     setup.ts            jest-dom matchers, cleanup, fresh localStorage + fake fetch per test
     fixtures.ts         sample albums and the fake fetch (`routes`: URL substring → JSON)
@@ -74,6 +75,12 @@ shared across users. Missing data shows "–".
 
 **Blurb.** `useBlurb(date, albumId)` fetches `blurbs/<date>.json` (no-cache) and ignores it if the
 album id doesn't match. No blurb means no second panel and no dots.
+
+**Tinted background.** On Today, a fixed `.backdrop` layer behind the page shows a radial glow of the
+shown album's two cover colors (`colors.json`). `tint()` keeps the hue but clamps lightness to a dark
+band so white text always reads; the colors are registered with `@property` so they fade smoothly
+when the album changes. Stat cards and the blurb panel turn translucent while tinted. Other tabs, and
+albums without artwork, fall back to the plain dark background.
 
 **Auto-update.** Each build writes `dist/version.json` with a build id that is also baked into the
 bundle. When the app opens or regains focus it fetches `version.json` (no-store); if the ids differ it

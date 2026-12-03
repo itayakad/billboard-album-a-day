@@ -27,6 +27,7 @@ ALBUM_FIELDS = {
     "spotifySearchUrl": str,
 }
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+HEX_RE = re.compile(r"^#[0-9a-f]{6}$", re.I)
 
 
 def check_albums(albums) -> list[str]:
@@ -79,6 +80,18 @@ def check_top_songs(songs, ids: set) -> list[str]:
     return errors
 
 
+def check_colors(colors, ids: set) -> list[str]:
+    if not isinstance(colors, dict):
+        return ["colors.json: must be an object"]
+    errors = []
+    for k, v in colors.items():
+        if k not in ids:
+            errors.append(f"colors.json: unknown album id {k}")
+        if not (isinstance(v, list) and len(v) == 2 and all(isinstance(c, str) and HEX_RE.match(c) for c in v)):
+            errors.append(f"colors.json[{k}]: must be two #rrggbb colors")
+    return errors
+
+
 def check_blurb(name: str, b, ids: set) -> list[str]:
     errors = []
     if not isinstance(b, dict):
@@ -123,6 +136,9 @@ def validate(public: Path = PUBLIC) -> list[str]:
     songs = _load(public / "top_songs.json", public, errors)
     if songs is not None:
         errors += check_top_songs(songs, ids)
+    colors = _load(public / "colors.json", public, errors)
+    if colors is not None:
+        errors += check_colors(colors, ids)
     for f in sorted((public / "blurbs").glob("*.json")):
         b = _load(f, public, errors)
         if b is not None:

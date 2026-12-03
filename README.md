@@ -17,10 +17,11 @@ billboard-200-1967-2026.csv        raw weekly Billboard 200 chart (committed)
         │
         ├─ scripts/extra_stats.py  chart span + track counts       → web/public/extra_stats.json
         ├─ scripts/top_songs.py    most popular track (Deezer)     → web/public/top_songs.json
+        ├─ scripts/album_colors.py cover colors for the background → web/public/colors.json
         │
         ▼  daily GitHub Action     AI blurb (Gemini + Wikipedia)   → web/public/blurbs/YYYY-MM-DD.json
                                    Spotify album links             → albums.json (spotifyUrl)
-                                   top songs for the next few days → top_songs.json
+                                   top songs + cover colors for the next few days
         │
         ▼  web/                    React app (Vite), static, deployed to GitHub Pages
 ```
@@ -96,4 +97,4 @@ python3 scripts/top_songs.py           # → web/public/top_songs.json (slow: ~1
 > ⚠️ Rebuilding `albums.json` changes the live schedule if the ranking or seed changed, and it drops the
 > `spotifyUrl` fields the daily job added. Read [`scripts/README.md`](scripts/README.md#rebuilding-albumsjson) first.
 
-Python deps: `pip install -r requirements.txt` (pandas, numpy, scipy, pytest, ruff). The app needs Node 22.
+Python deps: `pip install -r requirements.txt` (pandas, numpy, scipy, pillow, pytest, ruff). The app needs Node 22.

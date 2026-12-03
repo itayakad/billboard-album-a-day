@@ -6,3 +6,4 @@ scipy>=1.10
 # Tests
 pytest>=8.0
 ruff>=0.6
+pillow>=10

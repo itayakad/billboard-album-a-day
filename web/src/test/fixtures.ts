@@ -32,6 +32,8 @@ export function resetFetch() {
     "albums.json": ALBUMS,
     "extra_stats.json": { a1: { weeks_at_1: 9, weeks_top10: 22, first: "1981-09-12", last: "2021-11-13", tracks: 11 } },
     "top_songs.json": { a1: "Start Me Up" },
+    // loaded once per test file (module cache in lib/colors.ts), so set here rather than per test
+    "colors.json": { a1: ["#e21b38", "#300f15"], a2: ["#b41b22", "#4a141b"] },
   });
   vi.stubGlobal(
     "fetch",

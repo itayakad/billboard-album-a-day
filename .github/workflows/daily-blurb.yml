@@ -48,7 +48,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add web/public/blurbs web/public/albums.json web/public/top_songs.json
+          git add web/public/blurbs web/public/albums.json web/public/top_songs.json web/public/colors.json
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git config user.name "album-a-day bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

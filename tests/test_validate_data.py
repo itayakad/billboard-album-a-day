@@ -24,6 +24,7 @@ def _write(tmp_path, albums, extra=None, songs=None, blurbs=None):
     (tmp_path / "albums.json").write_text(json.dumps(albums))
     (tmp_path / "extra_stats.json").write_text(json.dumps(extra or {}))
     (tmp_path / "top_songs.json").write_text(json.dumps(songs or {}))
+    (tmp_path / "colors.json").write_text(json.dumps({}))
     (tmp_path / "blurbs").mkdir()
     for name, b in (blurbs or {}).items():
         (tmp_path / "blurbs" / name).write_text(b if isinstance(b, str) else json.dumps(b))
@@ -98,3 +99,9 @@ def test_catches_blurb_problems(tmp_path):
 
 def test_missing_albums_file(tmp_path):
     assert vd.validate(tmp_path) == ["albums.json: missing"]
+
+
+def test_catches_color_problems():
+    assert vd.check_colors({"id1": ["#aabbcc", "#000000"]}, {"id1"}) == []
+    errs = vd.check_colors({"id1": ["red", "#000000"], "x": ["#000000"]}, {"id1"})
+    assert any("two #rrggbb" in e for e in errs) and any("unknown album id x" in e for e in errs)

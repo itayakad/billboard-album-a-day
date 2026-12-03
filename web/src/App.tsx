@@ -4,6 +4,7 @@ import { albumForDate, compactDate, today } from "./lib/schedule";
 import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
 import { useBlurb } from "./lib/blurb";
+import { tint, useAlbumColors } from "./lib/colors";
 import { UnitContext, defaultUnit } from "./lib/units";
 import { ProviderPicker } from "./components/ProviderPicker";
 import { History } from "./components/History";
@@ -92,6 +93,7 @@ export default function App() {
   const blurbDate = openDate ?? date;
   const blurbAlbumId = albums ? (state.days[blurbDate]?.albumId ?? albumForDate(albums, blurbDate).id) : undefined;
   const blurb = useBlurb(blurbDate, blurbAlbumId);
+  const colors = useAlbumColors(blurbAlbumId);
 
   if (error)
     return (
@@ -134,6 +136,11 @@ export default function App() {
   return (
     <UnitContext.Provider value={state.unit ?? defaultUnit()}>
       <div className="app">
+        <div
+          className={`backdrop${tab === "today" && colors ? " tinted" : ""}`}
+          aria-hidden="true"
+          style={colors ? ({ "--c1": tint(colors[0]), "--c2": tint(colors[1], 0.26) } as CSSProperties) : undefined}
+        />
         <header className="topbar">
           <div className="topbar-title">
             {tab === "today" && openDate && openDate !== date && (

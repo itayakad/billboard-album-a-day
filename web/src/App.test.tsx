@@ -40,4 +40,16 @@ describe("App", () => {
     expect(container.querySelector(".topbar .date")).toHaveTextContent("Settings");
     expect(container.querySelector(".menu")).not.toHaveClass("open");
   });
+
+  it("tints the background with the album's colors on Today only", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    const { container } = render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    const backdrop = container.querySelector(".backdrop") as HTMLElement;
+    await waitFor(() => expect(backdrop).toHaveClass("tinted"));
+    expect(backdrop.style.getPropertyValue("--c1")).toMatch(/^hsl\(/);
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Stats/ }));
+    expect(backdrop).not.toHaveClass("tinted");
+  });
 });

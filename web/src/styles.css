@@ -2033,3 +2033,44 @@ header.topbar {
     padding-top: calc(18px + env(safe-area-inset-top)) !important;
   }
 }
+
+/* Album-tinted background: a glow of the cover's colors behind the page (lib/colors.ts tint()) */
+@property --c1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #111214;
+}
+@property --c2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #111214;
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(130% 75% at 50% 0%, var(--c1) 0%, transparent 72%),
+    radial-gradient(90% 55% at 100% 85%, var(--c2) 0%, transparent 70%), var(--bg);
+  opacity: 0;
+  transition:
+    opacity 0.6s ease,
+    --c1 0.8s ease,
+    --c2 0.8s ease;
+}
+.backdrop.tinted {
+  opacity: 1;
+}
+/* let the glow show through the cards a little */
+.app:has(.backdrop.tinted) .stats > div,
+.app:has(.backdrop.tinted) .blurb-panel {
+  background: rgba(20, 21, 24, 0.55) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .backdrop {
+    transition: none;
+  }
+}

@@ -63,7 +63,7 @@ ruff check . && ruff format .     # Python lint + format
 python3 scripts/validate_data.py  # check web/public data files
 cd web && npm run build    # type-check (tests included) + build
 python3 -m pytest -q       # Python tests, from the repo root
-pip install -r requirements.txt   # Python deps (pandas, numpy, scipy, pytest, ruff)
+pip install -r requirements.txt   # Python deps (pandas, numpy, scipy, pillow, pytest, ruff)
 python3 scripts/daily_blurb.py --date YYYY-MM-DD --dry-run   # inspect the blurb prompt
 ```
 
@@ -73,7 +73,7 @@ Python scripts run from the repo root and read keys from `.env` (gitignored; nev
 
 - **Schedule is live data.** The day's album is `albums[(days since EPOCH "2026-12-02") mod 1000]`.
   Don't change `EPOCH`, reorder `web/public/albums.json`, or rebuild it without the user agreeing to change
-  everyone's schedule. Don't hand-edit `albums.json`, `extra_stats.json`, `top_songs.json` or `blurbs/`;
+  everyone's schedule. Don't hand-edit `albums.json`, `extra_stats.json`, `top_songs.json`, `colors.json` or `blurbs/`;
   regenerate them with their scripts.
 - **User data is only in localStorage** (`albumADay.v2`). Keep `AppState` backward compatible; add
   optional fields, and migrate in `lib/storage.ts` if the shape must change.

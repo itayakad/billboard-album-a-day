@@ -266,6 +266,7 @@ def main():
     if not args.date and not args.dry_run:
         spotify_links(albums, today)
         top_songs(albums, today)
+        album_colors(albums, today)
 
 
 def spotify_links(albums: list, today: dt.date):
@@ -294,6 +295,18 @@ def top_songs(albums: list, today: dt.date):
         ts.resolve(albums, idx)
     except Exception as e:
         print(f"Top song lookup failed: {e}", file=sys.stderr)
+
+
+def album_colors(albums: list, today: dt.date):
+    """Background colors from the next few days' covers. Never fails the run."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import album_colors as ac
+
+    idx = [(today + dt.timedelta(days=d) - EPOCH).days % len(albums) for d in range(SPOTIFY_DAYS_AHEAD + 1)]
+    try:
+        ac.resolve(albums, idx)
+    except Exception as e:
+        print(f"Album colors failed: {e}", file=sys.stderr)
 
 
 if __name__ == "__main__":

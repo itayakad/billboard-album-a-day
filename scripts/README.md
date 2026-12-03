@@ -9,6 +9,7 @@ Everything the app reads lives in `web/public/` and is produced by these scripts
 | `extra_stats.py` | `web/public/extra_stats.json` | you, after rebuilding `albums.json` |
 | `top_songs.py` | `web/public/top_songs.json` | daily job (a few days ahead) or you (full backfill) |
 | `spotify_ids.py` | `spotifyUrl` fields in `albums.json` | daily job (a few days ahead) or you (full backfill) |
+| `album_colors.py` | `web/public/colors.json` | daily job (a few days ahead) or you (full backfill) |
 | `daily_blurb.py` | `web/public/blurbs/YYYY-MM-DD.json` | daily job |
 | `validate_data.py` | nothing (exit 1 on problems) | CI and the daily job, before committing data |
 
@@ -62,6 +63,19 @@ a deep cut instead of the era's hit.
 - `python3 scripts/top_songs.py` backfills everything (slow, ~1 hour), caching raw results in
   `.deezer_cache.json` (gitignored).
 
+## `album_colors.py`
+
+Two colors per cover for the tinted page background: `album id -> [primary, secondary]` as `#rrggbb`.
+It downloads the 100×100 artwork, reduces it to 6 main colors, and ranks them by how common *and*
+colorful they are (near-black and near-white rank low), so a red cover with a white border reads as
+red. The secondary is the next color that differs clearly from the primary. The app darkens them
+(`tint()` in `web/src/lib/colors.ts`), so these stay as the cover's real colors.
+
+- `resolve(albums, indices)` fills albums with artwork that have no colors yet. The daily job calls
+  it for today plus 3 days.
+- `python3 scripts/album_colors.py` backfills everything (~1 minute, 8 parallel downloads);
+  `--force` recomputes all. Needs Pillow.
+
 ## `spotify_ids.py`
 
 Replaces the Spotify search link with the real album URL (`spotifyUrl`) using the client-credentials flow
@@ -92,7 +106,7 @@ python3 scripts/daily_blurb.py --date 2026-12-25 --force   # regenerate
 python3 scripts/daily_blurb.py --date 2026-12-25 --dry-run # print the prompt, no API call
 ```
 
-Without `--date`, it also runs the Spotify and top-song lookups for the next few days. Neither can fail
+Without `--date`, it also runs the Spotify, top-song and cover-color lookups for the next few days. Neither can fail
 the run.
 
 ## `validate_data.py`
@@ -106,7 +120,8 @@ data file or field.
 ## The daily job (`.github/workflows/daily-blurb.yml`)
 
 Runs at 06:00 UTC (before any time zone reaches the new date) and on manual dispatch. It runs the
-Python tests, then `daily_blurb.py`, then `validate_data.py`, and only then commits `blurbs/`, `albums.json` and `top_songs.json` as "album-a-day bot", then
+Python tests, then `daily_blurb.py`, then `validate_data.py`, and only then commits `blurbs/`, `albums.json`,
+`top_songs.json` and `colors.json` as "album-a-day bot", then
 starts the Pages deploy explicitly (pushes made with `GITHUB_TOKEN` don't trigger other workflows).
 
 If any step fails, it opens a "Daily blurb job failed" issue (or comments on the open one).
