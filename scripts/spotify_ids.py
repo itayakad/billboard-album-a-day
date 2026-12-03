@@ -1,6 +1,7 @@
 """Resolve real Spotify album URLs for web/public/albums.json.
 
-Adds `spotifyUrl` to each album (skips ones that already have it).
+Adds `spotifyUrl` to albums (skips ones that already have it). daily_blurb.py calls
+resolve() for the next few days' albums; running this file directly backfills all of them.
 Needs SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET (client-credentials flow).
 
     SPOTIFY_CLIENT_ID=... SPOTIFY_CLIENT_SECRET=... python3 scripts/spotify_ids.py
@@ -16,7 +17,15 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-ALBUMS = Path(__file__).resolve().parent.parent / "web" / "public" / "albums.json"
+ROOT = Path(__file__).resolve().parent.parent
+ALBUMS = ROOT / "web" / "public" / "albums.json"
+
+_env = ROOT / ".env"
+if _env.exists():
+    for line in _env.read_text().splitlines():
+        k, sep, v = line.partition("=")
+        if sep and not line.lstrip().startswith("#"):
+            os.environ.setdefault(k.strip(), v.strip().strip('"\''))
 
 
 def token() -> str:
@@ -67,30 +76,33 @@ def pick(items: list, title: str, artist: str):
     return best
 
 
-def main():
-    albums = json.loads(ALBUMS.read_text())
-    tok = token()
-    missed = []
-    for i, al in enumerate(albums):
-        if al.get("spotifyUrl"):
-            continue
+def resolve(albums: list, indices) -> int:
+    """Add spotifyUrl to albums[i] for each index lacking one. Returns how many were added."""
+    todo = [i for i in indices if not albums[i].get("spotifyUrl")]
+    if not todo:
+        return 0
+    tok, added = token(), 0
+    for i in todo:
+        al = albums[i]
         title, artist = al["title"], al["performer"]
         main_artist = re.split(r"\s+(?:&|featuring|feat\.?|x|with|and)\s+|,", artist, flags=re.I)[0]
         hit = pick(search(tok, f"album:{title} artist:{main_artist}"), title, main_artist) \
             or pick(search(tok, f"{title} {main_artist}"), title, main_artist)
         if hit:
             al["spotifyUrl"] = hit["external_urls"]["spotify"]
+            added += 1
+            print(f"  spotify: {title} -> {al['spotifyUrl']}")
         else:
-            missed.append(f"{title} — {artist}")
-        if i % 50 == 0:
-            print(f"{i}/{len(albums)}", file=sys.stderr)
-            ALBUMS.write_text(json.dumps(albums, indent=1, ensure_ascii=False))
-        time.sleep(0.05)
+            print(f"  spotify: no match for {title} - {artist} (keeps search link)")
+    return added
+
+
+def save(albums: list):
     ALBUMS.write_text(json.dumps(albums, indent=1, ensure_ascii=False))
-    print(f"done; {len(missed)} unmatched (will use search link):")
-    for m in missed:
-        print("  ", m)
 
 
 if __name__ == "__main__":
-    main()
+    # Backfill everything (manual use only; the daily workflow does a few days at a time).
+    albums = json.loads(ALBUMS.read_text())
+    resolve(albums, range(len(albums)))
+    save(albums)

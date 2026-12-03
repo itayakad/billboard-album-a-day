@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ALBUMS = ROOT / "web/public/albums.json"
 OUT_DIR = ROOT / "web/public/blurbs"
+SPOTIFY_DAYS_AHEAD = 3  # resolve Spotify album links for today .. today+N
 EPOCH = dt.date(2026, 12, 2)  # must match web/src/lib/schedule.ts
 UA = "album-a-day-blurbs/1.0 (GitHub Actions)"
 # Tried in order; "latest" aliases keep working as Google retires versions.
@@ -202,6 +203,24 @@ def main():
             "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         }, indent=1, ensure_ascii=False))
         print(f"  wrote {out} ({len(text.split())} words, {model})")
+
+    if not args.date and not args.dry_run:
+        spotify_links(albums, today)
+
+
+def spotify_links(albums: list, today: dt.date):
+    """Direct Spotify album links for the next few days' albums. Never fails the run."""
+    if not (os.environ.get("SPOTIFY_CLIENT_ID") and os.environ.get("SPOTIFY_CLIENT_SECRET")):
+        print("Spotify credentials not set, skipping album links")
+        return
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import spotify_ids
+    idx = [(today + dt.timedelta(days=d) - EPOCH).days % len(albums) for d in range(SPOTIFY_DAYS_AHEAD + 1)]
+    try:
+        if spotify_ids.resolve(albums, idx):
+            spotify_ids.save(albums)
+    except Exception as e:
+        print(f"Spotify lookup failed: {e}", file=sys.stderr)
 
 
 if __name__ == "__main__":

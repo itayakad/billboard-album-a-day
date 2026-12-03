@@ -11,6 +11,7 @@ export interface Album {
   releaseYear: string;
   genre: string | null;
   spotifySearchUrl: string;
+  spotifyUrl?: string;
 }
 
 /** One entry per calendar day the user opened the app. */
@@ -23,7 +24,7 @@ export interface DayEntry {
 export type Provider = "spotify" | "apple";
 
 export const PROVIDERS: Record<Provider, { label: string; url: (a: Album) => string }> = {
-  spotify: { label: "Spotify", url: (a) => a.spotifySearchUrl },
+  spotify: { label: "Spotify", url: (a) => a.spotifyUrl ?? a.spotifySearchUrl },
   apple: { label: "Apple Music", url: (a) => a.appleUrl },
 };
 

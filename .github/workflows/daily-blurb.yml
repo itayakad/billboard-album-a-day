@@ -29,6 +29,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: |
           if [ -n "${{ inputs.date }}" ]; then
             python scripts/daily_blurb.py --date "${{ inputs.date }}" --force
@@ -39,7 +41,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add web/public/blurbs
+          git add web/public/blurbs web/public/albums.json
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git config user.name "album-a-day bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
