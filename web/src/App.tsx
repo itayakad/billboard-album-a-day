@@ -78,9 +78,9 @@ export default function App() {
           ))}
         </nav>
       </header>
-      <main>
+      <main className={`tab-${tab}`}>
         {tab === "today" && (
-          <>
+          <div className="today">
             <p className="day">
               {openDate && openDate !== date && (
                 <button className="link back" onClick={() => setOpenDate(null)}>← Today</button>
@@ -90,7 +90,7 @@ export default function App() {
             </p>
             <AlbumDetail album={album} entry={entry} provider={state.provider} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
             {!openDate && entry?.stars && <p className="done">Come back tomorrow for a new album.</p>}
-          </>
+          </div>
         )}
         {tab === "history" && (
           <History state={state} byId={byId} todayDate={date} onOpen={(d) => { setOpenDate(d); setTab("today"); }} />

@@ -16,7 +16,6 @@ export function Settings({ state, onProvider, onImport, onReset }: Props) {
   return (
     <div className="settings">
       <h3>Music provider</h3>
-      <p className="muted small">Tapping the album cover opens it here.</p>
       <div className="row provider-row">
         {(Object.keys(PROVIDERS) as Provider[]).map((p) => (
           <button key={p} className={state.provider === p ? "selected" : "secondary"} onClick={() => onProvider(p)}>

@@ -13,7 +13,6 @@ export function ProviderPicker({ onPick }: { onPick: (p: Provider) => void }) {
           </button>
         ))}
       </div>
-      <p className="muted small">Tapping an album cover opens it there. You can change this in Settings.</p>
     </main>
   );
 }

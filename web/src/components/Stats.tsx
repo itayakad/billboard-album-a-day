@@ -31,7 +31,7 @@ export function Stats({ state, byId, todayDate }: { state: AppState; byId: Map<s
     const d = `${x.a.releaseYear.slice(0, 3)}0s`;
     decades.set(d, [...(decades.get(d) ?? []), x.stars]);
   }
-  const favorites = rated.filter((x) => x.stars === 5).reverse();
+  const favorites = rated.filter((x) => x.stars === 5).reverse().slice(0, 3);
 
   return (
     <div className="stats-page">
@@ -62,7 +62,7 @@ export function Stats({ state, byId, todayDate }: { state: AppState; byId: Map<s
       </table>
       {favorites.length > 0 && (
         <>
-          <h3>Your 5-star albums</h3>
+          <h3>Recent 5-star albums</h3>
           <ul>{favorites.map((x) => <li key={x.date}>{x.a.title} · <span className="muted">{x.a.performer}</span></li>)}</ul>
         </>
       )}

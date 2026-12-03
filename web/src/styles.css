@@ -171,3 +171,63 @@ th { color: var(--muted); font-weight: 500; }
 .provider-choice.apple { background: linear-gradient(135deg, #fa233b, #fb5c74); }
 .provider-choice:hover { filter: brightness(1.08); }
 button.selected { border-color: var(--accent); color: var(--accent); }
+
+/* ───────────── Fit every screen to the viewport (no page scroll) ───────────── */
+html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.app > header { flex: none; }
+.app > main { flex: 1; min-height: 0; overflow: hidden; }
+.app > main.tab-history { overflow-y: auto; -webkit-overflow-scrolling: touch; }  /* only the grid scrolls */
+.today { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.today .day { flex: none; }
+.today .album { flex: 1; min-height: 0; }
+.today .done { flex: none; margin-top: 12px; padding: 8px 12px; }
+.onboarding { min-height: 0; height: 100%; }
+
+/* Desktop: cover scales with the available height */
+@media (min-width: 641px) {
+  .album { grid-template-columns: auto 1fr; align-items: start; }
+  .cover-link { height: min(360px, 100%); aspect-ratio: 1; }
+  .cover-link .cover { width: 100%; height: 100%; }
+  .info { overflow: hidden; }
+}
+
+/* Mobile: stack, and let the cover take whatever height is left */
+@media (max-width: 640px) {
+  .app { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .day { margin-bottom: 8px; }
+  .album { display: flex; flex-direction: column; gap: 12px; }
+  .cover-link { flex: 1 1 auto; min-height: 120px; display: flex; justify-content: center; }
+  .cover-link .cover { height: 100%; width: auto; max-width: 100%; aspect-ratio: 1; margin: 0; }
+  .cover-play { bottom: 10px; }
+  .info { flex: none; }
+  .info h2 { font-size: 1.35rem; }
+  .artist { font-size: 0.95rem; margin: 2px 0 10px; }
+  .stats { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .stats > div { padding: 6px 4px; border-radius: 8px; }
+  .stats dt { font-size: 0.62rem; }
+  .stats dd { font-size: 0.95rem; }
+  .links { margin-bottom: 10px; }
+  .links a { min-height: 40px; }
+  .rate { gap: 6px; }
+  .rate > p { display: none; }
+  .star { padding: 0 4px; font-size: 30px !important; }
+  .rate textarea { min-height: 40px; height: 40px; resize: none; }
+
+  /* Stats: compact so it fits one screen */
+  .kpis { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .kpis div { padding: 8px 6px; text-align: center; }
+  .kpis b { font-size: 1.2rem; }
+  .kpis span { font-size: 0.68rem; }
+  .stats-page h3, .settings h3 { margin: 16px 0 8px; font-size: 1rem; }
+  .bars { gap: 4px; }
+  .stats-page td, .stats-page th { padding: 2px 12px 2px 0; font-size: 0.9rem; }
+  .stats-page ul { margin: 0; }
+}
+@media (min-width: 641px) {
+  .today .album { flex: none; max-height: calc(100% - 90px); }
+  .stats-page { columns: 2; column-gap: 40px; }
+  .stats-page .kpis { column-span: all; margin-bottom: 8px; }
+  .stats-page h3 { break-after: avoid; margin-top: 16px; }
+  .stats-page .bars, .stats-page table, .stats-page ul { break-inside: avoid; }
+}
