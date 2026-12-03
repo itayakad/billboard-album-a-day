@@ -515,3 +515,59 @@ header.topbar { position: relative; display: flex !important; align-items: cente
   .cover-link { width: min(86vw, calc(var(--app-h, 100dvh) - 390px)) !important; }
   .topbar .date { font-size: 1.45rem !important; }
 }
+
+/* ---------- Dynamic menu ---------- */
+.topbar .date { animation: title-in 0.35s cubic-bezier(.2,.8,.2,1); }
+@keyframes title-in { from { opacity: 0; transform: translateY(6px); filter: blur(4px); } }
+
+.menu { position: relative; z-index: 30; }
+.menu-btn { position: relative; z-index: 32; width: 44px; height: 44px; border-radius: 14px; padding: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.25s, transform 0.15s, border-color 0.25s; }
+.menu-btn:active { transform: scale(0.92); }
+.menu-btn span { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor;
+  transition: transform 0.35s cubic-bezier(.6,-0.4,.3,1.4), opacity 0.2s, width 0.3s; }
+.menu-btn span:nth-child(2) { width: 12px; align-self: center; transform: translateX(3px); }
+.menu.open .menu-btn { background: rgba(245,179,1,0.15); border-color: rgba(245,179,1,0.45); color: #f5b301; }
+.menu.open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu.open .menu-btn span:nth-child(2) { opacity: 0; transform: translateX(12px); }
+.menu.open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.menu-scrim { position: fixed; inset: 0; z-index: 30; background: rgba(8,8,10,0.45);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.menu.open .menu-scrim { opacity: 1; pointer-events: auto; }
+
+.menu-list { position: absolute; right: 0; top: calc(100% + 10px); z-index: 31; width: 230px; padding: 8px;
+  display: flex; flex-direction: column; gap: 2px; border-radius: 20px;
+  background: rgba(30,31,36,0.82); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,0.09); box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  transform-origin: top right; transform: scale(0.6) translateY(-10px); opacity: 0; pointer-events: none;
+  transition: transform 0.4s cubic-bezier(.2,1.3,.4,1), opacity 0.2s; }
+.menu.open .menu-list { transform: none; opacity: 1; pointer-events: auto; }
+
+.menu-list button { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border: none; border-radius: 14px;
+  background: none; color: inherit; text-align: left; cursor: pointer; position: relative;
+  opacity: 0; transform: translateX(14px); transition: opacity 0.25s, transform 0.35s cubic-bezier(.2,1.2,.4,1), background 0.2s; }
+.menu.open .menu-list button { opacity: 1; transform: none; transition-delay: calc(0.04s + var(--i) * 0.045s), calc(0.04s + var(--i) * 0.045s), 0s; }
+.menu-list button:hover, .menu-list button:focus-visible { background: rgba(255,255,255,0.06); outline: none; }
+.menu-list button:active { transform: scale(0.97); }
+
+.menu-icon { width: 36px; height: 36px; flex: none; border-radius: 11px; display: grid; place-items: center;
+  background: rgba(255,255,255,0.07); color: #c9cbd1; transition: background 0.25s, color 0.25s, transform 0.25s; }
+.menu-list button:hover .menu-icon { transform: rotate(-6deg) scale(1.06); }
+.menu-text { display: flex; flex-direction: column; min-width: 0; }
+.menu-label { font-weight: 600; font-size: 0.98rem; }
+.menu-sub { font-size: 0.75rem; color: #8b8e96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+
+.menu-list button.active { background: linear-gradient(90deg, rgba(245,179,1,0.16), rgba(255,92,56,0.06)); }
+.menu-list button.active .menu-icon { background: linear-gradient(135deg, #f5b301, #ff5c38); color: #17120a;
+  box-shadow: 0 6px 18px rgba(255,120,40,0.35); }
+.menu-list button.active .menu-label { color: #ffcf5a; }
+.menu-list button.active::after { content: ""; position: absolute; right: 12px; width: 6px; height: 6px; border-radius: 50%;
+  background: #ffb020; box-shadow: 0 0 10px #ffb020; }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-list, .menu-list button, .menu-btn span, .topbar .date { transition: none !important; animation: none !important; }
+}

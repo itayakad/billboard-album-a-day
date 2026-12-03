@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { Album, AppState } from "./types";
 import { albumForDate, compactDate, today } from "./lib/schedule";
 import { emptyState, load, save } from "./lib/storage";
@@ -10,6 +10,14 @@ import { Stats } from "./components/Stats";
 import { Settings } from "./components/Settings";
 
 type Tab = "today" | "history" | "stats" | "settings";
+
+function MenuIcon({ tab }: { tab: Tab }) {
+  const p = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (tab === "today") return <svg {...p}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /></svg>;
+  if (tab === "history") return <svg {...p}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>;
+  if (tab === "stats") return <svg {...p}><path d="M5 20V11M12 20V4M19 20v-6" /></svg>;
+  return <svg {...p}><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>;
+}
 
 const TAB_LABEL: Record<Tab, string> = { today: "Today", history: "History", stats: "Stats", settings: "Settings" };
 const NAV_ICONS: Record<Tab, string> = { today: "◉", history: "▦", stats: "▮▮", settings: "⚙" };
@@ -64,6 +72,15 @@ export default function App() {
   const rate = (d: string, albumId: string, heat: number, review: string) =>
     setState((s) => ({ ...s, days: { ...s.days, [d]: { albumId, heat, review: review || undefined } } }));
 
+  const rated = Object.values(state.days).filter((e) => e.heat !== undefined).length;
+  const daysSeen = Object.keys(state.days).filter((d) => d <= date).length;
+  const todayAlbum = albumForDate(albums, date);
+  const menuSub = (t: Tab) =>
+    t === "today" ? todayAlbum.title
+    : t === "history" ? `${daysSeen} ${daysSeen === 1 ? "day" : "days"}`
+    : t === "stats" ? `${rated} rated`
+    : state.provider === "apple" ? "Apple Music" : "Spotify";
+
   return (
     <div className="app">
       <header className="topbar">
@@ -71,28 +88,34 @@ export default function App() {
           {tab === "today" && openDate && openDate !== date && (
             <button className="link back" onClick={() => setOpenDate(null)} aria-label="Back to today">←</button>
           )}
-          <span className="date">{tab === "today" ? compactDate(shownDate) : TAB_LABEL[tab]}</span>
+          <span className="date" key={tab === "today" ? shownDate : tab}>{tab === "today" ? compactDate(shownDate) : TAB_LABEL[tab]}</span>
         </div>
-        <div className="menu">
-          <button className="menu-btn" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>☰</button>
-          {menuOpen && (
-            <>
-              <div className="menu-scrim" onClick={() => setMenuOpen(false)} />
-              <div className="menu-list" role="menu">
-                {(["today", "history", "stats", "settings"] as Tab[]).map((t) => (
-                  <button
-                    key={t}
-                    role="menuitem"
-                    className={tab === t && !(t === "today" && openDate) ? "active" : ""}
-                    onClick={() => { setTab(t); setOpenDate(null); setMenuOpen(false); }}
-                  >
-                    <span className="nav-icon" aria-hidden="true">{NAV_ICONS[t]}</span>
-                    {TAB_LABEL[t]}
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
+        <div className={`menu${menuOpen ? " open" : ""}`}>
+          <button className="menu-btn" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
+            <span /><span /><span />
+          </button>
+          <div className="menu-scrim" onClick={() => setMenuOpen(false)} />
+          <div className="menu-list" role="menu" aria-hidden={!menuOpen}>
+            {(["today", "history", "stats", "settings"] as Tab[]).map((t, i) => {
+              const active = tab === t && !(t === "today" && openDate);
+              return (
+                <button
+                  key={t}
+                  role="menuitem"
+                  tabIndex={menuOpen ? 0 : -1}
+                  style={{ "--i": i } as CSSProperties}
+                  className={active ? "active" : ""}
+                  onClick={() => { setTab(t); setOpenDate(null); setMenuOpen(false); }}
+                >
+                  <span className="menu-icon"><MenuIcon tab={t} /></span>
+                  <span className="menu-text">
+                    <span className="menu-label">{TAB_LABEL[t]}</span>
+                    <span className="menu-sub">{menuSub(t)}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </header>
       <main className={`tab-${tab}`}>
