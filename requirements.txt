@@ -1,9 +1,9 @@
 # Data scripts (rank_albums.py, build_app_data.py, scripts/)
-pandas>=2.0
-numpy>=1.24
-scipy>=1.10
+pandas>=3.1.1
+numpy>=2.5.5
+scipy>=1.18.1
 
 # Tests
-pytest>=8.0
-ruff>=0.6
-pillow>=10
+pytest>=9.2.0
+ruff>=0.17.6
+pillow>=13.0.0
