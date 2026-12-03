@@ -71,3 +71,9 @@ th { color: var(--muted); font-weight: 500; }
 .stats-page li { margin: 4px 0; }
 .settings select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.brand { flex: 1; }
+.brand p { margin: 2px 0 0; }
+.date { font-weight: 600; color: var(--text); }
+.back { margin-right: 12px; }
+.tile-date { color: var(--muted); font-size: 0.75rem; }
+.cover.placeholder { font-weight: 600; font-size: 1.2rem; background: linear-gradient(135deg, #2a2d33, #1b1d21); }

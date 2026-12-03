@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Album, AppState } from "./types";
-import { advanceIfDue, changeMode, initState, isDone, today } from "./lib/schedule";
-import { clear, load, reconcile, save } from "./lib/storage";
+import { albumForDate, dayNumber, formatDate, today } from "./lib/schedule";
+import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
 import { History } from "./components/History";
 import { Stats } from "./components/Stats";
@@ -12,59 +12,59 @@ type Tab = "today" | "history" | "stats" | "settings";
 export default function App() {
   const [albums, setAlbums] = useState<Album[] | null>(null);
   const [error, setError] = useState("");
-  const [state, setState] = useState<AppState | null>(null);
+  const [state, setState] = useState<AppState>(load);
+  const [date, setDate] = useState(today);
   const [tab, setTab] = useState<Tab>("today");
-  const [openId, setOpenId] = useState<number | null>(null);
+  const [openDate, setOpenDate] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("./albums.json")
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`albums.json: HTTP ${r.status}`))))
-      .then((list: Album[]) => {
-        setAlbums(list);
-        const saved = load();
-        setState(advanceIfDue(saved ? reconcile(saved, list) : initState(list)));
-      })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then(setAlbums)
       .catch((e) => setError(String(e.message ?? e)));
   }, []);
 
-  useEffect(() => {
-    if (state) save(state);
-  }, [state]);
+  useEffect(() => save(state), [state]);
 
-  // Pick up the next album if the app stays open past midnight.
+  // Roll over at local midnight if the tab stays open.
   useEffect(() => {
-    const t = setInterval(() => setState((s) => (s ? advanceIfDue(s) : s)), 60_000);
+    const t = setInterval(() => setDate(today()), 30_000);
     return () => clearInterval(t);
   }, []);
 
+  // Record today's album as seen, so it shows up in history.
+  useEffect(() => {
+    if (!albums) return;
+    const albumId = albumForDate(albums, date).id;
+    setState((s) => (s.days[date] ? s : { ...s, days: { ...s.days, [date]: { albumId } } }));
+  }, [albums, date]);
+
   const byId = useMemo(() => new Map((albums ?? []).map((a) => [a.id, a])), [albums]);
 
-  if (error) return <main className="center"><p>Couldn't load albums: {error}</p></main>;
-  if (!albums || !state) return <main className="center"><p className="muted">Loading…</p></main>;
+  if (error) return <main className="center"><p>Couldn't load today's album ({error}).</p></main>;
+  if (!albums) return <main className="center"><p className="muted">Loading…</p></main>;
 
-  const currentId = state.order[state.queueIndex];
-  const shownId = openId ?? currentId;
-  const album = byId.get(shownId)!;
-  const finished = state.queueIndex === state.order.length - 1 && isDone(state, currentId);
+  const shownDate = openDate ?? date;
+  const entry = state.days[shownDate];
+  const album = (entry && byId.get(entry.albumId)) || albumForDate(albums, shownDate);
 
-  const rate = (id: number, stars: number, review: string) =>
-    setState((s) => {
-      if (!s) return s;
-      const skipped = { ...s.skipped };
-      delete skipped[id];
-      return { ...s, skipped, ratings: { ...s.ratings, [id]: { stars, review: review || undefined, date: s.ratings[id]?.date ?? today() } } };
-    });
-  const skip = (id: number) => setState((s) => (s ? { ...s, skipped: { ...s.skipped, [id]: today() } } : s));
-  const open = (id: number) => { setOpenId(id); setTab("today"); };
+  const rate = (d: string, albumId: string, stars: number, review: string) =>
+    setState((s) => ({ ...s, days: { ...s.days, [d]: { albumId, stars, review: review || undefined } } }));
 
   return (
     <div className="app">
       <header>
-        <h1>Album a Day</h1>
-        <p className="muted small">Billboard 200 · all-time top {albums.length}</p>
+        <div className="brand">
+          <h1>Album a Day</h1>
+          <p className="muted small">One album to listen to, every day.</p>
+        </div>
         <nav>
           {(["today", "history", "stats", "settings"] as Tab[]).map((t) => (
-            <button key={t} className={tab === t && !(t === "today" && openId !== null) ? "active" : ""} onClick={() => { setTab(t); setOpenId(null); }}>
+            <button
+              key={t}
+              className={tab === t && !(t === "today" && openDate) ? "active" : ""}
+              onClick={() => { setTab(t); setOpenDate(null); }}
+            >
               {t[0].toUpperCase() + t.slice(1)}
             </button>
           ))}
@@ -74,34 +74,22 @@ export default function App() {
         {tab === "today" && (
           <>
             <p className="day">
-              {openId !== null && openId !== currentId ? (
-                <button className="link" onClick={() => setOpenId(null)}>← back to today</button>
-              ) : (
-                <>{new Date(`${today()}T00:00:00`).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</>
+              {openDate && openDate !== date && (
+                <button className="link back" onClick={() => setOpenDate(null)}>← Today</button>
               )}
+              <span className="date">{formatDate(shownDate)}</span>
+              <span className="muted"> · #{dayNumber(shownDate)}</span>
             </p>
-            <AlbumDetail
-              album={album}
-              total={albums.length}
-              rating={state.ratings[shownId]}
-              skipped={shownId in state.skipped}
-              onRate={(s, r) => rate(shownId, s, r)}
-              onSkip={shownId === currentId ? () => skip(shownId) : undefined}
-            />
-            {shownId === currentId && isDone(state, currentId) && (
-              <p className="done">{finished ? "That's all 500. 🎉" : "Done for today. Your next album unlocks tomorrow."}</p>
-            )}
+            <AlbumDetail album={album} entry={entry} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
+            {!openDate && entry?.stars && <p className="done">Come back tomorrow for a new album.</p>}
           </>
         )}
-        {tab === "history" && <History state={state} byId={byId} onOpen={open} />}
-        {tab === "stats" && <Stats state={state} byId={byId} onOpen={open} />}
+        {tab === "history" && (
+          <History state={state} byId={byId} todayDate={date} onOpen={(d) => { setOpenDate(d); setTab("today"); }} />
+        )}
+        {tab === "stats" && <Stats state={state} byId={byId} todayDate={date} />}
         {tab === "settings" && (
-          <Settings
-            state={state}
-            onMode={(m) => setState((s) => (s ? changeMode(s, m, albums) : s))}
-            onImport={(s) => setState(advanceIfDue(reconcile(s, albums)))}
-            onReset={() => { clear(); setState(initState(albums)); setOpenId(null); }}
-          />
+          <Settings state={state} onImport={setState} onReset={() => { setState(emptyState()); setOpenDate(null); }} />
         )}
       </main>
     </div>

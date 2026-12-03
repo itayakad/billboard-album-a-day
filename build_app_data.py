@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build web/public/albums.json: top-N albums from rankings.csv, enriched with iTunes art and links."""
 import argparse
+import hashlib
 import json
+import random
 import time
 import urllib.parse
 import urllib.request
@@ -55,9 +57,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rankings", default=str(ROOT / "rankings.csv"))
     ap.add_argument("--out", default=str(ROOT / "web/public/albums.json"))
-    ap.add_argument("--top", type=int, default=500)
+    ap.add_argument("--top", type=int, default=1000)
     ap.add_argument("--limit", type=int, default=None, help="only enrich the first N (testing)")
     ap.add_argument("--delay", type=float, default=3.0, help="seconds between uncached iTunes calls")
+    ap.add_argument("--seed", type=int, default=20261203, help="fixed shuffle seed for the daily order")
     ap.add_argument("--no-itunes", action="store_true", help="skip iTunes lookups (no art / Apple links)")
     args = ap.parse_args()
 
@@ -80,9 +83,10 @@ def main():
         q = urllib.parse.quote(f"{title} {performer}")
         art = best.get("artworkUrl100", "").replace("100x100bb", "600x600bb") if ok else None
         albums.append({
-            "id": int(row.rank), "rank": int(row.rank), "title": title, "performer": performer,
-            "debut_week": row.debut_week, "peak": int(row.peak), "weeks_charted": int(row.weeks_charted),
-            "weeks_top100": int(row.weeks_top100), "z": round(float(row.Z), 3),
+            # stable id that doesn't reveal the model rank
+            "id": hashlib.sha1(f"{norm1(title)}|{norm1(performer)}".encode()).hexdigest()[:10],
+            "title": title, "performer": performer,
+            "peak": int(row.peak), "weeks_charted": int(row.weeks_charted),
             "artwork": art,
             "appleUrl": best.get("collectionViewUrl") if ok else None,
             "releaseYear": str(row.debut_week)[:4],  # iTunes dates are often reissues
@@ -92,6 +96,9 @@ def main():
         })
         if i % 25 == 0:
             print(f"{i}/{len(df)} processed")
+
+    # Daily order: a fixed shuffle so the list position never hints at the ranking.
+    random.Random(args.seed).shuffle(albums)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

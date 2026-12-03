@@ -1,33 +1,25 @@
 import { useState } from "react";
-import type { AppState, OrderMode } from "../types";
+import type { AppState } from "../types";
 import { exportJson, importJson } from "../lib/storage";
 
 interface Props {
   state: AppState;
-  onMode: (m: OrderMode) => void;
   onImport: (s: AppState) => void;
   onReset: () => void;
 }
 
-export function Settings({ state, onMode, onImport, onReset }: Props) {
+export function Settings({ state, onImport, onReset }: Props) {
   const [msg, setMsg] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
 
   return (
     <div className="settings">
-      <h3>Order of upcoming albums</h3>
-      <select value={state.mode} onChange={(e) => onMode(e.target.value as OrderMode)}>
-        <option value="shuffled">Shuffled</option>
-        <option value="best-first">Model rank, #1 first</option>
-        <option value="best-last">Model rank, #500 first</option>
-      </select>
-      <p className="muted small">Only albums you haven't reached yet are reordered.</p>
-
       <h3>Backup</h3>
+      <p className="muted small">Your ratings live only in this browser. Export them to move to another device.</p>
       <div className="row">
-        <button onClick={() => exportJson(state)}>Export JSON</button>
+        <button onClick={() => exportJson(state)}>Export</button>
         <label className="button secondary">
-          Import JSON
+          Import
           <input
             type="file"
             accept="application/json"
@@ -39,7 +31,7 @@ export function Settings({ state, onMode, onImport, onReset }: Props) {
                 onImport(await importJson(f));
                 setMsg("Imported.");
               } catch (err) {
-                setMsg(String((err as Error).message));
+                setMsg((err as Error).message);
               }
               e.target.value = "";
             }}
@@ -51,13 +43,12 @@ export function Settings({ state, onMode, onImport, onReset }: Props) {
       <h3>Reset</h3>
       {confirmReset ? (
         <div className="row">
-          <button className="danger" onClick={() => { onReset(); setConfirmReset(false); }}>Yes, erase everything</button>
+          <button className="danger" onClick={() => { onReset(); setConfirmReset(false); }}>Yes, erase my ratings</button>
           <button className="secondary" onClick={() => setConfirmReset(false)}>Cancel</button>
         </div>
       ) : (
-        <button className="secondary" onClick={() => setConfirmReset(true)}>Start over…</button>
+        <button className="secondary" onClick={() => setConfirmReset(true)}>Erase my ratings…</button>
       )}
-      <p className="muted small">Started {state.startDate}. Data is stored only in this browser.</p>
     </div>
   );
 }

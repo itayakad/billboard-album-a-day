@@ -1,20 +1,34 @@
 import type { Album, AppState } from "../types";
+import { shortDate } from "../lib/schedule";
 import { RatingStars } from "./RatingStars";
 
-export function History({ state, byId, onOpen }: { state: AppState; byId: Map<number, Album>; onOpen: (id: number) => void }) {
-  const ids = state.order.slice(0, state.queueIndex + 1).reverse();
-  if (ids.length === 0) return <p className="muted">Nothing yet.</p>;
+interface Props {
+  state: AppState;
+  byId: Map<string, Album>;
+  todayDate: string;
+  onOpen: (date: string) => void;
+}
+
+export function History({ state, byId, todayDate, onOpen }: Props) {
+  const dates = Object.keys(state.days).filter((d) => d <= todayDate).sort().reverse();
+  if (dates.length === 0) return <p className="muted">Your past albums will show up here.</p>;
   return (
     <div className="grid">
-      {ids.map((id) => {
-        const a = byId.get(id)!;
-        const r = state.ratings[id];
+      {dates.map((date) => {
+        const e = state.days[date];
+        const a = byId.get(e.albumId);
+        if (!a) return null;
         return (
-          <button key={id} className="tile" onClick={() => onOpen(id)}>
-            {a.artwork ? <img src={a.artwork.replace("600x600", "300x300")} alt="" loading="lazy" /> : <div className="cover placeholder small">{a.title}</div>}
+          <button key={date} className="tile" onClick={() => onOpen(date)}>
+            {a.artwork ? (
+              <img src={a.artwork.replace("600x600", "300x300")} alt="" loading="lazy" />
+            ) : (
+              <div className="cover placeholder small"><span>{a.title}</span></div>
+            )}
+            <span className="tile-date">{shortDate(date)}</span>
             <span className="tile-title">{a.title}</span>
             <span className="tile-artist">{a.performer}</span>
-            {r ? <RatingStars value={r.stars} size={14} /> : <span className="muted small">{id in state.skipped ? "skipped" : "unrated"}</span>}
+            {e.stars ? <RatingStars value={e.stars} size={14} /> : <span className="muted small">not rated</span>}
           </button>
         );
       })}

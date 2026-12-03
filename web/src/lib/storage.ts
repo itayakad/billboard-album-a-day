@@ -1,30 +1,21 @@
-import type { Album, AppState } from "../types";
+import type { AppState } from "../types";
 
-const KEY = "albumADay.v1";
+const KEY = "albumADay.v2";
 
-export function load(): AppState | null {
+export const emptyState = (): AppState => ({ version: 2, days: {} });
+
+export function load(): AppState {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as AppState) : null;
+    const s = raw ? JSON.parse(raw) : null;
+    return s?.version === 2 && s.days ? (s as AppState) : emptyState();
   } catch {
-    return null;
+    return emptyState();
   }
 }
 
 export function save(s: AppState) {
   localStorage.setItem(KEY, JSON.stringify(s));
-}
-
-export function clear() {
-  localStorage.removeItem(KEY);
-}
-
-/** Make sure the saved order covers exactly the current album list (handles a rebuilt albums.json). */
-export function reconcile(s: AppState, albums: Album[]): AppState {
-  const ids = new Set(albums.map((a) => a.id));
-  const kept = s.order.filter((id) => ids.has(id));
-  const missing = albums.map((a) => a.id).filter((id) => !kept.includes(id));
-  return { ...s, order: [...kept, ...missing], queueIndex: Math.min(s.queueIndex, kept.length + missing.length - 1) };
 }
 
 export function exportJson(s: AppState) {
@@ -38,8 +29,6 @@ export function exportJson(s: AppState) {
 
 export async function importJson(file: File): Promise<AppState> {
   const s = JSON.parse(await file.text());
-  if (s?.version !== 1 || !Array.isArray(s.order) || typeof s.ratings !== "object") {
-    throw new Error("Not an Album-a-Day backup file");
-  }
+  if (s?.version !== 2 || typeof s.days !== "object") throw new Error("Not an Album a Day backup file");
   return s as AppState;
 }
