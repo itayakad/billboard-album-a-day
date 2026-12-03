@@ -2103,3 +2103,14 @@ header.topbar {
     padding-top: calc(11px + env(safe-area-inset-top)) !important;
   }
 }
+
+/* Blurb text pure white (was #d6d8dc) */
+.blurb {
+  color: #fff !important;
+}
+/* Home Screen app: 10px more room above the date (11px -> 21px) */
+@media (max-width: 640px) {
+  .standalone header.topbar {
+    padding-top: calc(21px + env(safe-area-inset-top)) !important;
+  }
+}
