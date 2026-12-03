@@ -597,3 +597,4 @@ header.topbar { padding-top: 23px !important; }
 @media (max-width: 640px) { .info .rate { margin-top: -3px !important; } }
 /* Extra room under the swipe dots so they aren't clipped on iPhone Home Screen apps */
 @media (max-width: 640px) { .info .dots { padding-bottom: 11px !important; } }
+@media (max-width: 640px) { header.topbar { padding-bottom: 9px !important; } }
