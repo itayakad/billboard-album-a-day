@@ -2076,8 +2076,9 @@ header.topbar {
 }
 
 /* Home Screen app: the opaque status bar already sits above the page, so less top padding */
-@media (display-mode: standalone) and (max-width: 640px) {
-  header.topbar {
+/* .standalone is set on <html> by lib/viewport.ts (display-mode alone doesn't match on iOS without a manifest) */
+@media (max-width: 640px) {
+  .standalone header.topbar {
     padding-top: calc(6px + env(safe-area-inset-top)) !important;
   }
 }

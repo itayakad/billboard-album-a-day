@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { trackAppHeight, visibleHeight } from "./viewport";
+import { isStandalone, markStandalone, trackAppHeight, visibleHeight } from "./viewport";
 
 describe("viewport", () => {
   it("prefers the visual viewport height, else innerHeight", () => {
@@ -20,5 +20,21 @@ describe("viewport", () => {
   it("never uses the full screen height (index.html uses an opaque status bar)", async () => {
     const html = await import("../../index.html?raw");
     expect(html.default).toContain('name="apple-mobile-web-app-status-bar-style" content="black"');
+  });
+
+  it("detects Home Screen mode from navigator.standalone or display-mode", () => {
+    const no = () => ({ matches: false });
+    const yes = () => ({ matches: true });
+    expect(isStandalone({ standalone: true }, no)).toBe(true); // iOS without a manifest
+    expect(isStandalone({}, yes)).toBe(true); // manifest-based installs
+    expect(isStandalone({ standalone: false }, no)).toBe(false); // Safari tab
+  });
+
+  it("toggles the standalone class", () => {
+    const el = document.createElement("html");
+    markStandalone(el, true);
+    expect(el).toHaveClass("standalone");
+    markStandalone(el, false);
+    expect(el).not.toHaveClass("standalone");
   });
 });

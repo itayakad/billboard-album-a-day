@@ -21,3 +21,19 @@ export function trackAppHeight(root: HTMLElement = document.documentElement): ()
     removeEventListener("orientationchange", later);
   };
 }
+
+/**
+ * True when running as a Home Screen app. iOS Home Screen apps without a web manifest (like this one)
+ * set the non-standard navigator.standalone, and may not match the display-mode media query.
+ */
+export function isStandalone(
+  nav: { standalone?: boolean } = navigator as { standalone?: boolean },
+  mq: (q: string) => { matches: boolean } = (q) => matchMedia(q),
+): boolean {
+  return nav.standalone === true || mq("(display-mode: standalone)").matches;
+}
+
+/** Adds the "standalone" class to <html> in Home Screen mode, for CSS that only applies there. */
+export function markStandalone(root: HTMLElement = document.documentElement, standalone = isStandalone()) {
+  root.classList.toggle("standalone", standalone);
+}
