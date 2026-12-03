@@ -475,3 +475,14 @@ header { justify-content: flex-end; }
   nav { padding-bottom: calc(4px + var(--sab)) !important; }
   .app { padding-bottom: calc(68px + var(--sab)) !important; }
 }
+
+/* Use the measured app height (see main.tsx) instead of dvh, which iOS standalone gets wrong */
+html, body { height: 100%; }
+.app { height: var(--app-h, 100dvh) !important; }
+@media (max-width: 640px) {
+  .cover-link { width: min(86vw, calc(var(--app-h, 100dvh) - 400px)) !important; }
+  .info .panels-wrap { min-height: 150px; }
+}
+@media (max-width: 640px) and (max-height: 720px) {
+  .cover-link { width: min(86vw, calc(var(--app-h, 100dvh) - 440px)) !important; }
+}
