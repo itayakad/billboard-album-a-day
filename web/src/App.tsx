@@ -121,7 +121,7 @@ export default function App() {
       <main className={`tab-${tab}`}>
         {tab === "today" && (
           <div className="today">
-            <AlbumDetail album={album} entry={entry} provider={state.provider} blurb={blurb?.blurb} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
+            <AlbumDetail album={album} entry={entry} provider={state.provider} blurb={blurb?.blurb} source={blurb?.source} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
           </div>
         )}
         {tab === "history" && (

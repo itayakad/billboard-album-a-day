@@ -206,6 +206,7 @@ def main():
 
     if not args.date and not args.dry_run:
         spotify_links(albums, today)
+        top_songs(albums, today)
 
 
 def spotify_links(albums: list, today: dt.date):
@@ -221,6 +222,17 @@ def spotify_links(albums: list, today: dt.date):
             spotify_ids.save(albums)
     except Exception as e:
         print(f"Spotify lookup failed: {e}", file=sys.stderr)
+
+
+def top_songs(albums: list, today: dt.date):
+    """Most popular track (Deezer) for the next few days' albums. Never fails the run."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import top_songs as ts
+    idx = [(today + dt.timedelta(days=d) - EPOCH).days % len(albums) for d in range(SPOTIFY_DAYS_AHEAD + 1)]
+    try:
+        ts.resolve(albums, idx)
+    except Exception as e:
+        print(f"Top song lookup failed: {e}", file=sys.stderr)
 
 
 if __name__ == "__main__":

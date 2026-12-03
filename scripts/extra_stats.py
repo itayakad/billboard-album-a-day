@@ -23,14 +23,28 @@ df["id"] = key.map(lambda k: hashlib.sha1(k.encode()).hexdigest()[:10])
 rank = df["current_week"].astype(int)
 
 g = df.assign(no1=rank == 1, top10=rank <= 10).groupby("id")
-stats = g.agg(weeks_at_1=("no1", "sum"), weeks_top10=("top10", "sum"))
+stats = g.agg(weeks_at_1=("no1", "sum"), weeks_top10=("top10", "sum"),
+              first=("chart_week", "min"), last=("chart_week", "max"))
+
+# Track counts from the iTunes cache written by build_app_data.py (match on the chosen album URL).
+tracks_by_url = {}
+cache_path = ROOT / ".itunes_cache.json"
+if cache_path.exists():
+    for results in json.loads(cache_path.read_text()).values():
+        for r in results or []:
+            if r.get("collectionViewUrl") and r.get("trackCount"):
+                tracks_by_url[r["collectionViewUrl"].split("?")[0]] = r["trackCount"]
 
 albums = json.loads((ROOT / "web/public/albums.json").read_text())
 out, missing = {}, 0
 for a in albums:
     if a["id"] in stats.index:
         r = stats.loc[a["id"]]
-        out[a["id"]] = {"weeks_at_1": int(r.weeks_at_1), "weeks_top10": int(r.weeks_top10)}
+        out[a["id"]] = {"weeks_at_1": int(r.weeks_at_1), "weeks_top10": int(r.weeks_top10),
+                        "first": r["first"].strftime("%Y-%m-%d"), "last": r["last"].strftime("%Y-%m-%d")}
+        t = tracks_by_url.get((a.get("appleUrl") or "").split("?")[0])
+        if t:
+            out[a["id"]]["tracks"] = int(t)
     else:
         missing += 1
 (ROOT / "web/public/extra_stats.json").write_text(json.dumps(out, separators=(",", ":")))

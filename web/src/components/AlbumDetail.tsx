@@ -8,10 +8,11 @@ interface Props {
   entry?: DayEntry;
   provider?: Provider;
   blurb?: string | null;
+  source?: string | null;
   onRate: (heat: number, review: string) => void;
 }
 
-export function AlbumDetail({ album, entry, provider, blurb, onRate }: Props) {
+export function AlbumDetail({ album, entry, provider, blurb, source, onRate }: Props) {
 
   return (
     <article className="album">
@@ -34,10 +35,10 @@ export function AlbumDetail({ album, entry, provider, blurb, onRate }: Props) {
       <div className="info">
         <h2>{album.title}</h2>
         <p className="artist">{album.performer}, {album.releaseYear}</p>
-        <InfoPanels album={album} blurb={blurb} />
         <div className="rate">
           <HeatSlider value={entry?.heat} onChange={(h) => onRate(h, entry?.review ?? "")} />
         </div>
+        <InfoPanels album={album} blurb={blurb} source={source} />
       </div>
     </article>
   );
