@@ -1,15 +1,16 @@
 export interface Album {
   id: string;
+  rank: number;
   title: string;
   performer: string;
   peak: number;
   weeks_charted: number;
+  weeks_top100: number;
   artwork: string | null;
-  appleUrl: string | null;
+  appleUrl: string;
   releaseYear: string;
   genre: string | null;
   spotifySearchUrl: string;
-  youtubeSearchUrl: string;
 }
 
 /** One entry per calendar day the user opened the app. */

@@ -23,19 +23,16 @@ export function AlbumDetail({ album, entry, onRate }: Props) {
       )}
       <div className="info">
         <h2>{album.title}</h2>
-        <p className="artist">{album.performer}</p>
-        <p className="meta">
-          {album.releaseYear}
-          {album.genre ? ` · ${album.genre}` : ""}
-        </p>
+        <p className="artist">{album.performer}, {album.releaseYear}</p>
         <dl className="stats">
-          <div><dt>Billboard peak</dt><dd>#{album.peak}</dd></div>
-          <div><dt>Weeks on chart</dt><dd>{album.weeks_charted}</dd></div>
+          <div><dt>All-Time Rank</dt><dd>#{album.rank}</dd></div>
+          <div><dt>Peak</dt><dd>#{album.peak}</dd></div>
+          <div><dt>Weeks Charted</dt><dd>{album.weeks_charted}</dd></div>
+          <div><dt>Weeks Top 100</dt><dd>{album.weeks_top100}</dd></div>
         </dl>
         <div className="links">
-          {album.appleUrl && <a href={album.appleUrl} target="_blank" rel="noreferrer">Apple Music</a>}
           <a href={album.spotifySearchUrl} target="_blank" rel="noreferrer">Spotify</a>
-          <a href={album.youtubeSearchUrl} target="_blank" rel="noreferrer">YouTube Music</a>
+          <a href={album.appleUrl} target="_blank" rel="noreferrer">Apple Music</a>
         </div>
         <div className="rate">
           <p className="muted small">{entry?.stars ? "Your rating" : "Listened? Rate it:"}</p>

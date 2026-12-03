@@ -31,11 +31,11 @@ nav button.active, nav button:hover { color: var(--text); background: var(--pane
 .cover.placeholder { display: grid; place-items: center; text-align: center; padding: 16px; color: var(--muted); border: 1px solid var(--line); }
 .cover.placeholder.small { font-size: 0.8rem; }
 .info h2 { margin: 0; font-size: 1.8rem; line-height: 1.15; }
-.artist { font-size: 1.15rem; margin: 6px 0 2px; }
+.artist { font-size: 1.15rem; margin: 6px 0 16px; }
 .meta { color: var(--muted); margin: 0 0 16px; }
 .stats { display: grid; grid-template-columns: repeat(4, auto); gap: 8px 16px; margin: 0 0 16px; }
 @media (max-width: 420px) { .stats { grid-template-columns: repeat(2, auto); } }
-.stats dt { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.stats dt { color: var(--muted); font-size: 0.75rem; }
 .stats dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .links a, button, .button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; text-decoration: none; font: inherit; font-size: 0.9rem; cursor: pointer; }

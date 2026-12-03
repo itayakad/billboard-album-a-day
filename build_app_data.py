@@ -85,14 +85,13 @@ def main():
         albums.append({
             # stable id that doesn't reveal the model rank
             "id": hashlib.sha1(f"{norm1(title)}|{norm1(performer)}".encode()).hexdigest()[:10],
-            "title": title, "performer": performer,
-            "peak": int(row.peak), "weeks_charted": int(row.weeks_charted),
+            "rank": int(row.rank), "title": title, "performer": performer,
+            "peak": int(row.peak), "weeks_charted": int(row.weeks_charted), "weeks_top100": int(row.weeks_top100),
             "artwork": art,
-            "appleUrl": best.get("collectionViewUrl") if ok else None,
+            "appleUrl": best.get("collectionViewUrl") if ok else f"https://music.apple.com/us/search?term={q}",
             "releaseYear": str(row.debut_week)[:4],  # iTunes dates are often reissues
             "genre": best.get("primaryGenreName") if ok else None,
             "spotifySearchUrl": f"https://open.spotify.com/search/{q}",
-            "youtubeSearchUrl": f"https://music.youtube.com/search?q={q}",
         })
         if i % 25 == 0:
             print(f"{i}/{len(df)} processed")
