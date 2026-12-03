@@ -437,3 +437,6 @@ header { justify-content: flex-end; }
   .info .panel, .info .blurb-panel { height: auto; }
   .info .rate { margin-top: auto; }
 }
+/* Provider logo: nudged up and in from the corner */
+.cover-badge { right: 16px !important; bottom: 16px !important; }
+@media (max-width: 640px) { .cover-badge { right: 14px !important; bottom: 14px !important; } }
