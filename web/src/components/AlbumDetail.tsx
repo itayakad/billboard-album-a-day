@@ -41,10 +41,6 @@ export function AlbumDetail({ album, entry, provider, onRate }: Props) {
           <div><dt>Weeks Charted</dt><dd>{album.weeks_charted}</dd></div>
           <div><dt>Weeks Top 100</dt><dd>{album.weeks_top100}</dd></div>
         </dl>
-        <div className="links">
-          <a href={album.spotifySearchUrl} target="_blank" rel="noreferrer">Spotify</a>
-          <a href={album.appleUrl} target="_blank" rel="noreferrer">Apple Music</a>
-        </div>
         <div className="rate">
           <p className="muted small">{entry?.stars ? "Your rating" : "Listened? Rate it:"}</p>
           <RatingStars value={entry?.stars ?? 0} onChange={(s) => onRate(s, review)} />
