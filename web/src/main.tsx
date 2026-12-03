@@ -2,6 +2,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./styles.css";
+import { startAutoUpdate } from "./lib/autoUpdate";
+
+startAutoUpdate();
 
 // iOS Home Screen apps can report a viewport shorter than the screen (blank strip under the nav).
 // In standalone mode use the real screen height; elsewhere the visible window height.
