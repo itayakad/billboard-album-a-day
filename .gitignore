@@ -3,3 +3,4 @@ __pycache__/
 .itunes_cache.json
 web/node_modules/
 web/dist/
+.env

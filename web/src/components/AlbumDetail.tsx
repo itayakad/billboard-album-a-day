@@ -1,15 +1,17 @@
 import { PROVIDERS, type Album, type DayEntry, type Provider } from "../types";
 import { HeatSlider } from "./HeatSlider";
+import { InfoPanels } from "./InfoPanels";
 import { ProviderLogo } from "./ProviderLogo";
 
 interface Props {
   album: Album;
   entry?: DayEntry;
   provider?: Provider;
+  blurb?: string | null;
   onRate: (heat: number, review: string) => void;
 }
 
-export function AlbumDetail({ album, entry, provider, onRate }: Props) {
+export function AlbumDetail({ album, entry, provider, blurb, onRate }: Props) {
 
   return (
     <article className="album">
@@ -32,12 +34,7 @@ export function AlbumDetail({ album, entry, provider, onRate }: Props) {
       <div className="info">
         <h2>{album.title}</h2>
         <p className="artist">{album.performer}, {album.releaseYear}</p>
-        <dl className="stats">
-          <div><dt>All-Time Rank</dt><dd>#{album.rank}</dd></div>
-          <div><dt>Peak</dt><dd>#{album.peak}</dd></div>
-          <div><dt>Weeks Charted</dt><dd>{album.weeks_charted}</dd></div>
-          <div><dt>Weeks Top 100</dt><dd>{album.weeks_top100}</dd></div>
-        </dl>
+        <InfoPanels album={album} blurb={blurb} />
         <div className="rate">
           <HeatSlider value={entry?.heat} onChange={(h) => onRate(h, entry?.review ?? "")} />
         </div>

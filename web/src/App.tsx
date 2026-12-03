@@ -3,6 +3,7 @@ import type { Album, AppState } from "./types";
 import { albumForDate, formatDate, today } from "./lib/schedule";
 import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
+import { useBlurb } from "./lib/blurb";
 import { ProviderPicker } from "./components/ProviderPicker";
 import { History } from "./components/History";
 import { Stats } from "./components/Stats";
@@ -43,6 +44,9 @@ export default function App() {
   }, [albums, date]);
 
   const byId = useMemo(() => new Map((albums ?? []).map((a) => [a.id, a])), [albums]);
+  const blurbDate = openDate ?? date;
+  const blurbAlbumId = albums ? (state.days[blurbDate]?.albumId ?? albumForDate(albums, blurbDate).id) : undefined;
+  const blurb = useBlurb(blurbDate, blurbAlbumId);
 
   if (error) return <main className="center"><p>Couldn't load today's album ({error}).</p></main>;
   if (!albums) return <main className="center"><p className="muted">Loading…</p></main>;
@@ -83,7 +87,7 @@ export default function App() {
               )}
               <span className="date">{formatDate(shownDate)}</span>
             </p>
-            <AlbumDetail album={album} entry={entry} provider={state.provider} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
+            <AlbumDetail album={album} entry={entry} provider={state.provider} blurb={blurb?.blurb} onRate={(s, r) => rate(shownDate, album.id, s, r)} />
           </div>
         )}
         {tab === "history" && (

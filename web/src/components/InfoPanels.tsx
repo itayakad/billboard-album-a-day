@@ -1,0 +1,42 @@
+import { useRef, useState } from "react";
+import type { Album } from "../types";
+
+/** Swipeable panels: chart stats, then the daily AI blurb (if there is one). */
+export function InfoPanels({ album, blurb }: { album: Album; blurb?: string | null }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
+  const pages = blurb ? 2 : 1;
+
+  const go = (i: number) => ref.current?.scrollTo({ left: i * ref.current.clientWidth, behavior: "smooth" });
+
+  return (
+    <div className="panels-wrap">
+      <div
+        className="panels"
+        ref={ref}
+        onScroll={(e) => setPage(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+      >
+        <section className="panel" aria-label="Chart stats">
+          <dl className="stats">
+            <div><dt>All-Time Rank</dt><dd>#{album.rank}</dd></div>
+            <div><dt>Peak</dt><dd>#{album.peak}</dd></div>
+            <div><dt>Weeks Charted</dt><dd>{album.weeks_charted}</dd></div>
+            <div><dt>Weeks Top 100</dt><dd>{album.weeks_top100}</dd></div>
+          </dl>
+        </section>
+        {blurb && (
+          <section className="panel blurb-panel" aria-label="About this album">
+            <p className="blurb">{blurb}</p>
+          </section>
+        )}
+      </div>
+      {pages > 1 && (
+        <div className="dots" role="tablist">
+          {["Stats", "About"].map((label, i) => (
+            <button key={label} role="tab" aria-selected={page === i} aria-label={label} className={page === i ? "dot on" : "dot"} onClick={() => go(i)} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

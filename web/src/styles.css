@@ -395,3 +395,45 @@ header { justify-content: flex-end; }
 .info .rate { padding-bottom: 16px; }
 @media (max-width: 640px) { .info .rate { padding-bottom: 18px; } }
 @media (max-width: 640px) and (max-height: 720px) { .info .rate { padding-bottom: 10px; } }
+
+/* ───────── Swipeable stats / blurb panels ───────── */
+.panels-wrap { width: 100%; margin-bottom: 8px; }
+.panels {
+  display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+}
+.panels::-webkit-scrollbar { display: none; }
+.panel { flex: 0 0 100%; scroll-snap-align: start; min-width: 0; }
+.panel .stats { margin-bottom: 0; }
+.blurb-panel {
+  background: var(--panel); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center;
+  overflow-y: auto; max-height: var(--panel-h, 172px);
+}
+.blurb { margin: 0; font-size: 0.92rem; line-height: 1.45; text-align: left; color: #d6d8dc; }
+.dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.dot { width: 8px; height: 8px; min-height: 0 !important; padding: 0; border-radius: 50%; border: 0; background: #444851; cursor: pointer; }
+.dot.on { background: var(--text); }
+@media (max-width: 640px) {
+  .blurb { font-size: 0.86rem; line-height: 1.4; }
+  .blurb-panel { padding: 10px 12px; }
+}
+/* The stats grid sets the height; the blurb panel matches it (contain: size) and scrolls if it must */
+.panels { align-items: stretch; }
+.blurb-panel { contain: size; max-height: none; align-items: flex-start; }
+/* Panels fill the free space between the artist line and the heat bar */
+.info .panels-wrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.info .panels { flex: 1 1 auto; min-height: 0; align-items: flex-start; }
+.info .panel { height: 100%; }
+.info .blurb-panel { contain: none; height: 100%; }
+.info .rate { margin-top: 0; }
+@media (max-width: 640px) and (max-height: 720px) {
+  .cover-link { width: min(86vw, calc(100dvh - 440px)) !important; }
+  .blurb { font-size: 0.78rem; line-height: 1.32; }
+  .blurb-panel { padding: 8px 10px; }
+  .dots { margin-top: 6px; }
+}
+@media (min-width: 641px) {
+  .info .panels-wrap { flex: none; }
+  .info .panel, .info .blurb-panel { height: auto; }
+  .info .rate { margin-top: auto; }
+}
