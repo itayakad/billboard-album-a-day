@@ -2792,3 +2792,11 @@ header.topbar {
 .sort-list button {
   border-radius: 0 !important;
 }
+
+/* All Albums: the sticky search row covers the full width and a strip above it, so no rows peek
+   out above it (sub-pixel scroll positions, iOS bounce) */
+.catalog-controls {
+  margin: 0 -16px;
+  padding: 4px 16px 8px;
+  box-shadow: 0 -24px 0 var(--bg);
+}
