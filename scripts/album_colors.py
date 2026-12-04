@@ -95,11 +95,25 @@ def resolve(albums: list, indices, force: bool = False, workers: int = 8) -> int
     return added
 
 
+def prune(albums: list) -> int:
+    """Drop colors for albums no longer in albums.json (after a rebuild). Returns how many were dropped."""
+    out = json.loads(OUT.read_text()) if OUT.exists() else {}
+    ids = {a["id"] for a in albums}
+    kept = {k: v for k, v in out.items() if k in ids}
+    if len(kept) != len(out):
+        OUT.write_text(json.dumps(kept, separators=(",", ":")))
+    return len(out) - len(kept)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="recompute colors that already exist")
+    ap.add_argument("--prune", action="store_true", help="only drop colors for albums no longer listed (no network)")
     args = ap.parse_args()
     albums = json.loads(ALBUMS.read_text())
+    if args.prune:
+        print(f"pruned {prune(albums)} colors for albums no longer in albums.json")
+        return
     n = resolve(albums, range(len(albums)), force=args.force)
     print(f"added colors for {n} albums")
 

@@ -54,3 +54,11 @@ def test_resolve_skips_existing_and_missing_artwork(tmp_path, monkeypatch):
 def test_colors_for_survives_download_errors(monkeypatch):
     monkeypatch.setattr(ac, "fetch_image", lambda url: (_ for _ in ()).throw(OSError("timeout")))
     assert ac.colors_for({"title": "X", "artwork": "https://x"}) is None
+
+
+def test_prune_drops_albums_no_longer_listed(tmp_path, monkeypatch):
+    out = tmp_path / "colors.json"
+    out.write_text(json.dumps({"keep": ["#000000", "#111111"], "gone": ["#222222", "#333333"]}))
+    monkeypatch.setattr(ac, "OUT", out)
+    assert ac.prune([{"id": "keep"}]) == 1
+    assert json.loads(out.read_text()) == {"keep": ["#000000", "#111111"]}

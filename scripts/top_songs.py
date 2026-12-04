@@ -9,6 +9,7 @@ Results are cached in .deezer_cache.json so re-runs only fetch albums not seen b
 
 import json
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -79,9 +80,24 @@ def resolve(albums: list, indices) -> int:
     return added
 
 
+def prune(albums: list) -> int:
+    """Drop top songs for albums no longer in albums.json (after a rebuild). Returns how many were dropped."""
+    out = json.loads(OUT.read_text()) if OUT.exists() else {}
+    ids = {a["id"] for a in albums}
+    kept = {k: v for k, v in out.items() if k in ids}
+    if len(kept) != len(out):
+        OUT.write_text(json.dumps(kept, separators=(",", ":"), ensure_ascii=False))
+    return len(out) - len(kept)
+
+
 def main():
-    """Backfill every album (manual use; the daily job does a few days at a time)."""
+    """Backfill every album (manual use; the daily job does a few days at a time).
+
+    --prune only removes entries for albums that left albums.json (no network)."""
     albums = json.loads(ALBUMS.read_text())
+    if "--prune" in sys.argv[1:]:
+        print(f"pruned {prune(albums)} top songs for albums no longer in albums.json")
+        return
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     for i, a in enumerate(albums):
         if a["id"] in cache:

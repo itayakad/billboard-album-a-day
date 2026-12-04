@@ -51,6 +51,9 @@ Be careful: this file is live data.
   (only new albums hit iTunes). Copy the old file first, since `--out` overwrites it:
   `cp web/public/albums.json /tmp/old.json && python3 build_app_data.py --previous /tmp/old.json --pin-days 3`.
   `extra_stats.py` keeps known track counts when the iTunes cache is missing.
+- Then drop data for albums that left the list (validation fails otherwise):
+  `python3 scripts/top_songs.py --prune && python3 scripts/album_colors.py --prune`. The daily job fills in
+  top songs, colors and Spotify links for new albums a few days ahead.
 
 ## `extra_stats.py`
 

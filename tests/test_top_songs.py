@@ -63,3 +63,11 @@ def test_resolve_writes_only_new_entries(tmp_path, monkeypatch):
     ]
     assert ts.resolve(albums, [0, 1, 2]) == 1
     assert json.loads(out.read_text()) == {"have": "Old Song", "new": "Fresh hit"}
+
+
+def test_prune_drops_albums_no_longer_listed(tmp_path, monkeypatch):
+    out = tmp_path / "top_songs.json"
+    out.write_text(json.dumps({"keep": "Song A", "gone": "Song B"}))
+    monkeypatch.setattr(ts, "OUT", out)
+    assert ts.prune([{"id": "keep"}]) == 1
+    assert json.loads(out.read_text()) == {"keep": "Song A"}
