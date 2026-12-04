@@ -32,14 +32,14 @@ describe("Collection", () => {
     const covers = [...container.querySelectorAll(".cf-card")].map((c) => c.getAttribute("aria-label"));
     expect(covers).toEqual(["Loose", "Tattoo You"]);
     expect(screen.getByRole("heading", { name: "Your Albums" })).toBeInTheDocument();
-    expect(container.querySelector(".col-album")).toHaveTextContent("Loose");
+    expect(container.querySelector(".col-album")).toHaveTextContent("Tattoo You"); // starts in the middle
     expect(container.querySelector(".col-caption .heat-chip")).toBeInTheDocument();
   });
 
   it("opens the album when the center cover is tapped", () => {
     const { container, onOpen } = setup();
-    fireEvent.click(container.querySelector(".cf-card")!);
-    expect(onOpen).toHaveBeenCalledWith("a2");
+    fireEvent.click(container.querySelectorAll(".cf-card")[1]); // the middle one is centered
+    expect(onOpen).toHaveBeenCalledWith("a1");
   });
 
   it("goes to All Albums", () => {
@@ -75,20 +75,11 @@ describe("Collection", () => {
     expect(onBackdrop).toHaveBeenCalledWith("retro");
   });
 
-  it("re-sorts by heat", () => {
-    const { container } = setup();
-    fireEvent.click(screen.getByRole("button", { name: "Sort" }));
-    fireEvent.click(screen.getByRole("button", { name: "Coldest" }));
-    expect(container.querySelector(".cf-card")).toHaveAttribute("aria-label", "Loose");
-    fireEvent.click(screen.getByRole("button", { name: "Sort" }));
-    fireEvent.click(screen.getByRole("button", { name: "Hottest" }));
-    expect(container.querySelector(".cf-card")).toHaveAttribute("aria-label", "Tattoo You");
-  });
-
   it("shows an empty state until an album is rated", () => {
     setup({ version: 2, days: { "2026-12-04": { albumId: "a1" } } });
     expect(screen.getByText(/Albums you rate on the Today screen collect here/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Shuffle" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Sort" })).not.toBeInTheDocument();
   });
 
   it("has a second hero panel with the temperature curve, and dots to switch", () => {

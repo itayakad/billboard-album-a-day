@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, useRef, useState, type CSSProperties } from "react";
+import { forwardRef, useImperativeHandle, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { Album } from "../types";
 import { cardStyle } from "../lib/coverflow";
 
@@ -9,14 +9,20 @@ export interface CoverFlowHandle {
 /** Horizontally swipeable covers; the center one is the current album. */
 export const CoverFlow = forwardRef<
   CoverFlowHandle,
-  { albums: Album[]; onIndex: (i: number) => void; onOpen: (i: number) => void }
->(function CoverFlow({ albums, onIndex, onOpen }, handle) {
+  { albums: Album[]; onIndex: (i: number) => void; onOpen: (i: number) => void; initialIndex?: number }
+>(function CoverFlow({ albums, onIndex, onOpen, initialIndex = 0 }, handle) {
   const ref = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState(0);
+  const [pos, setPos] = useState(initialIndex);
 
   const slideWidth = () => (ref.current?.firstElementChild as HTMLElement | null)?.offsetWidth || 1;
   const go = (i: number) => ref.current?.scrollTo?.({ left: i * slideWidth(), behavior: "smooth" });
   useImperativeHandle(handle, () => ({ scrollTo: go }));
+
+  // Start on `initialIndex` (no animation), so there are covers on both sides from the first frame.
+  useLayoutEffect(() => {
+    if (ref.current) ref.current.scrollLeft = initialIndex * slideWidth();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on mount
+  }, []);
 
   const onScroll = () => {
     const el = ref.current;

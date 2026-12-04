@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ALBUMS, album } from "../test/fixtures";
-import { albumDay, discovered, rated, searchCatalog, setRushmoreSlot, sortDiscovered } from "./collection";
+import { albumDay, discovered, rated, searchCatalog, setRushmoreSlot } from "./collection";
 
 const byId = new Map(ALBUMS.map((a) => [a.id, a]));
 
@@ -72,23 +72,6 @@ describe("albumDay", () => {
     expect(albumDay(state, "a1", "2026-12-05")).toBe("2026-12-01");
     expect(albumDay({ version: 2, days: { "2026-12-04": { albumId: "a1" } } }, "a1", "2026-12-05")).toBe("2026-12-04");
     expect(albumDay(state, "a2", "2026-12-05")).toBeNull();
-  });
-});
-
-describe("sortDiscovered", () => {
-  const list = [
-    { album: ALBUMS[0], date: "2026-12-02", heat: 40 },
-    { album: ALBUMS[1], date: "2026-12-03", heat: 90 },
-    { album: ALBUMS[2], date: "2026-12-04" },
-  ];
-  const ids = (k: Parameters<typeof sortDiscovered>[1]) => sortDiscovered(list, k).map((d) => d.album.id);
-
-  it("sorts by recency, heat (unrated last), year and title", () => {
-    expect(ids("recent")).toEqual(["a3", "a2", "a1"]);
-    expect(ids("hottest")).toEqual(["a2", "a1", "a3"]);
-    expect(ids("coldest")).toEqual(["a1", "a2", "a3"]);
-    expect(ids("year")).toEqual(["a1", "a3", "a2"]);
-    expect(ids("title")).toEqual(["a2", "a1", "a3"]);
   });
 });
 

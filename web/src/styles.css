@@ -2767,3 +2767,9 @@ header.topbar {
   fill: var(--muted);
   font-size: 13px;
 }
+/* Your Albums heading and album title use the app's regular font, like the other screens */
+.col-title,
+.col-album {
+  font-family: inherit;
+  font-weight: 700;
+}

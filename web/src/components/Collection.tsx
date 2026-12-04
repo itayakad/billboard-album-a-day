@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import type { Album, AppState, BackdropId } from "../types";
-import { BACKDROPS, SORTS, rated, setRushmoreSlot, sortDiscovered, type SortKey } from "../lib/collection";
+import { BACKDROPS, rated, setRushmoreSlot } from "../lib/collection";
 import { CoverFlow, type CoverFlowHandle } from "./CoverFlow";
 import { HeatChip } from "./HeatSlider";
 import { Rushmore } from "./Rushmore";
@@ -18,11 +18,13 @@ interface Props {
   onAllAlbums: () => void;
 }
 
-type Open = { kind: "backdrop" } | { kind: "slot"; slot: number } | { kind: "sort" } | null;
+type Open = { kind: "backdrop" } | { kind: "slot"; slot: number } | null;
 
 export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackdrop, onAllAlbums }: Props) {
-  const [sort, setSort] = useState<SortKey>("recent");
-  const [index, setIndex] = useState(0);
+  const mine = useMemo(() => rated(state, byId, todayDate), [state, byId, todayDate]);
+  // Start in the middle of Your Albums so there are covers on both sides.
+  const [start] = useState(() => Math.floor(mine.length / 2));
+  const [index, setIndex] = useState(start);
   const [open, setOpen] = useState<Open>(null);
   const flow = useRef<CoverFlowHandle>(null);
   const hero = useRef<HTMLDivElement>(null);
@@ -31,18 +33,10 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
   const goHero = (i: number) =>
     hero.current?.scrollTo?.({ left: i * (hero.current.clientWidth + GAP), behavior: "smooth" });
 
-  const mine = useMemo(() => rated(state, byId, todayDate), [state, byId, todayDate]);
-  const list = useMemo(() => sortDiscovered(mine, sort), [mine, sort]);
+  const list = mine;
   const backdrop = state.backdrop ?? "sunset";
   const slots = [0, 1, 2, 3].map((i) => byId.get(state.rushmore?.[i] ?? "") ?? null);
   const current = list[Math.min(index, list.length - 1)];
-
-  const pickSort = (k: SortKey) => {
-    setSort(k);
-    setIndex(0);
-    flow.current?.scrollTo(0);
-    setOpen(null);
-  };
 
   return (
     <div className="collection">
@@ -89,13 +83,6 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
                 <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" strokeLinecap="round" />
               </svg>
             </button>
-            <button className="icon-btn" aria-label="Sort" onClick={() => setOpen({ kind: "sort" })}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M4 7h10M18 7h2M4 17h4M12 17h8" strokeLinecap="round" />
-                <circle cx="16" cy="7" r="2" />
-                <circle cx="10" cy="17" r="2" />
-              </svg>
-            </button>
           </div>
         )}
       </div>
@@ -106,6 +93,7 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
         <>
           <CoverFlow
             ref={flow}
+            initialIndex={start}
             albums={list.map((d) => d.album)}
             onIndex={setIndex}
             onOpen={(i) => onOpen(list[i].album.id)}
@@ -192,24 +180,6 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
               Remove from Mount Rushmore
             </button>
           )}
-        </Sheet>
-      )}
-
-      {open?.kind === "sort" && (
-        <Sheet title="Sort Your Albums" onClose={() => setOpen(null)}>
-          <div className="sort-list">
-            {SORTS.map((s) => (
-              <button
-                key={s.key}
-                className={s.key === sort ? "selected" : ""}
-                aria-pressed={s.key === sort}
-                onClick={() => pickSort(s.key)}
-              >
-                {s.label}
-                {s.key === sort && <span aria-hidden="true">✓</span>}
-              </button>
-            ))}
-          </div>
         </Sheet>
       )}
     </div>

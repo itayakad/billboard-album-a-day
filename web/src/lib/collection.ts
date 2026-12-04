@@ -14,16 +14,6 @@ export interface Discovered {
   heat?: number;
 }
 
-export type SortKey = "recent" | "hottest" | "coldest" | "year" | "title";
-
-export const SORTS: { key: SortKey; label: string }[] = [
-  { key: "recent", label: "Most recent" },
-  { key: "hottest", label: "Hottest" },
-  { key: "coldest", label: "Coldest" },
-  { key: "year", label: "Release year" },
-  { key: "title", label: "Title A–Z" },
-];
-
 /** Albums from days up to today (never future days), one entry per album, newest first. */
 export function discovered(state: AppState, byId: Map<string, Album>, todayDate: string): Discovered[] {
   const seen = new Map<string, Discovered>();
@@ -59,18 +49,6 @@ export function albumDay(state: AppState, albumId: string, todayDate: string): s
     .sort()
     .reverse();
   return days.find((d) => state.days[d].heat !== undefined) ?? days[0] ?? null;
-}
-
-/** Sorted copy. Unrated albums go last for hottest/coldest. */
-export function sortDiscovered(list: Discovered[], key: SortKey): Discovered[] {
-  const out = [...list];
-  const heat = (d: Discovered, missing: number) => d.heat ?? missing;
-  if (key === "recent") out.sort((a, b) => b.date.localeCompare(a.date));
-  if (key === "hottest") out.sort((a, b) => heat(b, -1) - heat(a, -1));
-  if (key === "coldest") out.sort((a, b) => heat(a, 101) - heat(b, 101));
-  if (key === "year") out.sort((a, b) => a.album.releaseYear.localeCompare(b.album.releaseYear));
-  if (key === "title") out.sort((a, b) => a.album.title.localeCompare(b.album.title));
-  return out;
 }
 
 const fold = (s: string) =>
