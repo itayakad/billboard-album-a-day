@@ -3108,3 +3108,16 @@ header.topbar {
 .coverflow + .col-caption {
   position: relative;
 }
+
+/* Collection: a backdrop pencil in each hero panel, at the right end of its heading, so it swipes with it */
+.hero-panel {
+  position: relative;
+}
+.collection .rushmore-edit.hero-edit {
+  top: calc((var(--hero-title-h) - 32px) / 2);
+  right: max(16px, calc((100vw - 100cqw) / 2));
+}
+.collection .rushmore-edit.hero-edit {
+  height: 32px;
+  min-height: 0;
+}

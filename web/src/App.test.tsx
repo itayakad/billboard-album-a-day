@@ -93,7 +93,7 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
     fireEvent.click(screen.getByRole("button", { name: "Choose favorite 1" }));
     fireEvent.click(screen.getByText("Loose", { selector: ".pick-title" }));
-    fireEvent.click(screen.getByRole("button", { name: "Change backdrop" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "Change backdrop" })[0]);
     fireEvent.click(screen.getByRole("button", { name: /Night Sky/ }));
     const saved = JSON.parse(localStorage.getItem(KEY)!);
     expect(saved.rushmore).toEqual(["a2", null, null, null]);

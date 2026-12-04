@@ -7,6 +7,7 @@ import { HeatChip } from "./HeatSlider";
 import { Rushmore } from "./Rushmore";
 import { Sheet } from "./Sheet";
 import { HeatCurveChart } from "./HeatCurveChart";
+import { EditBackdropButton } from "./EditBackdropButton";
 
 interface Props {
   state: AppState;
@@ -45,26 +46,6 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
       <div className="hero-sky" aria-hidden="true">
         <BackdropBack id={backdrop} layer="sky" wide />
       </div>
-      {/* stays put on the headings' row while the panels swipe */}
-      <button
-        className="rushmore-edit hero-edit"
-        aria-label="Change backdrop"
-        onClick={() => setOpen({ kind: "backdrop" })}
-      >
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z" />
-          <path d="M13.5 6.5l4 4" />
-        </svg>
-      </button>
       <div
         className="hero-panels"
         ref={hero}
@@ -72,10 +53,15 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
       >
         <section className="hero-panel" aria-label="Mount Rushmore">
           <h2 className="col-title hero-title">Your GOATs</h2>
+          <EditBackdropButton onClick={() => setOpen({ kind: "backdrop" })} />
           <Rushmore backdrop={backdrop} land slots={slots} onSlot={(slot) => setOpen({ kind: "slot", slot })} />
         </section>
         <section className="hero-panel" aria-label="Your temperatures">
-          <HeatCurveChart heats={mine.map((d) => d.heat!)} backdrop={backdrop} />
+          <HeatCurveChart
+            heats={mine.map((d) => d.heat!)}
+            backdrop={backdrop}
+            onEditBackdrop={() => setOpen({ kind: "backdrop" })}
+          />
         </section>
       </div>
       <div className="dots" role="tablist">

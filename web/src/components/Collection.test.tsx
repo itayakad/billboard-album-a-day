@@ -80,9 +80,10 @@ describe("Collection", () => {
   it("changes the backdrop from the pencil beside the headings", () => {
     const { container, onBackdrop } = setup();
     expect(container.querySelector(".hero-panels .rushmore")).toHaveClass("rushmore-sunset"); // default
-    const pencil = screen.getByRole("button", { name: "Change backdrop" });
-    expect(container.querySelector(".hero-panels")!.contains(pencil)).toBe(false); // doesn't swipe away
-    fireEvent.click(pencil);
+    const pencils = screen.getAllByRole("button", { name: "Change backdrop" });
+    expect(pencils).toHaveLength(2); // one per hero panel, swiping with its heading
+    pencils.forEach((p) => expect(p.closest(".hero-panel")).not.toBeNull());
+    fireEvent.click(pencils[1]);
     const sheet = screen.getByRole("dialog", { name: "Choose a Backdrop" });
     expect(within(sheet).getByRole("button", { name: /Sunset Peaks/ })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(within(sheet).getByRole("button", { name: /Retro Wave/ }));

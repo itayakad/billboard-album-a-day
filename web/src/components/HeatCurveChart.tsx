@@ -3,6 +3,7 @@ import { heatColor } from "../lib/heat";
 import { heatCurve, niceMax, tempTicks } from "../lib/heatCurve";
 import { formatTemp, useUnit } from "../lib/units";
 import type { BackdropId } from "../types";
+import { EditBackdropButton } from "./EditBackdropButton";
 
 const W = 400;
 const H = 240;
@@ -13,7 +14,16 @@ const x = (heat: number) => PAD.left + (heat / 100) * PW;
 const GRADIENT_STOPS = [0, 25, 40, 55, 75, 100];
 
 /** Sits on the backdrop's sky (no mountains) when `backdrop` is given. How the user's ratings spread over the heat scale, as a smooth curve, with their average in the title. */
-export function HeatCurveChart({ heats, backdrop }: { heats: number[]; backdrop?: BackdropId }) {
+export function HeatCurveChart({
+  heats,
+  backdrop,
+  onEditBackdrop,
+}: {
+  heats: number[];
+  backdrop?: BackdropId;
+  /** Shows the backdrop pencil at the end of the heading. */
+  onEditBackdrop?: () => void;
+}) {
   const unit = useUnit();
   const curve = useMemo(() => heatCurve(heats), [heats]);
   const top = niceMax(Math.max(...curve.map((p) => p.albums), 0.1));
@@ -30,6 +40,7 @@ export function HeatCurveChart({ heats, backdrop }: { heats: number[]; backdrop?
   return (
     <figure className={`heat-curve${backdrop ? ` sky sky-${backdrop}` : ""}`} aria-label="Your temperatures">
       <h2 className="col-title hero-title">Average Rating: {avg === null ? "–" : formatTemp(avg, unit)}</h2>
+      {onEditBackdrop && <EditBackdropButton onClick={onEditBackdrop} />}
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
