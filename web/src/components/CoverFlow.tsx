@@ -1,0 +1,58 @@
+import { forwardRef, useImperativeHandle, useRef, useState, type CSSProperties } from "react";
+import type { Album } from "../types";
+import { cardStyle } from "../lib/coverflow";
+
+export interface CoverFlowHandle {
+  scrollTo: (index: number) => void;
+}
+
+/** Horizontally swipeable covers; the center one is the current album. */
+export const CoverFlow = forwardRef<
+  CoverFlowHandle,
+  { albums: Album[]; onIndex: (i: number) => void; onOpen: (i: number) => void }
+>(function CoverFlow({ albums, onIndex, onOpen }, handle) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState(0);
+
+  const slideWidth = () => (ref.current?.firstElementChild as HTMLElement | null)?.offsetWidth || 1;
+  const go = (i: number) => ref.current?.scrollTo?.({ left: i * slideWidth(), behavior: "smooth" });
+  useImperativeHandle(handle, () => ({ scrollTo: go }));
+
+  const onScroll = () => {
+    const el = ref.current;
+    if (!el) return;
+    const p = el.scrollLeft / slideWidth();
+    setPos(p);
+    onIndex(Math.max(0, Math.min(albums.length - 1, Math.round(p))));
+  };
+
+  return (
+    <div className="coverflow" ref={ref} onScroll={onScroll} role="list">
+      {albums.map((a, i) => {
+        const c = cardStyle(i - pos);
+        return (
+          <div className="cf-slide" key={a.id} role="listitem">
+            <button
+              className="cf-card"
+              aria-label={a.title}
+              style={
+                {
+                  transform: `perspective(900px) translateX(${c.shift * 100}%) scale(${c.scale}) rotateY(${c.rotate}deg)`,
+                  zIndex: c.z,
+                  visibility: c.hidden ? "hidden" : undefined,
+                } as CSSProperties
+              }
+              onClick={() => (Math.round(pos) === i ? onOpen(i) : go(i))}
+            >
+              {a.artwork ? (
+                <img src={a.artwork.replace("600x600", "400x400")} alt="" loading={i < 8 ? "eager" : "lazy"} />
+              ) : (
+                <span className="cf-text">{a.title}</span>
+              )}
+            </button>
+          </div>
+        );
+      })}
+    </div>
+  );
+});

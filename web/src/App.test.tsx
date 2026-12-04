@@ -55,4 +55,32 @@ describe("App", () => {
     expect(backdrop).not.toHaveClass("tinted");
     expect(strip.style.backgroundColor).toBe("rgb(17, 18, 20)"); // plain background elsewhere
   });
+
+  it("opens Collection from the menu and goes to All Albums and back", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
+    expect(screen.getByRole("heading", { name: "Your Albums" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /All Albums/ }));
+    expect(screen.getByRole("searchbox", { name: "Search albums" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Back to collection" }));
+    expect(screen.getByRole("heading", { name: "Your Albums" })).toBeInTheDocument();
+  });
+
+  it("saves the Mount Rushmore and backdrop", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Choose favorite 1" }));
+    fireEvent.click(screen.getByText("Loose", { selector: ".pick-title" }));
+    fireEvent.click(screen.getByRole("button", { name: "Change backdrop" }));
+    fireEvent.click(screen.getByRole("button", { name: /Night Sky/ }));
+    const saved = JSON.parse(localStorage.getItem(KEY)!);
+    expect(saved.rushmore).toEqual(["a2", null, null, null]);
+    expect(saved.backdrop).toBe("night");
+  });
 });

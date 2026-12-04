@@ -2155,3 +2155,514 @@ header.topbar {
   align-items: flex-start;
   width: max-content;
 }
+
+/* ===== Collection screen (Mount Rushmore, Your Albums cover flow) and All Albums ===== */
+.app > main.tab-collection,
+.app > main.tab-catalog {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.collection {
+  padding-bottom: 24px;
+}
+.rushmore {
+  position: relative;
+  aspect-ratio: 400 / 240;
+  overflow: hidden;
+  isolation: isolate;
+}
+.collection > .rushmore {
+  margin: 4px -16px 0;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.scene-front {
+  z-index: 3;
+  pointer-events: none;
+}
+.rushmore-covers {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 12%;
+  height: 52%;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  perspective: 700px;
+}
+.rm-slot {
+  width: 23%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #222;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.rm-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rm-0 {
+  transform: rotateY(24deg) rotateZ(-3deg) translateY(6%);
+}
+.rm-1 {
+  transform: rotateY(8deg) translateY(-14%) scale(1.08);
+}
+.rm-2 {
+  transform: rotateY(-8deg) translateY(-8%) scale(1.02);
+}
+.rm-3 {
+  transform: rotateY(-24deg) rotateZ(3deg) translateY(8%);
+}
+.rm-slot.empty {
+  background: rgba(255, 255, 255, 0.14);
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+  box-shadow: none;
+}
+.rm-plus {
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 300;
+}
+.rm-text,
+.cf-text,
+.pick-text {
+  font-size: 0.7rem;
+  padding: 6px;
+  text-align: center;
+}
+.rushmore-edit {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 4px;
+}
+.col-title,
+.col-album {
+  font-family: ui-serif, "New York", Georgia, serif;
+  font-weight: 600;
+  margin: 0;
+}
+.col-title {
+  font-size: 1.9rem;
+}
+.col-actions {
+  display: flex;
+  gap: 4px;
+}
+.icon-btn {
+  background: none;
+  border: 0;
+  color: var(--text);
+  padding: 8px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.col-empty {
+  margin: 24px 0;
+  text-align: center;
+}
+.coverflow {
+  --cf-w: min(52vw, 300px);
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 14px calc(50% - var(--cf-w) / 2) 8px;
+  margin: 0 -16px;
+}
+.coverflow::-webkit-scrollbar {
+  display: none;
+}
+.cf-slide {
+  flex: none;
+  width: var(--cf-w);
+  scroll-snap-align: center;
+}
+.cf-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #26282d;
+  color: var(--text);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  will-change: transform;
+}
+.cf-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.col-caption {
+  text-align: center;
+  margin-top: 8px;
+}
+.col-album {
+  font-size: 1.6rem;
+}
+.col-meta {
+  margin: 2px 0 6px;
+}
+.col-caption .heat-chip {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.all-albums-btn,
+.catalog-more {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px auto 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.all-albums-btn span {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* Bottom sheet */
+.sheet-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+.sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  animation: sheet-fade 0.2s ease;
+}
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 640px;
+  margin: 0 auto;
+  max-height: 86%;
+  overflow-y: auto;
+  background: #17181b;
+  border-radius: 20px 20px 0 0;
+  padding: 10px 18px calc(22px + env(safe-area-inset-bottom));
+  animation: sheet-up 0.25s ease;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+.sheet-handle {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: #3a3d44;
+  margin: 0 auto 14px;
+}
+.sheet-title {
+  font-size: 1.6rem;
+  margin: 0 0 4px;
+}
+.sheet-sub {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.backdrop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.backdrop-opt {
+  position: relative;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.backdrop-opt .rushmore {
+  border-radius: 14px;
+  border: 2px solid transparent;
+  margin-bottom: 8px;
+}
+.backdrop-opt.selected .rushmore {
+  border-color: #fff;
+}
+.backdrop-opt.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+}
+.backdrop-opt .rm-slot {
+  border-width: 1px;
+  border-radius: 3px;
+}
+.backdrop-opt .rm-plus {
+  font-size: 1rem;
+}
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+}
+.pick {
+  position: relative;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  min-width: 0;
+}
+.pick img,
+.pick-text {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #26282d;
+}
+.pick.selected img {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.pick-title {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pick-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: var(--accent);
+  color: #111;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+.sheet-remove {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 12px;
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  font: inherit;
+  cursor: pointer;
+}
+.sort-list button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 4px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.sort-list button.selected {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* All Albums (catalogue) */
+.catalog-controls {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  padding: 4px 0 8px;
+}
+.catalog-search {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 16px; /* 16px stops iOS zooming into the field */
+}
+.catalog-sorts {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.catalog-sorts button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.catalog-sorts button.selected {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+.catalog-count {
+  margin: 8px 0 0;
+}
+.catalog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.catalog-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+.catalog-row img,
+.catalog-noart {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #26282d;
+}
+.catalog-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.catalog-title,
+.catalog-meta {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.catalog-title {
+  font-weight: 600;
+}
+.catalog-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.catalog-side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 0.85rem;
+}
+.catalog-rank {
+  color: var(--muted);
+}
+.catalog-found {
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+/* Collection tweaks: hero sits inside the page padding (main clips overflow), covers sized to the ridge */
+.collection > .rushmore {
+  margin: 4px 0 0;
+  border-radius: 16px;
+}
+.rushmore-covers {
+  left: 4%;
+  right: 4%;
+  bottom: 11%;
+  height: 50%;
+}
+.rm-slot {
+  width: 21%;
+}
+.backdrop-opt.selected span {
+  color: var(--text);
+}
+.coverflow {
+  margin: 0;
+}
+/* Collection and All Albums: keep a phone-like column on wide screens */
+.collection,
+.catalog {
+  max-width: 600px;
+  margin: 0 auto;
+}

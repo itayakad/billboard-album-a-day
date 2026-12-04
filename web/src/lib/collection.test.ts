@@ -1,0 +1,65 @@
+import { describe, expect, it } from "vitest";
+import { ALBUMS, album } from "../test/fixtures";
+import { discovered, searchCatalog, setRushmoreSlot, sortDiscovered } from "./collection";
+
+const byId = new Map(ALBUMS.map((a) => [a.id, a]));
+
+describe("discovered", () => {
+  it("lists albums from days up to today, newest first, once each", () => {
+    const state = {
+      version: 2 as const,
+      days: {
+        "2026-12-02": { albumId: "a1", heat: 40 },
+        "2026-12-03": { albumId: "a2", heat: 90 },
+        "2026-12-04": { albumId: "a1" }, // same album again: counted once, latest day wins
+        "2026-12-09": { albumId: "a3" }, // future: hidden
+      },
+    };
+    const list = discovered(state, byId, "2026-12-04");
+    expect(list.map((d) => [d.album.id, d.date])).toEqual([
+      ["a1", "2026-12-04"],
+      ["a2", "2026-12-03"],
+    ]);
+  });
+});
+
+describe("sortDiscovered", () => {
+  const list = [
+    { album: ALBUMS[0], date: "2026-12-02", heat: 40 },
+    { album: ALBUMS[1], date: "2026-12-03", heat: 90 },
+    { album: ALBUMS[2], date: "2026-12-04" },
+  ];
+  const ids = (k: Parameters<typeof sortDiscovered>[1]) => sortDiscovered(list, k).map((d) => d.album.id);
+
+  it("sorts by recency, heat (unrated last), year and title", () => {
+    expect(ids("recent")).toEqual(["a3", "a2", "a1"]);
+    expect(ids("hottest")).toEqual(["a2", "a1", "a3"]);
+    expect(ids("coldest")).toEqual(["a1", "a2", "a3"]);
+    expect(ids("year")).toEqual(["a1", "a3", "a2"]);
+    expect(ids("title")).toEqual(["a2", "a1", "a3"]);
+  });
+});
+
+describe("searchCatalog", () => {
+  const all = [...ALBUMS, album({ id: "a4", rank: 1, title: "Beyoncé", performer: "Beyoncé", genre: "R&B/Soul" })];
+
+  it("matches every word across title, artist, genre and year, ignoring accents and case", () => {
+    expect(searchCatalog(all, "beyonce").map((a) => a.id)).toEqual(["a4"]);
+    expect(searchCatalog(all, "no doubt 1995").map((a) => a.id)).toEqual(["a3"]);
+    expect(searchCatalog(all, "rock").map((a) => a.id)).toEqual(["a2", "a3", "a1"]);
+  });
+
+  it("returns everything sorted by model rank for an empty query, or by another key", () => {
+    expect(searchCatalog(all, "").map((a) => a.rank)).toEqual([1, 10, 99, 546]);
+    expect(searchCatalog(all, "", "title")[0].title).toBe("Beyoncé");
+    expect(searchCatalog(all, "", "year")[0].releaseYear).toBe("1981");
+  });
+});
+
+describe("setRushmoreSlot", () => {
+  it("fills a slot and moves an album that was already placed elsewhere", () => {
+    expect(setRushmoreSlot(undefined, 2, "a1")).toEqual([null, null, "a1", null]);
+    expect(setRushmoreSlot(["a1", "a2", null, null], 3, "a1")).toEqual([null, "a2", null, "a1"]);
+    expect(setRushmoreSlot(["a1", "a2", null, null], 1, null)).toEqual(["a1", null, null, null]);
+  });
+});

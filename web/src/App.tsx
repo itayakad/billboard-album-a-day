@@ -12,11 +12,15 @@ import { ProviderPicker } from "./components/ProviderPicker";
 import { History } from "./components/History";
 import { Stats } from "./components/Stats";
 import { Settings } from "./components/Settings";
+import { Collection } from "./components/Collection";
+import { Catalog } from "./components/Catalog";
+import { discovered } from "./lib/collection";
 import { dataUrl } from "./lib/data";
 
-type Tab = "today" | "history" | "stats" | "settings";
+type Tab = "today" | "collection" | "catalog" | "history" | "stats" | "settings";
+type MenuTab = Exclude<Tab, "catalog">;
 
-function MenuIcon({ tab }: { tab: Tab }) {
+function MenuIcon({ tab }: { tab: MenuTab }) {
   const p = {
     width: 20,
     height: 20,
@@ -32,6 +36,14 @@ function MenuIcon({ tab }: { tab: Tab }) {
       <svg {...p}>
         <circle cx="12" cy="12" r="9" />
         <circle cx="12" cy="12" r="2.5" />
+      </svg>
+    );
+  if (tab === "collection")
+    return (
+      <svg {...p}>
+        <path d="M3 20l5-9 4 6 3-4 6 7z" />
+        <rect x="6" y="3" width="5" height="5" rx="1" />
+        <rect x="13" y="4" width="5" height="5" rx="1" />
       </svg>
     );
   if (tab === "history")
@@ -57,7 +69,15 @@ function MenuIcon({ tab }: { tab: Tab }) {
   );
 }
 
-const TAB_LABEL: Record<Tab, string> = { today: "Today", history: "History", stats: "Stats", settings: "Settings" };
+const TAB_LABEL: Record<Tab, string> = {
+  today: "Today",
+  collection: "Collection",
+  catalog: "All Albums",
+  history: "History",
+  stats: "Stats",
+  settings: "Settings",
+};
+const MENU: MenuTab[] = ["today", "collection", "history", "stats", "settings"];
 
 export default function App() {
   const [albums, setAlbums] = useState<Album[] | null>(null);
@@ -128,16 +148,19 @@ export default function App() {
   const rated = Object.values(state.days).filter((e) => e.heat !== undefined).length;
   const daysSeen = Object.keys(state.days).filter((d) => d <= date).length;
   const todayAlbum = albumForDate(albums, date);
-  const menuSub = (t: Tab) =>
+  const found = discovered(state, byId, date).length;
+  const menuSub = (t: MenuTab) =>
     t === "today"
       ? todayAlbum.title
-      : t === "history"
-        ? `${daysSeen} ${daysSeen === 1 ? "day" : "days"}`
-        : t === "stats"
-          ? `${rated} rated`
-          : state.provider === "apple"
-            ? "Apple Music"
-            : "Spotify";
+      : t === "collection"
+        ? `${found} ${found === 1 ? "album" : "albums"}`
+        : t === "history"
+          ? `${daysSeen} ${daysSeen === 1 ? "day" : "days"}`
+          : t === "stats"
+            ? `${rated} rated`
+            : state.provider === "apple"
+              ? "Apple Music"
+              : "Spotify";
 
   return (
     <UnitContext.Provider value={state.unit ?? defaultUnit()}>
@@ -152,6 +175,11 @@ export default function App() {
           <div className="topbar-title">
             {tab === "today" && openDate && openDate !== date && (
               <button className="link back" onClick={() => setOpenDate(null)} aria-label="Back to today">
+                ←
+              </button>
+            )}
+            {tab === "catalog" && (
+              <button className="link back" onClick={() => setTab("collection")} aria-label="Back to collection">
                 ←
               </button>
             )}
@@ -176,8 +204,8 @@ export default function App() {
             </button>
             <div className="menu-scrim" onClick={() => setMenuOpen(false)} />
             <div className="menu-list" role="menu" aria-hidden={!menuOpen}>
-              {(["today", "history", "stats", "settings"] as Tab[]).map((t, i) => {
-                const active = tab === t && !(t === "today" && openDate);
+              {MENU.map((t, i) => {
+                const active = (tab === t || (t === "collection" && tab === "catalog")) && !(t === "today" && openDate);
                 return (
                   <button
                     key={t}
@@ -227,6 +255,23 @@ export default function App() {
                 setTab("today");
               }}
             />
+          )}
+          {tab === "collection" && (
+            <Collection
+              state={state}
+              byId={byId}
+              todayDate={date}
+              onOpen={(d) => {
+                setOpenDate(d);
+                setTab("today");
+              }}
+              onRushmore={(rushmore) => setState((s) => ({ ...s, rushmore }))}
+              onBackdrop={(backdrop) => setState((s) => ({ ...s, backdrop }))}
+              onAllAlbums={() => setTab("catalog")}
+            />
+          )}
+          {tab === "catalog" && (
+            <Catalog albums={albums} state={state} byId={byId} todayDate={date} provider={state.provider} />
           )}
           {tab === "stats" && <Stats state={state} byId={byId} todayDate={date} />}
           {tab === "settings" && (

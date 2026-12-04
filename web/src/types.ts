@@ -28,9 +28,15 @@ export const PROVIDERS: Record<Provider, { label: string; url: (a: Album) => str
   apple: { label: "Apple Music", url: (a) => a.appleUrl },
 };
 
+export type BackdropId = "sunset" | "night" | "retro" | "alpine";
+
 export interface AppState {
   version: 2;
   provider?: Provider;
   unit?: "F" | "C";
   days: Record<string, DayEntry>; // key: local date YYYY-MM-DD
+  /** Collection screen: the user's four favorite album ids, left to right (null = empty slot). */
+  rushmore?: (string | null)[];
+  /** Collection screen: the scene behind the Mount Rushmore. */
+  backdrop?: BackdropId;
 }
