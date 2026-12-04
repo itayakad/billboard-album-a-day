@@ -11,6 +11,11 @@ describe("HeatSlider", () => {
     expect(container.querySelector(".heat-thumb")).toHaveTextContent("🔥");
   });
 
+  it("shows freezing and overheated faces at the ends of the bar", () => {
+    const { container } = render(<HeatSlider onChange={() => {}} />);
+    expect([...container.querySelectorAll(".heat-end")].map((e) => e.textContent?.trim())).toEqual(["🥶", "🥵"]);
+  });
+
   it("reports the new heat when dragged", () => {
     const onChange = vi.fn();
     render(<HeatSlider value={50} onChange={onChange} />);

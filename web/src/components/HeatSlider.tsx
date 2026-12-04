@@ -18,7 +18,7 @@ export function HeatSlider({ value, onChange }: Props) {
     <div className={`heat ${rated ? "rated" : "unrated"} ${dragging ? "dragging" : ""}`}>
       <div className="heat-track-wrap">
         <span className="heat-end" aria-hidden="true">
-          🧊
+          🥶
         </span>
         <div
           className="heat-rail"
@@ -49,7 +49,7 @@ export function HeatSlider({ value, onChange }: Props) {
           </span>
         </div>
         <span className="heat-end" aria-hidden="true">
-          🔥
+          🥵
         </span>
       </div>
     </div>
