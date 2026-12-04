@@ -26,13 +26,11 @@ src/
     AlbumDetail.tsx     cover (links to the chosen provider) + title + heat slider + InfoPanels
     InfoPanels.tsx      swipeable carousel: 6-stat grid ↔ AI blurb with "Learn More"
     HeatSlider.tsx      cold→hot rating slider (emoji thumb); also exports HeatChip
-    History.tsx         grid of past days with their rating
     Collection.tsx      Mount Rushmore (4 favorites on a chosen backdrop) + "Your Albums" cover flow
     Rushmore.tsx        the four covers on the ridge; Backdrop.tsx draws the 4 SVG scenes
     CoverFlow.tsx       swipeable covers (tilt math in lib/coverflow.ts)
     Catalog.tsx         "All Albums": the full catalogue with search and sort
     Sheet.tsx           bottom sheet used by the Collection pickers
-    Stats.tsx           rating stats: average, tiers, by decade, hottest
     Settings.tsx        provider, temperature unit, export/import, reset
     ProviderPicker.tsx  first-run choice: Spotify or Apple Music
     ProviderLogo.tsx    SVG logos for the cover badge
@@ -89,7 +87,7 @@ sit in one slot.
 "All Albums" lists the whole catalogue (including upcoming albums). Tapping one opens the same album view
 as Today (stats + blurb panel), and any album can be rated there. If it was one of the user's days, the
 rating goes on that day and its blurb is shown; otherwise the rating goes in `albumRatings` and the blurb
-panel shows a placeholder. Stats include `albumRatings`; the daily streak counts only rated days. When an
+panel shows a placeholder. When an
 album rated from All Albums later comes up as the album of the day, Today shows that rating until it's
 re-rated.
 Missing stats (top song, tracks…) show "–" as usual until the daily job fills them in.
@@ -116,7 +114,7 @@ refreshes the cached page and reloads. This is what keeps iPhone Home Screen ins
 
 ## Layout rules
 
-- **The Today screen never scrolls** at any size (History, Collection and All Albums scroll). The cover's
+- **The Today screen never scrolls** at any size (Collection and All Albums scroll). The cover's
   width is derived from the available height, and the stats/blurb box flexes to fill what's left.
 - The stats grid and the blurb panel are always exactly the same size, so swiping doesn't jump.
 - Phone layout is `max-width: 640px`, with an extra compact tier at `max-height: 720px` (iPhone SE).

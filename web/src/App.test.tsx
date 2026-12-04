@@ -51,7 +51,7 @@ describe("App", () => {
     const strip = container.querySelector(".status-tint") as HTMLElement;
     expect(strip.style.backgroundColor).not.toBe("rgb(17, 18, 20)"); // album color on Today
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /Stats/ }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Settings/ }));
     expect(backdrop).not.toHaveClass("tinted");
     expect(strip.style.backgroundColor).toBe("rgb(17, 18, 20)"); // plain background elsewhere
   });

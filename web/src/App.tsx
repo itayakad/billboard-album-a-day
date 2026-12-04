@@ -9,15 +9,13 @@ import { tint, useAlbumColors } from "./lib/colors";
 import { useStatusTint } from "./lib/statusTint";
 import { UnitContext, defaultUnit } from "./lib/units";
 import { ProviderPicker } from "./components/ProviderPicker";
-import { History } from "./components/History";
-import { Stats } from "./components/Stats";
 import { Settings } from "./components/Settings";
 import { Collection } from "./components/Collection";
 import { Catalog } from "./components/Catalog";
 import { albumDay, rated as ratedAlbums } from "./lib/collection";
 import { dataUrl } from "./lib/data";
 
-type Tab = "today" | "collection" | "catalog" | "history" | "stats" | "settings";
+type Tab = "today" | "collection" | "catalog" | "settings";
 type MenuTab = Exclude<Tab, "catalog">;
 
 function MenuIcon({ tab }: { tab: MenuTab }) {
@@ -46,21 +44,6 @@ function MenuIcon({ tab }: { tab: MenuTab }) {
         <rect x="13" y="4" width="5" height="5" rx="1" />
       </svg>
     );
-  if (tab === "history")
-    return (
-      <svg {...p}>
-        <rect x="3" y="3" width="7" height="7" rx="1.5" />
-        <rect x="14" y="3" width="7" height="7" rx="1.5" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" />
-        <rect x="14" y="14" width="7" height="7" rx="1.5" />
-      </svg>
-    );
-  if (tab === "stats")
-    return (
-      <svg {...p}>
-        <path d="M5 20V11M12 20V4M19 20v-6" />
-      </svg>
-    );
   return (
     <svg {...p}>
       <circle cx="12" cy="12" r="3" />
@@ -73,11 +56,9 @@ const TAB_LABEL: Record<Tab, string> = {
   today: "Today",
   collection: "Collection",
   catalog: "All Albums",
-  history: "History",
-  stats: "Stats",
   settings: "Settings",
 };
-const MENU: MenuTab[] = ["today", "collection", "history", "stats", "settings"];
+const MENU: MenuTab[] = ["today", "collection", "settings"];
 
 export default function App() {
   const [albums, setAlbums] = useState<Album[] | null>(null);
@@ -177,8 +158,6 @@ export default function App() {
     requestAnimationFrame(() => mainRef.current?.scrollTo?.({ top: listScroll.current }));
   };
 
-  const rated = ratedAlbums(state, byId, date).length;
-  const daysSeen = Object.keys(state.days).filter((d) => d <= date).length;
   const todayAlbum = albumForDate(albums, date);
   const found = ratedAlbums(state, byId, date).length;
   const menuSub = (t: MenuTab) =>
@@ -186,13 +165,9 @@ export default function App() {
       ? todayAlbum.title
       : t === "collection"
         ? `${found} ${found === 1 ? "album" : "albums"}`
-        : t === "history"
-          ? `${daysSeen} ${daysSeen === 1 ? "day" : "days"}`
-          : t === "stats"
-            ? `${rated} rated`
-            : state.provider === "apple"
-              ? "Apple Music"
-              : "Spotify";
+        : state.provider === "apple"
+          ? "Apple Music"
+          : "Spotify";
 
   return (
     <UnitContext.Provider value={state.unit ?? defaultUnit()}>
@@ -288,17 +263,6 @@ export default function App() {
               />
             </div>
           )}
-          {tab === "history" && (
-            <History
-              state={state}
-              byId={byId}
-              todayDate={date}
-              onOpen={(d) => {
-                setOpenDate(d);
-                setTab("today");
-              }}
-            />
-          )}
           {tab === "collection" && (
             <div hidden={viewingCatalogAlbum}>
               <Collection
@@ -336,7 +300,6 @@ export default function App() {
               />
             </div>
           )}
-          {tab === "stats" && <Stats state={state} byId={byId} todayDate={date} />}
           {tab === "settings" && (
             <Settings
               state={state}
