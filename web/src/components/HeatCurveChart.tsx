@@ -20,7 +20,11 @@ export function HeatCurveChart({ heats, backdrop }: { heats: number[]; backdrop?
   const y = (albums: number) => PAD.top + PH - (albums / top) * PH;
   const avg = heats.length ? Math.round(heats.reduce((s, h) => s + h, 0) / heats.length) : null;
 
-  const line = curve.map((p, i) => `${i ? "L" : "M"}${x(p.heat).toFixed(1)} ${y(p.albums).toFixed(1)}`).join("");
+  // Lift the curve by half its stroke plus half the baseline so its bottom edge rests on the axis.
+  const lift = 3.5;
+  const line = curve
+    .map((p, i) => `${i ? "L" : "M"}${x(p.heat).toFixed(1)} ${(y(p.albums) - lift).toFixed(1)}`)
+    .join("");
   const area = `${line}L${x(100)} ${y(0)}L${x(0)} ${y(0)}Z`;
 
   return (
