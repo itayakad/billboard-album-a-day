@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Album, AppState } from "../types";
 import { discovered, rated, searchCatalog, type CatalogSort } from "../lib/collection";
-import { HeatChip } from "./HeatSlider";
 
 const SORT_LABEL: Record<CatalogSort, string> = { rank: "Rank", title: "Title", artist: "Artist", year: "Year" };
 const PAGE = 60;
@@ -23,7 +22,7 @@ export function Catalog({
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<CatalogSort>("rank");
   const [shown, setShown] = useState(PAGE);
-  // Seen albums (Discovered) overlaid with every rating, including ones given from this screen.
+  // Albums the user has seen or rated (marked Discovered; ratings aren't shown in the list).
   const mine = useMemo(
     () =>
       new Map([...discovered(state, byId, todayDate), ...rated(state, byId, todayDate)].map((d) => [d.album.id, d])),
@@ -61,7 +60,7 @@ export function Catalog({
           ))}
         </div>
         <p className="catalog-count muted small">
-          {hits.length.toLocaleString()} {hits.length === 1 ? "album" : "albums"} · {mine.size} yours
+          {hits.length.toLocaleString()} {hits.length === 1 ? "album" : "albums"} · {mine.size} discovered
         </p>
       </div>
 
@@ -87,11 +86,7 @@ export function Catalog({
                   </span>
                   <span className="catalog-side">
                     <span className="catalog-rank">#{a.rank}</span>
-                    {d?.heat !== undefined ? (
-                      <HeatChip heat={d.heat} />
-                    ) : (
-                      d && <span className="catalog-found">Discovered</span>
-                    )}
+                    {d && <span className="catalog-found">Discovered</span>}
                   </span>
                 </button>
               </li>

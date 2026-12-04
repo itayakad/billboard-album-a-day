@@ -16,8 +16,9 @@ describe("Catalog", () => {
       <Catalog albums={ALBUMS} state={state} byId={byId} todayDate="2026-12-03" onOpen={() => {}} />,
     );
     expect(titles(container)).toEqual(["Loose", "Tragic Kingdom", "Tattoo You"]);
-    expect(screen.getByText("3 albums · 2 yours")).toBeInTheDocument();
-    expect(screen.getByText("Discovered")).toBeInTheDocument(); // Loose: discovered, not rated
+    expect(screen.getByText("3 albums · 2 discovered")).toBeInTheDocument();
+    expect(screen.getAllByText("Discovered")).toHaveLength(2); // seen and rated albums alike
+    expect(container.querySelector(".heat-chip")).toBeNull(); // no temperatures in the list
   });
 
   it("opens an album's page", () => {
