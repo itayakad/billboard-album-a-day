@@ -64,9 +64,28 @@ def main():
     ap.add_argument("--delay", type=float, default=3.0, help="seconds between uncached iTunes calls")
     ap.add_argument("--seed", type=int, default=20261203, help="fixed shuffle seed for the daily order")
     ap.add_argument("--no-itunes", action="store_true", help="skip iTunes lookups (no art / Apple links)")
+    ap.add_argument(
+        "--previous",
+        default=None,
+        help="existing albums.json: reuse its iTunes/Spotify fields for albums already in it (no lookup)",
+    )
+    ap.add_argument(
+        "--pin-days",
+        type=int,
+        default=0,
+        help="keep the first N entries of --previous at the front (days already served or blurbed)",
+    )
     args = ap.parse_args()
 
-    df = pd.read_csv(args.rankings).sort_values("rank").head(args.top)
+    df = pd.read_csv(args.rankings).sort_values("rank")
+    prev = json.loads(Path(args.previous).read_text()) if args.previous else []
+    prev_by_id = {a["id"]: a for a in prev}
+    pinned = prev[: args.pin_days]
+    pinned_ids = {a["id"] for a in pinned}
+    album_id = lambda t, p: hashlib.sha1(f"{norm1(t)}|{norm1(p)}".encode()).hexdigest()[:10]  # noqa: E731
+    df["id"] = [album_id(str(t), str(p)) for t, p in zip(df["title"], df["performer"], strict=True)]
+    rank_by_id = dict(zip(df["id"], df["rank"], strict=True))
+    df = df[~df["id"].isin(pinned_ids)].head(args.top - len(pinned))
     if args.limit:
         df = df.head(args.limit)
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
@@ -74,6 +93,18 @@ def main():
     albums, unmatched = [], []
     for i, row in enumerate(df.itertuples(index=False), 1):
         title, performer = str(row.title), str(row.performer)
+        old = prev_by_id.get(row.id)
+        if old:  # already enriched: keep art, links and genre, refresh rank and chart fields
+            albums.append(
+                old
+                | {
+                    "rank": int(row.rank),
+                    "peak": int(row.peak),
+                    "weeks_charted": int(row.weeks_charted),
+                    "weeks_top100": int(row.weeks_top100),
+                }
+            )
+            continue
         results = [] if args.no_itunes else itunes_search(f"{title} {performer}", cache, args.delay)
         if not results and not args.no_itunes:  # retry with title only (various artists, odd performer credits)
             results = itunes_search(title, cache, args.delay)
@@ -87,7 +118,7 @@ def main():
         albums.append(
             {
                 # stable id that doesn't reveal the model rank
-                "id": hashlib.sha1(f"{norm1(title)}|{norm1(performer)}".encode()).hexdigest()[:10],
+                "id": row.id,
                 "rank": int(row.rank),
                 "title": title,
                 "performer": performer,
@@ -106,6 +137,8 @@ def main():
 
     # Daily order: a fixed shuffle so the list position never hints at the ranking.
     random.Random(args.seed).shuffle(albums)
+    # Pinned days keep their album (and stay in the list even if they fell out of the new top N).
+    albums = [a | {"rank": int(rank_by_id.get(a["id"], a["rank"]))} for a in pinned] + albums
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

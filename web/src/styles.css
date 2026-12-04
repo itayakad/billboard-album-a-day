@@ -2119,3 +2119,9 @@ header.topbar {
 .info h2 {
   color: #fff !important;
 }
+/* Genre tile (replaced Average Temperature): long names like "Prog-Rock/Art Rock" stay on one line */
+.stat-genre dd {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

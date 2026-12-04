@@ -45,6 +45,12 @@ Be careful: this file is live data.
 - It drops the `spotifyUrl` fields added by `spotify_ids.py`. Backfill afterwards with
   `python3 scripts/spotify_ids.py`, or merge the old fields in.
 - Re-run `extra_stats.py` afterwards. `top_songs.json` and blurbs are keyed by id/date and survive.
+- Safer rebuild after a ranking change: pass the current file as `--previous` and pin the days already
+  served or blurbed with `--pin-days N` (N = days since 2026-12-02 + days with a blurb file ahead).
+  Pinned days keep their album; albums already in the old file reuse its artwork, links and `spotifyUrl`
+  (only new albums hit iTunes). Copy the old file first, since `--out` overwrites it:
+  `cp web/public/albums.json /tmp/old.json && python3 build_app_data.py --previous /tmp/old.json --pin-days 3`.
+  `extra_stats.py` keeps known track counts when the iTunes cache is missing.
 
 ## `extra_stats.py`
 

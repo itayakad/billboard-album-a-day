@@ -1,0 +1,94 @@
+{
+  "model_version": "2.0.0",
+  "generated": "2026-12-04",
+  "critics": true,
+  "params": {
+    "curve": 1.5,
+    "era_stat": "mean",
+    "top_k": 25,
+    "best_weeks": null,
+    "keep_compilations": false,
+    "critic_weight": 1.0,
+    "new_album_prior": 2.5,
+    "critic_lists": [
+      {
+        "key": "rs500",
+        "weight": 1.0,
+        "from_year": 0,
+        "to_year": 2022
+      },
+      {
+        "key": "apple100",
+        "weight": 0.8,
+        "from_year": 0,
+        "to_year": 2023
+      },
+      {
+        "key": "cos100",
+        "weight": 0.6,
+        "from_year": 0,
+        "to_year": 2021
+      },
+      {
+        "key": "nme500",
+        "weight": 0.5,
+        "from_year": 0,
+        "to_year": 2013
+      },
+      {
+        "key": "paste300",
+        "weight": 0.5,
+        "from_year": 0,
+        "to_year": 2023
+      },
+      {
+        "key": "pf60s",
+        "weight": 0.6,
+        "from_year": 1960,
+        "to_year": 1969
+      },
+      {
+        "key": "pf70s",
+        "weight": 0.6,
+        "from_year": 1970,
+        "to_year": 1979
+      },
+      {
+        "key": "pf80s",
+        "weight": 0.6,
+        "from_year": 1980,
+        "to_year": 1989
+      },
+      {
+        "key": "pf90s",
+        "weight": 0.6,
+        "from_year": 1990,
+        "to_year": 1999
+      },
+      {
+        "key": "pf00s",
+        "weight": 0.6,
+        "from_year": 2000,
+        "to_year": 2009
+      },
+      {
+        "key": "pf10s",
+        "weight": 0.6,
+        "from_year": 2010,
+        "to_year": 2019
+      },
+      {
+        "key": "pf20s",
+        "weight": 0.6,
+        "from_year": 2020,
+        "to_year": 2023
+      },
+      {
+        "key": "year_end",
+        "weight": 0.3,
+        "from_year": 2007,
+        "to_year": 2026
+      }
+    ]
+  }
+}
