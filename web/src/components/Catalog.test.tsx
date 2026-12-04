@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ALBUMS } from "../test/fixtures";
 import { Catalog } from "./Catalog";
 
@@ -13,17 +13,23 @@ const titles = (c: HTMLElement) => [...c.querySelectorAll(".catalog-title")].map
 describe("Catalog", () => {
   it("lists the whole catalogue by model rank, marking discovered albums", () => {
     const { container } = render(
-      <Catalog albums={ALBUMS} state={state} byId={byId} todayDate="2026-12-03" provider="apple" />,
+      <Catalog albums={ALBUMS} state={state} byId={byId} todayDate="2026-12-03" onOpen={() => {}} />,
     );
     expect(titles(container)).toEqual(["Loose", "Tragic Kingdom", "Tattoo You"]);
     expect(screen.getByText("3 albums · 2 discovered")).toBeInTheDocument();
     expect(screen.getByText("Discovered")).toBeInTheDocument(); // Loose: discovered, not rated
-    expect(container.querySelectorAll(".catalog-row")[0]).toHaveAttribute("href", "https://music.apple.com/x");
+  });
+
+  it("opens an album's page", () => {
+    const onOpen = vi.fn();
+    render(<Catalog albums={ALBUMS} state={state} byId={byId} todayDate="2026-12-03" onOpen={onOpen} />);
+    fireEvent.click(screen.getByRole("button", { name: /Tragic Kingdom/ }));
+    expect(onOpen).toHaveBeenCalledWith("a3");
   });
 
   it("searches and sorts", () => {
     const { container } = render(
-      <Catalog albums={ALBUMS} state={state} byId={byId} todayDate="2026-12-03" provider="spotify" />,
+      <Catalog albums={ALBUMS} state={state} byId={byId} todayDate="2026-12-03" onOpen={() => {}} />,
     );
     fireEvent.change(screen.getByRole("searchbox", { name: "Search albums" }), { target: { value: "doubt" } });
     expect(titles(container)).toEqual(["Tragic Kingdom"]);

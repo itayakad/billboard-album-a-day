@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ALBUMS, album } from "../test/fixtures";
-import { discovered, rated, searchCatalog, setRushmoreSlot, sortDiscovered } from "./collection";
+import { albumDay, discovered, rated, searchCatalog, setRushmoreSlot, sortDiscovered } from "./collection";
 
 const byId = new Map(ALBUMS.map((a) => [a.id, a]));
 
@@ -38,6 +38,22 @@ describe("rated", () => {
     expect(rated(state, byId, "2026-12-04").map((d) => [d.album.id, d.date, d.heat])).toEqual([
       ["a1", "2026-12-02", 70],
     ]);
+  });
+});
+
+describe("albumDay", () => {
+  it("finds the latest day an album was shown, preferring a rated one, never a future day", () => {
+    const state = {
+      version: 2 as const,
+      days: {
+        "2026-12-01": { albumId: "a1", heat: 20 },
+        "2026-12-04": { albumId: "a1" },
+        "2026-12-09": { albumId: "a2" },
+      },
+    };
+    expect(albumDay(state, "a1", "2026-12-05")).toBe("2026-12-01");
+    expect(albumDay({ version: 2, days: { "2026-12-04": { albumId: "a1" } } }, "a1", "2026-12-05")).toBe("2026-12-04");
+    expect(albumDay(state, "a2", "2026-12-05")).toBeNull();
   });
 });
 

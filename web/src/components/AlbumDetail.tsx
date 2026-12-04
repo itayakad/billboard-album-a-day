@@ -9,10 +9,15 @@ interface Props {
   provider?: Provider;
   blurb?: string | null;
   source?: string | null;
-  onRate: (heat: number, review: string) => void;
+  /** Second panel text when there's no blurb. */
+  blurbPlaceholder?: string;
+  /** Omit to show the album without the heat slider (it can't be rated here). */
+  onRate?: (heat: number, review: string) => void;
+  /** Shown in place of the slider when onRate is omitted. */
+  rateNote?: string;
 }
 
-export function AlbumDetail({ album, entry, provider, blurb, source, onRate }: Props) {
+export function AlbumDetail({ album, entry, provider, blurb, source, blurbPlaceholder, onRate, rateNote }: Props) {
   return (
     <article className="album">
       <a
@@ -39,9 +44,13 @@ export function AlbumDetail({ album, entry, provider, blurb, source, onRate }: P
           {album.performer}, {album.releaseYear}
         </p>
         <div className="rate">
-          <HeatSlider value={entry?.heat} onChange={(h) => onRate(h, entry?.review ?? "")} />
+          {onRate ? (
+            <HeatSlider value={entry?.heat} onChange={(h) => onRate(h, entry?.review ?? "")} />
+          ) : (
+            <p className="rate-note">{rateNote}</p>
+          )}
         </div>
-        <InfoPanels album={album} blurb={blurb} source={source} />
+        <InfoPanels album={album} blurb={blurb} source={source} blurbPlaceholder={blurbPlaceholder} />
       </div>
     </article>
   );

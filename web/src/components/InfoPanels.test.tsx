@@ -49,4 +49,12 @@ describe("InfoPanels", () => {
     render(<InfoPanels album={album()} blurb="A paragraph." />);
     expect(screen.queryByRole("link", { name: "Learn More" })).toBeNull();
   });
+
+  it("shows a placeholder panel when there is no blurb, but the real blurb when there is", async () => {
+    const { container, rerender } = render(<InfoPanels album={album()} blurbPlaceholder="Coming soon." />);
+    expect(container.querySelector(".blurb-placeholder")).toHaveTextContent("Coming soon.");
+    rerender(<InfoPanels album={album()} blurb="Real blurb." blurbPlaceholder="Coming soon." />);
+    expect(container.querySelector(".blurb-placeholder")).not.toBeInTheDocument();
+    expect(screen.getByText("Real blurb.")).toBeInTheDocument();
+  });
 });

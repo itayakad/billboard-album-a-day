@@ -17,11 +17,24 @@ const loadExtra = () =>
     .catch(() => ({})));
 import type { Album } from "../types";
 
-/** Swipeable panels: chart stats, then the daily AI blurb (if there is one). */
-export function InfoPanels({ album, blurb, source }: { album: Album; blurb?: string | null; source?: string | null }) {
+/**
+ * Swipeable panels: chart stats, then the daily AI blurb (if there is one). `blurbPlaceholder` shows in the
+ * second panel when there is no blurb (e.g. an album opened from All Albums that hasn't been a daily pick yet).
+ */
+export function InfoPanels({
+  album,
+  blurb,
+  source,
+  blurbPlaceholder,
+}: {
+  album: Album;
+  blurb?: string | null;
+  source?: string | null;
+  blurbPlaceholder?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
-  const pages = blurb ? 2 : 1;
+  const pages = blurb || blurbPlaceholder ? 2 : 1;
   const [extra, setExtra] = useState<Extra>({});
   useEffect(() => {
     loadExtra().then(setExtra);
@@ -79,6 +92,11 @@ export function InfoPanels({ album, blurb, source }: { album: Album; blurb?: str
                 Learn More
               </a>
             )}
+          </section>
+        )}
+        {!blurb && blurbPlaceholder && (
+          <section className="panel blurb-panel blurb-placeholder" aria-label="About this album">
+            <p className="blurb">{blurbPlaceholder}</p>
           </section>
         )}
       </div>

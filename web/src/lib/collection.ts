@@ -48,6 +48,15 @@ export function rated(state: AppState, byId: Map<string, Album>, todayDate: stri
   return [...out.values()];
 }
 
+/** The latest day (up to today) an album was the user's album of the day, preferring a rated day. */
+export function albumDay(state: AppState, albumId: string, todayDate: string): string | null {
+  const days = Object.keys(state.days)
+    .filter((d) => d <= todayDate && state.days[d].albumId === albumId)
+    .sort()
+    .reverse();
+  return days.find((d) => state.days[d].heat !== undefined) ?? days[0] ?? null;
+}
+
 /** Sorted copy. Unrated albums go last for hottest/coldest. */
 export function sortDiscovered(list: Discovered[], key: SortKey): Discovered[] {
   const out = [...list];

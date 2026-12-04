@@ -84,4 +84,33 @@ describe("App", () => {
     expect(saved.rushmore).toEqual(["a2", null, null, null]);
     expect(saved.backdrop).toBe("night");
   });
+
+  it("opens an album from All Albums with placeholders, and goes back to the list with the search kept", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
+    fireEvent.click(screen.getByRole("button", { name: /All Albums/ }));
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "tragic" } });
+    fireEvent.click(screen.getByRole("button", { name: /Tragic Kingdom/ }));
+    expect(screen.getByRole("heading", { name: "Tragic Kingdom" })).toBeInTheDocument();
+    expect(screen.queryByRole("slider")).not.toBeInTheDocument(); // not this user's album of the day yet
+    expect(screen.getByText(/Rate it when it.s your album of the day/)).toBeInTheDocument();
+    expect(screen.getByText(/write-up for this album arrives/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Back to all albums" }));
+    expect(screen.getByRole("searchbox")).toHaveValue("tragic");
+  });
+
+  it("lets you rate an album from All Albums that was already your album of the day", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
+    fireEvent.click(screen.getByRole("button", { name: /All Albums/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Loose/ }));
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "55" } });
+    expect(JSON.parse(localStorage.getItem(KEY)!).days["2026-12-03"].heat).toBe(55);
+  });
 });

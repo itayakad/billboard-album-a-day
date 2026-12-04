@@ -2666,3 +2666,29 @@ header.topbar {
   max-width: 600px;
   margin: 0 auto;
 }
+/* Album opened from All Albums: placeholder text where the slider or the blurb would be */
+.rate-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.blurb-placeholder .blurb {
+  color: var(--muted);
+  font-style: italic;
+}
+/* All Albums rows are buttons now (they open the album page) */
+.catalog-row {
+  width: 100%;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* The note shown instead of the heat slider must stay visible (an older ".rate > p" rule hides paragraphs) */
+.rate > p.rate-note {
+  display: block !important;
+  width: 100%;
+}

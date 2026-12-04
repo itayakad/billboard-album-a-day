@@ -85,7 +85,10 @@ Rank, peak and genre come from `albums.json`; tracks and chart span from `extra_
 **Collection.** "Your Albums" are the albums the user has rated (days up to today, never future days),
 one entry per album with its latest rating. The Mount Rushmore picks come only from those; an album can
 sit in one slot.
-"All Albums" lists the whole catalogue (including upcoming albums) and links out to the music app.
+"All Albums" lists the whole catalogue (including upcoming albums). Tapping one opens the same album view
+as Today (stats + blurb panel). If it was one of the user's days, that day's rating and blurb are used and
+it can be rated; otherwise the slider is replaced by a note and the blurb panel shows a placeholder.
+Missing stats (top song, tracks…) show "–" as usual until the daily job fills them in.
 
 **Blurb.** `useBlurb(date, albumId)` fetches `blurbs/<date>.json` (no-cache) and ignores it if the
 album id doesn't match. No blurb means no second panel and no dots.

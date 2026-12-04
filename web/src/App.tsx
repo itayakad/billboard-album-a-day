@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Album, AppState } from "./types";
 import { albumForDate, today } from "./lib/schedule";
 import { FitDate } from "./components/FitDate";
@@ -14,7 +14,7 @@ import { Stats } from "./components/Stats";
 import { Settings } from "./components/Settings";
 import { Collection } from "./components/Collection";
 import { Catalog } from "./components/Catalog";
-import { rated as ratedAlbums } from "./lib/collection";
+import { albumDay, rated as ratedAlbums } from "./lib/collection";
 import { dataUrl } from "./lib/data";
 
 type Tab = "today" | "collection" | "catalog" | "history" | "stats" | "settings";
@@ -87,6 +87,10 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("today");
   const [openDate, setOpenDate] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  // An album opened from All Albums (the list stays mounted underneath so search and scroll survive).
+  const [catalogAlbum, setCatalogAlbum] = useState<string | null>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const listScroll = useRef(0);
 
   useEffect(() => {
     fetch(dataUrl("albums.json"))
@@ -113,12 +117,20 @@ export default function App() {
   }, [albums, date]);
 
   const byId = useMemo(() => new Map((albums ?? []).map((a) => [a.id, a])), [albums]);
-  const blurbDate = openDate ?? date;
-  const blurbAlbumId = albums ? (state.days[blurbDate]?.albumId ?? albumForDate(albums, blurbDate).id) : undefined;
+  const viewingCatalogAlbum = tab === "catalog" && catalogAlbum !== null;
+  // The day a catalogue album was the user's album of the day (its rating and blurb live there), if any.
+  const catalogDay = viewingCatalogAlbum ? albumDay(state, catalogAlbum, date) : null;
+  const blurbDate = viewingCatalogAlbum ? (catalogDay ?? "") : (openDate ?? date);
+  const blurbAlbumId = viewingCatalogAlbum
+    ? catalogAlbum
+    : albums
+      ? (state.days[blurbDate]?.albumId ?? albumForDate(albums, blurbDate).id)
+      : undefined;
   const blurb = useBlurb(blurbDate, blurbAlbumId);
   const colors = useAlbumColors(blurbAlbumId);
-  // Status bar / Dynamic Island color: the glow's top color on Today, else the plain background.
-  const topColor = tab === "today" && colors ? tint(colors[0]) : "#111214";
+  const albumView = tab === "today" || viewingCatalogAlbum;
+  // Status bar / Dynamic Island color: the glow's top color on an album view, else the plain background.
+  const topColor = albumView && colors ? tint(colors[0]) : "#111214";
   useStatusTint(topColor);
 
   if (error)
@@ -145,6 +157,16 @@ export default function App() {
   const rate = (d: string, albumId: string, heat: number, review: string) =>
     setState((s) => ({ ...s, days: { ...s.days, [d]: { albumId, heat, review: review || undefined } } }));
 
+  const catalogViewed = catalogAlbum ? byId.get(catalogAlbum) : undefined;
+  const openCatalogAlbum = (id: string) => {
+    listScroll.current = mainRef.current?.scrollTop ?? 0;
+    setCatalogAlbum(id);
+  };
+  const closeCatalogAlbum = () => {
+    setCatalogAlbum(null);
+    requestAnimationFrame(() => mainRef.current?.scrollTo?.({ top: listScroll.current }));
+  };
+
   const rated = Object.values(state.days).filter((e) => e.heat !== undefined).length;
   const daysSeen = Object.keys(state.days).filter((d) => d <= date).length;
   const todayAlbum = albumForDate(albums, date);
@@ -166,7 +188,7 @@ export default function App() {
     <UnitContext.Provider value={state.unit ?? defaultUnit()}>
       <div className="app">
         <div
-          className={`backdrop${tab === "today" && colors ? " tinted" : ""}`}
+          className={`backdrop${albumView && colors ? " tinted" : ""}`}
           aria-hidden="true"
           style={colors ? ({ "--c1": tint(colors[0]), "--c2": tint(colors[1], 0.26) } as CSSProperties) : undefined}
         />
@@ -178,11 +200,16 @@ export default function App() {
                 ←
               </button>
             )}
-            {tab === "catalog" && (
-              <button className="link back" onClick={() => setTab("collection")} aria-label="Back to collection">
-                ←
-              </button>
-            )}
+            {tab === "catalog" &&
+              (catalogAlbum ? (
+                <button className="link back" onClick={() => closeCatalogAlbum()} aria-label="Back to all albums">
+                  ←
+                </button>
+              ) : (
+                <button className="link back" onClick={() => setTab("collection")} aria-label="Back to collection">
+                  ←
+                </button>
+              ))}
             {tab === "today" ? (
               <FitDate key={shownDate} date={shownDate} />
             ) : (
@@ -216,6 +243,7 @@ export default function App() {
                     onClick={() => {
                       setTab(t);
                       setOpenDate(null);
+                      setCatalogAlbum(null);
                       setMenuOpen(false);
                     }}
                   >
@@ -232,7 +260,7 @@ export default function App() {
             </div>
           </div>
         </header>
-        <main className={`tab-${tab}`}>
+        <main className={viewingCatalogAlbum ? "tab-today tab-catalog-album" : `tab-${tab}`} ref={mainRef}>
           {tab === "today" && (
             <div className="today">
               <AlbumDetail
@@ -271,7 +299,27 @@ export default function App() {
             />
           )}
           {tab === "catalog" && (
-            <Catalog albums={albums} state={state} byId={byId} todayDate={date} provider={state.provider} />
+            <div hidden={viewingCatalogAlbum}>
+              <Catalog albums={albums} state={state} byId={byId} todayDate={date} onOpen={openCatalogAlbum} />
+            </div>
+          )}
+          {viewingCatalogAlbum && catalogViewed && (
+            <div className="today">
+              <AlbumDetail
+                album={catalogViewed}
+                entry={catalogDay ? state.days[catalogDay] : undefined}
+                provider={state.provider}
+                blurb={blurb?.blurb}
+                source={blurb?.source}
+                blurbPlaceholder={
+                  catalogDay
+                    ? "There's no write-up for this album yet."
+                    : "The write-up for this album arrives the day it's your album of the day."
+                }
+                onRate={catalogDay ? (h, r) => rate(catalogDay, catalogViewed.id, h, r) : undefined}
+                rateNote="Rate it when it's your album of the day."
+              />
+            </div>
           )}
           {tab === "stats" && <Stats state={state} byId={byId} todayDate={date} />}
           {tab === "settings" && (

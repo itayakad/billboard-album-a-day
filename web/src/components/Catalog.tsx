@@ -1,24 +1,24 @@
 import { useMemo, useState } from "react";
-import { PROVIDERS, type Album, type AppState, type Provider } from "../types";
+import type { Album, AppState } from "../types";
 import { discovered, searchCatalog, type CatalogSort } from "../lib/collection";
 import { HeatChip } from "./HeatSlider";
 
 const SORT_LABEL: Record<CatalogSort, string> = { rank: "Rank", title: "Title", artist: "Artist", year: "Year" };
 const PAGE = 60;
 
-/** The full catalogue: search, sort, and open any album in the user's music app. */
+/** The full catalogue: search, sort, and open any album's page. */
 export function Catalog({
   albums,
   state,
   byId,
   todayDate,
-  provider,
+  onOpen,
 }: {
   albums: Album[];
   state: AppState;
   byId: Map<string, Album>;
   todayDate: string;
-  provider: Provider;
+  onOpen: (albumId: string) => void;
 }) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<CatalogSort>("rank");
@@ -71,7 +71,7 @@ export function Catalog({
             const d = mine.get(a.id);
             return (
               <li key={a.id}>
-                <a className="catalog-row" href={PROVIDERS[provider].url(a)} target="_blank" rel="noreferrer">
+                <button className="catalog-row" onClick={() => onOpen(a.id)}>
                   {a.artwork ? (
                     <img src={a.artwork.replace("600x600", "100x100")} alt="" loading="lazy" />
                   ) : (
@@ -91,7 +91,7 @@ export function Catalog({
                       d && <span className="catalog-found">Discovered</span>
                     )}
                   </span>
-                </a>
+                </button>
               </li>
             );
           })}
