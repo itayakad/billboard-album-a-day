@@ -58,7 +58,7 @@ describe("App", () => {
     expect(plain.style.backgroundColor).toBe("rgb(17, 18, 20)"); // plain background elsewhere
   });
 
-  it("uses the plain status-bar color on Collection", async () => {
+  it("uses the backdrop sky's top color for the status bar on Collection", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     const { container } = render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
@@ -66,8 +66,8 @@ describe("App", () => {
     await waitFor(() => expect(strip().style.backgroundColor).not.toBe("rgb(17, 18, 20)"));
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
-    expect(strip().style.backgroundColor).toBe("rgb(17, 18, 20)");
-    expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content).toBe("#111214");
+    expect(strip().style.backgroundColor).toBe("rgb(20, 16, 18)"); // default sunset sky
+    expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content).toBe("#141012");
   });
 
   it("opens Collection from the menu and goes to All Albums and back", async () => {
@@ -98,6 +98,18 @@ describe("App", () => {
     const saved = JSON.parse(localStorage.getItem(KEY)!);
     expect(saved.rushmore).toEqual(["a2", null, null, null]);
     expect(saved.backdrop).toBe("night");
+  });
+
+  it("fills the Collection page with the backdrop's sky and tints the status bar to match", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {}, backdrop: "night" }));
+    const { container } = render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    expect(container.querySelector(".page-sky")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
+    expect(container.querySelector(".page-sky")).toHaveClass("sky-night");
+    expect(container.querySelector(".topbar .date")).toBeNull(); // no "Collection" title
+    expect(container.querySelector(".status-tint")).toHaveStyle({ backgroundColor: "#0f1130" });
   });
 
   it("opens and rates any album from All Albums, and goes back to the list with the search kept", async () => {

@@ -27,6 +27,13 @@ function setup(state: AppState = STATE) {
 }
 
 describe("Collection", () => {
+  it("keeps the sky outside the swipeable hero, with only the land inside it", () => {
+    const { container } = setup();
+    expect(container.querySelector(".hero-sky > .layer-sky")).not.toBeNull();
+    expect(container.querySelector(".hero-panels .layer-land")).not.toBeNull();
+    expect(container.querySelector(".hero-panels .layer-sky")).toBeNull();
+  });
+
   it("shows only rated albums, newest first, with the current one captioned", () => {
     const { container } = setup();
     const covers = [...container.querySelectorAll(".cf-card")].map((c) => c.getAttribute("aria-label"));
@@ -65,14 +72,22 @@ describe("Collection", () => {
     expect(onRushmore).toHaveBeenCalledWith([null, null, null, null]);
   });
 
-  it("changes the backdrop", () => {
+  it("titles the Mount Rushmore", () => {
+    setup();
+    expect(screen.getByRole("heading", { name: "Your GOATs" })).toBeInTheDocument();
+  });
+
+  it("changes the backdrop from the pencil beside the headings", () => {
     const { container, onBackdrop } = setup();
-    expect(container.querySelector(".rushmore")).toHaveClass("rushmore-sunset"); // default
-    fireEvent.click(screen.getByRole("button", { name: "Change backdrop" }));
+    expect(container.querySelector(".hero-panels .rushmore")).toHaveClass("rushmore-sunset"); // default
+    const pencil = screen.getByRole("button", { name: "Change backdrop" });
+    expect(container.querySelector(".hero-panels")!.contains(pencil)).toBe(false); // doesn't swipe away
+    fireEvent.click(pencil);
     const sheet = screen.getByRole("dialog", { name: "Choose a Backdrop" });
     expect(within(sheet).getByRole("button", { name: /Sunset Peaks/ })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(within(sheet).getByRole("button", { name: /Retro Wave/ }));
     expect(onBackdrop).toHaveBeenCalledWith("retro");
+    expect(screen.queryByRole("dialog", { name: "Choose a Backdrop" })).toBeNull();
   });
 
   it("shows an empty state until an album is rated", () => {

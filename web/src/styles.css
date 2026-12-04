@@ -2872,3 +2872,239 @@ header.topbar {
   background: rgba(0, 0, 0, 0.35);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
+
+/* Collection: the Mount Rushmore backdrop's sky fills the whole page (behind the top bar too) and fades
+   into the page background lower down. Only the Rushmore panel keeps the sun and mountains; its own sky
+   and the temperature chart's are transparent so everything sits on this one sky. */
+.page-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.page-sky.sky-sunset {
+  background: linear-gradient(#141012, #4a1d17 22%, #c0522a 45%, #5a2416 70%, var(--bg));
+}
+.page-sky.sky-night {
+  background: linear-gradient(#0f1130, #3b2c74 45%, #1d1840 72%, var(--bg));
+}
+.page-sky.sky-retro {
+  background: linear-gradient(#170a2c, #4c1559 45%, #260b30 72%, var(--bg));
+}
+.page-sky.sky-alpine {
+  background: linear-gradient(#3f6c9c, #a9c8e4 45%, #4a6178 72%, var(--bg));
+}
+.collection .hero-panel .sky-fill {
+  fill: none;
+}
+.collection .hero-panel > .rushmore {
+  border-radius: 0;
+}
+.collection .heat-curve.sky {
+  background: none;
+}
+
+/* Collection hero: bleeds out of the page column to the screen edges (up to 800px wide), and the mountains'
+   bottom fades into the page sky instead of ending in a hard edge. On screens wider than that, the sides
+   fade out too. */
+.collection > .hero-panels {
+  margin-inline: calc(50% - min(50vw, 400px));
+}
+.collection .hero-panel > .rushmore {
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent);
+}
+@media (min-width: 801px) {
+  .collection .hero-panel > .rushmore {
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 78%, transparent),
+      linear-gradient(to right, transparent, #000 12% 88%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, #000 78%, transparent),
+      linear-gradient(to right, transparent, #000 12% 88%, transparent);
+    mask-composite: intersect;
+  }
+}
+/* the hero now reaches the screen edge: keep the backdrop button inside the page gutter */
+.collection .rushmore-edit {
+  right: 16px;
+}
+
+/* Collection: the backdrop's sun/moon, stars and clouds sit in a fixed layer behind the hero; the hero
+   panels draw only the mountains and covers, so swiping moves the land but the sky stays put. */
+.collection {
+  position: relative;
+}
+.hero-sky {
+  position: absolute;
+  top: 4px; /* same as .hero-panels margin-top */
+  left: calc(50% - min(50vw, 400px));
+  right: calc(50% - min(50vw, 400px));
+  aspect-ratio: 400 / 240;
+  pointer-events: none;
+}
+.hero-sky .scene {
+  position: absolute;
+  inset: 0;
+}
+.layer-sky .land-art,
+.layer-land .sky-art,
+.layer-sky .sky-fill,
+.layer-land .sky-fill {
+  display: none;
+}
+.collection > .hero-panels {
+  position: relative;
+}
+
+/* Collection: backdrop pencil sits in the top bar next to the "Collection" title */
+.rushmore-edit.title-edit {
+  position: static;
+  flex: none;
+  margin-left: 10px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+/* "Your Mt. Rushmore" heading on the sky, styled like the temperature chart's title */
+.scene-title {
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+.rm-title {
+  fill: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 3px;
+}
+/* covers start a little lower so the heading has room above them */
+.collection .rushmore-covers {
+  height: 54%;
+  bottom: 24%;
+}
+/* the title only takes its own width when the pencil follows it, so the pencil sits right after it */
+.topbar-title:has(.title-edit) .date {
+  flex: 0 1 auto;
+}
+.rushmore-edit.title-edit {
+  margin-left: 2px;
+}
+.topbar .rushmore-edit.title-edit {
+  height: 32px;
+  min-height: 0;
+  align-self: center;
+}
+
+/* Collection hero headings ("Your Mt. Rushmore", "Average Rating") are page text in the Your Albums style,
+   above each panel's art. The panels bleed to the screen edge, so the heading is inset to line up with
+   the page column. The fixed sky layer starts below the heading so the sun still sits behind the mountains. */
+.collection {
+  --hero-title-h: 44px;
+}
+.hero-title {
+  height: var(--hero-title-h);
+  line-height: var(--hero-title-h);
+  padding-left: max(16px, calc((min(100vw, 800px) - 600px) / 2));
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hero-sky {
+  top: calc(4px + var(--hero-title-h));
+}
+.heat-curve {
+  aspect-ratio: auto;
+  overflow: visible;
+}
+.heat-curve svg {
+  aspect-ratio: 400 / 240;
+  height: auto;
+}
+.collection .rushmore-covers {
+  height: 62%;
+  bottom: 25%;
+}
+.hero-sky {
+  top: var(--hero-title-h); /* lines up with the top of the Rushmore art */
+}
+
+/* Collection: backdrop pencil on the headings' row, right-aligned with the page column, outside the swipe */
+.collection .rushmore-edit.hero-edit {
+  position: absolute;
+  top: calc((var(--hero-title-h) - 32px) / 2 + 4px);
+  right: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.hero-title {
+  padding-right: 44px; /* room for the pencil */
+}
+
+/* Collection hero, full width at every size: the panels span the whole viewport; the art stays at most
+   800px wide (so it doesn't grow huge on desktop), and its ridges and the sky layer carry on past it to
+   the screen edges (Backdrop `wide`). Overrides the 800px cap and side fade above. The bottom fades to
+   fully transparent before the box edge, so no seam line shows under the mountains. */
+.collection {
+  container-type: inline-size;
+}
+.collection > .hero-panels {
+  margin-inline: calc(50% - 50vw);
+}
+.hero-panel {
+  overflow: hidden;
+}
+.collection .hero-panel > .rushmore,
+.collection .hero-panel > .heat-curve {
+  max-width: 800px;
+  margin-inline: auto;
+}
+.collection .hero-panel > .rushmore {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.collection .hero-panel:first-child {
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 97%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 97%);
+}
+.hero-sky {
+  left: calc(50% - 50vw);
+  right: auto;
+  width: 100vw;
+  aspect-ratio: auto;
+  height: calc(min(100vw, 800px) * 0.6);
+}
+.hero-title {
+  padding-left: max(16px, calc((100vw - 100cqw) / 2));
+  padding-right: max(44px, calc((100vw - 100cqw) / 2 + 44px));
+}
+/* the Collection scroll area spans the whole screen (it clips sideways), so the hero can reach the edges
+   on desktop too; the page column inside keeps its width */
+.app > main.tab-collection {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-inline: 16px;
+  box-sizing: border-box;
+}
+
+/* Collection content sits 10px lower; the page sky behind it is fixed and doesn't move */
+.collection {
+  margin-top: 10px;
+}
+
+/* Your Albums cover flow: room below the cards for their drop shadow (12px down + 28px blur), so the
+   scroller doesn't cut it off in a hard line; the negative margin keeps the caption where it was */
+.coverflow {
+  padding-bottom: 44px;
+  margin-bottom: -36px;
+}
+.coverflow + .col-caption {
+  position: relative;
+}

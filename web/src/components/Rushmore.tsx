@@ -9,16 +9,19 @@ export function Rushmore({
   slots,
   onSlot,
   onEditBackdrop,
+  land,
 }: {
   backdrop: BackdropId;
   slots: (Album | null)[];
   /** Tap a slot to choose its album. Omit for a static preview. */
   onSlot?: (slot: number) => void;
   onEditBackdrop?: () => void;
+  /** Draw only the mountains and covers (the sky is drawn behind, by the page). */
+  land?: boolean;
 }) {
   return (
     <div className={`rushmore rushmore-${backdrop}`}>
-      <BackdropBack id={backdrop} />
+      <BackdropBack id={backdrop} layer={land ? "land" : undefined} wide={land} />
       <div className="rushmore-covers">
         {[0, 1, 2, 3].map((i) => {
           const a = slots[i] ?? null;
@@ -47,7 +50,8 @@ export function Rushmore({
           );
         })}
       </div>
-      <BackdropFront id={backdrop} />
+      <BackdropFront id={backdrop} wide={land} />
+
       {onEditBackdrop && (
         <button className="rushmore-edit" aria-label="Change backdrop" onClick={onEditBackdrop}>
           <svg

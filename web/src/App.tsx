@@ -12,7 +12,7 @@ import { ProviderPicker } from "./components/ProviderPicker";
 import { Settings } from "./components/Settings";
 import { Collection } from "./components/Collection";
 import { Catalog } from "./components/Catalog";
-import { albumDay, rated as ratedAlbums } from "./lib/collection";
+import { SKY_TOP, albumDay, rated as ratedAlbums } from "./lib/collection";
 import { dataUrl } from "./lib/data";
 
 type Tab = "today" | "collection" | "catalog" | "settings";
@@ -112,7 +112,9 @@ export default function App() {
   const colors = useAlbumColors(blurbAlbumId);
   const albumView = tab === "today" || viewingCatalogAlbum;
   // Status bar / Dynamic Island color: the glow's top color on an album view, else the plain background.
-  const topColor = albumView && colors ? tint(colors[0]) : "#111214";
+  // On Collection, the chosen backdrop's sky fills the page, so the bar takes its top color.
+  const collectionSky = tab === "collection" && !viewingCatalogAlbum ? (state.backdrop ?? "sunset") : null;
+  const topColor = albumView && colors ? tint(colors[0]) : collectionSky ? SKY_TOP[collectionSky] : "#111214";
   useStatusTint(topColor);
 
   if (error)
@@ -177,6 +179,7 @@ export default function App() {
           aria-hidden="true"
           style={colors ? ({ "--c1": tint(colors[0]), "--c2": tint(colors[1], 0.26) } as CSSProperties) : undefined}
         />
+        {collectionSky && <div className={`page-sky sky-${collectionSky}`} aria-hidden="true" />}
         {/* keyed by color: a new element each change, so iOS re-samples it */}
         <div key={topColor} className="status-tint" aria-hidden="true" style={{ backgroundColor: topColor }} />
         <header className="topbar">
@@ -203,7 +206,7 @@ export default function App() {
             )}
             {tab === "today" ? (
               <FitDate key={shownDate} date={shownDate} />
-            ) : (
+            ) : tab === "collection" && !viewingCatalogAlbum ? null : (
               <span className="date" key={tab}>
                 {tab === "catalog" ? `All ${albums.length} Albums` : TAB_LABEL[tab]}
               </span>

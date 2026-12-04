@@ -6,10 +6,11 @@ import { HeatCurveChart } from "./HeatCurveChart";
 describe("HeatCurveChart", () => {
   it("titles the chart with the average rating and draws only the curve and temperature axis", () => {
     const { container } = render(<HeatCurveChart heats={[60, 65, 70, 90]} />);
-    expect(screen.getByText("Average Rating: 86°F")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Average Rating: 86°F" })).toBeInTheDocument();
     expect(screen.queryByText("Your Temperatures")).toBeNull();
     expect(screen.queryByText(/rated/)).toBeNull();
     expect(container.querySelectorAll("path")).toHaveLength(2); // area + line
+    expect(container.querySelector(".hc-area")).toHaveAttribute("opacity", "0.9"); // faint fill under the curve
     expect(container.querySelector(".hc-avg")).toBeNull(); // no average line
     expect(container.querySelectorAll(".hc-grid")).toHaveLength(1); // baseline only, no vertical axis
     expect(screen.getByRole("img")).toHaveAccessibleName(/4 ratings by temperature, averaging 86°F/);

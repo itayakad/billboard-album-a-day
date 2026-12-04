@@ -6,7 +6,7 @@ import type { BackdropId } from "../types";
 
 const W = 400;
 const H = 240;
-const PAD = { left: 20, right: 20, top: 44, bottom: 30 };
+const PAD = { left: 20, right: 20, top: 16, bottom: 30 };
 const PW = W - PAD.left - PAD.right;
 const PH = H - PAD.top - PAD.bottom;
 const x = (heat: number) => PAD.left + (heat / 100) * PW;
@@ -29,6 +29,7 @@ export function HeatCurveChart({ heats, backdrop }: { heats: number[]; backdrop?
 
   return (
     <figure className={`heat-curve${backdrop ? ` sky sky-${backdrop}` : ""}`} aria-label="Your temperatures">
+      <h2 className="col-title hero-title">Average Rating: {avg === null ? "–" : formatTemp(avg, unit)}</h2>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
@@ -45,9 +46,6 @@ export function HeatCurveChart({ heats, backdrop }: { heats: number[]; backdrop?
             ))}
           </linearGradient>
         </defs>
-        <text className="hc-title" x={PAD.left} y="28">
-          Average Rating: {avg === null ? "–" : formatTemp(avg, unit)}
-        </text>
 
         <line className="hc-grid" x1={PAD.left} x2={W - PAD.right} y1={y(0)} y2={y(0)} />
         {tempTicks(unit).map((t) => (
@@ -58,7 +56,7 @@ export function HeatCurveChart({ heats, backdrop }: { heats: number[]; backdrop?
 
         {heats.length > 0 && (
           <>
-            <path d={area} fill="url(#heat-curve-grad)" opacity="0.45" />
+            <path d={area} className="hc-area" fill="url(#heat-curve-grad)" opacity="0.9" />
             <path d={line} fill="none" stroke="url(#heat-curve-grad)" strokeWidth="5" strokeLinejoin="round" />
           </>
         )}

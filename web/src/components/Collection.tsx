@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import type { Album, AppState, BackdropId } from "../types";
+import { BackdropBack } from "./Backdrop";
 import { BACKDROPS, rated, setRushmoreSlot } from "../lib/collection";
 import { CoverFlow, type CoverFlowHandle } from "./CoverFlow";
 import { HeatChip } from "./HeatSlider";
@@ -40,18 +41,38 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
 
   return (
     <div className="collection">
+      {/* sun/moon, stars and clouds stay behind the swipe; only the mountains and covers move */}
+      <div className="hero-sky" aria-hidden="true">
+        <BackdropBack id={backdrop} layer="sky" wide />
+      </div>
+      {/* stays put on the headings' row while the panels swipe */}
+      <button
+        className="rushmore-edit hero-edit"
+        aria-label="Change backdrop"
+        onClick={() => setOpen({ kind: "backdrop" })}
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z" />
+          <path d="M13.5 6.5l4 4" />
+        </svg>
+      </button>
       <div
         className="hero-panels"
         ref={hero}
         onScroll={(e) => setHeroPage(Math.round(e.currentTarget.scrollLeft / (e.currentTarget.clientWidth + GAP)))}
       >
         <section className="hero-panel" aria-label="Mount Rushmore">
-          <Rushmore
-            backdrop={backdrop}
-            slots={slots}
-            onSlot={(slot) => setOpen({ kind: "slot", slot })}
-            onEditBackdrop={() => setOpen({ kind: "backdrop" })}
-          />
+          <h2 className="col-title hero-title">Your GOATs</h2>
+          <Rushmore backdrop={backdrop} land slots={slots} onSlot={(slot) => setOpen({ kind: "slot", slot })} />
         </section>
         <section className="hero-panel" aria-label="Your temperatures">
           <HeatCurveChart heats={mine.map((d) => d.heat!)} backdrop={backdrop} />

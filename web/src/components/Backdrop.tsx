@@ -1,11 +1,21 @@
 import type { BackdropId } from "../types";
 
 const BOX = { viewBox: "0 0 400 240", preserveAspectRatio: "xMidYMax slice" } as const;
+/**
+ * `wide`: fit the scene to the box's height and let the ridges carry on past its sides (they repeat every
+ * 400 units), so a scene wider than 400:240 extends to the edges instead of being cropped or scaled up.
+ */
+const box = (wide?: boolean) =>
+  wide ? ({ viewBox: BOX.viewBox, preserveAspectRatio: "xMidYMax meet", overflow: "visible" } as const) : BOX;
 
-/** Sky, sun/moon and distant mountains: drawn behind the four covers. */
-export function BackdropBack({ id }: { id: BackdropId }) {
+/**
+ * Sky, sun/moon and distant mountains: drawn behind the four covers. `layer` draws only part of it:
+ * "sky" (gradient, sun/moon, stars, clouds) or "land" (the distant mountains), so the sky can stay put
+ * while the land swipes.
+ */
+export function BackdropBack({ id, layer, wide }: { id: BackdropId; layer?: "sky" | "land"; wide?: boolean }) {
   return (
-    <svg className="scene scene-back" {...BOX} aria-hidden="true">
+    <svg className={`scene scene-back${layer ? ` layer-${layer}` : ""}`} {...box(wide)} aria-hidden="true">
       {id === "sunset" && <SunsetBack />}
       {id === "night" && <NightBack />}
       {id === "retro" && <RetroBack />}
@@ -15,9 +25,9 @@ export function BackdropBack({ id }: { id: BackdropId }) {
 }
 
 /** The near ridge: drawn over the bottom of the covers so they look like they stand on the mountain. */
-export function BackdropFront({ id }: { id: BackdropId }) {
+export function BackdropFront({ id, wide }: { id: BackdropId; wide?: boolean }) {
   return (
-    <svg className="scene scene-front" {...BOX} aria-hidden="true">
+    <svg className="scene scene-front" {...box(wide)} aria-hidden="true">
       {id === "sunset" && <Range pts={FRONT} light="#e8b46c" shade="#a46a38" base="#1a1416" />}
       {id === "night" && <Range pts={FRONT} light="#9277e6" shade="#5b44a8" base="#15122a" />}
       {id === "retro" && <RetroFront />}
@@ -55,10 +65,18 @@ const BACK: Pt[] = [
   [400, 122],
 ];
 
+/** A ridge repeated once on each side, for wide scenes. */
+const wrap = (pts: Pt[]): Pt[] => [
+  ...pts.map(([x, y]): Pt => [x - 400, y]),
+  ...pts,
+  ...pts.map(([x, y]): Pt => [x + 400, y]),
+];
+
 const line = (pts: Pt[]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join("");
 
 /** Low-poly mountain range: a lit silhouette with the right-hand face of every peak in shadow. */
-function Range({ pts, light, shade, base }: { pts: Pt[]; light: string; shade: string; base?: string }) {
+function Range({ pts: ridge, light, shade, base }: { pts: Pt[]; light: string; shade: string; base?: string }) {
+  const pts = wrap(ridge);
   const shadows = pts.flatMap(([x, y], i) => {
     const next = pts[i + 1];
     const prev = pts[i - 1];
@@ -67,9 +85,9 @@ function Range({ pts, light, shade, base }: { pts: Pt[]; light: string; shade: s
   });
   return (
     <g>
-      <path d={`${line(pts)}L400 240L0 240Z`} fill={light} />
+      <path d={`${line(pts)}L800 240L-400 240Z`} fill={light} />
       <path d={shadows.join("")} fill={shade} />
-      {base && <path d="M0 240V222q50-8 100 0t100 0 100 0 100 0V240Z" fill={base} />}
+      {base && <path d={`M-400 240V222q50-8 100 0${"t100 0".repeat(11)}V240Z`} fill={base} />}
     </g>
   );
 }
@@ -88,16 +106,18 @@ function SunsetBack() {
           <stop offset="1" stopColor="#ee8a3c" />
         </radialGradient>
       </defs>
-      <rect width="400" height="240" fill="url(#sun-sky)" />
-      <circle cx="250" cy="128" r="58" fill="url(#sun-disc)" />
-      <g fill="#7a2c22">
-        <rect x="22" y="70" width="92" height="12" rx="6" />
-        <rect x="46" y="62" width="44" height="12" rx="6" />
-        <rect x="292" y="58" width="96" height="12" rx="6" />
-        <rect x="318" y="50" width="42" height="12" rx="6" />
-        <rect x="150" y="96" width="70" height="10" rx="5" />
+      <rect className="sky-fill" width="400" height="240" fill="url(#sun-sky)" />
+      <g className="sky-art">
+        <circle cx="250" cy="128" r="58" fill="url(#sun-disc)" />
+        <g fill="#7a2c22">
+          <rect x="22" y="70" width="92" height="12" rx="6" />
+          <rect x="46" y="62" width="44" height="12" rx="6" />
+          <rect x="292" y="58" width="96" height="12" rx="6" />
+          <rect x="318" y="50" width="42" height="12" rx="6" />
+          <rect x="150" y="96" width="70" height="10" rx="5" />
+        </g>
       </g>
-      <g opacity="0.9">
+      <g className="land-art" opacity="0.9">
         <Range pts={BACK} light="#a8653a" shade="#6e3b25" />
       </g>
     </>
@@ -134,12 +154,16 @@ function NightBack() {
           <circle cx="352" cy="44" r="24" fill="#000" />
         </mask>
       </defs>
-      <rect width="400" height="240" fill="url(#night-sky)" />
-      {STARS.map(([x, y, r]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="#fff" opacity="0.85" />
-      ))}
-      <circle cx="340" cy="52" r="26" fill="#f4e3b1" mask="url(#moon-cut)" />
-      <Range pts={BACK} light="#3f3184" shade="#2a2160" />
+      <rect className="sky-fill" width="400" height="240" fill="url(#night-sky)" />
+      <g className="sky-art">
+        {STARS.map(([x, y, r]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="#fff" opacity="0.85" />
+        ))}
+        <circle cx="340" cy="52" r="26" fill="#f4e3b1" mask="url(#moon-cut)" />
+      </g>
+      <g className="land-art">
+        <Range pts={BACK} light="#3f3184" shade="#2a2160" />
+      </g>
     </>
   );
 }
@@ -164,19 +188,21 @@ function RetroBack() {
           ))}
         </mask>
       </defs>
-      <rect width="400" height="240" fill="url(#retro-sky)" />
-      <circle cx="200" cy="120" r="64" fill="url(#retro-sun)" mask="url(#retro-stripes)" />
-      <g stroke="#ff4fa3" strokeWidth="0.8" opacity="0.55">
+      <rect className="sky-fill" width="400" height="240" fill="url(#retro-sky)" />
+      <g className="sky-art">
+        <circle cx="200" cy="120" r="64" fill="url(#retro-sun)" mask="url(#retro-stripes)" />
+        <g fill="#5a1a63" opacity="0.8">
+          <rect x="30" y="64" width="80" height="6" rx="3" />
+          <rect x="290" y="54" width="90" height="6" rx="3" />
+        </g>
+      </g>
+      <g className="land-art" stroke="#ff4fa3" strokeWidth="0.8" opacity="0.55">
         {lines.map((dx) => (
           <line key={dx} x1={200 + dx * 0.15} y1="186" x2={200 + dx * 2} y2="240" />
         ))}
         {[194, 204, 218, 236].map((y) => (
-          <line key={y} x1="0" y1={y} x2="400" y2={y} />
+          <line key={y} x1="-400" y1={y} x2="800" y2={y} />
         ))}
-      </g>
-      <g fill="#5a1a63" opacity="0.8">
-        <rect x="30" y="64" width="80" height="6" rx="3" />
-        <rect x="290" y="54" width="90" height="6" rx="3" />
       </g>
     </>
   );
@@ -186,7 +212,7 @@ function RetroFront() {
   return (
     <g>
       <Range pts={FRONT} light="#2a0b40" shade="#1c0730" base="#12041f" />
-      <path d={line(FRONT)} fill="none" stroke="#ff4fa3" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d={line(wrap(FRONT))} fill="none" stroke="#ff4fa3" strokeWidth="2.5" strokeLinejoin="round" />
     </g>
   );
 }
@@ -200,15 +226,17 @@ function AlpineBack() {
           <stop offset="1" stopColor="#a9c8e4" />
         </linearGradient>
       </defs>
-      <rect width="400" height="240" fill="url(#alp-sky)" />
-      <g fill="#eef4fa" opacity="0.9">
+      <rect className="sky-fill" width="400" height="240" fill="url(#alp-sky)" />
+      <g className="sky-art" fill="#eef4fa" opacity="0.9">
         <rect x="28" y="40" width="70" height="12" rx="6" />
         <rect x="46" y="32" width="34" height="12" rx="6" />
         <rect x="300" y="52" width="80" height="12" rx="6" />
       </g>
-      <path d="M40 210L150 70l46 50 44-68 120 158Z" fill="#c9d9ea" />
-      <path d="M150 70l-30 38 18-6 12 14 14-16 18 18 14-8zM240 52l-28 44 16-6 12 12 14-14 16 10z" fill="#ffffff" />
-      <path d="M150 70l46 50-18 4zM240 52l120 158-60-40z" fill="#9fb6d0" />
+      <g className="land-art">
+        <path d="M40 210L150 70l46 50 44-68 120 158Z" fill="#c9d9ea" />
+        <path d="M150 70l-30 38 18-6 12 14 14-16 18 18 14-8zM240 52l-28 44 16-6 12 12 14-14 16 10z" fill="#ffffff" />
+        <path d="M150 70l46 50-18 4zM240 52l120 158-60-40z" fill="#9fb6d0" />
+      </g>
     </>
   );
 }
