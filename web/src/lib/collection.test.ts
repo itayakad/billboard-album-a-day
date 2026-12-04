@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ALBUMS, album } from "../test/fixtures";
-import { discovered, searchCatalog, setRushmoreSlot, sortDiscovered } from "./collection";
+import { discovered, rated, searchCatalog, setRushmoreSlot, sortDiscovered } from "./collection";
 
 const byId = new Map(ALBUMS.map((a) => [a.id, a]));
 
@@ -19,6 +19,24 @@ describe("discovered", () => {
     expect(list.map((d) => [d.album.id, d.date])).toEqual([
       ["a1", "2026-12-04"],
       ["a2", "2026-12-03"],
+    ]);
+  });
+});
+
+describe("rated", () => {
+  it("keeps only rated albums up to today, using each album's latest rating", () => {
+    const state = {
+      version: 2 as const,
+      days: {
+        "2026-12-01": { albumId: "a1", heat: 20 },
+        "2026-12-02": { albumId: "a1", heat: 70 }, // latest rating wins
+        "2026-12-03": { albumId: "a2" }, // not rated: left out
+        "2026-12-04": { albumId: "a1" }, // seen again unrated: keeps its rating from 12-02
+        "2026-12-09": { albumId: "a3", heat: 90 }, // future
+      },
+    };
+    expect(rated(state, byId, "2026-12-04").map((d) => [d.album.id, d.date, d.heat])).toEqual([
+      ["a1", "2026-12-02", 70],
     ]);
   });
 });

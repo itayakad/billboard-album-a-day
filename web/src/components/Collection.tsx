@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import type { Album, AppState, BackdropId } from "../types";
-import { BACKDROPS, SORTS, discovered, setRushmoreSlot, sortDiscovered, type SortKey } from "../lib/collection";
+import { BACKDROPS, SORTS, rated, setRushmoreSlot, sortDiscovered, type SortKey } from "../lib/collection";
 import { CoverFlow, type CoverFlowHandle } from "./CoverFlow";
 import { HeatChip } from "./HeatSlider";
 import { Rushmore } from "./Rushmore";
@@ -24,7 +24,7 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
   const [open, setOpen] = useState<Open>(null);
   const flow = useRef<CoverFlowHandle>(null);
 
-  const mine = useMemo(() => discovered(state, byId, todayDate), [state, byId, todayDate]);
+  const mine = useMemo(() => rated(state, byId, todayDate), [state, byId, todayDate]);
   const list = useMemo(() => sortDiscovered(mine, sort), [mine, sort]);
   const backdrop = state.backdrop ?? "sunset";
   const slots = [0, 1, 2, 3].map((i) => byId.get(state.rushmore?.[i] ?? "") ?? null);
@@ -71,7 +71,7 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
       </div>
 
       {list.length === 0 ? (
-        <p className="muted col-empty">Albums you discover each day collect here.</p>
+        <p className="muted col-empty">Albums you rate on the Today screen collect here.</p>
       ) : (
         <>
           <CoverFlow
@@ -86,11 +86,7 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
               <p className="col-meta">
                 {current.album.performer} · {current.album.releaseYear}
               </p>
-              {current.heat !== undefined ? (
-                <HeatChip heat={current.heat} />
-              ) : (
-                <span className="muted small">not rated</span>
-              )}
+              {current.heat !== undefined && <HeatChip heat={current.heat} />}
             </div>
           )}
         </>
@@ -129,7 +125,7 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
       {open?.kind === "slot" && (
         <Sheet
           title={`Favorite #${open.slot + 1}`}
-          subtitle={mine.length ? "Pick from albums you've discovered." : "Discover albums to add them here."}
+          subtitle={mine.length ? "Pick from albums you've rated." : "Rate albums to add them here."}
           onClose={() => setOpen(null)}
         >
           <div className="pick-grid">

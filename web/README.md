@@ -47,7 +47,7 @@ src/
     autoUpdate.ts       reloads into a new deploy (compares version.json build ids)
     chart.ts            chartTime(): "Time on Chart" duration text
     colors.ts           useAlbumColors() + tint(): the album-tinted background
-    collection.ts       discovered albums, sorting, catalogue search, Rushmore slots, backdrop list
+    collection.ts       rated/discovered albums, sorting, catalogue search, Rushmore slots, backdrop list
     data.ts             dataUrl(): data file URLs versioned by build id
   test/
     setup.ts            jest-dom matchers, cleanup, fresh localStorage + fake fetch per test
@@ -82,8 +82,9 @@ Export/Import in Settings is the only backup.
 Rank, peak and genre come from `albums.json`; tracks and chart span from `extra_stats.json`; the song from
 `top_songs.json`. Missing data shows "–".
 
-**Collection.** "Your Albums" are the albums of days the user has opened up to today (never future
-days), one entry per album. The Mount Rushmore picks come only from those; an album can sit in one slot.
+**Collection.** "Your Albums" are the albums the user has rated (days up to today, never future days),
+one entry per album with its latest rating. The Mount Rushmore picks come only from those; an album can
+sit in one slot.
 "All Albums" lists the whole catalogue (including upcoming albums) and links out to the music app.
 
 **Blurb.** `useBlurb(date, albumId)` fetches `blurbs/<date>.json` (no-cache) and ignores it if the

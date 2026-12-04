@@ -14,7 +14,7 @@ import { Stats } from "./components/Stats";
 import { Settings } from "./components/Settings";
 import { Collection } from "./components/Collection";
 import { Catalog } from "./components/Catalog";
-import { discovered } from "./lib/collection";
+import { rated as ratedAlbums } from "./lib/collection";
 import { dataUrl } from "./lib/data";
 
 type Tab = "today" | "collection" | "catalog" | "history" | "stats" | "settings";
@@ -148,7 +148,7 @@ export default function App() {
   const rated = Object.values(state.days).filter((e) => e.heat !== undefined).length;
   const daysSeen = Object.keys(state.days).filter((d) => d <= date).length;
   const todayAlbum = albumForDate(albums, date);
-  const found = discovered(state, byId, date).length;
+  const found = ratedAlbums(state, byId, date).length;
   const menuSub = (t: MenuTab) =>
     t === "today"
       ? todayAlbum.title

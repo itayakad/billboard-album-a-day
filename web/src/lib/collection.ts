@@ -36,6 +36,18 @@ export function discovered(state: AppState, byId: Map<string, Album>, todayDate:
   return [...seen.values()];
 }
 
+/** Your Albums: albums the user has rated (days up to today), one per album, using its latest rating. */
+export function rated(state: AppState, byId: Map<string, Album>, todayDate: string): Discovered[] {
+  const out = new Map<string, Discovered>();
+  for (const date of Object.keys(state.days).sort().reverse()) {
+    const e = state.days[date];
+    const album = byId.get(e.albumId);
+    if (date <= todayDate && e.heat !== undefined && album && !out.has(album.id))
+      out.set(album.id, { album, date, heat: e.heat });
+  }
+  return [...out.values()];
+}
+
 /** Sorted copy. Unrated albums go last for hottest/coldest. */
 export function sortDiscovered(list: Discovered[], key: SortKey): Discovered[] {
   const out = [...list];

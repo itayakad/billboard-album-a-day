@@ -73,6 +73,7 @@ describe("App", () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "70" } }); // rate today's album first
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
     fireEvent.click(screen.getByRole("button", { name: "Choose favorite 1" }));
