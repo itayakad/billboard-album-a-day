@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { Album, AppState } from "./types";
-import { albumForDate, compactDate, today } from "./lib/schedule";
+import { albumForDate, fullDate, today } from "./lib/schedule";
 import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
 import { useBlurb } from "./lib/blurb";
@@ -154,7 +154,7 @@ export default function App() {
               </button>
             )}
             <span className="date" key={tab === "today" ? shownDate : tab}>
-              {tab === "today" ? compactDate(shownDate) : TAB_LABEL[tab]}
+              {tab === "today" ? fullDate(shownDate) : TAB_LABEL[tab]}
             </span>
           </div>
           <div className={`menu${menuOpen ? " open" : ""}`}>

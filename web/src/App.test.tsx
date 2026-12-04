@@ -17,7 +17,7 @@ describe("App", () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", unit: "F", days: {} }));
     render(<App />);
     expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
-    expect(screen.getByText("Thu, Dec 3rd")).toBeInTheDocument();
+    expect(screen.getByText("Thursday, December 3rd")).toBeInTheDocument();
     await waitFor(() => expect(JSON.parse(localStorage.getItem(KEY)!).days["2026-12-03"]).toEqual({ albumId: "a2" }));
   });
 

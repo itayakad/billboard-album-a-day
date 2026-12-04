@@ -35,13 +35,13 @@ export function formatDate(date: string): string {
   });
 }
 
-/** "Wed, Dec 2nd" */
-export function compactDate(date: string): string {
+/** "Wednesday, December 2nd" */
+export function fullDate(date: string): string {
   const d = new Date(`${date}T00:00:00`);
   const n = d.getDate();
   const sfx = n % 100 >= 11 && n % 100 <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
-  const wd = d.toLocaleDateString("en-US", { weekday: "short" });
-  const mo = d.toLocaleDateString("en-US", { month: "short" });
+  const wd = d.toLocaleDateString("en-US", { weekday: "long" });
+  const mo = d.toLocaleDateString("en-US", { month: "long" });
   return `${wd}, ${mo} ${n}${sfx}`;
 }
 

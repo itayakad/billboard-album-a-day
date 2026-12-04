@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ALBUMS } from "../test/fixtures";
-import { EPOCH, albumForDate, compactDate, dayNumber, daysBetween, today } from "./schedule";
+import { EPOCH, albumForDate, fullDate, dayNumber, daysBetween, today } from "./schedule";
 
 describe("schedule", () => {
   afterEach(() => window.history.replaceState(null, "", "/"));
@@ -28,11 +28,11 @@ describe("schedule", () => {
     expect(today()).toBe("2027-01-09");
   });
 
-  it("formats compact dates with ordinals", () => {
-    expect(compactDate("2026-12-02")).toBe("Wed, Dec 2nd");
-    expect(compactDate("2026-12-01")).toBe("Tue, Dec 1st");
-    expect(compactDate("2026-12-03")).toBe("Thu, Dec 3rd");
-    expect(compactDate("2026-12-11")).toBe("Fri, Dec 11th");
-    expect(compactDate("2026-12-22")).toBe("Tue, Dec 22nd");
+  it("formats full dates with ordinals", () => {
+    expect(fullDate("2026-12-02")).toBe("Wednesday, December 2nd");
+    expect(fullDate("2026-12-01")).toBe("Tuesday, December 1st");
+    expect(fullDate("2026-12-04")).toBe("Friday, December 4th");
+    expect(fullDate("2026-12-11")).toBe("Friday, December 11th");
+    expect(fullDate("2026-12-22")).toBe("Tuesday, December 22nd");
   });
 });
