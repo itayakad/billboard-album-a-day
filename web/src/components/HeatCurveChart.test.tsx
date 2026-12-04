@@ -6,7 +6,7 @@ import { HeatCurveChart } from "./HeatCurveChart";
 describe("HeatCurveChart", () => {
   it("titles the chart with the average rating and draws only the curve and temperature axis", () => {
     const { container } = render(<HeatCurveChart heats={[60, 65, 70, 90]} />);
-    expect(screen.getByRole("heading", { name: "Average Rating: 86°F" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Avg Temp: 86°F" })).toBeInTheDocument();
     expect(screen.queryByText("Your Temperatures")).toBeNull();
     expect(screen.queryByText(/rated/)).toBeNull();
     expect(container.querySelectorAll("path")).toHaveLength(2); // area + line
@@ -22,7 +22,7 @@ describe("HeatCurveChart", () => {
         <HeatCurveChart heats={[50, 50]} />
       </UnitContext.Provider>,
     );
-    expect(screen.getByText("Average Rating: 20°C")).toBeInTheDocument();
+    expect(screen.getByText("Avg Temp: 20°C")).toBeInTheDocument();
     expect(screen.getByText("40°")).toBeInTheDocument();
   });
 
@@ -34,6 +34,6 @@ describe("HeatCurveChart", () => {
   it("asks for more ratings when there are fewer than two", () => {
     render(<HeatCurveChart heats={[]} />);
     expect(screen.getByText("Rate a few albums to see your curve")).toBeInTheDocument();
-    expect(screen.getByText("Average Rating: –")).toBeInTheDocument();
+    expect(screen.getByText("Avg Temp: –")).toBeInTheDocument();
   });
 });

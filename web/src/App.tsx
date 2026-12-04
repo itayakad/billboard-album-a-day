@@ -112,10 +112,12 @@ export default function App() {
   const colors = useAlbumColors(blurbAlbumId);
   const albumView = tab === "today" || viewingCatalogAlbum;
   // Status bar / Dynamic Island color: the glow's top color on an album view, else the plain background.
-  // On Collection and All Albums, the chosen backdrop's sky fills the page (and themes menus and buttons),
+  // On Collection, All Albums and Settings, the chosen backdrop's sky fills the page (and themes menus and buttons),
   // so the status bar takes its top color.
   const collectionSky =
-    (tab === "collection" || tab === "catalog") && !viewingCatalogAlbum ? (state.backdrop ?? "sunset") : null;
+    (tab === "collection" || tab === "catalog" || tab === "settings") && !viewingCatalogAlbum
+      ? (state.backdrop ?? "sunset")
+      : null;
   const topColor = albumView && colors ? tint(colors[0]) : collectionSky ? SKY_TOP[collectionSky] : "#111214";
   useStatusTint(topColor);
 

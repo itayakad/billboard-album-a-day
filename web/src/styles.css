@@ -3384,3 +3384,32 @@ header.topbar {
 .catalog-list li:last-child .catalog-row {
   border-bottom: 0;
 }
+
+/* Collection headings are always white, on every backdrop: Your Albums matches Your GOATs and Avg Temp */
+.collection .col-title {
+  color: #fff;
+}
+
+/* Settings follows the backdrop theme too: buttons tinted with the sky color, white headings, and lighter
+   helper text (the selected option keeps its accent outline; Reset keeps its red) */
+.app[class*="theme-"] .settings h3 {
+  color: #fff;
+}
+.app[class*="theme-"] .settings .muted {
+  color: rgba(255, 255, 255, 0.78);
+}
+.app[class*="theme-"] .settings button:not(.danger),
+.app[class*="theme-"] .settings .button {
+  background: color-mix(in srgb, var(--theme-1) 75%, transparent);
+  border-color: var(--theme-line);
+  color: #fff;
+}
+.app[class*="theme-"] .settings button.selected {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.app[class*="theme-"] .settings select {
+  background: color-mix(in srgb, var(--theme-1) 75%, transparent);
+  border-color: var(--theme-line);
+  color: #fff;
+}

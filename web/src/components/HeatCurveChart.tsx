@@ -29,7 +29,7 @@ export function HeatCurveChart({ heats, backdrop }: { heats: number[]; backdrop?
 
   return (
     <figure className={`heat-curve${backdrop ? ` sky sky-${backdrop}` : ""}`} aria-label="Your temperatures">
-      <h2 className="col-title hero-title">Average Rating: {avg === null ? "–" : formatTemp(avg, unit)}</h2>
+      <h2 className="col-title hero-title">Avg Temp: {avg === null ? "–" : formatTemp(avg, unit)}</h2>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"

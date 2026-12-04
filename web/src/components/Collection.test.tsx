@@ -100,6 +100,8 @@ describe("Collection", () => {
   it("titles the Mount Rushmore", () => {
     setup();
     expect(screen.getByRole("heading", { name: "Your GOATs" })).toBeInTheDocument();
+    // all three headings share the col-title style (white in styles.css)
+    expect(screen.getByRole("heading", { name: "Your Albums" })).toHaveClass("col-title");
     // the Your Albums shuffle button is the same round style as the GOATs pencil
     expect(screen.getByRole("button", { name: "Shuffle" })).toHaveClass("round-btn");
   });
@@ -130,7 +132,7 @@ describe("Collection", () => {
 
   it("has a second hero panel with the temperature curve, and dots to switch", () => {
     setup();
-    expect(screen.getByRole("region", { name: "Your temperatures" })).toHaveTextContent("Average Rating:");
+    expect(screen.getByRole("region", { name: "Your temperatures" })).toHaveTextContent("Avg Temp:");
     const dots = screen.getAllByRole("tab");
     expect(dots.map((d) => d.getAttribute("aria-label"))).toEqual(["Mount Rushmore", "Temperatures"]);
     expect(dots[0]).toHaveAttribute("aria-selected", "true");
