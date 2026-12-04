@@ -77,6 +77,9 @@ signal or step; minor: changed parameter or list; patch: data fix), with a line 
 
 ## Changelog
 
+- **2.0.1** (2026-12-04): 10 more compilations in `exclusions.csv` whose titles don't say so (Hot Rocks,
+  the Beatles' Red and Blue albums, Golden Bisquits, The Legend Of Johnny Cash, Endless Summer, The
+  Highlights, plus three just below the top 1,000). Seven albums left the top 1,000.
 - **2.0.0** (2026-12-04): weekly points curve 1.5; critic blend from 12 lists + year-end aggregates
   (2007–2026), critic weight 1.0, new-album prior 2.5. 791 of the previous top 1,000 stay in the top 1,000.
 - **1.0.0** (2026-12-02): chart-only model (steps 1–5, curve 1.0); the ranking the daily schedule launched with.

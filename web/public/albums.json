@@ -1,7 +1,7 @@
 [
  {
   "id": "c4dbf95ad3",
-  "rank": 543,
+  "rank": 540,
   "title": "Tattoo You",
   "performer": "The Rolling Stones",
   "peak": 1,
@@ -16,7 +16,7 @@
  },
  {
   "id": "27df074a41",
-  "rank": 855,
+  "rank": 850,
   "title": "Loose",
   "performer": "Nelly Furtado",
   "peak": 1,
@@ -46,7 +46,7 @@
  },
  {
   "id": "a9f5cfcae1",
-  "rank": 397,
+  "rank": 396,
   "title": "Dr. Dre -- 2001",
   "performer": "Dr. Dre",
   "peak": 2,
@@ -60,7 +60,7 @@
  },
  {
   "id": "639cb3aea2",
-  "rank": 690,
+  "rank": 687,
   "title": "Lady Antebellum",
   "performer": "Lady Antebellum",
   "peak": 4,
@@ -75,7 +75,7 @@
  },
  {
   "id": "2cd93111b3",
-  "rank": 351,
+  "rank": 350,
   "title": "Gonna Make You Sweat",
   "performer": "C+C Music Factory",
   "peak": 2,
@@ -89,7 +89,7 @@
  },
  {
   "id": "5fa57173ef",
-  "rank": 935,
+  "rank": 926,
   "title": "Escape",
   "performer": "Enrique Iglesias",
   "peak": 2,
@@ -104,7 +104,7 @@
  },
  {
   "id": "0c6267c3a0",
-  "rank": 66,
+  "rank": 70,
   "title": "Backstreet Boys",
   "performer": "Backstreet Boys",
   "peak": 4,
@@ -118,7 +118,7 @@
  },
  {
   "id": "02e9e97399",
-  "rank": 678,
+  "rank": 673,
   "title": "The Game",
   "performer": "Queen",
   "peak": 1,
@@ -147,7 +147,7 @@
  },
  {
   "id": "dc5db4e78a",
-  "rank": 660,
+  "rank": 656,
   "title": "Empire",
   "performer": "Queensryche",
   "peak": 7,
@@ -190,7 +190,7 @@
  },
  {
   "id": "bb47437607",
-  "rank": 56,
+  "rank": 58,
   "title": "Confessions",
   "performer": "Usher",
   "peak": 1,
@@ -204,7 +204,7 @@
  },
  {
   "id": "0df76d27a0",
-  "rank": 827,
+  "rank": 825,
   "title": "Alive",
   "performer": "KISS",
   "peak": 9,
@@ -218,7 +218,7 @@
  },
  {
   "id": "232f7f213e",
-  "rank": 975,
+  "rank": 965,
   "title": "Mad Season",
   "performer": "matchbox twenty",
   "peak": 3,
@@ -245,23 +245,22 @@
   "spotifySearchUrl": "https://open.spotify.com/search/To%20Pimp%20A%20Butterfly%20Kendrick%20Lamar"
  },
  {
-  "id": "00787d2bcc",
-  "rank": 563,
-  "title": "Hot Rocks 1964-1971",
-  "performer": "The Rolling Stones",
-  "peak": 4,
-  "weeks_charted": 444,
-  "weeks_top100": 81,
-  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/29/b7/81/29b781e5-3773-c87e-c6a8-82581e53d270/13ABKIM00053.rgb.jpg/600x600bb.jpg",
-  "appleUrl": "https://music.apple.com/us/album/hot-rocks-1964-1971/1440764786?uo=4",
-  "releaseYear": "1972",
-  "genre": "Rock",
-  "spotifySearchUrl": "https://open.spotify.com/search/Hot%20Rocks%201964-1971%20The%20Rolling%20Stones",
-  "spotifyUrl": "https://open.spotify.com/album/0aqZJlugIkTUWW1sa4BANp"
+  "id": "b9ce37687d",
+  "rank": 991,
+  "title": "Guardians Of The Galaxy: Awesome Mix Vol. 1",
+  "performer": "Soundtrack",
+  "peak": 1,
+  "weeks_charted": 147,
+  "weeks_top100": 90,
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/72/17/4f/72174f4f-8035-d8d9-d0de-ba9daa5f9f08/89707.jpg/600x600bb.jpg",
+  "appleUrl": "https://music.apple.com/us/album/guardians-of-the-galaxy-awesome-mix-vol-1/1672272350?uo=4",
+  "releaseYear": "2014",
+  "genre": "Disney",
+  "spotifySearchUrl": "https://open.spotify.com/search/Guardians%20Of%20The%20Galaxy%3A%20Awesome%20Mix%20Vol.%201%20Soundtrack"
  },
  {
   "id": "4d94e9daca",
-  "rank": 858,
+  "rank": 852,
   "title": "Unleash The Dragon",
   "performer": "Sisqo",
   "peak": 2,
@@ -276,7 +275,7 @@
  },
  {
   "id": "29e3d3dfad",
-  "rank": 439,
+  "rank": 440,
   "title": "Homogenic",
   "performer": "Bjork",
   "peak": 28,
@@ -304,7 +303,7 @@
  },
  {
   "id": "c801cce090",
-  "rank": 260,
+  "rank": 259,
   "title": "Good Girl Gone Bad",
   "performer": "Rihanna",
   "peak": 2,
@@ -333,7 +332,7 @@
  },
  {
   "id": "cbeb319015",
-  "rank": 833,
+  "rank": 831,
   "title": "One Nation Under A Groove",
   "performer": "Funkadelic",
   "peak": 16,
@@ -347,7 +346,7 @@
  },
  {
   "id": "c2865d5790",
-  "rank": 274,
+  "rank": 266,
   "title": "The Tortured Poets Department",
   "performer": "Taylor Swift",
   "peak": 1,
@@ -375,22 +374,22 @@
   "spotifySearchUrl": "https://open.spotify.com/search/Back%20To%20Black%20Amy%20Winehouse"
  },
  {
-  "id": "96c87fdb04",
-  "rank": 639,
-  "title": "Golden Bisquits",
-  "performer": "Three Dog Night",
-  "peak": 5,
-  "weeks_charted": 61,
-  "weeks_top100": 49,
-  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/5d/18/ce/5d18ce82-f8f9-cb59-1e18-4bf2e01d0a24/00602498614709.rgb.jpg/600x600bb.jpg",
-  "appleUrl": "https://music.apple.com/us/album/the-complete-hit-singles/1440744525?uo=4",
+  "id": "079d282083",
+  "rank": 999,
+  "title": "Chicago At Carnegie Hall",
+  "performer": "Chicago",
+  "peak": 3,
+  "weeks_charted": 46,
+  "weeks_top100": 26,
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/96/78/ad/9678ade5-b358-3c4d-1df4-70eaa99d1a9d/603497845774.jpg/600x600bb.jpg",
+  "appleUrl": "https://music.apple.com/us/album/chicago-at-carnegie-hall-complete-live/1589560963?uo=4",
   "releaseYear": "1971",
   "genre": "Rock",
-  "spotifySearchUrl": "https://open.spotify.com/search/Golden%20Bisquits%20Three%20Dog%20Night"
+  "spotifySearchUrl": "https://open.spotify.com/search/Chicago%20At%20Carnegie%20Hall%20Chicago"
  },
  {
   "id": "a7c570c69a",
-  "rank": 203,
+  "rank": 204,
   "title": "Deja Vu",
   "performer": "Crosby, Stills, Nash & Young",
   "peak": 1,
@@ -405,7 +404,7 @@
  },
  {
   "id": "6b2a15697c",
-  "rank": 275,
+  "rank": 274,
   "title": "Headquarters",
   "performer": "The Monkees",
   "peak": 1,
@@ -420,7 +419,7 @@
  },
  {
   "id": "545912a939",
-  "rank": 947,
+  "rank": 939,
   "title": "Ringo",
   "performer": "Ringo Starr",
   "peak": 2,
@@ -435,7 +434,7 @@
  },
  {
   "id": "244a0d5741",
-  "rank": 839,
+  "rank": 834,
   "title": "By The Time I Get To Phoenix",
   "performer": "Glen Campbell",
   "peak": 15,
@@ -464,7 +463,7 @@
  },
  {
   "id": "76f87d6e1a",
-  "rank": 459,
+  "rank": 460,
   "title": "Tea For The Tillerman",
   "performer": "Cat Stevens",
   "peak": 8,
@@ -478,7 +477,7 @@
  },
  {
   "id": "f7fd9a3250",
-  "rank": 805,
+  "rank": 799,
   "title": "Point Of Know Return",
   "performer": "Kansas",
   "peak": 4,
@@ -492,7 +491,7 @@
  },
  {
   "id": "86b68db80b",
-  "rank": 352,
+  "rank": 351,
   "title": "H2O",
   "performer": "Daryl Hall John Oates",
   "peak": 3,
@@ -506,7 +505,7 @@
  },
  {
   "id": "dab6147458",
-  "rank": 782,
+  "rank": 776,
   "title": "Beverly Hills Cop",
   "performer": "Soundtrack",
   "peak": 1,
@@ -520,7 +519,7 @@
  },
  {
   "id": "dc0ac85b09",
-  "rank": 991,
+  "rank": 982,
   "title": "Seal",
   "performer": "Seal",
   "peak": 15,
@@ -564,7 +563,7 @@
  },
  {
   "id": "dba77b68fa",
-  "rank": 476,
+  "rank": 478,
   "title": "First Take",
   "performer": "Roberta Flack",
   "peak": 1,
@@ -579,7 +578,7 @@
  },
  {
   "id": "116d6fced3",
-  "rank": 799,
+  "rank": 798,
   "title": "The Eagles",
   "performer": "Eagles",
   "peak": 22,
@@ -593,7 +592,7 @@
  },
  {
   "id": "48ea22ebd5",
-  "rank": 550,
+  "rank": 548,
   "title": "Pocket Full Of Kryptonite",
   "performer": "Spin Doctors",
   "peak": 3,
@@ -621,7 +620,7 @@
  },
  {
   "id": "c72c31a342",
-  "rank": 969,
+  "rank": 968,
   "title": "Neon Bible",
   "performer": "Arcade Fire",
   "peak": 2,
@@ -635,7 +634,7 @@
  },
  {
   "id": "73d0d7f804",
-  "rank": 715,
+  "rank": 712,
   "title": "Up To Date",
   "performer": "The Partridge Family",
   "peak": 3,
@@ -649,7 +648,7 @@
  },
  {
   "id": "4fe1d1ee57",
-  "rank": 896,
+  "rank": 885,
   "title": "My Own Prison",
   "performer": "Creed",
   "peak": 22,
@@ -663,7 +662,7 @@
  },
  {
   "id": "aff5bbfd87",
-  "rank": 899,
+  "rank": 898,
   "title": "Doolittle",
   "performer": "Pixies",
   "peak": 98,
@@ -677,7 +676,7 @@
  },
  {
   "id": "f320ec4dca",
-  "rank": 296,
+  "rank": 294,
   "title": "Christopher Cross",
   "performer": "Christopher Cross",
   "peak": 6,
@@ -692,7 +691,7 @@
  },
  {
   "id": "5b0a68b1c6",
-  "rank": 724,
+  "rank": 721,
   "title": "War Child",
   "performer": "Jethro Tull",
   "peak": 2,
@@ -706,7 +705,7 @@
  },
  {
   "id": "b540b8887d",
-  "rank": 345,
+  "rank": 333,
   "title": "Debi Tirar Mas Fotos",
   "performer": "Bad Bunny",
   "peak": 1,
@@ -720,7 +719,7 @@
  },
  {
   "id": "a28f2506d5",
-  "rank": 729,
+  "rank": 728,
   "title": "Nightclubbing",
   "performer": "Grace Jones",
   "peak": 32,
@@ -748,7 +747,7 @@
  },
  {
   "id": "42bbdacc1c",
-  "rank": 479,
+  "rank": 480,
   "title": "Brothers And Sisters",
   "performer": "The Allman Brothers Band",
   "peak": 1,
@@ -763,7 +762,7 @@
  },
  {
   "id": "b5ffd21955",
-  "rank": 179,
+  "rank": 181,
   "title": "CrazySexyCool",
   "performer": "TLC",
   "peak": 3,
@@ -777,7 +776,7 @@
  },
  {
   "id": "c8644e367a",
-  "rank": 490,
+  "rank": 489,
   "title": "Rapture",
   "performer": "Anita Baker",
   "peak": 11,
@@ -791,7 +790,7 @@
  },
  {
   "id": "c9586cdc9c",
-  "rank": 402,
+  "rank": 401,
   "title": "Honky Chateau",
   "performer": "Elton John",
   "peak": 1,
@@ -819,7 +818,7 @@
  },
  {
   "id": "4a1db55120",
-  "rank": 60,
+  "rank": 54,
   "title": "My Turn",
   "performer": "Lil Baby",
   "peak": 1,
@@ -833,7 +832,7 @@
  },
  {
   "id": "a4f73c1e4c",
-  "rank": 958,
+  "rank": 957,
   "title": "IGOR",
   "performer": "Tyler, The Creator",
   "peak": 1,
@@ -876,7 +875,7 @@
  },
  {
   "id": "e7b3e1f771",
-  "rank": 734,
+  "rank": 731,
   "title": "Pure Heroine",
   "performer": "Lorde",
   "peak": 3,
@@ -934,7 +933,7 @@
  },
  {
   "id": "908240401e",
-  "rank": 989,
+  "rank": 987,
   "title": "Teen Dream",
   "performer": "Beach House",
   "peak": 43,
@@ -948,7 +947,7 @@
  },
  {
   "id": "140f7e0dba",
-  "rank": 354,
+  "rank": 353,
   "title": "+",
   "performer": "Ed Sheeran",
   "peak": 1,
@@ -962,7 +961,7 @@
  },
  {
   "id": "66938c7f32",
-  "rank": 849,
+  "rank": 848,
   "title": "This Is Happening",
   "performer": "LCD Soundsystem",
   "peak": 10,
@@ -976,7 +975,7 @@
  },
  {
   "id": "a95b1e95b4",
-  "rank": 768,
+  "rank": 759,
   "title": "Funky Divas",
   "performer": "En Vogue",
   "peak": 8,
@@ -1004,7 +1003,7 @@
  },
  {
   "id": "cf5f3b259f",
-  "rank": 920,
+  "rank": 913,
   "title": "Traveling Wilburys",
   "performer": "Traveling Wilburys",
   "peak": 3,
@@ -1018,7 +1017,7 @@
  },
  {
   "id": "ce80517c37",
-  "rank": 325,
+  "rank": 324,
   "title": "Tommy",
   "performer": "The Who",
   "peak": 4,
@@ -1032,7 +1031,7 @@
  },
  {
   "id": "245d151e88",
-  "rank": 999,
+  "rank": 996,
   "title": "SremmLife",
   "performer": "Rae Sremmurd",
   "peak": 5,
@@ -1046,7 +1045,7 @@
  },
  {
   "id": "9a2e25982f",
-  "rank": 745,
+  "rank": 744,
   "title": "More Songs About Buildings And Food",
   "performer": "Talking Heads",
   "peak": 29,
@@ -1060,7 +1059,7 @@
  },
  {
   "id": "9dd7847686",
-  "rank": 395,
+  "rank": 394,
   "title": "Weathered",
   "performer": "Creed",
   "peak": 1,
@@ -1074,7 +1073,7 @@
  },
  {
   "id": "dbceebe8ed",
-  "rank": 368,
+  "rank": 367,
   "title": "Teaser And The Firecat",
   "performer": "Cat Stevens",
   "peak": 2,
@@ -1089,7 +1088,7 @@
  },
  {
   "id": "4ad55cbdaf",
-  "rank": 157,
+  "rank": 147,
   "title": "I'm The Problem",
   "performer": "Morgan Wallen",
   "peak": 1,
@@ -1118,7 +1117,7 @@
  },
  {
   "id": "d860daa201",
-  "rank": 925,
+  "rank": 924,
   "title": "Surf's Up",
   "performer": "The Beach Boys",
   "peak": 29,
@@ -1132,7 +1131,7 @@
  },
  {
   "id": "d9131505b3",
-  "rank": 516,
+  "rank": 514,
   "title": "GNX",
   "performer": "Kendrick Lamar",
   "peak": 1,
@@ -1147,7 +1146,7 @@
  },
  {
   "id": "a89aa8f0fd",
-  "rank": 322,
+  "rank": 319,
   "title": "Crash My Party",
   "performer": "Luke Bryan",
   "peak": 1,
@@ -1176,7 +1175,7 @@
  },
  {
   "id": "239c8ca205",
-  "rank": 756,
+  "rank": 750,
   "title": "Whipped Cream & Other Delights",
   "performer": "Herb Alpert's Tijuana Brass",
   "peak": 17,
@@ -1190,7 +1189,7 @@
  },
  {
   "id": "40b34a9670",
-  "rank": 542,
+  "rank": 539,
   "title": "Breathe",
   "performer": "Faith Hill",
   "peak": 1,
@@ -1219,7 +1218,7 @@
  },
  {
   "id": "4db0e18898",
-  "rank": 384,
+  "rank": 382,
   "title": "The Christmas Song",
   "performer": "Nat King Cole",
   "peak": 4,
@@ -1262,7 +1261,7 @@
  },
  {
   "id": "d24f40db4c",
-  "rank": 432,
+  "rank": 431,
   "title": "25",
   "performer": "Adele",
   "peak": 1,
@@ -1292,7 +1291,7 @@
  },
  {
   "id": "08426702aa",
-  "rank": 835,
+  "rank": 829,
   "title": "The Lonesome Jubilee",
   "performer": "John Mellencamp",
   "peak": 6,
@@ -1321,7 +1320,7 @@
  },
  {
   "id": "f4f54710f1",
-  "rank": 789,
+  "rank": 782,
   "title": "You Light Up My Life -- Inspirational Songs",
   "performer": "LeAnn Rimes",
   "peak": 1,
@@ -1335,7 +1334,7 @@
  },
  {
   "id": "b5d3693700",
-  "rank": 145,
+  "rank": 144,
   "title": "Beyonce",
   "performer": "Beyonce",
   "peak": 1,
@@ -1349,7 +1348,7 @@
  },
  {
   "id": "54f6a7579a",
-  "rank": 834,
+  "rank": 828,
   "title": "Third Stage",
   "performer": "Boston",
   "peak": 1,
@@ -1364,7 +1363,7 @@
  },
  {
   "id": "ef6087b52e",
-  "rank": 706,
+  "rank": 702,
   "title": "Extreme Behavior",
   "performer": "Hinder",
   "peak": 6,
@@ -1379,7 +1378,7 @@
  },
  {
   "id": "0d93625876",
-  "rank": 317,
+  "rank": 315,
   "title": "Nellyville",
   "performer": "Nelly",
   "peak": 1,
@@ -1407,7 +1406,7 @@
  },
  {
   "id": "703812b3f7",
-  "rank": 764,
+  "rank": 758,
   "title": "Up All Night",
   "performer": "One Direction",
   "peak": 1,
@@ -1421,7 +1420,7 @@
  },
  {
   "id": "2020ba5478",
-  "rank": 817,
+  "rank": 811,
   "title": "Out Of The Blue",
   "performer": "Debbie Gibson",
   "peak": 7,
@@ -1436,7 +1435,7 @@
  },
  {
   "id": "fd944a30be",
-  "rank": 497,
+  "rank": 496,
   "title": "Vanilla Fudge",
   "performer": "Vanilla Fudge",
   "peak": 6,
@@ -1450,7 +1449,7 @@
  },
  {
   "id": "708b7a5d67",
-  "rank": 373,
+  "rank": 372,
   "title": "If You're Reading This It's Too Late",
   "performer": "Drake",
   "peak": 1,
@@ -1464,7 +1463,7 @@
  },
  {
   "id": "56014f0f79",
-  "rank": 658,
+  "rank": 654,
   "title": "Born Free",
   "performer": "Andy Williams",
   "peak": 5,
@@ -1522,7 +1521,7 @@
  },
  {
   "id": "150eb7337a",
-  "rank": 574,
+  "rank": 570,
   "title": "Back In The Highlife",
   "performer": "Steve Winwood",
   "peak": 3,
@@ -1537,7 +1536,7 @@
  },
  {
   "id": "461cd492e9",
-  "rank": 730,
+  "rank": 724,
   "title": "Shock'n Y'All",
   "performer": "Toby Keith",
   "peak": 1,
@@ -1551,7 +1550,7 @@
  },
  {
   "id": "f46f522512",
-  "rank": 687,
+  "rank": 685,
   "title": "Stripped",
   "performer": "Christina Aguilera",
   "peak": 2,
@@ -1607,7 +1606,7 @@
  },
  {
   "id": "7f7e0ab9b4",
-  "rank": 487,
+  "rank": 486,
   "title": "Frontiers",
   "performer": "Journey",
   "peak": 2,
@@ -1622,7 +1621,7 @@
  },
  {
   "id": "f543016f02",
-  "rank": 532,
+  "rank": 531,
   "title": "At Fillmore East",
   "performer": "The Allman Brothers Band",
   "peak": 13,
@@ -1636,7 +1635,7 @@
  },
  {
   "id": "3a401848bb",
-  "rank": 493,
+  "rank": 492,
   "title": "The Partridge Family Album",
   "performer": "The Partridge Family",
   "peak": 4,
@@ -1650,7 +1649,7 @@
  },
  {
   "id": "e95cd4d5cd",
-  "rank": 353,
+  "rank": 352,
   "title": "Hot Buttered Soul",
   "performer": "Isaac Hayes",
   "peak": 8,
@@ -1665,7 +1664,7 @@
  },
  {
   "id": "5be1bc5c8c",
-  "rank": 545,
+  "rank": 542,
   "title": "Ashanti",
   "performer": "Ashanti",
   "peak": 1,
@@ -1680,7 +1679,7 @@
  },
  {
   "id": "38e1d626fe",
-  "rank": 276,
+  "rank": 275,
   "title": "Stand!",
   "performer": "Sly & The Family Stone",
   "peak": 13,
@@ -1695,7 +1694,7 @@
  },
  {
   "id": "4021728e14",
-  "rank": 957,
+  "rank": 949,
   "title": "Imagination",
   "performer": "Gladys Knight And The Pips",
   "peak": 9,
@@ -1710,7 +1709,7 @@
  },
  {
   "id": "51b6d742f3",
-  "rank": 934,
+  "rank": 925,
   "title": "Overexposed",
   "performer": "Maroon 5",
   "peak": 2,
@@ -1738,7 +1737,7 @@
  },
  {
   "id": "206c1c9812",
-  "rank": 603,
+  "rank": 602,
   "title": "John Wesley Harding",
   "performer": "Bob Dylan",
   "peak": 2,
@@ -1780,7 +1779,7 @@
  },
  {
   "id": "0795da1670",
-  "rank": 556,
+  "rank": 554,
   "title": "Green River",
   "performer": "Creedence Clearwater Revival",
   "peak": 1,
@@ -1794,7 +1793,7 @@
  },
  {
   "id": "6febb11027",
-  "rank": 511,
+  "rank": 510,
   "title": "Minute By Minute",
   "performer": "The Doobie Brothers",
   "peak": 1,
@@ -1824,7 +1823,7 @@
  },
  {
   "id": "cf33facd4d",
-  "rank": 879,
+  "rank": 871,
   "title": "Bad Animals",
   "performer": "Heart",
   "peak": 2,
@@ -1839,7 +1838,7 @@
  },
  {
   "id": "e4e2ecbc10",
-  "rank": 912,
+  "rank": 905,
   "title": "I'm Your Baby Tonight",
   "performer": "Whitney Houston",
   "peak": 3,
@@ -1853,7 +1852,7 @@
  },
  {
   "id": "71a942ade9",
-  "rank": 994,
+  "rank": 990,
   "title": "Follow The Leader",
   "performer": "Eric B. & Rakim",
   "peak": 22,
@@ -1867,7 +1866,7 @@
  },
  {
   "id": "8fbddb5ffa",
-  "rank": 961,
+  "rank": 952,
   "title": "Relapse",
   "performer": "Eminem",
   "peak": 1,
@@ -1896,7 +1895,7 @@
  },
  {
   "id": "9bd8e7ff4e",
-  "rank": 581,
+  "rank": 580,
   "title": "The Cars",
   "performer": "The Cars",
   "peak": 18,
@@ -1911,7 +1910,7 @@
  },
  {
   "id": "f68f9e752b",
-  "rank": 762,
+  "rank": 761,
   "title": "Curtis",
   "performer": "Curtis Mayfield",
   "peak": 19,
@@ -1925,7 +1924,7 @@
  },
  {
   "id": "b143da8f4e",
-  "rank": 602,
+  "rank": 601,
   "title": "4 Way Street",
   "performer": "Crosby, Stills, Nash & Young",
   "peak": 1,
@@ -1939,7 +1938,7 @@
  },
  {
   "id": "d5e6a53069",
-  "rank": 566,
+  "rank": 565,
   "title": "Can't Buy A Thrill",
   "performer": "Steely Dan",
   "peak": 17,
@@ -1953,7 +1952,7 @@
  },
  {
   "id": "ee98a26b9a",
-  "rank": 637,
+  "rank": 632,
   "title": "Footloose",
   "performer": "Soundtrack",
   "peak": 1,
@@ -1968,7 +1967,7 @@
  },
  {
   "id": "5022ad2bcc",
-  "rank": 560,
+  "rank": 558,
   "title": "The Captain And Me",
   "performer": "The Doobie Brothers",
   "peak": 7,
@@ -1983,7 +1982,7 @@
  },
  {
   "id": "e16ff3f669",
-  "rank": 536,
+  "rank": 535,
   "title": "Fear Of Music",
   "performer": "Talking Heads",
   "peak": 21,
@@ -1997,7 +1996,7 @@
  },
  {
   "id": "2c54c75a47",
-  "rank": 428,
+  "rank": 427,
   "title": "Twilight",
   "performer": "Soundtrack",
   "peak": 1,
@@ -2011,7 +2010,7 @@
  },
  {
   "id": "2c1d3bb524",
-  "rank": 524,
+  "rank": 523,
   "title": "Cocky",
   "performer": "Kid Rock",
   "peak": 3,
@@ -2025,7 +2024,7 @@
  },
  {
   "id": "dec5a3b87f",
-  "rank": 680,
+  "rank": 676,
   "title": "Some Nights",
   "performer": "fun.",
   "peak": 3,
@@ -2040,7 +2039,7 @@
  },
  {
   "id": "6020eac347",
-  "rank": 722,
+  "rank": 720,
   "title": "Dawn FM",
   "performer": "The Weeknd",
   "peak": 2,
@@ -2082,7 +2081,7 @@
  },
  {
   "id": "686bdeb1d0",
-  "rank": 807,
+  "rank": 801,
   "title": "Forrest Gump",
   "performer": "Soundtrack",
   "peak": 2,
@@ -2097,7 +2096,7 @@
  },
  {
   "id": "e4b38573c8",
-  "rank": 830,
+  "rank": 824,
   "title": "Let It Loose",
   "performer": "Gloria Estefan & Miami Sound Machine",
   "peak": 6,
@@ -2111,7 +2110,7 @@
  },
  {
   "id": "10647e0e7a",
-  "rank": 897,
+  "rank": 896,
   "title": "Halcyon Digest",
   "performer": "Deerhunter",
   "peak": 37,
@@ -2125,7 +2124,7 @@
  },
  {
   "id": "fb3eeec7eb",
-  "rank": 576,
+  "rank": 573,
   "title": "Caribou",
   "performer": "Elton John",
   "peak": 1,
@@ -2139,7 +2138,7 @@
  },
  {
   "id": "f61617f531",
-  "rank": 364,
+  "rank": 363,
   "title": "Invisible Touch",
   "performer": "Genesis",
   "peak": 3,
@@ -2168,7 +2167,7 @@
  },
  {
   "id": "87d9863612",
-  "rank": 681,
+  "rank": 677,
   "title": "Evolve",
   "performer": "Imagine Dragons",
   "peak": 2,
@@ -2183,7 +2182,7 @@
  },
  {
   "id": "4e12017426",
-  "rank": 488,
+  "rank": 487,
   "title": "Open Up And Say...Ahh!",
   "performer": "Poison",
   "peak": 2,
@@ -2198,7 +2197,7 @@
  },
  {
   "id": "bcabbd4d1f",
-  "rank": 420,
+  "rank": 419,
   "title": "Chocolate Starfish And The Hot Dog Flavored Water",
   "performer": "Limp Bizkit",
   "peak": 1,
@@ -2212,7 +2211,7 @@
  },
  {
   "id": "9d1c4f52ab",
-  "rank": 448,
+  "rank": 447,
   "title": "Not A Moment Too Soon",
   "performer": "Tim McGraw",
   "peak": 1,
@@ -2272,7 +2271,7 @@
  },
  {
   "id": "73c9668bbb",
-  "rank": 676,
+  "rank": 675,
   "title": "Moving Pictures",
   "performer": "Rush",
   "peak": 3,
@@ -2287,7 +2286,7 @@
  },
  {
   "id": "45f039bf83",
-  "rank": 822,
+  "rank": 815,
   "title": "Tigerlily",
   "performer": "Natalie Merchant",
   "peak": 13,
@@ -2301,7 +2300,7 @@
  },
  {
   "id": "96f5580112",
-  "rank": 195,
+  "rank": 196,
   "title": "In The Lonely Hour",
   "performer": "Sam Smith",
   "peak": 2,
@@ -2316,7 +2315,7 @@
  },
  {
   "id": "e21b5a10ed",
-  "rank": 128,
+  "rank": 131,
   "title": "Wilson Phillips",
   "performer": "Wilson Phillips",
   "peak": 2,
@@ -2330,7 +2329,7 @@
  },
  {
   "id": "088b71f3be",
-  "rank": 664,
+  "rank": 663,
   "title": "4",
   "performer": "Beyonce",
   "peak": 1,
@@ -2358,7 +2357,7 @@
  },
  {
   "id": "7a8fb7f54d",
-  "rank": 444,
+  "rank": 445,
   "title": "Are You Experienced",
   "performer": "The Jimi Hendrix Experience",
   "peak": 44,
@@ -2372,7 +2371,7 @@
  },
  {
   "id": "df154a0c54",
-  "rank": 565,
+  "rank": 563,
   "title": "Nilsson Schmilsson",
   "performer": "Nilsson",
   "peak": 3,
@@ -2428,7 +2427,7 @@
  },
  {
   "id": "470c1f00b9",
-  "rank": 642,
+  "rank": 638,
   "title": "B'Day",
   "performer": "Beyonce",
   "peak": 1,
@@ -2443,7 +2442,7 @@
  },
  {
   "id": "194eeb8c36",
-  "rank": 916,
+  "rank": 910,
   "title": "Exclusive",
   "performer": "Chris Brown",
   "peak": 4,
@@ -2457,7 +2456,7 @@
  },
  {
   "id": "f92efa7f73",
-  "rank": 521,
+  "rank": 519,
   "title": "Break The Cycle",
   "performer": "Staind",
   "peak": 1,
@@ -2486,7 +2485,7 @@
  },
  {
   "id": "18e0c5d65b",
-  "rank": 988,
+  "rank": 981,
   "title": "Dutty Rock",
   "performer": "Sean Paul",
   "peak": 9,
@@ -2544,7 +2543,7 @@
  },
  {
   "id": "5675564377",
-  "rank": 358,
+  "rank": 357,
   "title": "To The Extreme",
   "performer": "Vanilla Ice",
   "peak": 1,
@@ -2573,7 +2572,7 @@
  },
  {
   "id": "9b29f67d97",
-  "rank": 584,
+  "rank": 579,
   "title": "America",
   "performer": "America",
   "peak": 1,
@@ -2588,7 +2587,7 @@
  },
  {
   "id": "c2b9a5ec6a",
-  "rank": 391,
+  "rank": 389,
   "title": "Bella Donna",
   "performer": "Stevie Nicks",
   "peak": 1,
@@ -2617,7 +2616,7 @@
  },
  {
   "id": "20feedab41",
-  "rank": 964,
+  "rank": 954,
   "title": "You Get What You Give",
   "performer": "Zac Brown Band",
   "peak": 1,
@@ -2632,7 +2631,7 @@
  },
  {
   "id": "3468b69811",
-  "rank": 867,
+  "rank": 860,
   "title": "5150",
   "performer": "Van Halen",
   "peak": 1,
@@ -2646,7 +2645,7 @@
  },
  {
   "id": "705ab6ac91",
-  "rank": 844,
+  "rank": 838,
   "title": "Cheap Trick At Budokan",
   "performer": "Cheap Trick",
   "peak": 4,
@@ -2661,7 +2660,7 @@
  },
  {
   "id": "4f07ac3cb6",
-  "rank": 760,
+  "rank": 756,
   "title": "Still Bill",
   "performer": "Bill Withers",
   "peak": 4,
@@ -2675,7 +2674,7 @@
  },
  {
   "id": "fb4a868531",
-  "rank": 804,
+  "rank": 805,
   "title": "We Got It From Here...Thank You 4 Your Service",
   "performer": "A Tribe Called Quest",
   "peak": 1,
@@ -2689,7 +2688,7 @@
  },
  {
   "id": "8fc0399e38",
-  "rank": 525,
+  "rank": 524,
   "title": "Music",
   "performer": "Carole King",
   "peak": 1,
@@ -2703,7 +2702,7 @@
  },
  {
   "id": "56e58b29cd",
-  "rank": 382,
+  "rank": 381,
   "title": "Let It Be (Soundtrack)",
   "performer": "The Beatles",
   "peak": 1,
@@ -2732,7 +2731,7 @@
  },
  {
   "id": "c841fe429d",
-  "rank": 990,
+  "rank": 984,
   "title": "Call Me If You Get Lost",
   "performer": "Tyler, The Creator",
   "peak": 1,
@@ -2760,7 +2759,7 @@
  },
  {
   "id": "faeaa60d9c",
-  "rank": 986,
+  "rank": 977,
   "title": "River Of Dreams",
   "performer": "Billy Joel",
   "peak": 1,
@@ -2775,7 +2774,7 @@
  },
  {
   "id": "4d42917eb0",
-  "rank": 936,
+  "rank": 927,
   "title": "The Final Countdown",
   "performer": "Europe",
   "peak": 8,
@@ -2790,7 +2789,7 @@
  },
  {
   "id": "0e95ed201b",
-  "rank": 826,
+  "rank": 819,
   "title": "Joe Cocker!",
   "performer": "Joe Cocker",
   "peak": 11,
@@ -2805,7 +2804,7 @@
  },
  {
   "id": "1b689c5f79",
-  "rank": 607,
+  "rank": 606,
   "title": "Guilty",
   "performer": "Barbra Streisand",
   "peak": 1,
@@ -2819,7 +2818,7 @@
  },
  {
   "id": "bec0a42352",
-  "rank": 906,
+  "rank": 894,
   "title": "Made In Japan",
   "performer": "Deep Purple",
   "peak": 6,
@@ -2833,7 +2832,7 @@
  },
  {
   "id": "1850b8f0d8",
-  "rank": 154,
+  "rank": 153,
   "title": "Baduizm",
   "performer": "Erykah Badu",
   "peak": 2,
@@ -2847,7 +2846,7 @@
  },
  {
   "id": "5ca921ec4e",
-  "rank": 962,
+  "rank": 953,
   "title": "Fire",
   "performer": "Ohio Players",
   "peak": 1,
@@ -2861,7 +2860,7 @@
  },
  {
   "id": "208b44872b",
-  "rank": 701,
+  "rank": 696,
   "title": "Pain Is Love",
   "performer": "Ja Rule",
   "peak": 1,
@@ -2876,7 +2875,7 @@
  },
  {
   "id": "a9494a0d24",
-  "rank": 806,
+  "rank": 800,
   "title": "Goats Head Soup",
   "performer": "The Rolling Stones",
   "peak": 1,
@@ -2891,7 +2890,7 @@
  },
  {
   "id": "59cd6eac13",
-  "rank": 348,
+  "rank": 347,
   "title": "Ram",
   "performer": "Paul & Linda McCartney",
   "peak": 2,
@@ -2905,7 +2904,7 @@
  },
  {
   "id": "99f3923dc2",
-  "rank": 911,
+  "rank": 901,
   "title": "I Dreamed A Dream",
   "performer": "Susan Boyle",
   "peak": 1,
@@ -2919,7 +2918,7 @@
  },
  {
   "id": "596ed3abdf",
-  "rank": 654,
+  "rank": 649,
   "title": "Heart In Motion",
   "performer": "Amy Grant",
   "peak": 10,
@@ -2934,7 +2933,7 @@
  },
  {
   "id": "eb4c890df9",
-  "rank": 929,
+  "rank": 919,
   "title": "Superunknown",
   "performer": "Soundgarden",
   "peak": 1,
@@ -2949,7 +2948,7 @@
  },
  {
   "id": "458a54e365",
-  "rank": 887,
+  "rank": 878,
   "title": "No Need To Argue",
   "performer": "The Cranberries",
   "peak": 6,
@@ -2963,7 +2962,7 @@
  },
  {
   "id": "3b0e1564fa",
-  "rank": 477,
+  "rank": 479,
   "title": "Crimes Of Passion",
   "performer": "Pat Benatar",
   "peak": 2,
@@ -2978,7 +2977,7 @@
  },
  {
   "id": "436dbf3b12",
-  "rank": 733,
+  "rank": 730,
   "title": "The Lumineers",
   "performer": "The Lumineers",
   "peak": 2,
@@ -2992,7 +2991,7 @@
  },
  {
   "id": "4d945b6437",
-  "rank": 874,
+  "rank": 868,
   "title": "Keith Sweat",
   "performer": "Keith Sweat",
   "peak": 5,
@@ -3021,7 +3020,7 @@
  },
  {
   "id": "8a712d79ae",
-  "rank": 695,
+  "rank": 679,
   "title": "F*ck Love",
   "performer": "The Kid LAROI",
   "peak": 1,
@@ -3036,7 +3035,7 @@
  },
  {
   "id": "78e2f727d9",
-  "rank": 737,
+  "rank": 733,
   "title": "The End Of The Innocence",
   "performer": "Don Henley",
   "peak": 8,
@@ -3065,7 +3064,7 @@
  },
  {
   "id": "481fa1eb88",
-  "rank": 283,
+  "rank": 282,
   "title": "Raising Hell",
   "performer": "Run-D.M.C.",
   "peak": 3,
@@ -3079,7 +3078,7 @@
  },
  {
   "id": "c63fc3f36e",
-  "rank": 820,
+  "rank": 814,
   "title": "8 Mile",
   "performer": "Soundtrack",
   "peak": 1,
@@ -3107,7 +3106,7 @@
  },
  {
   "id": "23218f3bd2",
-  "rank": 612,
+  "rank": 609,
   "title": "Minutes To Midnight",
   "performer": "Linkin Park",
   "peak": 1,
@@ -3121,7 +3120,7 @@
  },
  {
   "id": "b9c6baa102",
-  "rank": 851,
+  "rank": 845,
   "title": "Eternal Atake",
   "performer": "Lil Uzi Vert",
   "peak": 1,
@@ -3135,7 +3134,7 @@
  },
  {
   "id": "970a9bd964",
-  "rank": 731,
+  "rank": 726,
   "title": "Never S-A-Y Never",
   "performer": "Brandy",
   "peak": 2,
@@ -3150,7 +3149,7 @@
  },
  {
   "id": "33df365006",
-  "rank": 891,
+  "rank": 883,
   "title": "Horse Of A Different Color",
   "performer": "Big & Rich",
   "peak": 6,
@@ -3165,7 +3164,7 @@
  },
  {
   "id": "6c6a71bbc3",
-  "rank": 591,
+  "rank": 590,
   "title": "Look Around",
   "performer": "Sergio Mendes",
   "peak": 5,
@@ -3179,7 +3178,7 @@
  },
  {
   "id": "cca9a39c6c",
-  "rank": 641,
+  "rank": 636,
   "title": "Drive",
   "performer": "Alan Jackson",
   "peak": 1,
@@ -3194,7 +3193,7 @@
  },
  {
   "id": "41f74be5ac",
-  "rank": 720,
+  "rank": 719,
   "title": "Butterfly",
   "performer": "Mariah Carey",
   "peak": 1,
@@ -3208,7 +3207,7 @@
  },
  {
   "id": "21c1e540a0",
-  "rank": 562,
+  "rank": 560,
   "title": "PCD",
   "performer": "The Pussycat Dolls",
   "peak": 5,
@@ -3223,7 +3222,7 @@
  },
  {
   "id": "bd2dcbb256",
-  "rank": 902,
+  "rank": 893,
   "title": "Days Of Future Past",
   "performer": "The Moody Blues With The London Festival Orchestra (Knight)",
   "peak": 3,
@@ -3265,7 +3264,7 @@
  },
  {
   "id": "385fc8bd87",
-  "rank": 144,
+  "rank": 145,
   "title": "Sweet Baby James",
   "performer": "James Taylor",
   "peak": 3,
@@ -3280,7 +3279,7 @@
  },
  {
   "id": "20059a829f",
-  "rank": 869,
+  "rank": 867,
   "title": "Tunnel Of Love",
   "performer": "Bruce Springsteen",
   "peak": 1,
@@ -3295,7 +3294,7 @@
  },
  {
   "id": "b9b93a0e1d",
-  "rank": 871,
+  "rank": 863,
   "title": "Moana",
   "performer": "Soundtrack",
   "peak": 2,
@@ -3381,7 +3380,7 @@
  },
  {
   "id": "f9532a485b",
-  "rank": 328,
+  "rank": 327,
   "title": "Wide Open Spaces",
   "performer": "Dixie Chicks",
   "peak": 4,
@@ -3395,7 +3394,7 @@
  },
  {
   "id": "72fa016904",
-  "rank": 683,
+  "rank": 682,
   "title": "Toxicity",
   "performer": "System Of A Down",
   "peak": 1,
@@ -3409,7 +3408,7 @@
  },
  {
   "id": "dfabc7cf2a",
-  "rank": 486,
+  "rank": 475,
   "title": "Legends Never Die",
   "performer": "Juice WRLD",
   "peak": 1,
@@ -3438,7 +3437,7 @@
  },
  {
   "id": "27f1721b0d",
-  "rank": 58,
+  "rank": 57,
   "title": "My Beautiful Dark Twisted Fantasy",
   "performer": "Kanye West",
   "peak": 1,
@@ -3452,7 +3451,7 @@
  },
  {
   "id": "fc015c4796",
-  "rank": 281,
+  "rank": 280,
   "title": "Oops!...I Did It Again",
   "performer": "Britney Spears",
   "peak": 1,
@@ -3495,7 +3494,7 @@
  },
  {
   "id": "f795631c18",
-  "rank": 253,
+  "rank": 252,
   "title": "She's So Unusual: A 30th Anniversary Celebration",
   "performer": "Cyndi Lauper",
   "peak": 4,
@@ -3510,7 +3509,7 @@
  },
  {
   "id": "3079a528bb",
-  "rank": 927,
+  "rank": 918,
   "title": "The Razors Edge",
   "performer": "AC/DC",
   "peak": 2,
@@ -3567,7 +3566,7 @@
  },
  {
   "id": "53ccae47f2",
-  "rank": 863,
+  "rank": 857,
   "title": "Coyote Ugly",
   "performer": "Soundtrack",
   "peak": 10,
@@ -3581,7 +3580,7 @@
  },
  {
   "id": "c26a2a4796",
-  "rank": 225,
+  "rank": 226,
   "title": "Aja",
   "performer": "Steely Dan",
   "peak": 3,
@@ -3596,7 +3595,7 @@
  },
  {
   "id": "716cc9afaf",
-  "rank": 875,
+  "rank": 869,
   "title": "Miami Vice",
   "performer": "Soundtrack",
   "peak": 1,
@@ -3610,7 +3609,7 @@
  },
  {
   "id": "c1efde92d7",
-  "rank": 347,
+  "rank": 346,
   "title": "E. 1999 Eternal",
   "performer": "Bone Thugs-N-Harmony",
   "peak": 1,
@@ -3624,7 +3623,7 @@
  },
  {
   "id": "a20787ac77",
-  "rank": 711,
+  "rank": 708,
   "title": "Word Of Mouf",
   "performer": "Ludacris",
   "peak": 3,
@@ -3654,7 +3653,7 @@
  },
  {
   "id": "256a42c223",
-  "rank": 800,
+  "rank": 793,
   "title": "This Is Tom Jones",
   "performer": "Tom Jones",
   "peak": 4,
@@ -3668,7 +3667,7 @@
  },
  {
   "id": "8edca5919c",
-  "rank": 292,
+  "rank": 291,
   "title": "Fly Like An Eagle",
   "performer": "The Steve Miller Band",
   "peak": 3,
@@ -3683,7 +3682,7 @@
  },
  {
   "id": "90a319da06",
-  "rank": 396,
+  "rank": 395,
   "title": "True Blue",
   "performer": "Madonna",
   "peak": 1,
@@ -3711,7 +3710,7 @@
  },
  {
   "id": "1f1c01bb8a",
-  "rank": 617,
+  "rank": 616,
   "title": "Hunky Dory",
   "performer": "David Bowie",
   "peak": 57,
@@ -3725,7 +3724,7 @@
  },
  {
   "id": "8c9d347f9a",
-  "rank": 83,
+  "rank": 82,
   "title": "Born To Run",
   "performer": "Bruce Springsteen",
   "peak": 3,
@@ -3739,7 +3738,7 @@
  },
  {
   "id": "fcfe0eb08d",
-  "rank": 622,
+  "rank": 618,
   "title": "Repeat Offender",
   "performer": "Richard Marx",
   "peak": 1,
@@ -3754,7 +3753,7 @@
  },
  {
   "id": "5919dbc583",
-  "rank": 771,
+  "rank": 770,
   "title": "Third",
   "performer": "Portishead",
   "peak": 7,
@@ -3797,7 +3796,7 @@
  },
  {
   "id": "d280b1f290",
-  "rank": 314,
+  "rank": 313,
   "title": "Sixteen Stone",
   "performer": "Bush",
   "peak": 4,
@@ -3841,7 +3840,7 @@
  },
  {
   "id": "f87f1b259c",
-  "rank": 797,
+  "rank": 792,
   "title": "Funny Girl (Soundtrack)",
   "performer": "Barbra Streisand",
   "peak": 12,
@@ -3855,7 +3854,7 @@
  },
  {
   "id": "efcc9b33ce",
-  "rank": 526,
+  "rank": 525,
   "title": "Get Lucky",
   "performer": "Loverboy",
   "peak": 7,
@@ -3870,7 +3869,7 @@
  },
  {
   "id": "95e9ff4277",
-  "rank": 443,
+  "rank": 441,
   "title": "Red Octopus",
   "performer": "Jefferson Starship",
   "peak": 1,
@@ -3885,7 +3884,7 @@
  },
  {
   "id": "e3c127db4b",
-  "rank": 424,
+  "rank": 423,
   "title": "Unleashed",
   "performer": "Toby Keith",
   "peak": 1,
@@ -3899,7 +3898,7 @@
  },
  {
   "id": "05f58c2127",
-  "rank": 955,
+  "rank": 951,
   "title": "Happier Than Ever",
   "performer": "Billie Eilish",
   "peak": 1,
@@ -3913,7 +3912,7 @@
  },
  {
   "id": "b05fbbba14",
-  "rank": 216,
+  "rank": 217,
   "title": "Teenage Dream",
   "performer": "Katy Perry",
   "peak": 1,
@@ -3928,7 +3927,7 @@
  },
  {
   "id": "07d1b71ba1",
-  "rank": 471,
+  "rank": 457,
   "title": "After Hours",
   "performer": "The Weeknd",
   "peak": 1,
@@ -3943,7 +3942,7 @@
  },
  {
   "id": "2794f3b290",
-  "rank": 540,
+  "rank": 538,
   "title": "Only Built 4 Cuban Linx...",
   "performer": "Raekwon Guest Starring Tony Starks (Ghost Face Killer)",
   "peak": 4,
@@ -3972,7 +3971,7 @@
  },
  {
   "id": "649eb5e215",
-  "rank": 781,
+  "rank": 779,
   "title": "Franz Ferdinand",
   "performer": "Franz Ferdinand",
   "peak": 32,
@@ -3986,7 +3985,7 @@
  },
  {
   "id": "6fd82a58c1",
-  "rank": 765,
+  "rank": 766,
   "title": "White Blood Cells",
   "performer": "The White Stripes",
   "peak": 61,
@@ -4014,7 +4013,7 @@
  },
  {
   "id": "9c4a602a30",
-  "rank": 421,
+  "rank": 420,
   "title": "Wish You Were Here",
   "performer": "Pink Floyd",
   "peak": 1,
@@ -4028,7 +4027,7 @@
  },
  {
   "id": "155f4e79bc",
-  "rank": 561,
+  "rank": 559,
   "title": "Space Jam",
   "performer": "Soundtrack",
   "peak": 2,
@@ -4056,7 +4055,7 @@
  },
  {
   "id": "e21026556b",
-  "rank": 693,
+  "rank": 690,
   "title": "Love Story",
   "performer": "Soundtrack",
   "peak": 2,
@@ -4071,7 +4070,7 @@
  },
  {
   "id": "5d3005a541",
-  "rank": 293,
+  "rank": 292,
   "title": "FutureSex/LoveSounds",
   "performer": "Justin Timberlake",
   "peak": 1,
@@ -4100,7 +4099,7 @@
  },
  {
   "id": "e1bfdccf80",
-  "rank": 909,
+  "rank": 899,
   "title": "Adrenalize",
   "performer": "Def Leppard",
   "peak": 1,
@@ -4128,19 +4127,18 @@
   "spotifySearchUrl": "https://open.spotify.com/search/x%20Ed%20Sheeran"
  },
  {
-  "id": "29c6870c55",
-  "rank": 939,
-  "title": "Endless Summer",
-  "performer": "The Beach Boys",
+  "id": "3cd5831444",
+  "rank": 988,
+  "title": "Giving You The Best That I Got",
+  "performer": "Anita Baker",
   "peak": 1,
-  "weeks_charted": 156,
-  "weeks_top100": 55,
-  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/77/da/75/77da7503-5fd0-34a6-3f88-55fa6221e5b0/14ULAIM00130.rgb.jpg/600x600bb.jpg",
-  "appleUrl": "https://music.apple.com/us/album/endless-summer/716001173?uo=4",
-  "releaseYear": "1974",
-  "genre": "Soft Rock",
-  "spotifySearchUrl": "https://open.spotify.com/search/Endless%20Summer%20The%20Beach%20Boys",
-  "spotifyUrl": "https://open.spotify.com/album/05J8PFXdYKeYNb8YjqqJYr"
+  "weeks_charted": 42,
+  "weeks_top100": 36,
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/ae/77/9f/ae779ffa-282d-26be-5d7d-756a491e4032/mzi.gpvnupmv.jpg/600x600bb.jpg",
+  "appleUrl": "https://music.apple.com/us/album/giving-you-the-best-that-i-got/300205037?uo=4",
+  "releaseYear": "1988",
+  "genre": "R&B/Soul",
+  "spotifySearchUrl": "https://open.spotify.com/search/Giving%20You%20The%20Best%20That%20I%20Got%20Anita%20Baker"
  },
  {
   "id": "fd1aedec99",
@@ -4158,7 +4156,7 @@
  },
  {
   "id": "ef0bfb6270",
-  "rank": 937,
+  "rank": 935,
   "title": "The Black Parade",
   "performer": "My Chemical Romance",
   "peak": 1,
@@ -4172,7 +4170,7 @@
  },
  {
   "id": "2fc6242f8f",
-  "rank": 984,
+  "rank": 975,
   "title": "Emergency",
   "performer": "Kool & The Gang",
   "peak": 13,
@@ -4260,7 +4258,7 @@
  },
  {
   "id": "5200ef0dc5",
-  "rank": 372,
+  "rank": 373,
   "title": "American Pie",
   "performer": "Don McLean",
   "peak": 1,
@@ -4275,7 +4273,7 @@
  },
  {
   "id": "ecc8b488b0",
-  "rank": 400,
+  "rank": 398,
   "title": "Imagine",
   "performer": "John Lennon",
   "peak": 1,
@@ -4290,7 +4288,7 @@
  },
  {
   "id": "3a9b2d33de",
-  "rank": 222,
+  "rank": 221,
   "title": "(What's The Story) Morning Glory?",
   "performer": "Oasis",
   "peak": 4,
@@ -4305,7 +4303,7 @@
  },
  {
   "id": "d2b41f3f5a",
-  "rank": 346,
+  "rank": 345,
   "title": "Unorthodox Jukebox",
   "performer": "Bruno Mars",
   "peak": 1,
@@ -4320,7 +4318,7 @@
  },
  {
   "id": "70b0bb2d2f",
-  "rank": 694,
+  "rank": 691,
   "title": "Cowboy Carter",
   "performer": "Beyonce",
   "peak": 1,
@@ -4334,7 +4332,7 @@
  },
  {
   "id": "fecf42f5ad",
-  "rank": 752,
+  "rank": 742,
   "title": "Chicago 17",
   "performer": "Chicago",
   "peak": 4,
@@ -4348,7 +4346,7 @@
  },
  {
   "id": "09814649d9",
-  "rank": 668,
+  "rank": 664,
   "title": "Viva La Vida or Death And All His Friends",
   "performer": "Coldplay",
   "peak": 1,
@@ -4362,7 +4360,7 @@
  },
  {
   "id": "98a603a2e1",
-  "rank": 512,
+  "rank": 511,
   "title": "Don't Shoot Me I'm Only The Piano Player",
   "performer": "Elton John",
   "peak": 1,
@@ -4376,7 +4374,7 @@
  },
  {
   "id": "83a0160d9d",
-  "rank": 589,
+  "rank": 588,
   "title": "Revenge",
   "performer": "Bill Cosby",
   "peak": 2,
@@ -4390,7 +4388,7 @@
  },
  {
   "id": "8b12f9c41a",
-  "rank": 748,
+  "rank": 741,
   "title": "The Heist",
   "performer": "Macklemore & Ryan Lewis",
   "peak": 2,
@@ -4405,7 +4403,7 @@
  },
  {
   "id": "8452e06cc3",
-  "rank": 415,
+  "rank": 414,
   "title": "Brown Sugar",
   "performer": "D'Angelo",
   "peak": 22,
@@ -4419,7 +4417,7 @@
  },
  {
   "id": "923336b42f",
-  "rank": 846,
+  "rank": 839,
   "title": "Cornerstone",
   "performer": "Styx",
   "peak": 2,
@@ -4434,7 +4432,7 @@
  },
  {
   "id": "36cb386368",
-  "rank": 418,
+  "rank": 415,
   "title": "Titanic",
   "performer": "Soundtrack",
   "peak": 1,
@@ -4449,7 +4447,7 @@
  },
  {
   "id": "d167f34dc0",
-  "rank": 941,
+  "rank": 933,
   "title": "Was Captured Live At The Forum",
   "performer": "Three Dog Night",
   "peak": 6,
@@ -4463,7 +4461,7 @@
  },
  {
   "id": "19fab810fd",
-  "rank": 313,
+  "rank": 312,
   "title": "The Long Run",
   "performer": "Eagles",
   "peak": 1,
@@ -4493,7 +4491,7 @@
  },
  {
   "id": "6f58e0dddb",
-  "rank": 685,
+  "rank": 680,
   "title": "Mellon Collie And The Infinite Sadness",
   "performer": "The Smashing Pumpkins",
   "peak": 1,
@@ -4521,7 +4519,7 @@
  },
  {
   "id": "4b66d908fd",
-  "rank": 288,
+  "rank": 285,
   "title": "Hotshot",
   "performer": "Shaggy",
   "peak": 1,
@@ -4535,7 +4533,7 @@
  },
  {
   "id": "8447d44b41",
-  "rank": 547,
+  "rank": 545,
   "title": "Up!",
   "performer": "Shania Twain",
   "peak": 1,
@@ -4549,7 +4547,7 @@
  },
  {
   "id": "19a34d9be8",
-  "rank": 778,
+  "rank": 772,
   "title": "Dancing On The Ceiling",
   "performer": "Lionel Richie",
   "peak": 1,
@@ -4563,7 +4561,7 @@
  },
  {
   "id": "94c4806865",
-  "rank": 158,
+  "rank": 157,
   "title": "Paul's Boutique",
   "performer": "Beastie Boys",
   "peak": 14,
@@ -4577,7 +4575,7 @@
  },
  {
   "id": "e7f2dfe34b",
-  "rank": 825,
+  "rank": 817,
   "title": "Different Light",
   "performer": "The Bangles",
   "peak": 2,
@@ -4606,7 +4604,7 @@
  },
  {
   "id": "64979b3a2f",
-  "rank": 798,
+  "rank": 797,
   "title": "Supreme Clientele",
   "performer": "Ghostface Killah",
   "peak": 7,
@@ -4620,7 +4618,7 @@
  },
  {
   "id": "416fc06f32",
-  "rank": 82,
+  "rank": 83,
   "title": "Metallica",
   "performer": "Metallica",
   "peak": 1,
@@ -4650,7 +4648,7 @@
  },
  {
   "id": "08475c4931",
-  "rank": 588,
+  "rank": 587,
   "title": "Core",
   "performer": "Stone Temple Pilots",
   "peak": 3,
@@ -4678,7 +4676,7 @@
  },
  {
   "id": "568ec5e710",
-  "rank": 931,
+  "rank": 930,
   "title": "Ill Communication",
   "performer": "Beastie Boys",
   "peak": 1,
@@ -4692,7 +4690,7 @@
  },
  {
   "id": "7f409b1fad",
-  "rank": 698,
+  "rank": 683,
   "title": "YHLQMDLG",
   "performer": "Bad Bunny",
   "peak": 2,
@@ -4707,7 +4705,7 @@
  },
  {
   "id": "2433dcae76",
-  "rank": 811,
+  "rank": 806,
   "title": "The Second",
   "performer": "Steppenwolf",
   "peak": 3,
@@ -4736,7 +4734,7 @@
  },
  {
   "id": "15ae72f48f",
-  "rank": 671,
+  "rank": 669,
   "title": "The Velvet Rope",
   "performer": "Janet",
   "peak": 1,
@@ -4750,7 +4748,7 @@
  },
  {
   "id": "57f7b8fca3",
-  "rank": 323,
+  "rank": 322,
   "title": "Talking Book",
   "performer": "Stevie Wonder",
   "peak": 3,
@@ -4765,7 +4763,7 @@
  },
  {
   "id": "6aee5c4687",
-  "rank": 580,
+  "rank": 576,
   "title": "Dr. Feelgood",
   "performer": "Motley Crue",
   "peak": 1,
@@ -4807,7 +4805,7 @@
  },
  {
   "id": "71b3cd8bfd",
-  "rank": 673,
+  "rank": 672,
   "title": "Red Headed Stranger",
   "performer": "Willie Nelson",
   "peak": 28,
@@ -4821,7 +4819,7 @@
  },
  {
   "id": "9962b97be2",
-  "rank": 924,
+  "rank": 916,
   "title": "How To Save A Life",
   "performer": "The Fray",
   "peak": 14,
@@ -4836,7 +4834,7 @@
  },
  {
   "id": "b1d1a99a4e",
-  "rank": 900,
+  "rank": 888,
   "title": "Satellite",
   "performer": "P.O.D.",
   "peak": 6,
@@ -4850,7 +4848,7 @@
  },
  {
   "id": "a14ac1adfa",
-  "rank": 880,
+  "rank": 872,
   "title": "I Got A Name",
   "performer": "Jim Croce",
   "peak": 2,
@@ -4864,7 +4862,7 @@
  },
  {
   "id": "f4d16660f5",
-  "rank": 640,
+  "rank": 634,
   "title": "Babel",
   "performer": "Mumford & Sons",
   "peak": 1,
@@ -4878,7 +4876,7 @@
  },
  {
   "id": "c08ebb6388",
-  "rank": 672,
+  "rank": 667,
   "title": "Feels Like Home",
   "performer": "Norah Jones",
   "peak": 1,
@@ -4893,7 +4891,7 @@
  },
  {
   "id": "33c0c7f02c",
-  "rank": 359,
+  "rank": 358,
   "title": "One Of These Nights",
   "performer": "Eagles",
   "peak": 1,
@@ -4908,7 +4906,7 @@
  },
  {
   "id": "6d3bd0fa13",
-  "rank": 666,
+  "rank": 661,
   "title": "Suddenly",
   "performer": "Billy Ocean",
   "peak": 9,
@@ -4936,7 +4934,7 @@
  },
  {
   "id": "decde2078a",
-  "rank": 657,
+  "rank": 653,
   "title": "A New World Record",
   "performer": "Electric Light Orchestra",
   "peak": 5,
@@ -4950,7 +4948,7 @@
  },
  {
   "id": "e48975f88e",
-  "rank": 831,
+  "rank": 826,
   "title": "Under My Skin",
   "performer": "Avril Lavigne",
   "peak": 1,
@@ -4979,7 +4977,7 @@
  },
  {
   "id": "7b0d43b9b4",
-  "rank": 679,
+  "rank": 674,
   "title": "Rhymes & Reasons",
   "performer": "Carole King",
   "peak": 2,
@@ -4994,7 +4992,7 @@
  },
  {
   "id": "700a7d6432",
-  "rank": 726,
+  "rank": 725,
   "title": "Mama's Gun",
   "performer": "Erykah Badu",
   "peak": 11,
@@ -5022,7 +5020,7 @@
  },
  {
   "id": "7f412b8532",
-  "rank": 970,
+  "rank": 967,
   "title": "Thank U, Next",
   "performer": "Ariana Grande",
   "peak": 1,
@@ -5036,7 +5034,7 @@
  },
  {
   "id": "3329bffc7d",
-  "rank": 769,
+  "rank": 760,
   "title": "Fragile",
   "performer": "Yes",
   "peak": 4,
@@ -5093,7 +5091,7 @@
  },
  {
   "id": "565c65785e",
-  "rank": 946,
+  "rank": 938,
   "title": "There Goes Rhymin' Simon",
   "performer": "Paul Simon",
   "peak": 2,
@@ -5107,7 +5105,7 @@
  },
  {
   "id": "b04d824683",
-  "rank": 967,
+  "rank": 958,
   "title": "Zenyatta Mondatta",
   "performer": "The Police",
   "peak": 5,
@@ -5122,7 +5120,7 @@
  },
  {
   "id": "d7b0f103fa",
-  "rank": 985,
+  "rank": 976,
   "title": "Jane Fonda's Workout Record",
   "performer": "Jane Fonda",
   "peak": 15,
@@ -5136,7 +5134,7 @@
  },
  {
   "id": "e6e7dd3758",
-  "rank": 54,
+  "rank": 56,
   "title": "The Bodyguard",
   "performer": "Whitney Houston",
   "peak": 1,
@@ -5166,7 +5164,7 @@
  },
  {
   "id": "ab54bc88d6",
-  "rank": 966,
+  "rank": 956,
   "title": "Cocktail",
   "performer": "Soundtrack",
   "peak": 2,
@@ -5180,7 +5178,7 @@
  },
  {
   "id": "9cfd17d418",
-  "rank": 470,
+  "rank": 473,
   "title": "At The Speed Of Sound",
   "performer": "Wings",
   "peak": 1,
@@ -5236,7 +5234,7 @@
  },
  {
   "id": "c912cc72e1",
-  "rank": 548,
+  "rank": 547,
   "title": "Tracy Chapman",
   "performer": "Tracy Chapman",
   "peak": 1,
@@ -5250,7 +5248,7 @@
  },
  {
   "id": "de37214cd5",
-  "rank": 910,
+  "rank": 900,
   "title": "The Jazz Singer (Soundtrack)",
   "performer": "Neil Diamond",
   "peak": 3,
@@ -5293,7 +5291,7 @@
  },
  {
   "id": "07305a2984",
-  "rank": 590,
+  "rank": 589,
   "title": "Los Cochinos",
   "performer": "Cheech & Chong",
   "peak": 2,
@@ -5307,7 +5305,7 @@
  },
  {
   "id": "f3180bcb93",
-  "rank": 310,
+  "rank": 301,
   "title": "Short n' Sweet",
   "performer": "Sabrina Carpenter",
   "peak": 1,
@@ -5322,7 +5320,7 @@
  },
  {
   "id": "109152e01b",
-  "rank": 389,
+  "rank": 387,
   "title": "Love. Angel. Music. Baby.",
   "performer": "Gwen Stefani",
   "peak": 5,
@@ -5351,7 +5349,7 @@
  },
  {
   "id": "662d35b57b",
-  "rank": 852,
+  "rank": 846,
   "title": "Purple",
   "performer": "Stone Temple Pilots",
   "peak": 1,
@@ -5379,7 +5377,7 @@
  },
  {
   "id": "b8180d6341",
-  "rank": 810,
+  "rank": 803,
   "title": "The Joker",
   "performer": "The Steve Miller Band",
   "peak": 2,
@@ -5421,7 +5419,7 @@
  },
  {
   "id": "df14156eb5",
-  "rank": 441,
+  "rank": 439,
   "title": "Violator",
   "performer": "Depeche Mode",
   "peak": 7,
@@ -5451,7 +5449,7 @@
  },
  {
   "id": "87ccac7ac2",
-  "rank": 948,
+  "rank": 947,
   "title": "I Do Not Want What I Haven't Got",
   "performer": "Sinead O'Connor",
   "peak": 1,
@@ -5465,7 +5463,7 @@
  },
  {
   "id": "a48c7b420f",
-  "rank": 898,
+  "rank": 887,
   "title": "A Night On The Town",
   "performer": "Rod Stewart",
   "peak": 2,
@@ -5495,7 +5493,7 @@
  },
  {
   "id": "0d34ec9542",
-  "rank": 411,
+  "rank": 410,
   "title": "Recovery",
   "performer": "Eminem",
   "peak": 1,
@@ -5525,7 +5523,7 @@
  },
  {
   "id": "ddfbce8f87",
-  "rank": 847,
+  "rank": 844,
   "title": "Rocks",
   "performer": "Aerosmith",
   "peak": 3,
@@ -5539,7 +5537,7 @@
  },
  {
   "id": "8f97ac3552",
-  "rank": 409,
+  "rank": 408,
   "title": "Chicago VII",
   "performer": "Chicago",
   "peak": 1,
@@ -5554,7 +5552,7 @@
  },
  {
   "id": "15f61bbe5e",
-  "rank": 508,
+  "rank": 507,
   "title": "Gentle On My Mind",
   "performer": "Glen Campbell",
   "peak": 5,
@@ -5599,7 +5597,7 @@
  },
  {
   "id": "3e2a3691ca",
-  "rank": 819,
+  "rank": 812,
   "title": "Use Your Illusion I",
   "performer": "Guns N' Roses",
   "peak": 2,
@@ -5613,7 +5611,7 @@
  },
  {
   "id": "089434e9a4",
-  "rank": 301,
+  "rank": 302,
   "title": "reputation",
   "performer": "Taylor Swift",
   "peak": 1,
@@ -5642,7 +5640,7 @@
  },
  {
   "id": "bfe05e20e8",
-  "rank": 716,
+  "rank": 713,
   "title": "A Man And A Woman",
   "performer": "Soundtrack",
   "peak": 10,
@@ -5656,7 +5654,7 @@
  },
  {
   "id": "58328dd20b",
-  "rank": 392,
+  "rank": 391,
   "title": "Last Splash",
   "performer": "The Breeders",
   "peak": 33,
@@ -5684,7 +5682,7 @@
  },
  {
   "id": "077dafbaba",
-  "rank": 901,
+  "rank": 890,
   "title": "Heart Like A Wheel",
   "performer": "Linda Ronstadt",
   "peak": 1,
@@ -5698,7 +5696,7 @@
  },
  {
   "id": "a78a40cd5f",
-  "rank": 445,
+  "rank": 443,
   "title": "Aretha: Lady Soul",
   "performer": "Aretha Franklin",
   "peak": 2,
@@ -5712,7 +5710,7 @@
  },
  {
   "id": "d3994211b7",
-  "rank": 987,
+  "rank": 978,
   "title": "Help Yourself",
   "performer": "Tom Jones",
   "peak": 5,
@@ -5739,22 +5737,22 @@
   "spotifySearchUrl": "https://open.spotify.com/search/Car%20Wheels%20On%20A%20Gravel%20Road%20Lucinda%20Williams"
  },
  {
-  "id": "b1e89967d1",
-  "rank": 857,
-  "title": "The Beatles 1962-1966",
-  "performer": "The Beatles",
-  "peak": 3,
-  "weeks_charted": 196,
-  "weeks_top100": 73,
-  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/2a/4a/e6/2a4ae63d-ada7-fa57-6f16-02eebcf72f95/18UMGIM29770.rgb.jpg/600x600bb.jpg",
-  "appleUrl": "https://music.apple.com/us/album/the-beatles-1962-1966-the-red-album/1441132965?uo=4",
-  "releaseYear": "1973",
-  "genre": "Rock",
-  "spotifySearchUrl": "https://open.spotify.com/search/The%20Beatles%201962-1966%20The%20Beatles"
+  "id": "465025c8d4",
+  "rank": 995,
+  "title": "Dont Smile At Me",
+  "performer": "Billie Eilish",
+  "peak": 14,
+  "weeks_charted": 269,
+  "weeks_top100": 162,
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/02/1d/30/021d3036-5503-3ed3-df00-882f2833a6ae/17UM1IM17026.rgb.jpg/600x600bb.jpg",
+  "appleUrl": "https://music.apple.com/us/album/dont-smile-at-me/1440898929?uo=4",
+  "releaseYear": "2017",
+  "genre": "Alternative",
+  "spotifySearchUrl": "https://open.spotify.com/search/Dont%20Smile%20At%20Me%20Billie%20Eilish"
  },
  {
   "id": "34a035c526",
-  "rank": 440,
+  "rank": 438,
   "title": "Magical Mystery Tour (Soundtrack)",
   "performer": "The Beatles",
   "peak": 1,
@@ -5769,7 +5767,7 @@
  },
  {
   "id": "82d2e58983",
-  "rank": 714,
+  "rank": 710,
   "title": "Beauty Behind The Madness",
   "performer": "The Weeknd",
   "peak": 1,
@@ -5799,7 +5797,7 @@
  },
  {
   "id": "e8b10283d5",
-  "rank": 533,
+  "rank": 532,
   "title": "Aqualung",
   "performer": "Jethro Tull",
   "peak": 7,
@@ -5828,7 +5826,7 @@
  },
  {
   "id": "66c72ea032",
-  "rank": 974,
+  "rank": 964,
   "title": "Vs.",
   "performer": "Pearl Jam",
   "peak": 1,
@@ -5842,7 +5840,7 @@
  },
  {
   "id": "223bc35999",
-  "rank": 363,
+  "rank": 362,
   "title": "AM",
   "performer": "Arctic Monkeys",
   "peak": 6,
@@ -5871,7 +5869,7 @@
  },
  {
   "id": "a14772f517",
-  "rank": 630,
+  "rank": 625,
   "title": "Funhouse",
   "performer": "P!nk",
   "peak": 2,
@@ -5886,7 +5884,7 @@
  },
  {
   "id": "72fb12ab22",
-  "rank": 425,
+  "rank": 424,
   "title": "Bayou Country",
   "performer": "Creedence Clearwater Revival",
   "peak": 7,
@@ -5901,7 +5899,7 @@
  },
  {
   "id": "ec5c297671",
-  "rank": 786,
+  "rank": 781,
   "title": "Look What The Cat Dragged In",
   "performer": "Poison",
   "peak": 3,
@@ -5916,7 +5914,7 @@
  },
  {
   "id": "d600ac82a6",
-  "rank": 597,
+  "rank": 598,
   "title": "Check Your Head",
   "performer": "Beastie Boys",
   "peak": 10,
@@ -5930,7 +5928,7 @@
  },
  {
   "id": "a12a6bd975",
-  "rank": 638,
+  "rank": 637,
   "title": "Odelay",
   "performer": "Beck",
   "peak": 16,
@@ -5944,7 +5942,7 @@
  },
  {
   "id": "b301e5bada",
-  "rank": 426,
+  "rank": 425,
   "title": "The Diary Of Alicia Keys",
   "performer": "Alicia Keys",
   "peak": 1,
@@ -5973,7 +5971,7 @@
  },
  {
   "id": "0c9bed9fd0",
-  "rank": 739,
+  "rank": 738,
   "title": "Fetch The Bolt Cutters",
   "performer": "Fiona Apple",
   "peak": 4,
@@ -5987,7 +5985,7 @@
  },
  {
   "id": "23bfe16167",
-  "rank": 300,
+  "rank": 299,
   "title": "Axis: Bold As Love",
   "performer": "The Jimi Hendrix Experience",
   "peak": 3,
@@ -6001,7 +5999,7 @@
  },
  {
   "id": "55d22992ea",
-  "rank": 152,
+  "rank": 155,
   "title": "Bad",
   "performer": "Michael Jackson",
   "peak": 1,
@@ -6015,7 +6013,7 @@
  },
  {
   "id": "2d2f7b60c3",
-  "rank": 226,
+  "rank": 225,
   "title": "Red",
   "performer": "Taylor Swift",
   "peak": 1,
@@ -6073,7 +6071,7 @@
  },
  {
   "id": "97cd2d8098",
-  "rank": 367,
+  "rank": 366,
   "title": "Silver Side Up",
   "performer": "Nickelback",
   "peak": 2,
@@ -6088,7 +6086,7 @@
  },
  {
   "id": "fc540fec7c",
-  "rank": 995,
+  "rank": 994,
   "title": "Let England Shake",
   "performer": "PJ Harvey",
   "peak": 32,
@@ -6102,7 +6100,7 @@
  },
  {
   "id": "54f9c2b5bb",
-  "rank": 410,
+  "rank": 409,
   "title": "Scarecrow",
   "performer": "John Mellencamp",
   "peak": 2,
@@ -6117,7 +6115,7 @@
  },
  {
   "id": "09a343c392",
-  "rank": 915,
+  "rank": 909,
   "title": "Justified",
   "performer": "Justin Timberlake",
   "peak": 2,
@@ -6146,7 +6144,7 @@
  },
  {
   "id": "81d38a38aa",
-  "rank": 557,
+  "rank": 556,
   "title": "The Slim Shady LP",
   "performer": "Eminem",
   "peak": 2,
@@ -6174,7 +6172,7 @@
  },
  {
   "id": "cf7625970c",
-  "rank": 132,
+  "rank": 128,
   "title": "Midnights",
   "performer": "Taylor Swift",
   "peak": 1,
@@ -6217,7 +6215,7 @@
  },
  {
   "id": "f78c8d7a6c",
-  "rank": 814,
+  "rank": 813,
   "title": "Risque",
   "performer": "Chic",
   "peak": 5,
@@ -6259,7 +6257,7 @@
  },
  {
   "id": "3b9974045b",
-  "rank": 604,
+  "rank": 603,
   "title": "Hannah Montana: The Movie",
   "performer": "Soundtrack",
   "peak": 1,
@@ -6273,7 +6271,7 @@
  },
  {
   "id": "365356a3b4",
-  "rank": 523,
+  "rank": 521,
   "title": "Mr. Morale & The Big Steppers",
   "performer": "Kendrick Lamar",
   "peak": 1,
@@ -6301,7 +6299,7 @@
  },
  {
   "id": "777c754d73",
-  "rank": 436,
+  "rank": 435,
   "title": "Get A Grip",
   "performer": "Aerosmith",
   "peak": 1,
@@ -6316,7 +6314,7 @@
  },
  {
   "id": "3d565e436c",
-  "rank": 412,
+  "rank": 411,
   "title": "A Rush Of Blood To The Head",
   "performer": "Coldplay",
   "peak": 5,
@@ -6330,7 +6328,7 @@
  },
  {
   "id": "97f746e72c",
-  "rank": 645,
+  "rank": 640,
   "title": "Love On The Inside",
   "performer": "Sugarland",
   "peak": 1,
@@ -6359,7 +6357,7 @@
  },
  {
   "id": "93ad087be0",
-  "rank": 572,
+  "rank": 569,
   "title": "Nashville Skyline",
   "performer": "Bob Dylan",
   "peak": 3,
@@ -6374,7 +6372,7 @@
  },
  {
   "id": "4d28d699c3",
-  "rank": 691,
+  "rank": 689,
   "title": "Thick As A Brick",
   "performer": "Jethro Tull",
   "peak": 1,
@@ -6388,7 +6386,7 @@
  },
  {
   "id": "18a21f88c9",
-  "rank": 648,
+  "rank": 645,
   "title": "Guts",
   "performer": "Olivia Rodrigo",
   "peak": 1,
@@ -6403,7 +6401,7 @@
  },
  {
   "id": "bd911fee8a",
-  "rank": 992,
+  "rank": 989,
   "title": "The Reminder",
   "performer": "Feist",
   "peak": 16,
@@ -6432,7 +6430,7 @@
  },
  {
   "id": "06e0cded73",
-  "rank": 665,
+  "rank": 659,
   "title": "Toto IV",
   "performer": "Toto",
   "peak": 4,
@@ -6446,7 +6444,7 @@
  },
  {
   "id": "678c3a4f31",
-  "rank": 801,
+  "rank": 794,
   "title": "Back To Bedlam",
   "performer": "James Blunt",
   "peak": 2,
@@ -6474,7 +6472,7 @@
  },
  {
   "id": "6784df90bf",
-  "rank": 780,
+  "rank": 774,
   "title": "Garth Brooks",
   "performer": "Garth Brooks",
   "peak": 13,
@@ -6489,7 +6487,7 @@
  },
  {
   "id": "3548aa85cc",
-  "rank": 148,
+  "rank": 151,
   "title": "The Woman In Me",
   "performer": "Shania Twain",
   "peak": 5,
@@ -6503,7 +6501,7 @@
  },
  {
   "id": "f38b2d3eb2",
-  "rank": 913,
+  "rank": 906,
   "title": "We Can't Dance",
   "performer": "Genesis",
   "peak": 4,
@@ -6518,7 +6516,7 @@
  },
  {
   "id": "ec43f483a4",
-  "rank": 414,
+  "rank": 413,
   "title": "The World Is A Ghetto",
   "performer": "War",
   "peak": 1,
@@ -6533,7 +6531,7 @@
  },
  {
   "id": "cbb9eb4a9f",
-  "rank": 450,
+  "rank": 449,
   "title": "The Greatest Showman",
   "performer": "Soundtrack",
   "peak": 1,
@@ -6547,7 +6545,7 @@
  },
  {
   "id": "efac282a75",
-  "rank": 836,
+  "rank": 830,
   "title": "Based On A True Story ...",
   "performer": "Blake Shelton",
   "peak": 3,
@@ -6561,7 +6559,7 @@
  },
  {
   "id": "701e105ac8",
-  "rank": 569,
+  "rank": 562,
   "title": "Big Bambu",
   "performer": "Cheech & Chong",
   "peak": 2,
@@ -6589,7 +6587,7 @@
  },
  {
   "id": "3472a36472",
-  "rank": 494,
+  "rank": 493,
   "title": "Bachman-Turner Overdrive II",
   "performer": "Bachman-Turner Overdrive",
   "peak": 4,
@@ -6603,7 +6601,7 @@
  },
  {
   "id": "650cbdfbf5",
-  "rank": 282,
+  "rank": 281,
   "title": "Cooleyhighharmony",
   "performer": "Boyz II Men",
   "peak": 3,
@@ -6632,7 +6630,7 @@
  },
  {
   "id": "354a21e546",
-  "rank": 454,
+  "rank": 453,
   "title": "Toni Braxton",
   "performer": "Toni Braxton",
   "peak": 1,
@@ -6647,7 +6645,7 @@
  },
  {
   "id": "d1a0e9f828",
-  "rank": 723,
+  "rank": 718,
   "title": "Tiffany",
   "performer": "Tiffany",
   "peak": 1,
@@ -6661,7 +6659,7 @@
  },
  {
   "id": "6f22bf6ae4",
-  "rank": 546,
+  "rank": 543,
   "title": "Chicago Transit Authority",
   "performer": "Chicago",
   "peak": 17,
@@ -6675,7 +6673,7 @@
  },
  {
   "id": "cf56a9680e",
-  "rank": 217,
+  "rank": 219,
   "title": "Pyromania",
   "performer": "Def Leppard",
   "peak": 2,
@@ -6689,7 +6687,7 @@
  },
  {
   "id": "5b2bb71beb",
-  "rank": 971,
+  "rank": 961,
   "title": "Flesh And Blood",
   "performer": "Poison",
   "peak": 2,
@@ -6718,7 +6716,7 @@
  },
  {
   "id": "f597dd603d",
-  "rank": 998,
+  "rank": 986,
   "title": "Gratitude",
   "performer": "Earth, Wind & Fire",
   "peak": 1,
@@ -6732,7 +6730,7 @@
  },
  {
   "id": "071c30fafb",
-  "rank": 315,
+  "rank": 314,
   "title": "Songs About Jane",
   "performer": "Maroon 5",
   "peak": 6,
@@ -6746,7 +6744,7 @@
  },
  {
   "id": "7e58478f80",
-  "rank": 481,
+  "rank": 469,
   "title": "The Rise And Fall Of A Midwest Princess",
   "performer": "Chappell Roan",
   "peak": 2,
@@ -6761,7 +6759,7 @@
  },
  {
   "id": "67124d67d7",
-  "rank": 623,
+  "rank": 620,
   "title": "Lady Sings The Blues (Soundtrack)",
   "performer": "Diana Ross",
   "peak": 1,
@@ -6775,7 +6773,7 @@
  },
  {
   "id": "54589aa32f",
-  "rank": 979,
+  "rank": 969,
   "title": "Storm Front",
   "performer": "Billy Joel",
   "peak": 1,
@@ -6789,7 +6787,7 @@
  },
  {
   "id": "bf1c587d4a",
-  "rank": 794,
+  "rank": 789,
   "title": "My Way",
   "performer": "Usher",
   "peak": 4,
@@ -6804,7 +6802,7 @@
  },
  {
   "id": "5ab61c9758",
-  "rank": 151,
+  "rank": 152,
   "title": "19",
   "performer": "Adele",
   "peak": 4,
@@ -6833,7 +6831,7 @@
  },
  {
   "id": "09a4b96649",
-  "rank": 705,
+  "rank": 700,
   "title": "No Angel",
   "performer": "Dido",
   "peak": 4,
@@ -6848,7 +6846,7 @@
  },
  {
   "id": "883747154d",
-  "rank": 792,
+  "rank": 785,
   "title": "All Directions",
   "performer": "The Temptations",
   "peak": 2,
@@ -6862,7 +6860,7 @@
  },
  {
   "id": "5a284a091c",
-  "rank": 431,
+  "rank": 430,
   "title": "Dangerous",
   "performer": "Michael Jackson",
   "peak": 1,
@@ -6907,7 +6905,7 @@
  },
  {
   "id": "455b03e52f",
-  "rank": 903,
+  "rank": 902,
   "title": "Stories From The City, Stories From The Sea",
   "performer": "PJ Harvey",
   "peak": 42,
@@ -6936,7 +6934,7 @@
  },
  {
   "id": "701ff42ff6",
-  "rank": 649,
+  "rank": 643,
   "title": "Jackpot",
   "performer": "Chingy",
   "peak": 2,
@@ -6951,7 +6949,7 @@
  },
  {
   "id": "fb0501fe7d",
-  "rank": 399,
+  "rank": 397,
   "title": "...But Seriously",
   "performer": "Phil Collins",
   "peak": 1,
@@ -6966,7 +6964,7 @@
  },
  {
   "id": "2494732fde",
-  "rank": 380,
+  "rank": 379,
   "title": "52nd Street",
   "performer": "Billy Joel",
   "peak": 1,
@@ -6981,7 +6979,7 @@
  },
  {
   "id": "1603659255",
-  "rank": 854,
+  "rank": 849,
   "title": "Maria Muldaur",
   "performer": "Maria Muldaur",
   "peak": 3,
@@ -7024,7 +7022,7 @@
  },
  {
   "id": "9b51c59b13",
-  "rank": 667,
+  "rank": 662,
   "title": "The Truth About Love",
   "performer": "P!nk",
   "peak": 1,
@@ -7066,7 +7064,7 @@
  },
  {
   "id": "39b55f77f2",
-  "rank": 320,
+  "rank": 318,
   "title": "Fly",
   "performer": "Dixie Chicks",
   "peak": 1,
@@ -7080,7 +7078,7 @@
  },
  {
   "id": "a361b82bd5",
-  "rank": 982,
+  "rank": 980,
   "title": "Aretha Now",
   "performer": "Aretha Franklin",
   "peak": 3,
@@ -7123,7 +7121,7 @@
  },
  {
   "id": "efb3e80288",
-  "rank": 775,
+  "rank": 769,
   "title": "Get The Knack",
   "performer": "The Knack",
   "peak": 1,
@@ -7152,7 +7150,7 @@
  },
  {
   "id": "f8f62a6c42",
-  "rank": 894,
+  "rank": 884,
   "title": "Sublime",
   "performer": "Sublime",
   "peak": 13,
@@ -7167,7 +7165,7 @@
  },
  {
   "id": "dddd74536d",
-  "rank": 285,
+  "rank": 283,
   "title": "The Beatles [White Album]",
   "performer": "The Beatles",
   "peak": 1,
@@ -7181,7 +7179,7 @@
  },
  {
   "id": "3268a38ac6",
-  "rank": 289,
+  "rank": 288,
   "title": "Blurryface",
   "performer": "twenty one pilots",
   "peak": 1,
@@ -7210,7 +7208,7 @@
  },
  {
   "id": "4186227f9b",
-  "rank": 595,
+  "rank": 594,
   "title": "Simple Dreams",
   "performer": "Linda Ronstadt",
   "peak": 1,
@@ -7224,7 +7222,7 @@
  },
  {
   "id": "553355c6a6",
-  "rank": 644,
+  "rank": 639,
   "title": "Buddha And The Chocolate Box",
   "performer": "Cat Stevens",
   "peak": 2,
@@ -7239,7 +7237,7 @@
  },
  {
   "id": "a26262aaa6",
-  "rank": 460,
+  "rank": 458,
   "title": "Blood Sugar Sex Magik",
   "performer": "Red Hot Chili Peppers",
   "peak": 3,
@@ -7253,7 +7251,7 @@
  },
  {
   "id": "988f544d5e",
-  "rank": 570,
+  "rank": 564,
   "title": "Skid Row",
   "performer": "Skid Row",
   "peak": 6,
@@ -7296,7 +7294,7 @@
  },
  {
   "id": "51442f6219",
-  "rank": 732,
+  "rank": 729,
   "title": "Breezin'",
   "performer": "George Benson",
   "peak": 1,
@@ -7310,7 +7308,7 @@
  },
  {
   "id": "6d3ee217b4",
-  "rank": 266,
+  "rank": 263,
   "title": "My Kinda Party",
   "performer": "Jason Aldean",
   "peak": 2,
@@ -7325,7 +7323,7 @@
  },
  {
   "id": "b21fbe8525",
-  "rank": 489,
+  "rank": 488,
   "title": "No Secrets",
   "performer": "Carly Simon",
   "peak": 1,
@@ -7340,7 +7338,7 @@
  },
  {
   "id": "77cd710f39",
-  "rank": 342,
+  "rank": 343,
   "title": "Big Willie Style",
   "performer": "Will Smith",
   "peak": 8,
@@ -7355,7 +7353,7 @@
  },
  {
   "id": "6e1fc919f0",
-  "rank": 885,
+  "rank": 875,
   "title": "Poems, Prayers & Promises",
   "performer": "John Denver",
   "peak": 15,
@@ -7370,7 +7368,7 @@
  },
  {
   "id": "3406c5e450",
-  "rank": 398,
+  "rank": 399,
   "title": "Crosby,Stills & Nash",
   "performer": "Crosby, Stills & Nash",
   "peak": 6,
@@ -7398,7 +7396,7 @@
  },
  {
   "id": "f3823b60f3",
-  "rank": 954,
+  "rank": 946,
   "title": "Book Of Dreams",
   "performer": "The Steve Miller Band",
   "peak": 2,
@@ -7413,7 +7411,7 @@
  },
  {
   "id": "c27b84aa05",
-  "rank": 159,
+  "rank": 154,
   "title": "American Heartbreak",
   "performer": "Zach Bryan",
   "peak": 5,
@@ -7441,7 +7439,7 @@
  },
  {
   "id": "c5fbeca89b",
-  "rank": 856,
+  "rank": 851,
   "title": "Bat Out Of Hell II: Back Into Hell",
   "performer": "Meat Loaf",
   "peak": 1,
@@ -7483,7 +7481,7 @@
  },
  {
   "id": "8df95d0336",
-  "rank": 278,
+  "rank": 277,
   "title": "Need You Now",
   "performer": "Lady Antebellum",
   "peak": 1,
@@ -7497,7 +7495,7 @@
  },
  {
   "id": "13f080062d",
-  "rank": 480,
+  "rank": 481,
   "title": "Poison",
   "performer": "Bell Biv DeVoe",
   "peak": 5,
@@ -7526,7 +7524,7 @@
  },
  {
   "id": "0301351698",
-  "rank": 661,
+  "rank": 657,
   "title": "Metamorphosis",
   "performer": "Hilary Duff",
   "peak": 1,
@@ -7568,7 +7566,7 @@
  },
  {
   "id": "912f2fa1ee",
-  "rank": 586,
+  "rank": 582,
   "title": "No Way Out",
   "performer": "Puff Daddy & The Family",
   "peak": 1,
@@ -7582,7 +7580,7 @@
  },
  {
   "id": "c16f709c47",
-  "rank": 677,
+  "rank": 671,
   "title": "Night Songs",
   "performer": "Cinderella",
   "peak": 3,
@@ -7597,7 +7595,7 @@
  },
  {
   "id": "4b7a0b8e0a",
-  "rank": 610,
+  "rank": 608,
   "title": "Double Fantasy",
   "performer": "John Lennon & Yoko Ono",
   "peak": 1,
@@ -7612,7 +7610,7 @@
  },
  {
   "id": "d76917df60",
-  "rank": 837,
+  "rank": 832,
   "title": "Mirage",
   "performer": "Fleetwood Mac",
   "peak": 1,
@@ -7626,7 +7624,7 @@
  },
  {
   "id": "9cb3e74d3e",
-  "rank": 746,
+  "rank": 739,
   "title": "Stranger In Town",
   "performer": "Bob Seger",
   "peak": 4,
@@ -7641,7 +7639,7 @@
  },
  {
   "id": "58cd8dc2eb",
-  "rank": 842,
+  "rank": 837,
   "title": "Windsong",
   "performer": "John Denver",
   "peak": 1,
@@ -7655,7 +7653,7 @@
  },
  {
   "id": "b4cf7eab22",
-  "rank": 793,
+  "rank": 786,
   "title": "Rocky Mountain High",
   "performer": "John Denver",
   "peak": 4,
@@ -7669,7 +7667,7 @@
  },
  {
   "id": "a04ded2611",
-  "rank": 299,
+  "rank": 300,
   "title": "Home",
   "performer": "Dixie Chicks",
   "peak": 1,
@@ -7698,7 +7696,7 @@
  },
  {
   "id": "c4da567ef5",
-  "rank": 219,
+  "rank": 218,
   "title": "In Rainbows",
   "performer": "Radiohead",
   "peak": 1,
@@ -7712,7 +7710,7 @@
  },
  {
   "id": "69831f9b6b",
-  "rank": 845,
+  "rank": 840,
   "title": "Whole Lotta Red",
   "performer": "Playboi Carti",
   "peak": 1,
@@ -7726,7 +7724,7 @@
  },
  {
   "id": "743b666d50",
-  "rank": 813,
+  "rank": 808,
   "title": "Foot Loose + Fancy Free",
   "performer": "Rod Stewart",
   "peak": 2,
@@ -7755,7 +7753,7 @@
  },
  {
   "id": "5124de6a0f",
-  "rank": 884,
+  "rank": 874,
   "title": "Chicago X",
   "performer": "Chicago",
   "peak": 3,
@@ -7769,7 +7767,7 @@
  },
  {
   "id": "9fd023dec8",
-  "rank": 223,
+  "rank": 224,
   "title": "M!ssundaztood",
   "performer": "P!nk",
   "peak": 6,
@@ -7783,7 +7781,7 @@
  },
  {
   "id": "c9db9617d8",
-  "rank": 583,
+  "rank": 581,
   "title": "Californication",
   "performer": "Red Hot Chili Peppers",
   "peak": 3,
@@ -7797,7 +7795,7 @@
  },
  {
   "id": "dbc62015fb",
-  "rank": 555,
+  "rank": 553,
   "title": "Savage Garden",
   "performer": "Savage Garden",
   "peak": 3,
@@ -7812,7 +7810,7 @@
  },
  {
   "id": "d94b565f58",
-  "rank": 922,
+  "rank": 914,
   "title": "All That You Can't Leave Behind",
   "performer": "U2",
   "peak": 3,
@@ -7855,7 +7853,7 @@
  },
  {
   "id": "891f5a69f7",
-  "rank": 738,
+  "rank": 734,
   "title": "They Only Come Out At Night",
   "performer": "Edgar Winter",
   "peak": 3,
@@ -7869,7 +7867,7 @@
  },
  {
   "id": "4cb53f9924",
-  "rank": 862,
+  "rank": 856,
   "title": "Every Good Boy Deserves Favour",
   "performer": "The Moody Blues",
   "peak": 2,
@@ -7884,7 +7882,7 @@
  },
  {
   "id": "ed9dc43ed2",
-  "rank": 571,
+  "rank": 567,
   "title": "Built For Speed",
   "performer": "Stray Cats",
   "peak": 2,
@@ -7912,7 +7910,7 @@
  },
  {
   "id": "2cdbfbc3b3",
-  "rank": 394,
+  "rank": 393,
   "title": "Heartbeat City",
   "performer": "The Cars",
   "peak": 3,
@@ -7941,7 +7939,7 @@
  },
  {
   "id": "8e999e10b1",
-  "rank": 670,
+  "rank": 666,
   "title": "Middle Of Nowhere",
   "performer": "Hanson",
   "peak": 2,
@@ -7955,7 +7953,7 @@
  },
  {
   "id": "c9c82d55af",
-  "rank": 652,
+  "rank": 646,
   "title": "Chicago III",
   "performer": "Chicago",
   "peak": 2,
@@ -7999,7 +7997,7 @@
  },
  {
   "id": "10a2615f19",
-  "rank": 447,
+  "rank": 444,
   "title": "Speak Now",
   "performer": "Taylor Swift",
   "peak": 1,
@@ -8014,7 +8012,7 @@
  },
  {
   "id": "6d1e2edc2d",
-  "rank": 877,
+  "rank": 876,
   "title": "Ga Ga Ga Ga Ga",
   "performer": "Spoon",
   "peak": 10,
@@ -8028,7 +8026,7 @@
  },
  {
   "id": "0a8150bc0d",
-  "rank": 864,
+  "rank": 858,
   "title": "Sundown",
   "performer": "Gordon Lightfoot",
   "peak": 1,
@@ -8043,7 +8041,7 @@
  },
  {
   "id": "3ca01e9358",
-  "rank": 438,
+  "rank": 437,
   "title": "American Fool",
   "performer": "John Cougar",
   "peak": 1,
@@ -8071,7 +8069,7 @@
  },
  {
   "id": "6128787789",
-  "rank": 647,
+  "rank": 641,
   "title": "Waiting To Exhale",
   "performer": "Soundtrack",
   "peak": 1,
@@ -8142,7 +8140,7 @@
  },
  {
   "id": "3054275776",
-  "rank": 538,
+  "rank": 537,
   "title": "What's The 411?",
   "performer": "Mary J. Blige",
   "peak": 6,
@@ -8170,7 +8168,7 @@
  },
  {
   "id": "36074371ec",
-  "rank": 620,
+  "rank": 619,
   "title": "Live At Leeds",
   "performer": "The Who",
   "peak": 4,
@@ -8185,7 +8183,7 @@
  },
  {
   "id": "006132df71",
-  "rank": 956,
+  "rank": 948,
   "title": "Waiting For The Sun",
   "performer": "The Doors",
   "peak": 1,
@@ -8200,7 +8198,7 @@
  },
  {
   "id": "4e16faf282",
-  "rank": 914,
+  "rank": 907,
   "title": "Elton John",
   "performer": "Elton John",
   "peak": 4,
@@ -8215,7 +8213,7 @@
  },
  {
   "id": "dd68827712",
-  "rank": 147,
+  "rank": 148,
   "title": "\u00f7 (Divide)",
   "performer": "Ed Sheeran",
   "peak": 1,
@@ -8230,7 +8228,7 @@
  },
  {
   "id": "cdac022de4",
-  "rank": 907,
+  "rank": 897,
   "title": "OU812",
   "performer": "Van Halen",
   "peak": 1,
@@ -8288,7 +8286,7 @@
  },
  {
   "id": "641dd77ee2",
-  "rank": 579,
+  "rank": 574,
   "title": "What Were Once Vices Are Now Habits",
   "performer": "The Doobie Brothers",
   "peak": 4,
@@ -8302,7 +8300,7 @@
  },
  {
   "id": "15362c1448",
-  "rank": 362,
+  "rank": 360,
   "title": "Hannah Montana 2 (Soundtrack)/Meet Miley Cyrus",
   "performer": "Miley Cyrus",
   "peak": 1,
@@ -8316,7 +8314,7 @@
  },
  {
   "id": "36f3aa1d85",
-  "rank": 809,
+  "rank": 804,
   "title": "Harry's House",
   "performer": "Harry Styles",
   "peak": 1,
@@ -8331,7 +8329,7 @@
  },
  {
   "id": "5eb10caee4",
-  "rank": 634,
+  "rank": 633,
   "title": "Kick Out The Jams",
   "performer": "MC5",
   "peak": 30,
@@ -8345,7 +8343,7 @@
  },
  {
   "id": "5ba35c656b",
-  "rank": 187,
+  "rank": 186,
   "title": "Sticky Fingers",
   "performer": "The Rolling Stones",
   "peak": 1,
@@ -8360,7 +8358,7 @@
  },
  {
   "id": "8b0296cfe9",
-  "rank": 953,
+  "rank": 945,
   "title": "The Long Road",
   "performer": "Nickelback",
   "peak": 6,
@@ -8375,7 +8373,7 @@
  },
  {
   "id": "2b096c7101",
-  "rank": 643,
+  "rank": 642,
   "title": "Mama Said Knock You Out",
   "performer": "LL Cool J",
   "peak": 16,
@@ -8404,7 +8402,7 @@
  },
  {
   "id": "f642d28b78",
-  "rank": 866,
+  "rank": 859,
   "title": "Survivor",
   "performer": "Destiny's Child",
   "peak": 1,
@@ -8463,7 +8461,7 @@
  },
  {
   "id": "e057ccb3f7",
-  "rank": 843,
+  "rank": 842,
   "title": "Technique",
   "performer": "New Order",
   "peak": 32,
@@ -8477,7 +8475,7 @@
  },
  {
   "id": "cd581e5430",
-  "rank": 290,
+  "rank": 289,
   "title": "Beggars Banquet",
   "performer": "The Rolling Stones",
   "peak": 5,
@@ -8505,7 +8503,7 @@
  },
  {
   "id": "b7a72baa46",
-  "rank": 692,
+  "rank": 693,
   "title": "Sweetener",
   "performer": "Ariana Grande",
   "peak": 1,
@@ -8548,7 +8546,7 @@
  },
  {
   "id": "ce9e376c37",
-  "rank": 823,
+  "rank": 822,
   "title": "Songs For The Deaf",
   "performer": "Queens Of The Stone Age",
   "peak": 17,
@@ -8562,7 +8560,7 @@
  },
  {
   "id": "10b5595b13",
-  "rank": 499,
+  "rank": 498,
   "title": "Easy Rider",
   "performer": "Soundtrack",
   "peak": 6,
@@ -8576,7 +8574,7 @@
  },
  {
   "id": "af24cf964b",
-  "rank": 882,
+  "rank": 880,
   "title": "The B-52's",
   "performer": "The B-52s",
   "peak": 59,
@@ -8590,7 +8588,7 @@
  },
  {
   "id": "f318937130",
-  "rank": 973,
+  "rank": 970,
   "title": "Amnesiac",
   "performer": "Radiohead",
   "peak": 2,
@@ -8604,7 +8602,7 @@
  },
  {
   "id": "4c919541c6",
-  "rank": 850,
+  "rank": 843,
   "title": "The Breakthrough",
   "performer": "Mary J. Blige",
   "peak": 1,
@@ -8633,7 +8631,7 @@
  },
  {
   "id": "ccbf6cdc6b",
-  "rank": 379,
+  "rank": 369,
   "title": "Hit Me Hard And Soft",
   "performer": "Billie Eilish",
   "peak": 2,
@@ -8675,7 +8673,7 @@
  },
  {
   "id": "22b2e7374b",
-  "rank": 950,
+  "rank": 942,
   "title": "More Life",
   "performer": "Drake",
   "peak": 1,
@@ -8719,7 +8717,7 @@
  },
  {
   "id": "0e8b999717",
-  "rank": 816,
+  "rank": 810,
   "title": "Spirit",
   "performer": "Leona Lewis",
   "peak": 1,
@@ -8734,7 +8732,7 @@
  },
  {
   "id": "de5cda2ca0",
-  "rank": 1000,
+  "rank": 998,
   "title": "Lux",
   "performer": "ROSALIA",
   "peak": 4,
@@ -8748,7 +8746,7 @@
  },
  {
   "id": "1cf34332cb",
-  "rank": 883,
+  "rank": 873,
   "title": "High School Musical 2",
   "performer": "Soundtrack",
   "peak": 1,
@@ -8762,7 +8760,7 @@
  },
  {
   "id": "d4a1448267",
-  "rank": 633,
+  "rank": 628,
   "title": "Spirits Having Flown",
   "performer": "Bee Gees",
   "peak": 1,
@@ -8776,7 +8774,7 @@
  },
  {
   "id": "171a0c987b",
-  "rank": 674,
+  "rank": 668,
   "title": "The Concert For Bangla Desh",
   "performer": "George Harrison",
   "peak": 2,
@@ -8791,7 +8789,7 @@
  },
  {
   "id": "19908cc6e8",
-  "rank": 343,
+  "rank": 342,
   "title": "Achtung Baby",
   "performer": "U2",
   "peak": 1,
@@ -8805,7 +8803,7 @@
  },
  {
   "id": "2e273aaf51",
-  "rank": 980,
+  "rank": 971,
   "title": "Combat Rock",
   "performer": "The Clash",
   "peak": 7,
@@ -8820,7 +8818,7 @@
  },
  {
   "id": "5ca68d847a",
-  "rank": 653,
+  "rank": 648,
   "title": "Encore",
   "performer": "Eminem",
   "peak": 1,
@@ -8835,7 +8833,7 @@
  },
  {
   "id": "da070cc092",
-  "rank": 575,
+  "rank": 571,
   "title": "Catch Bull At Four",
   "performer": "Cat Stevens",
   "peak": 1,
@@ -8850,7 +8848,7 @@
  },
  {
   "id": "19d1de0532",
-  "rank": 747,
+  "rank": 746,
   "title": "Stronger Than Pride",
   "performer": "Sade",
   "peak": 7,
@@ -8878,7 +8876,7 @@
  },
  {
   "id": "1c4c5d6d3c",
-  "rank": 741,
+  "rank": 740,
   "title": "Desire",
   "performer": "Bob Dylan",
   "peak": 1,
@@ -8906,7 +8904,7 @@
  },
  {
   "id": "3599d19a58",
-  "rank": 824,
+  "rank": 816,
   "title": "Wide Open",
   "performer": "Jason Aldean",
   "peak": 4,
@@ -8921,7 +8919,7 @@
  },
  {
   "id": "c4d1ff7e5f",
-  "rank": 848,
+  "rank": 841,
   "title": "Pisces, Aquarius, Capricorn, And Jones Ltd.",
   "performer": "The Monkees",
   "peak": 1,
@@ -8935,7 +8933,7 @@
  },
  {
   "id": "111fe66a3a",
-  "rank": 750,
+  "rank": 748,
   "title": "Cloud Nine",
   "performer": "The Temptations",
   "peak": 4,
@@ -8949,7 +8947,7 @@
  },
  {
   "id": "c091112b3c",
-  "rank": 795,
+  "rank": 790,
   "title": "Nick Of Time",
   "performer": "Bonnie Raitt",
   "peak": 1,
@@ -8963,7 +8961,7 @@
  },
  {
   "id": "6981b9ddcf",
-  "rank": 280,
+  "rank": 279,
   "title": "Live Through This",
   "performer": "Hole",
   "peak": 52,
@@ -8991,7 +8989,7 @@
  },
  {
   "id": "d50fa5595e",
-  "rank": 631,
+  "rank": 627,
   "title": "Top Gun",
   "performer": "Soundtrack",
   "peak": 1,
@@ -9005,7 +9003,7 @@
  },
  {
   "id": "41943aad27",
-  "rank": 369,
+  "rank": 368,
   "title": "Unforgettable: With Love",
   "performer": "Natalie Cole",
   "peak": 1,
@@ -9020,7 +9018,7 @@
  },
  {
   "id": "4a8a664418",
-  "rank": 977,
+  "rank": 974,
   "title": "Coloring Book",
   "performer": "Chance The Rapper",
   "peak": 8,
@@ -9034,7 +9032,7 @@
  },
  {
   "id": "2cb002ce6e",
-  "rank": 611,
+  "rank": 610,
   "title": "Did You Know That There's A Tunnel Under Ocean Blvd",
   "performer": "Lana Del Rey",
   "peak": 3,
@@ -9048,7 +9046,7 @@
  },
  {
   "id": "bd9ed290a0",
-  "rank": 553,
+  "rank": 549,
   "title": "Out Of Time",
   "performer": "R.E.M.",
   "peak": 1,
@@ -9062,7 +9060,7 @@
  },
  {
   "id": "5dd0f88c94",
-  "rank": 735,
+  "rank": 732,
   "title": "Third Album",
   "performer": "The Jackson 5",
   "peak": 4,
@@ -9077,7 +9075,7 @@
  },
  {
   "id": "f229c16da0",
-  "rank": 710,
+  "rank": 706,
   "title": "Behind Closed Doors",
   "performer": "Charlie Rich",
   "peak": 8,
@@ -9092,7 +9090,7 @@
  },
  {
   "id": "bb2b0b54c5",
-  "rank": 859,
+  "rank": 853,
   "title": "Blood, Sweat & Tears 3",
   "performer": "Blood, Sweat & Tears",
   "peak": 1,
@@ -9107,7 +9105,7 @@
  },
  {
   "id": "f456a0ef70",
-  "rank": 387,
+  "rank": 384,
   "title": "Wheels Of Fire",
   "performer": "Cream",
   "peak": 1,
@@ -9135,7 +9133,7 @@
  },
  {
   "id": "c32b93d417",
-  "rank": 872,
+  "rank": 865,
   "title": "Tubular Bells",
   "performer": "Mike Oldfield",
   "peak": 3,
@@ -9150,7 +9148,7 @@
  },
  {
   "id": "651634ad53",
-  "rank": 329,
+  "rank": 328,
   "title": "Flashdance",
   "performer": "Soundtrack",
   "peak": 1,
@@ -9165,7 +9163,7 @@
  },
  {
   "id": "550495234f",
-  "rank": 413,
+  "rank": 412,
   "title": "Asia",
   "performer": "Asia",
   "peak": 1,
@@ -9180,7 +9178,7 @@
  },
  {
   "id": "afc9f6f034",
-  "rank": 350,
+  "rank": 348,
   "title": "1984",
   "performer": "Van Halen",
   "peak": 2,
@@ -9194,7 +9192,7 @@
  },
  {
   "id": "67e9d32596",
-  "rank": 153,
+  "rank": 156,
   "title": "Frozen",
   "performer": "Soundtrack",
   "peak": 1,
@@ -9209,7 +9207,7 @@
  },
  {
   "id": "5006bfe5da",
-  "rank": 263,
+  "rank": 261,
   "title": "Santana",
   "performer": "Santana",
   "peak": 4,
@@ -9224,7 +9222,7 @@
  },
  {
   "id": "8bb2b5d707",
-  "rank": 327,
+  "rank": 326,
   "title": "Station To Station",
   "performer": "David Bowie",
   "peak": 3,
@@ -9237,18 +9235,18 @@
   "spotifySearchUrl": "https://open.spotify.com/search/Station%20To%20Station%20David%20Bowie"
  },
  {
-  "id": "51fc6afff2",
-  "rank": 535,
-  "title": "The Beatles 1967-1970",
-  "performer": "The Beatles",
-  "peak": 1,
-  "weeks_charted": 206,
-  "weeks_top100": 92,
-  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/a6/8b/65/a68b657c-cac6-68e6-3bde-b79d58fbc795/18UMGIM30762.rgb.jpg/600x600bb.jpg",
-  "appleUrl": "https://music.apple.com/us/album/the-beatles-1967-1970-the-blue-album/1441133100?uo=4",
-  "releaseYear": "1973",
+  "id": "197d701886",
+  "rank": 992,
+  "title": "Baby I'm-A Want You",
+  "performer": "Bread",
+  "peak": 3,
+  "weeks_charted": 56,
+  "weeks_top100": 39,
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/23/53/90/mzi.jvfiwkkc.jpg/600x600bb.jpg",
+  "appleUrl": "https://music.apple.com/us/album/baby-im-a-want-you/281707579?uo=4",
+  "releaseYear": "1972",
   "genre": "Rock",
-  "spotifySearchUrl": "https://open.spotify.com/search/The%20Beatles%201967-1970%20The%20Beatles"
+  "spotifySearchUrl": "https://open.spotify.com/search/Baby%20I%27m-A%20Want%20You%20Bread"
  },
  {
   "id": "bc59dbf936",
@@ -9280,7 +9278,7 @@
  },
  {
   "id": "999863e50c",
-  "rank": 577,
+  "rank": 575,
   "title": "Beauty And The Beat",
   "performer": "Go-Go's",
   "peak": 1,
@@ -9294,7 +9292,7 @@
  },
  {
   "id": "bd603b1eef",
-  "rank": 787,
+  "rank": 784,
   "title": "Dare",
   "performer": "The Human League",
   "peak": 3,
@@ -9308,7 +9306,7 @@
  },
  {
   "id": "d6fd515e31",
-  "rank": 728,
+  "rank": 707,
   "title": "The Life Of A Showgirl",
   "performer": "Taylor Swift",
   "peak": 1,
@@ -9338,7 +9336,7 @@
  },
  {
   "id": "737c9d10f8",
-  "rank": 773,
+  "rank": 767,
   "title": "Eat A Peach",
   "performer": "The Allman Brothers Band",
   "peak": 4,
@@ -9368,7 +9366,7 @@
  },
  {
   "id": "59807cf274",
-  "rank": 870,
+  "rank": 862,
   "title": "Rule 3:36",
   "performer": "Ja Rule",
   "peak": 1,
@@ -9383,7 +9381,7 @@
  },
  {
   "id": "9b3342391b",
-  "rank": 829,
+  "rank": 823,
   "title": "The Mamas & The Papas Deliver",
   "performer": "The Mamas & The Papas",
   "peak": 2,
@@ -9397,7 +9395,7 @@
  },
  {
   "id": "b0a1d97f4a",
-  "rank": 721,
+  "rank": 717,
   "title": "Americana",
   "performer": "The Offspring",
   "peak": 2,
@@ -9411,7 +9409,7 @@
  },
  {
   "id": "44638327c4",
-  "rank": 779,
+  "rank": 773,
   "title": "Commodores",
   "performer": "Commodores",
   "peak": 3,
@@ -9426,7 +9424,7 @@
  },
  {
   "id": "cc2cbffb1b",
-  "rank": 725,
+  "rank": 723,
   "title": "Freeze-frame",
   "performer": "The J. Geils Band",
   "peak": 1,
@@ -9440,7 +9438,7 @@
  },
  {
   "id": "57a64ccc84",
-  "rank": 656,
+  "rank": 652,
   "title": "Slowhand",
   "performer": "Eric Clapton",
   "peak": 2,
@@ -9455,7 +9453,7 @@
  },
  {
   "id": "839452751a",
-  "rank": 718,
+  "rank": 714,
   "title": "Metal Health",
   "performer": "Quiet Riot",
   "peak": 1,
@@ -9470,7 +9468,7 @@
  },
  {
   "id": "8230823b78",
-  "rank": 889,
+  "rank": 881,
   "title": "Another Level",
   "performer": "BLACKstreet",
   "peak": 3,
@@ -9485,7 +9483,7 @@
  },
  {
   "id": "8959010225",
-  "rank": 719,
+  "rank": 715,
   "title": "Death Race For Love",
   "performer": "Juice WRLD",
   "peak": 1,
@@ -9500,7 +9498,7 @@
  },
  {
   "id": "e1671ed90f",
-  "rank": 740,
+  "rank": 736,
   "title": "Crash",
   "performer": "Dave Matthews Band",
   "peak": 2,
@@ -9544,7 +9542,7 @@
  },
  {
   "id": "936b9d2aad",
-  "rank": 587,
+  "rank": 586,
   "title": "Seventh Sojourn",
   "performer": "The Moody Blues",
   "peak": 1,
@@ -9559,7 +9557,7 @@
  },
  {
   "id": "ea4781b2ee",
-  "rank": 682,
+  "rank": 678,
   "title": "Live And More",
   "performer": "Donna Summer",
   "peak": 1,
@@ -9573,7 +9571,7 @@
  },
  {
   "id": "f8ca4fb229",
-  "rank": 703,
+  "rank": 698,
   "title": "Vol. 2... Hard Knock Life",
   "performer": "JAY-Z",
   "peak": 1,
@@ -9601,7 +9599,7 @@
  },
  {
   "id": "b518f77bff",
-  "rank": 599,
+  "rank": 597,
   "title": "The Life Of Pablo",
   "performer": "Kanye West",
   "peak": 1,
@@ -9615,7 +9613,7 @@
  },
  {
   "id": "c09ea2dba5",
-  "rank": 554,
+  "rank": 550,
   "title": "Santana III",
   "performer": "Santana",
   "peak": 1,
@@ -9644,7 +9642,7 @@
  },
  {
   "id": "c27ee8f2ee",
-  "rank": 759,
+  "rank": 757,
   "title": "Tidal",
   "performer": "Fiona Apple",
   "peak": 15,
@@ -9658,7 +9656,7 @@
  },
  {
   "id": "0e6cda0dd3",
-  "rank": 406,
+  "rank": 405,
   "title": "Significant Other",
   "performer": "Limp Bizkit",
   "peak": 1,
@@ -9672,7 +9670,7 @@
  },
  {
   "id": "5b7ba6af69",
-  "rank": 616,
+  "rank": 614,
   "title": "As I Am",
   "performer": "Alicia Keys",
   "peak": 1,
@@ -9686,7 +9684,7 @@
  },
  {
   "id": "ae0f8c02fa",
-  "rank": 878,
+  "rank": 877,
   "title": "My Aim Is True",
   "performer": "Elvis Costello",
   "peak": 32,
@@ -9700,7 +9698,7 @@
  },
  {
   "id": "7342469d20",
-  "rank": 360,
+  "rank": 359,
   "title": "Mud Slide Slim And The Blue Horizon",
   "performer": "James Taylor",
   "peak": 2,
@@ -9742,7 +9740,7 @@
  },
  {
   "id": "4a1c400d08",
-  "rank": 568,
+  "rank": 566,
   "title": "Madonna",
   "performer": "Madonna",
   "peak": 8,
@@ -9757,7 +9755,7 @@
  },
  {
   "id": "5cd5464d1e",
-  "rank": 419,
+  "rank": 418,
   "title": "American Teen",
   "performer": "Khalid",
   "peak": 4,
@@ -9771,7 +9769,7 @@
  },
  {
   "id": "c045a18212",
-  "rank": 601,
+  "rank": 600,
   "title": "The Age Of Aquarius",
   "performer": "The 5th Dimension",
   "peak": 2,
@@ -9800,7 +9798,7 @@
  },
  {
   "id": "79f93d0f46",
-  "rank": 381,
+  "rank": 380,
   "title": "Luck Of The Draw",
   "performer": "Bonnie Raitt",
   "peak": 2,
@@ -9844,7 +9842,7 @@
  },
  {
   "id": "19cd3dea4a",
-  "rank": 469,
+  "rank": 470,
   "title": "Chicago V",
   "performer": "Chicago",
   "peak": 1,
@@ -9859,7 +9857,7 @@
  },
  {
   "id": "0f14adefe7",
-  "rank": 500,
+  "rank": 499,
   "title": "That's The Way Of The World (Soundtrack)",
   "performer": "Earth, Wind & Fire",
   "peak": 1,
@@ -9874,7 +9872,7 @@
  },
  {
   "id": "4bf171a37b",
-  "rank": 697,
+  "rank": 694,
   "title": "Chief",
   "performer": "Eric Church",
   "peak": 1,
@@ -9902,7 +9900,7 @@
  },
  {
   "id": "19bdca621e",
-  "rank": 458,
+  "rank": 459,
   "title": "Sounds Like...",
   "performer": "Herb Alpert & The Tijuana Brass",
   "peak": 1,
@@ -9916,7 +9914,7 @@
  },
  {
   "id": "1b405e1af5",
-  "rank": 558,
+  "rank": 555,
   "title": "Diamond Girl",
   "performer": "Seals & Crofts",
   "peak": 4,
@@ -9930,7 +9928,7 @@
  },
  {
   "id": "e6b29174e5",
-  "rank": 393,
+  "rank": 392,
   "title": "Dangerously In Love",
   "performer": "Beyonce",
   "peak": 1,
@@ -9959,7 +9957,7 @@
  },
  {
   "id": "05addf90a6",
-  "rank": 689,
+  "rank": 688,
   "title": "Call Me",
   "performer": "Al Green",
   "peak": 10,
@@ -9973,7 +9971,7 @@
  },
  {
   "id": "07c4a2dd6c",
-  "rank": 606,
+  "rank": 583,
   "title": "Zach Bryan",
   "performer": "Zach Bryan",
   "peak": 1,
@@ -9987,7 +9985,7 @@
  },
  {
   "id": "780c1b038b",
-  "rank": 457,
+  "rank": 456,
   "title": "Be Here",
   "performer": "Keith Urban",
   "peak": 3,
@@ -10001,7 +9999,7 @@
  },
  {
   "id": "440dd08f08",
-  "rank": 812,
+  "rank": 807,
   "title": "four",
   "performer": "Blues Traveler",
   "peak": 8,
@@ -10046,7 +10044,7 @@
  },
  {
   "id": "920097c149",
-  "rank": 868,
+  "rank": 861,
   "title": "Midnight Magic",
   "performer": "Commodores",
   "peak": 3,
@@ -10074,7 +10072,7 @@
  },
  {
   "id": "bbf17fbf61",
-  "rank": 860,
+  "rank": 854,
   "title": "Release Me",
   "performer": "Engelbert Humperdinck",
   "peak": 7,
@@ -10117,7 +10115,7 @@
  },
  {
   "id": "ec153b6d11",
-  "rank": 366,
+  "rank": 365,
   "title": "Diana",
   "performer": "Diana Ross",
   "peak": 2,
@@ -10131,7 +10129,7 @@
  },
  {
   "id": "2d74f01db8",
-  "rank": 699,
+  "rank": 697,
   "title": "Paul Simon",
   "performer": "Paul Simon",
   "peak": 4,
@@ -10175,7 +10173,7 @@
  },
  {
   "id": "c8a8853352",
-  "rank": 757,
+  "rank": 752,
   "title": "Ghost In The Machine",
   "performer": "The Police",
   "peak": 2,
@@ -10190,7 +10188,7 @@
  },
  {
   "id": "a22bb1e271",
-  "rank": 456,
+  "rank": 454,
   "title": "August And Everything After",
   "performer": "Counting Crows",
   "peak": 4,
@@ -10219,7 +10217,7 @@
  },
  {
   "id": "50cdf404f4",
-  "rank": 788,
+  "rank": 787,
   "title": "Music Of My Mind",
   "performer": "Stevie Wonder",
   "peak": 21,
@@ -10276,7 +10274,7 @@
  },
  {
   "id": "9cd0e9f51e",
-  "rank": 407,
+  "rank": 406,
   "title": "Pretenders",
   "performer": "Pretenders",
   "peak": 9,
@@ -10304,7 +10302,7 @@
  },
  {
   "id": "b64157f34d",
-  "rank": 943,
+  "rank": 936,
   "title": "Load",
   "performer": "Metallica",
   "peak": 1,
@@ -10319,7 +10317,7 @@
  },
  {
   "id": "59b20a973f",
-  "rank": 646,
+  "rank": 647,
   "title": "Things Fall Apart",
   "performer": "The Roots",
   "peak": 4,
@@ -10333,7 +10331,7 @@
  },
  {
   "id": "4e84498d0e",
-  "rank": 408,
+  "rank": 407,
   "title": "Break Out",
   "performer": "The Pointer Sisters",
   "peak": 8,
@@ -10347,7 +10345,7 @@
  },
  {
   "id": "b8d97355c7",
-  "rank": 704,
+  "rank": 699,
   "title": "C.M.B.",
   "performer": "Color Me Badd",
   "peak": 3,
@@ -10362,7 +10360,7 @@
  },
  {
   "id": "9a8812281f",
-  "rank": 758,
+  "rank": 753,
   "title": "Spellbound",
   "performer": "Paula Abdul",
   "peak": 1,
@@ -10376,7 +10374,7 @@
  },
  {
   "id": "95fb9238ab",
-  "rank": 585,
+  "rank": 584,
   "title": "DS2",
   "performer": "Future",
   "peak": 1,
@@ -10390,7 +10388,7 @@
  },
  {
   "id": "00d2b68a61",
-  "rank": 662,
+  "rank": 660,
   "title": "CHROMAKOPIA",
   "performer": "Tyler, The Creator",
   "peak": 1,
@@ -10418,7 +10416,7 @@
  },
  {
   "id": "dc7cd5f837",
-  "rank": 772,
+  "rank": 762,
   "title": "Cosmic Thing",
   "performer": "The B-52s",
   "peak": 4,
@@ -10432,7 +10430,7 @@
  },
  {
   "id": "95d852e862",
-  "rank": 742,
+  "rank": 722,
   "title": "Evermore",
   "performer": "Taylor Swift",
   "peak": 1,
@@ -10447,7 +10445,7 @@
  },
  {
   "id": "75081b4c89",
-  "rank": 655,
+  "rank": 651,
   "title": "No Shoes, No Shirt, No Problems",
   "performer": "Kenny Chesney",
   "peak": 1,
@@ -10461,7 +10459,7 @@
  },
  {
   "id": "cc71b9dd67",
-  "rank": 776,
+  "rank": 771,
   "title": "Life And Times",
   "performer": "Jim Croce",
   "peak": 7,
@@ -10476,7 +10474,7 @@
  },
  {
   "id": "650d70bfdd",
-  "rank": 949,
+  "rank": 941,
   "title": "12 Play",
   "performer": "R. Kelly",
   "peak": 2,
@@ -10505,7 +10503,7 @@
  },
  {
   "id": "7299f82722",
-  "rank": 427,
+  "rank": 426,
   "title": "Life After Death",
   "performer": "The Notorious B.I.G.",
   "peak": 1,
@@ -10520,7 +10518,7 @@
  },
  {
   "id": "1eb2fb9660",
-  "rank": 332,
+  "rank": 331,
   "title": "Diamond Life",
   "performer": "Sade",
   "peak": 5,
@@ -10549,7 +10547,7 @@
  },
  {
   "id": "25058257eb",
-  "rank": 527,
+  "rank": 526,
   "title": "8701",
   "performer": "Usher",
   "peak": 4,
@@ -10564,7 +10562,7 @@
  },
  {
   "id": "0e3a05b30e",
-  "rank": 615,
+  "rank": 612,
   "title": "We Sing. We Dance. We Steal Things.",
   "performer": "Jason Mraz",
   "peak": 3,
@@ -10579,7 +10577,7 @@
  },
  {
   "id": "3ebb57d7ea",
-  "rank": 865,
+  "rank": 864,
   "title": "The Infamous",
   "performer": "Mobb Deep",
   "peak": 18,
@@ -10607,7 +10605,7 @@
  },
  {
   "id": "04d7feeb2c",
-  "rank": 972,
+  "rank": 963,
   "title": "Purpose",
   "performer": "Justin Bieber",
   "peak": 1,
@@ -10621,7 +10619,7 @@
  },
  {
   "id": "cd5d4a1a23",
-  "rank": 945,
+  "rank": 937,
   "title": "Spiceworld",
   "performer": "Spice Girls",
   "peak": 3,
@@ -10636,7 +10634,7 @@
  },
  {
   "id": "5197485815",
-  "rank": 519,
+  "rank": 518,
   "title": "24K Magic",
   "performer": "Bruno Mars",
   "peak": 2,
@@ -10650,7 +10648,7 @@
  },
  {
   "id": "07d09005c8",
-  "rank": 608,
+  "rank": 585,
   "title": "KPop Demon Hunters",
   "performer": "Soundtrack",
   "peak": 1,
@@ -10694,7 +10692,7 @@
  },
  {
   "id": "df451b78c5",
-  "rank": 513,
+  "rank": 512,
   "title": "Feliciano!",
   "performer": "Jose Feliciano",
   "peak": 2,
@@ -10708,7 +10706,7 @@
  },
  {
   "id": "2c671ae83b",
-  "rank": 686,
+  "rank": 681,
   "title": "Genius Loves Company",
   "performer": "Ray Charles",
   "peak": 1,
@@ -10779,7 +10777,7 @@
  },
  {
   "id": "1974df878a",
-  "rank": 221,
+  "rank": 223,
   "title": "Me And My Gang",
   "performer": "Rascal Flatts",
   "peak": 1,
@@ -10793,7 +10791,7 @@
  },
  {
   "id": "11e845acb2",
-  "rank": 790,
+  "rank": 788,
   "title": "The River",
   "performer": "Bruce Springsteen",
   "peak": 1,
@@ -10821,7 +10819,7 @@
  },
  {
   "id": "5dcc4723c8",
-  "rank": 70,
+  "rank": 72,
   "title": "Chicago II",
   "performer": "Chicago",
   "peak": 4,
@@ -10835,7 +10833,7 @@
  },
  {
   "id": "ab241224c1",
-  "rank": 433,
+  "rank": 432,
   "title": "Noel",
   "performer": "Josh Groban",
   "peak": 1,
@@ -10864,7 +10862,7 @@
  },
  {
   "id": "090b7787a1",
-  "rank": 767,
+  "rank": 764,
   "title": "It's Dark And Hell Is Hot",
   "performer": "DMX",
   "peak": 1,
@@ -10892,7 +10890,7 @@
  },
  {
   "id": "a86a7e24d2",
-  "rank": 707,
+  "rank": 703,
   "title": "Never A Dull Moment",
   "performer": "Rod Stewart",
   "peak": 2,
@@ -10906,7 +10904,7 @@
  },
  {
   "id": "33e7193bdf",
-  "rank": 766,
+  "rank": 765,
   "title": "Vampire Weekend",
   "performer": "Vampire Weekend",
   "peak": 17,
@@ -10920,7 +10918,7 @@
  },
  {
   "id": "4e06969a22",
-  "rank": 736,
+  "rank": 735,
   "title": "Tango In The Night",
   "performer": "Fleetwood Mac",
   "peak": 7,
@@ -10935,7 +10933,7 @@
  },
  {
   "id": "e99f2c95d3",
-  "rank": 938,
+  "rank": 931,
   "title": "Billion Dollar Babies",
   "performer": "Alice Cooper",
   "peak": 1,
@@ -10950,7 +10948,7 @@
  },
  {
   "id": "66e706faed",
-  "rank": 840,
+  "rank": 835,
   "title": "Blondes Have More Fun",
   "performer": "Rod Stewart",
   "peak": 1,
@@ -10965,7 +10963,7 @@
  },
  {
   "id": "423ede17f9",
-  "rank": 923,
+  "rank": 922,
   "title": "Fleet Foxes",
   "performer": "Fleet Foxes",
   "peak": 36,
@@ -10979,7 +10977,7 @@
  },
  {
   "id": "c24e5574da",
-  "rank": 492,
+  "rank": 490,
   "title": "Shake Your Money Maker",
   "performer": "The Black Crowes",
   "peak": 4,
@@ -10994,7 +10992,7 @@
  },
  {
   "id": "a481917e8a",
-  "rank": 204,
+  "rank": 203,
   "title": "Like A Prayer",
   "performer": "Madonna",
   "peak": 1,
@@ -11009,7 +11007,7 @@
  },
  {
   "id": "f636adf89b",
-  "rank": 663,
+  "rank": 658,
   "title": "Crazy Love",
   "performer": "Michael Buble",
   "peak": 1,
@@ -11023,7 +11021,7 @@
  },
  {
   "id": "cd4d480f06",
-  "rank": 696,
+  "rank": 692,
   "title": "Enjoy The Ride",
   "performer": "Sugarland",
   "peak": 4,
@@ -11038,7 +11036,7 @@
  },
  {
   "id": "cc6693b1a0",
-  "rank": 473,
+  "rank": 474,
   "title": "Music From Big Pink",
   "performer": "The Band",
   "peak": 30,
@@ -11052,7 +11050,7 @@
  },
  {
   "id": "d1e8638a74",
-  "rank": 271,
+  "rank": 270,
   "title": "Low",
   "performer": "David Bowie",
   "peak": 11,
@@ -11124,7 +11122,7 @@
  },
  {
   "id": "1a2505054d",
-  "rank": 496,
+  "rank": 495,
   "title": "Van Halen",
   "performer": "Van Halen",
   "peak": 19,
@@ -11138,7 +11136,7 @@
  },
  {
   "id": "3f9ab02f17",
-  "rank": 304,
+  "rank": 296,
   "title": "Certified Lover Boy",
   "performer": "Drake",
   "peak": 1,
@@ -11166,7 +11164,7 @@
  },
  {
   "id": "128e97913d",
-  "rank": 510,
+  "rank": 509,
   "title": "Konvicted",
   "performer": "Akon",
   "peak": 2,
@@ -11180,7 +11178,7 @@
  },
  {
   "id": "85d32381ba",
-  "rank": 632,
+  "rank": 631,
   "title": "Master Of Reality",
   "performer": "Black Sabbath",
   "peak": 8,
@@ -11194,7 +11192,7 @@
  },
  {
   "id": "b1c2a40693",
-  "rank": 326,
+  "rank": 325,
   "title": "More Of The Monkees",
   "performer": "The Monkees",
   "peak": 1,
@@ -11223,7 +11221,7 @@
  },
  {
   "id": "852a541de5",
-  "rank": 993,
+  "rank": 983,
   "title": "Promise",
   "performer": "Sade",
   "peak": 1,
@@ -11237,7 +11235,7 @@
  },
  {
   "id": "58d48181f3",
-  "rank": 449,
+  "rank": 448,
   "title": "Some Girls",
   "performer": "The Rolling Stones",
   "peak": 1,
@@ -11252,7 +11250,7 @@
  },
  {
   "id": "1832965a28",
-  "rank": 330,
+  "rank": 329,
   "title": "Fine Line",
   "performer": "Harry Styles",
   "peak": 1,
@@ -11296,7 +11294,7 @@
  },
  {
   "id": "70e4090cb2",
-  "rank": 886,
+  "rank": 882,
   "title": "Quadrophenia",
   "performer": "The Who",
   "peak": 2,
@@ -11311,7 +11309,7 @@
  },
  {
   "id": "7d611e5c23",
-  "rank": 713,
+  "rank": 711,
   "title": "Tusk",
   "performer": "Fleetwood Mac",
   "peak": 4,
@@ -11325,7 +11323,7 @@
  },
  {
   "id": "e530a772c9",
-  "rank": 774,
+  "rank": 768,
   "title": "Closer To Home",
   "performer": "Grand Funk Railroad",
   "peak": 6,
@@ -11339,7 +11337,7 @@
  },
  {
   "id": "fd93e3b0e0",
-  "rank": 294,
+  "rank": 293,
   "title": "If I Know Me",
   "performer": "Morgan Wallen",
   "peak": 10,
@@ -11353,7 +11351,7 @@
  },
  {
   "id": "456af6df69",
-  "rank": 861,
+  "rank": 855,
   "title": "Seven And The Ragged Tiger",
   "performer": "Duran Duran",
   "peak": 8,
@@ -11367,7 +11365,7 @@
  },
  {
   "id": "7aed50ba29",
-  "rank": 65,
+  "rank": 68,
   "title": "Goodbye & Good Riddance",
   "performer": "Juice WRLD",
   "peak": 4,
@@ -11382,7 +11380,7 @@
  },
  {
   "id": "fd448575db",
-  "rank": 802,
+  "rank": 795,
   "title": "Pretty Woman",
   "performer": "Soundtrack",
   "peak": 4,
@@ -11397,7 +11395,7 @@
  },
  {
   "id": "817017669d",
-  "rank": 530,
+  "rank": 527,
   "title": "you seem pretty sad for a girl so in love",
   "performer": "Olivia Rodrigo",
   "peak": 1,
@@ -11425,7 +11423,7 @@
  },
  {
   "id": "d7110b87ed",
-  "rank": 503,
+  "rank": 501,
   "title": "Wildflowers",
   "performer": "Tom Petty",
   "peak": 5,
@@ -11498,7 +11496,7 @@
  },
  {
   "id": "4731faafb4",
-  "rank": 702,
+  "rank": 701,
   "title": "Currents",
   "performer": "Tame Impala",
   "peak": 4,
@@ -11512,7 +11510,7 @@
  },
  {
   "id": "4b5173d9dd",
-  "rank": 514,
+  "rank": 513,
   "title": "A Star Is Born (Soundtrack)",
   "performer": "Barbra Streisand & Kris Kristofferson",
   "peak": 1,
@@ -11526,7 +11524,7 @@
  },
  {
   "id": "15c158111a",
-  "rank": 619,
+  "rank": 617,
   "title": "My World (EP)",
   "performer": "Justin Bieber",
   "peak": 5,
@@ -11541,7 +11539,7 @@
  },
  {
   "id": "644ebfeed2",
-  "rank": 926,
+  "rank": 917,
   "title": "Permanent Vacation",
   "performer": "Aerosmith",
   "peak": 11,
@@ -11556,7 +11554,7 @@
  },
  {
   "id": "541d80cd74",
-  "rank": 564,
+  "rank": 561,
   "title": "Come Clean",
   "performer": "Puddle Of Mudd",
   "peak": 9,
@@ -11570,7 +11568,7 @@
  },
  {
   "id": "467859260e",
-  "rank": 218,
+  "rank": 222,
   "title": "The Lion King",
   "performer": "Soundtrack",
   "peak": 1,
@@ -11584,7 +11582,7 @@
  },
  {
   "id": "731707342a",
-  "rank": 627,
+  "rank": 626,
   "title": "400 Degreez",
   "performer": "Juvenile",
   "peak": 9,
@@ -11598,7 +11596,7 @@
  },
  {
   "id": "4631a8d590",
-  "rank": 808,
+  "rank": 802,
   "title": "Play On",
   "performer": "Carrie Underwood",
   "peak": 1,
@@ -11613,7 +11611,7 @@
  },
  {
   "id": "910a1ee88a",
-  "rank": 828,
+  "rank": 820,
   "title": "Learn To Live",
   "performer": "Darius Rucker",
   "peak": 5,
@@ -11628,7 +11626,7 @@
  },
  {
   "id": "a8b521bf8d",
-  "rank": 605,
+  "rank": 604,
   "title": "...And Then There Was X",
   "performer": "DMX",
   "peak": 1,
@@ -11642,7 +11640,7 @@
  },
  {
   "id": "e0ad572177",
-  "rank": 498,
+  "rank": 497,
   "title": "All Things Must Pass",
   "performer": "George Harrison",
   "peak": 1,
@@ -11671,7 +11669,7 @@
  },
  {
   "id": "277a19f3bc",
-  "rank": 333,
+  "rank": 332,
   "title": "Wichita Lineman",
   "performer": "Glen Campbell",
   "peak": 1,
@@ -11730,7 +11728,7 @@
  },
  {
   "id": "df77c36231",
-  "rank": 675,
+  "rank": 670,
   "title": "The Art Of Loving",
   "performer": "Olivia Dean",
   "peak": 3,
@@ -11744,7 +11742,7 @@
  },
  {
   "id": "15ac05bd0d",
-  "rank": 537,
+  "rank": 533,
   "title": "American Graffiti",
   "performer": "Soundtrack",
   "peak": 10,
@@ -11758,7 +11756,7 @@
  },
  {
   "id": "c3c4599c81",
-  "rank": 803,
+  "rank": 796,
   "title": "Elephunk",
   "performer": "The Black Eyed Peas",
   "peak": 14,
@@ -11772,7 +11770,7 @@
  },
  {
   "id": "103096ba28",
-  "rank": 952,
+  "rank": 943,
   "title": "Moods",
   "performer": "Neil Diamond",
   "peak": 5,
@@ -11857,7 +11855,7 @@
  },
  {
   "id": "ebf34efb1f",
-  "rank": 505,
+  "rank": 503,
   "title": "Damn The Torpedoes",
   "performer": "Tom Petty And The Heartbreakers",
   "peak": 2,
@@ -11872,7 +11870,7 @@
  },
  {
   "id": "3d2d64f674",
-  "rank": 312,
+  "rank": 310,
   "title": "Silk Degrees",
   "performer": "Boz Scaggs",
   "peak": 2,
@@ -11887,7 +11885,7 @@
  },
  {
   "id": "e1d2fe62dd",
-  "rank": 518,
+  "rank": 517,
   "title": "Josh Groban",
   "performer": "Josh Groban",
   "peak": 8,
@@ -11915,7 +11913,7 @@
  },
  {
   "id": "c6e4d69002",
-  "rank": 600,
+  "rank": 599,
   "title": "?",
   "performer": "XXXTENTACION",
   "peak": 1,
@@ -11944,7 +11942,7 @@
  },
  {
   "id": "67cb747798",
-  "rank": 57,
+  "rank": 60,
   "title": "Cracked Rear View",
   "performer": "Hootie & The Blowfish",
   "peak": 1,
@@ -11959,7 +11957,7 @@
  },
  {
   "id": "5648d5a476",
-  "rank": 688,
+  "rank": 686,
   "title": "I'm Still In Love With You",
   "performer": "Al Green",
   "peak": 4,
@@ -11973,7 +11971,7 @@
  },
  {
   "id": "d119b2d9fb",
-  "rank": 478,
+  "rank": 477,
   "title": "Doggy Style",
   "performer": "Snoop Doggy Dogg",
   "peak": 1,
@@ -11987,7 +11985,7 @@
  },
  {
   "id": "3ef136b4df",
-  "rank": 796,
+  "rank": 791,
   "title": "From Under The Cork Tree",
   "performer": "Fall Out Boy",
   "peak": 9,
@@ -12002,7 +12000,7 @@
  },
  {
   "id": "d87c85cd39",
-  "rank": 68,
+  "rank": 65,
   "title": "Sour",
   "performer": "Olivia Rodrigo",
   "peak": 1,
@@ -12017,7 +12015,7 @@
  },
  {
   "id": "26c8938ddb",
-  "rank": 355,
+  "rank": 354,
   "title": "Tailgates & Tanlines",
   "performer": "Luke Bryan",
   "peak": 2,
@@ -12046,7 +12044,7 @@
  },
  {
   "id": "54f1877100",
-  "rank": 155,
+  "rank": 158,
   "title": "II",
   "performer": "Boyz II Men",
   "peak": 1,
@@ -12076,7 +12074,7 @@
  },
  {
   "id": "2e02c524cb",
-  "rank": 495,
+  "rank": 494,
   "title": "Colour By Numbers",
   "performer": "Culture Club",
   "peak": 2,
@@ -12104,7 +12102,7 @@
  },
  {
   "id": "6569dc5843",
-  "rank": 624,
+  "rank": 622,
   "title": "Captain Fantastic And The Brown Dirt Cowboy",
   "performer": "Elton John",
   "peak": 1,
@@ -12119,7 +12117,7 @@
  },
  {
   "id": "5988635430",
-  "rank": 753,
+  "rank": 745,
   "title": "Tuesday Night Music Club",
   "performer": "Sheryl Crow",
   "peak": 3,
@@ -12147,7 +12145,7 @@
  },
  {
   "id": "f21f23f59a",
-  "rank": 959,
+  "rank": 950,
   "title": "Carney",
   "performer": "Leon Russell",
   "peak": 2,
@@ -12162,7 +12160,7 @@
  },
  {
   "id": "bdcffc8463",
-  "rank": 626,
+  "rank": 624,
   "title": "Tom Jones Live In Las Vegas",
   "performer": "Tom Jones",
   "peak": 3,
@@ -12177,7 +12175,7 @@
  },
  {
   "id": "4ce0570436",
-  "rank": 635,
+  "rank": 630,
   "title": "Ricky Martin",
   "performer": "Ricky Martin",
   "peak": 1,
@@ -12192,7 +12190,7 @@
  },
  {
   "id": "9c38115c42",
-  "rank": 881,
+  "rank": 879,
   "title": "Sounds Of Silence",
   "performer": "Simon & Garfunkel",
   "peak": 21,
@@ -12206,7 +12204,7 @@
  },
  {
   "id": "1eb2f8b9a8",
-  "rank": 252,
+  "rank": 253,
   "title": "Heart",
   "performer": "Heart",
   "peak": 1,
@@ -12221,7 +12219,7 @@
  },
  {
   "id": "61470dccac",
-  "rank": 357,
+  "rank": 355,
   "title": "Shaft",
   "performer": "Soundtrack",
   "peak": 1,
@@ -12235,7 +12233,7 @@
  },
  {
   "id": "1c520b5084",
-  "rank": 365,
+  "rank": 364,
   "title": "Parsley, Sage, Rosemary And Thyme",
   "performer": "Simon & Garfunkel",
   "peak": 5,
@@ -12250,7 +12248,7 @@
  },
  {
   "id": "eb9471dd71",
-  "rank": 783,
+  "rank": 777,
   "title": "Revolution",
   "performer": "Miranda Lambert",
   "peak": 8,
@@ -12265,7 +12263,7 @@
  },
  {
   "id": "33ddda28f4",
-  "rank": 186,
+  "rank": 187,
   "title": "Pieces Of You",
   "performer": "Jewel",
   "peak": 4,
@@ -12279,7 +12277,7 @@
  },
  {
   "id": "b8f65b44eb",
-  "rank": 324,
+  "rank": 323,
   "title": "Johnny Cash At San Quentin",
   "performer": "Johnny Cash",
   "peak": 1,
@@ -12293,7 +12291,7 @@
  },
  {
   "id": "d277cfd408",
-  "rank": 506,
+  "rank": 505,
   "title": "MTV Unplugged In New York",
   "performer": "Nirvana",
   "peak": 1,
@@ -12307,7 +12305,7 @@
  },
  {
   "id": "3a20b98baf",
-  "rank": 983,
+  "rank": 972,
   "title": "Dangerous Minds",
   "performer": "Soundtrack",
   "peak": 1,
@@ -12321,7 +12319,7 @@
  },
  {
   "id": "eeb45fb424",
-  "rank": 517,
+  "rank": 516,
   "title": "Surrealistic Pillow",
   "performer": "Jefferson Airplane",
   "peak": 3,
@@ -12336,7 +12334,7 @@
  },
  {
   "id": "37f0686069",
-  "rank": 712,
+  "rank": 709,
   "title": "Away From The Sun",
   "performer": "3 Doors Down",
   "peak": 8,
@@ -12365,7 +12363,7 @@
  },
  {
   "id": "29de2d65b7",
-  "rank": 549,
+  "rank": 546,
   "title": "Fore!",
   "performer": "Huey Lewis & The News",
   "peak": 1,
@@ -12380,7 +12378,7 @@
  },
  {
   "id": "07e74a05ea",
-  "rank": 625,
+  "rank": 623,
   "title": "The Massacre",
   "performer": "50 Cent",
   "peak": 1,
@@ -12395,7 +12393,7 @@
  },
  {
   "id": "6a85e65122",
-  "rank": 261,
+  "rank": 260,
   "title": "In Utero",
   "performer": "Nirvana",
   "peak": 1,
@@ -12424,7 +12422,7 @@
  },
  {
   "id": "560e6d3af6",
-  "rank": 224,
+  "rank": 216,
   "title": "Shoot For The Stars Aim For The Moon",
   "performer": "Pop Smoke",
   "peak": 1,
@@ -12438,7 +12436,7 @@
  },
  {
   "id": "019de7f140",
-  "rank": 853,
+  "rank": 847,
   "title": "Mamma Mia!",
   "performer": "Soundtrack",
   "peak": 1,
@@ -12452,7 +12450,7 @@
  },
  {
   "id": "fdf8de3c0b",
-  "rank": 331,
+  "rank": 330,
   "title": "Doo-Wops & Hooligans",
   "performer": "Bruno Mars",
   "peak": 3,
@@ -12466,7 +12464,7 @@
  },
  {
   "id": "758c2dd031",
-  "rank": 131,
+  "rank": 132,
   "title": "Girl You Know It's True",
   "performer": "Milli Vanilli",
   "peak": 1,
@@ -12481,7 +12479,7 @@
  },
  {
   "id": "f3cca5ad37",
-  "rank": 596,
+  "rank": 595,
   "title": "The Way It Is",
   "performer": "Bruce Hornsby & The Range",
   "peak": 3,
@@ -12540,7 +12538,7 @@
  },
  {
   "id": "0700cb4867",
-  "rank": 598,
+  "rank": 596,
   "title": "Born To Die",
   "performer": "Lana Del Rey",
   "peak": 2,
@@ -12554,7 +12552,7 @@
  },
  {
   "id": "1dd347d9c9",
-  "rank": 744,
+  "rank": 737,
   "title": "The Dream Of The Blue Turtles",
   "performer": "Sting",
   "peak": 2,
@@ -12568,7 +12566,7 @@
  },
  {
   "id": "5877f7079d",
-  "rank": 784,
+  "rank": 778,
   "title": "J.Lo",
   "performer": "Jennifer Lopez",
   "peak": 1,
@@ -12597,7 +12595,7 @@
  },
  {
   "id": "911a2c24db",
-  "rank": 196,
+  "rank": 195,
   "title": "Voodoo",
   "performer": "D'Angelo",
   "peak": 1,
@@ -12611,7 +12609,7 @@
  },
  {
   "id": "55e99857c9",
-  "rank": 708,
+  "rank": 704,
   "title": "The Young And The Hopeless",
   "performer": "Good Charlotte",
   "peak": 7,
@@ -12626,7 +12624,7 @@
  },
  {
   "id": "11cf7935dc",
-  "rank": 841,
+  "rank": 836,
   "title": "Running On Empty",
   "performer": "Jackson Browne",
   "peak": 3,
@@ -12654,7 +12652,7 @@
  },
  {
   "id": "62029adb26",
-  "rank": 890,
+  "rank": 889,
   "title": "Lost Weekend",
   "performer": "Phoebe Bridgers",
   "peak": 2,
@@ -12696,7 +12694,7 @@
  },
  {
   "id": "d49fe6e552",
-  "rank": 978,
+  "rank": 966,
   "title": "Paper Trail",
   "performer": "T.I.",
   "peak": 1,
@@ -12711,7 +12709,7 @@
  },
  {
   "id": "b8e8aeeb11",
-  "rank": 888,
+  "rank": 886,
   "title": "Heaux Tales",
   "performer": "Jazmine Sullivan",
   "peak": 4,
@@ -12739,7 +12737,7 @@
  },
  {
   "id": "63e745134d",
-  "rank": 567,
+  "rank": 568,
   "title": "American Beauty",
   "performer": "Grateful Dead",
   "peak": 19,
@@ -12783,7 +12781,7 @@
  },
  {
   "id": "4132f98cd7",
-  "rank": 917,
+  "rank": 915,
   "title": "MAYHEM",
   "performer": "Lady Gaga",
   "peak": 1,
@@ -12811,7 +12809,7 @@
  },
  {
   "id": "f8ce18811d",
-  "rank": 968,
+  "rank": 959,
   "title": "Unplugged...And Seated",
   "performer": "Rod Stewart",
   "peak": 2,
@@ -12839,7 +12837,7 @@
  },
  {
   "id": "349b0830fc",
-  "rank": 754,
+  "rank": 747,
   "title": "In This Skin",
   "performer": "Jessica Simpson",
   "peak": 2,
@@ -12854,7 +12852,7 @@
  },
  {
   "id": "6cb23d3e87",
-  "rank": 717,
+  "rank": 716,
   "title": "Midnight Marauders",
   "performer": "A Tribe Called Quest",
   "peak": 8,
@@ -12868,7 +12866,7 @@
  },
  {
   "id": "e75524c6f8",
-  "rank": 509,
+  "rank": 508,
   "title": "Hot Fuss",
   "performer": "The Killers",
   "peak": 7,
@@ -12898,7 +12896,7 @@
  },
  {
   "id": "b397f47ec6",
-  "rank": 618,
+  "rank": 615,
   "title": "Coco",
   "performer": "Colbie Caillat",
   "peak": 5,
@@ -12912,7 +12910,7 @@
  },
  {
   "id": "adb2d9ee10",
-  "rank": 636,
+  "rank": 635,
   "title": "Definitely Maybe",
   "performer": "Oasis",
   "peak": 58,
@@ -12926,7 +12924,7 @@
  },
  {
   "id": "0d873e4034",
-  "rank": 401,
+  "rank": 400,
   "title": "Full Moon Fever",
   "performer": "Tom Petty",
   "peak": 3,
@@ -12941,7 +12939,7 @@
  },
  {
   "id": "5b7eb866e8",
-  "rank": 423,
+  "rank": 421,
   "title": "Totally Krossed Out",
   "performer": "Kris Kross",
   "peak": 1,
@@ -12985,7 +12983,7 @@
  },
  {
   "id": "e2b0b553e2",
-  "rank": 832,
+  "rank": 827,
   "title": "Machine Head",
   "performer": "Deep Purple",
   "peak": 7,
@@ -13000,7 +12998,7 @@
  },
  {
   "id": "17c4851430",
-  "rank": 507,
+  "rank": 506,
   "title": "Surfacing",
   "performer": "Sarah McLachlan",
   "peak": 2,
@@ -13014,7 +13012,7 @@
  },
  {
   "id": "00f7a2840d",
-  "rank": 963,
+  "rank": 962,
   "title": "The Fat Of The Land",
   "performer": "The Prodigy",
   "peak": 1,
@@ -13028,7 +13026,7 @@
  },
  {
   "id": "07d567f363",
-  "rank": 609,
+  "rank": 607,
   "title": "V",
   "performer": "Maroon 5",
   "peak": 1,
@@ -13072,7 +13070,7 @@
  },
  {
   "id": "00e3a001eb",
-  "rank": 669,
+  "rank": 665,
   "title": "Fanmail",
   "performer": "TLC",
   "peak": 1,
@@ -13117,7 +13115,7 @@
  },
  {
   "id": "d66ed8df95",
-  "rank": 430,
+  "rank": 429,
   "title": "Against The Wind",
   "performer": "Bob Seger & The Silver Bullet Band",
   "peak": 1,
@@ -13132,7 +13130,7 @@
  },
  {
   "id": "e5d95195b7",
-  "rank": 501,
+  "rank": 500,
   "title": "The Better Life",
   "performer": "3 Doors Down",
   "peak": 7,
@@ -13161,7 +13159,7 @@
  },
  {
   "id": "11e675d0fa",
-  "rank": 838,
+  "rank": 833,
   "title": "The Isaac Hayes Movement",
   "performer": "Isaac Hayes",
   "peak": 8,
@@ -13176,7 +13174,7 @@
  },
  {
   "id": "4a6f6ab703",
-  "rank": 582,
+  "rank": 577,
   "title": "Johnny Cash At Folsom Prison",
   "performer": "Johnny Cash",
   "peak": 13,
@@ -13219,7 +13217,7 @@
  },
  {
   "id": "893ca3c5e3",
-  "rank": 919,
+  "rank": 912,
   "title": "Use Your Illusion II",
   "performer": "Guns N' Roses",
   "peak": 1,
@@ -13234,7 +13232,7 @@
  },
  {
   "id": "e83a385d29",
-  "rank": 628,
+  "rank": 605,
   "title": "Planet Her",
   "performer": "Doja Cat",
   "peak": 2,
@@ -13249,7 +13247,7 @@
  },
  {
   "id": "d531a1932f",
-  "rank": 475,
+  "rank": 471,
   "title": "Future Nostalgia",
   "performer": "Dua Lipa",
   "peak": 3,
@@ -13264,7 +13262,7 @@
  },
  {
   "id": "285ce8face",
-  "rank": 930,
+  "rank": 921,
   "title": "PRISM",
   "performer": "Katy Perry",
   "peak": 1,
@@ -13279,7 +13277,7 @@
  },
  {
   "id": "b1a9960d79",
-  "rank": 791,
+  "rank": 783,
   "title": "Blind Faith",
   "performer": "Blind Faith",
   "peak": 1,
@@ -13293,7 +13291,7 @@
  },
  {
   "id": "8393b4f324",
-  "rank": 291,
+  "rank": 290,
   "title": "janet.",
   "performer": "Janet Jackson",
   "peak": 1,
@@ -13308,7 +13306,7 @@
  },
  {
   "id": "19ac9e4919",
-  "rank": 755,
+  "rank": 754,
   "title": "Moondance",
   "performer": "Van Morrison",
   "peak": 29,
@@ -13322,7 +13320,7 @@
  },
  {
   "id": "75bf5babff",
-  "rank": 302,
+  "rank": 304,
   "title": "Kick",
   "performer": "INXS",
   "peak": 3,
@@ -13351,7 +13349,7 @@
  },
  {
   "id": "8e9f3b1972",
-  "rank": 918,
+  "rank": 911,
   "title": "Live Like You Were Dying",
   "performer": "Tim McGraw",
   "peak": 1,
@@ -13379,7 +13377,7 @@
  },
  {
   "id": "6fbeb109ca",
-  "rank": 614,
+  "rank": 611,
   "title": "Still Crazy After All These Years",
   "performer": "Paul Simon",
   "peak": 1,
@@ -13409,7 +13407,7 @@
  },
  {
   "id": "708a8df258",
-  "rank": 777,
+  "rank": 775,
   "title": "AmeriKKKa's Most Wanted",
   "performer": "Ice Cube",
   "peak": 19,
@@ -13423,7 +13421,7 @@
  },
  {
   "id": "093c495928",
-  "rank": 951,
+  "rank": 929,
   "title": "So Close To What",
   "performer": "Tate McRae",
   "peak": 1,
@@ -13437,7 +13435,7 @@
  },
  {
   "id": "7acb419b9d",
-  "rank": 976,
+  "rank": 973,
   "title": "Brothers",
   "performer": "The Black Keys",
   "peak": 3,
@@ -13493,7 +13491,7 @@
  },
  {
   "id": "c4e9ac2197",
-  "rank": 876,
+  "rank": 870,
   "title": "Luv Is Rage 2",
   "performer": "Lil Uzi Vert",
   "peak": 1,
@@ -13522,7 +13520,7 @@
  },
  {
   "id": "618522cf8e",
-  "rank": 72,
+  "rank": 66,
   "title": "Stick Season",
   "performer": "Noah Kahan",
   "peak": 2,
@@ -13537,7 +13535,7 @@
  },
  {
   "id": "f8a23b7c79",
-  "rank": 429,
+  "rank": 428,
   "title": "The Raw & The Cooked",
   "performer": "Fine Young Cannibals",
   "peak": 1,
@@ -13552,7 +13550,7 @@
  },
  {
   "id": "e63a1efbf3",
-  "rank": 270,
+  "rank": 271,
   "title": "Songs In A Minor",
   "performer": "Alicia Keys",
   "peak": 1,
@@ -13596,7 +13594,7 @@
  },
  {
   "id": "3e99e66774",
-  "rank": 893,
+  "rank": 891,
   "title": "Cuz I Love You",
   "performer": "Lizzo",
   "peak": 4,
@@ -13623,22 +13621,22 @@
   "spotifySearchUrl": "https://open.spotify.com/search/Dookie%20Green%20Day"
  },
  {
-  "id": "ac4bef13c7",
-  "rank": 259,
-  "title": "The Highlights",
-  "performer": "The Weeknd",
-  "peak": 2,
-  "weeks_charted": 226,
-  "weeks_top100": 187,
-  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/4b/ab/3c/4bab3c0d-ea9a-ad8e-4229-b1e73cad0283/21UMGIM06668.rgb.jpg/600x600bb.jpg",
-  "appleUrl": "https://music.apple.com/us/album/the-highlights/1550877895?uo=4",
-  "releaseYear": "2021",
-  "genre": "R&B/Soul",
-  "spotifySearchUrl": "https://open.spotify.com/search/The%20Highlights%20The%20Weeknd"
+  "id": "3f957630fb",
+  "rank": 1000,
+  "title": "Green",
+  "performer": "R.E.M.",
+  "peak": 12,
+  "weeks_charted": 41,
+  "weeks_top100": 35,
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4b/25/78/4b2578c0-eab0-fd43-743b-9a757e5a8b24/00888072396098.rgb.jpg/600x600bb.jpg",
+  "appleUrl": "https://music.apple.com/us/album/green-remastered-2013/1440947724?uo=4",
+  "releaseYear": "1988",
+  "genre": "Alternative",
+  "spotifySearchUrl": "https://open.spotify.com/search/Green%20R.E.M."
  },
  {
   "id": "3591cb1111",
-  "rank": 594,
+  "rank": 592,
   "title": "Bringing Down The Horse",
   "performer": "The Wallflowers",
   "peak": 4,
@@ -13653,7 +13651,7 @@
  },
  {
   "id": "9b90fc416a",
-  "rank": 815,
+  "rank": 809,
   "title": "The Grand Illusion",
   "performer": "Styx",
   "peak": 6,
@@ -13711,7 +13709,7 @@
  },
  {
   "id": "179dc7da14",
-  "rank": 452,
+  "rank": 450,
   "title": "Invasion Of Privacy",
   "performer": "Cardi B",
   "peak": 1,
@@ -13725,7 +13723,7 @@
  },
  {
   "id": "5a043a7052",
-  "rank": 592,
+  "rank": 591,
   "title": "Hejira",
   "performer": "Joni Mitchell",
   "peak": 13,
@@ -13739,7 +13737,7 @@
  },
  {
   "id": "86f0b591dc",
-  "rank": 904,
+  "rank": 903,
   "title": "The Who Sell Out",
   "performer": "The Who",
   "peak": 48,
@@ -13753,7 +13751,7 @@
  },
  {
   "id": "dafbd69b2d",
-  "rank": 942,
+  "rank": 934,
   "title": "Duotones",
   "performer": "Kenny G",
   "peak": 6,
@@ -13810,7 +13808,7 @@
  },
  {
   "id": "74797abe3b",
-  "rank": 474,
+  "rank": 476,
   "title": "Blooming Hits",
   "performer": "Paul Mauriat And His Orchestra",
   "peak": 1,
@@ -13824,7 +13822,7 @@
  },
  {
   "id": "bc3b78c0cc",
-  "rank": 531,
+  "rank": 530,
   "title": "Chicago VI",
   "performer": "Chicago",
   "peak": 1,
@@ -13839,7 +13837,7 @@
  },
  {
   "id": "5eec8a0542",
-  "rank": 785,
+  "rank": 780,
   "title": "Goodies",
   "performer": "Ciara",
   "peak": 3,
@@ -13854,7 +13852,7 @@
  },
  {
   "id": "017751c91c",
-  "rank": 965,
+  "rank": 955,
   "title": "Natural High",
   "performer": "Commodores",
   "peak": 3,
@@ -13883,7 +13881,7 @@
  },
  {
   "id": "b65620ecb7",
-  "rank": 405,
+  "rank": 402,
   "title": "Throwing Copper",
   "performer": "Live",
   "peak": 1,
@@ -13898,7 +13896,7 @@
  },
  {
   "id": "2813936e9f",
-  "rank": 659,
+  "rank": 655,
   "title": "Summer Breeze",
   "performer": "Seals & Crofts",
   "peak": 7,
@@ -13927,7 +13925,7 @@
  },
  {
   "id": "08fb31a4fe",
-  "rank": 539,
+  "rank": 536,
   "title": "Not Fragile",
   "performer": "Bachman-Turner Overdrive",
   "peak": 1,
@@ -13941,7 +13939,7 @@
  },
  {
   "id": "402276acb0",
-  "rank": 981,
+  "rank": 979,
   "title": "Sea Change",
   "performer": "Beck",
   "peak": 8,
@@ -13969,7 +13967,7 @@
  },
  {
   "id": "9ebc6305f9",
-  "rank": 277,
+  "rank": 276,
   "title": "Like A Virgin",
   "performer": "Madonna",
   "peak": 1,
@@ -13984,7 +13982,7 @@
  },
  {
   "id": "5a251c3e9d",
-  "rank": 573,
+  "rank": 572,
   "title": "808s & Heartbreak",
   "performer": "Kanye West",
   "peak": 1,
@@ -13998,7 +13996,7 @@
  },
  {
   "id": "2deb30b884",
-  "rank": 996,
+  "rank": 985,
   "title": "It Won't Be Soon Before Long",
   "performer": "Maroon 5",
   "peak": 1,
@@ -14027,7 +14025,7 @@
  },
  {
   "id": "6e0d998e6d",
-  "rank": 435,
+  "rank": 433,
   "title": "Closer",
   "performer": "Josh Groban",
   "peak": 1,
@@ -14040,23 +14038,22 @@
   "spotifySearchUrl": "https://open.spotify.com/search/Closer%20Josh%20Groban"
  },
  {
-  "id": "9b5a1fa68d",
-  "rank": 770,
-  "title": "The Legend Of Johnny Cash",
-  "performer": "Johnny Cash",
-  "peak": 5,
-  "weeks_charted": 269,
-  "weeks_top100": 129,
-  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/5f/13/bc/5f13bc30-0f68-ed45-466c-b491e9201558/dj.yjweejkt.jpg/600x600bb.jpg",
-  "appleUrl": "https://music.apple.com/us/album/the-essential-johnny-cash/251001680?uo=4",
-  "releaseYear": "2005",
-  "genre": "Country",
-  "spotifySearchUrl": "https://open.spotify.com/search/The%20Legend%20Of%20Johnny%20Cash%20Johnny%20Cash",
-  "spotifyUrl": "https://open.spotify.com/album/5Tw0sanofDSd7h44GySmoa"
+  "id": "1c1f3d918b",
+  "rank": 997,
+  "title": "Kissing To Be Clever",
+  "performer": "Culture Club",
+  "peak": 14,
+  "weeks_charted": 88,
+  "weeks_top100": 79,
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/1e/d8/ff/1ed8ffe4-49ed-812e-e426-ca8e92031387/13ULAIM50593.rgb.jpg/600x600bb.jpg",
+  "appleUrl": "https://music.apple.com/us/album/kissing-to-be-clever/724472869?uo=4",
+  "releaseYear": "1983",
+  "genre": "Pop",
+  "spotifySearchUrl": "https://open.spotify.com/search/Kissing%20To%20Be%20Clever%20Culture%20Club"
  },
  {
   "id": "c487d74e2d",
-  "rank": 156,
+  "rank": 159,
   "title": "Feels Like Today",
   "performer": "Rascal Flatts",
   "peak": 1,
@@ -14071,7 +14068,7 @@
  },
  {
   "id": "8b42774c82",
-  "rank": 700,
+  "rank": 695,
   "title": "Laundry Service",
   "performer": "Shakira",
   "peak": 3,
@@ -14085,7 +14082,7 @@
  },
  {
   "id": "48c125b719",
-  "rank": 761,
+  "rank": 755,
   "title": "Richard Marx",
   "performer": "Richard Marx",
   "peak": 8,
@@ -14099,7 +14096,7 @@
  },
  {
   "id": "b97381f9ca",
-  "rank": 709,
+  "rank": 705,
   "title": "The Chase",
   "performer": "Garth Brooks",
   "peak": 1,
@@ -14113,7 +14110,7 @@
  },
  {
   "id": "75fadb38c6",
-  "rank": 453,
+  "rank": 452,
   "title": "Romeo & Juliet (1969)",
   "performer": "Soundtrack",
   "peak": 2,
@@ -14127,7 +14124,7 @@
  },
  {
   "id": "28cc661dc2",
-  "rank": 933,
+  "rank": 923,
   "title": "G N' R Lies",
   "performer": "Guns N' Roses",
   "peak": 2,
@@ -14142,7 +14139,7 @@
  },
  {
   "id": "5d662ca7b6",
-  "rank": 437,
+  "rank": 436,
   "title": "A Seat At The Table",
   "performer": "Solange",
   "peak": 1,
@@ -14170,7 +14167,7 @@
  },
  {
   "id": "a87206df4e",
-  "rank": 651,
+  "rank": 644,
   "title": "Jonas Brothers",
   "performer": "Jonas Brothers",
   "peak": 5,
@@ -14199,7 +14196,7 @@
  },
  {
   "id": "96cd321f71",
-  "rank": 873,
+  "rank": 866,
   "title": "Feels So Good",
   "performer": "Chuck Mangione",
   "peak": 2,
@@ -14241,7 +14238,7 @@
  },
  {
   "id": "8fe5ef4eb2",
-  "rank": 997,
+  "rank": 993,
   "title": "Let God Sort Em Out",
   "performer": "Clipse",
   "peak": 4,
@@ -14255,7 +14252,7 @@
  },
  {
   "id": "303cdc22ae",
-  "rank": 559,
+  "rank": 557,
   "title": "McCartney",
   "performer": "Paul McCartney",
   "peak": 1,
@@ -14283,7 +14280,7 @@
  },
  {
   "id": "4408cb4c4e",
-  "rank": 318,
+  "rank": 317,
   "title": "Here For The Party",
   "performer": "Gretchen Wilson",
   "peak": 2,
@@ -14297,7 +14294,7 @@
  },
  {
   "id": "350f05b807",
-  "rank": 279,
+  "rank": 278,
   "title": "Starboy",
   "performer": "The Weeknd",
   "peak": 1,
@@ -14311,7 +14308,7 @@
  },
  {
   "id": "6fb394a34e",
-  "rank": 319,
+  "rank": 320,
   "title": "Licensed To Ill",
   "performer": "Beastie Boys",
   "peak": 1,
@@ -14326,7 +14323,7 @@
  },
  {
   "id": "004ae257d5",
-  "rank": 181,
+  "rank": 179,
   "title": "Brat",
   "performer": "Charli xcx",
   "peak": 3,
@@ -14340,7 +14337,7 @@
  },
  {
   "id": "7c8e4b7256",
-  "rank": 921,
+  "rank": 920,
   "title": "Young Americans",
   "performer": "David Bowie",
   "peak": 9,
@@ -14382,7 +14379,7 @@
  },
  {
   "id": "cf5aeeb712",
-  "rank": 905,
+  "rank": 904,
   "title": "X 100PRE",
   "performer": "Bad Bunny",
   "peak": 11,

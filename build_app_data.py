@@ -55,6 +55,21 @@ def score(album_title: str, performer: str, res: dict) -> float:
     return 0.6 * t + 0.4 * a
 
 
+def keep_order(previous: list, albums: list) -> list:
+    """Put each album that was already in `previous` back on its old index; new albums fill the freed slots.
+
+    `albums` is the new list (pinned first, then shuffled newcomers). Albums that left the list free their
+    slot for the next newcomer, so every other day of the schedule stays the same.
+    """
+    new_ids = {a["id"] for a in albums}
+    by_id = {a["id"]: a for a in albums}
+    old_ids = {a["id"] for a in previous}
+    newcomers = iter([a for a in albums if a["id"] not in old_ids])
+    out = [by_id[a["id"]] if a["id"] in new_ids else next(newcomers, None) for a in previous]
+    out += list(newcomers)  # the list grew
+    return [a for a in out if a is not None]  # the list shrank
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rankings", default=str(ROOT / "rankings.csv"))
@@ -74,6 +89,12 @@ def main():
         type=int,
         default=0,
         help="keep the first N entries of --previous at the front (days already served or blurbed)",
+    )
+    ap.add_argument(
+        "--keep-order",
+        action="store_true",
+        help="with --previous: albums still in the top N keep their exact day; only the slots of albums that "
+        "dropped out get new albums (in shuffled order), so the rest of everyone's schedule is unchanged",
     )
     args = ap.parse_args()
 
@@ -138,7 +159,8 @@ def main():
     # Daily order: a fixed shuffle so the list position never hints at the ranking.
     random.Random(args.seed).shuffle(albums)
     # Pinned days keep their album (and stay in the list even if they fell out of the new top N).
-    albums = [a | {"rank": int(rank_by_id.get(a["id"], a["rank"]))} for a in pinned] + albums
+    pinned = [a | {"rank": int(rank_by_id.get(a["id"], a["rank"]))} for a in pinned]
+    albums = keep_order(prev, pinned + albums) if args.keep_order and prev else pinned + albums
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

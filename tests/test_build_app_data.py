@@ -74,3 +74,39 @@ def test_main_previous_and_pin_days_keep_served_days_and_reuse_links(tmp_path, m
     assert new[1]["rank"] == 2  # pinned album still gets its new rank
     c = next(a for a in new if a["title"] == "C")
     assert c["artwork"] == "c.jpg" and c["spotifyUrl"] == "s" and c["rank"] == 3  # reused, no lookup
+
+
+def test_keep_order_keeps_every_remaining_album_on_its_day():
+    prev = [{"id": i} for i in ["a", "b", "c", "d", "e"]]
+    new = [{"id": i, "new": True} for i in ["a", "c", "e", "x", "y"]]  # b and d dropped out
+    out = bad.keep_order(prev, new)
+    assert [a["id"] for a in out] == ["a", "x", "c", "y", "e"]
+    assert out[0]["new"]  # refreshed fields come from the new list
+    assert [a["id"] for a in bad.keep_order(prev, new[:3])] == ["a", "c", "e"]  # shrank: gaps close
+    assert [a["id"] for a in bad.keep_order(prev[:2], [{"id": "a"}, {"id": "b"}, {"id": "z"}])] == ["a", "b", "z"]
+
+
+def test_main_keep_order_only_replaces_albums_that_left(tmp_path, monkeypatch):
+    aid = lambda t, p: bad.hashlib.sha1(f"{t}|{p}".encode()).hexdigest()[:10]  # noqa: E731
+    pd.DataFrame(
+        {
+            "rank": [1, 2, 3],
+            "title": ["A", "C", "N"],
+            "performer": ["X", "Z", "Q"],
+            "debut_week": ["1999-05-01"] * 3,
+            "peak": [1, 2, 3],
+            "weeks_charted": [10, 9, 8],
+            "weeks_top100": [5, 4, 3],
+        }
+    ).to_csv(tmp_path / "r.csv", index=False)
+    old = [
+        {"id": aid("c", "z"), "rank": 6, "title": "C", "performer": "Z", "artwork": "c.jpg"},
+        {"id": aid("gone", "w"), "rank": 9, "title": "Gone", "performer": "W"},  # e.g. a compilation removed
+        {"id": aid("a", "x"), "rank": 4, "title": "A", "performer": "X", "artwork": "a.jpg"},
+    ]
+    (tmp_path / "prev.json").write_text(json.dumps(old))
+    out = tmp_path / "albums.json"
+    argv = ["x", "--rankings", str(tmp_path / "r.csv"), "--out", str(out), "--no-itunes", "--top", "3"]
+    monkeypatch.setattr("sys.argv", [*argv, "--previous", str(tmp_path / "prev.json"), "--keep-order"])
+    bad.main()
+    assert [a["title"] for a in json.loads(out.read_text())] == ["C", "N", "A"]

@@ -2,6 +2,7 @@ title,performer,debut_week,peak,weeks_charted,raw,rule
 Greatest Hits,Queen,1981-11-14,8,727,400.536,1:title
 Diamonds,Elton John,2017-12-02,7,472,341.172,3:manual
 Curtain Call: The Hits,Eminem,2005-12-24,1,816,285.929,1:title+3:manual
+The Highlights,The Weeknd,2021-02-20,2,226,246.031,3:manual
 Chronicle The 20 Greatest Hits,Creedence Clearwater Revival,1976-03-06,18,826,207.240,1:title
 The Diamond Collection,Post Malone,2023-08-19,11,145,173.371,1:title
 Red (Taylor's Version),Taylor Swift,2021-11-27,1,216,167.073,re-release
@@ -24,6 +25,7 @@ The Immaculate Collection,Madonna,1990-12-01,2,148,79.533,1:title
 +-=÷x (Tour Collection),Ed Sheeran,2024-10-12,17,102,79.107,1:title
 All The Way...A Decade Of Song,Celine Dion,1999-12-04,1,89,77.824,1:title
 Speak Now (Taylor's Version),Taylor Swift,2023-07-22,1,88,72.596,re-release
+The Legend Of Johnny Cash,Johnny Cash,2005-11-12,5,269,71.553,3:manual
 Greatest Hits,Sly & The Family Stone,1970-11-07,2,79,68.479,1:title
 Donovan's Greatest Hits,Donovan,1969-02-22,4,56,68.011,1:title
 On The Radio: Greatest Hits: Volumes I & II,Donna Summer,1979-11-03,1,40,67.369,1:title
@@ -32,11 +34,14 @@ Greatest Hits,Elton John,1974-11-23,1,106,65.923,1:title
 Fearless (Taylor's Version),Taylor Swift,2021-04-24,1,175,65.691,re-release
 30 Number One Hits,Jason Aldean,2025-10-25,19,59,65.547,1:title
 The Greatest Hits Collection,Alan Jackson,1995-11-11,5,107,65.181,1:title
+The Beatles 1967-1970,The Beatles,1973-04-14,1,206,64.880,3:manual
 Chicago IX: Chicago's Greatest Hits,Chicago,1975-11-29,1,72,63.409,1:title
+Hot Rocks 1964-1971,The Rolling Stones,1972-01-08,4,444,63.077,3:manual
 35 Biggest Hits,Toby Keith,2008-05-24,1,266,62.144,1:title
 The Ultimate Hits,Garth Brooks,2007-11-24,3,138,61.712,1:title
 The Best Of Pentatonix Christmas,Pentatonix,2019-11-09,7,51,60.435,1:title
 Ultimate Christmas,Frank Sinatra,2017-12-02,9,62,60.119,1:title
+Golden Bisquits,Three Dog Night,1971-02-27,5,61,59.818,3:manual
 The Four Tops Greatest Hits,Four Tops,1967-09-30,4,73,59.215,1:title
 Greatest Hits,Lenny Kravitz,2000-11-11,2,95,56.732,1:title
 The Best Of Bread,Bread,1973-03-31,2,120,56.595,1:title
@@ -46,6 +51,7 @@ Greatest Hits Vol. I & II,Billy Joel,1985-07-20,6,128,54.606,1:title
 Elv1s: 30 #1 Hits,Elvis Presley,2002-10-12,1,215,51.674,1:title
 Greatest Hits,The Association,1968-12-28,4,75,51.589,1:title
 Greatest Hits,Fleetwood Mac,1988-12-10,13,415,51.451,1:title
+The Beatles 1962-1966,The Beatles,1973-04-14,3,196,51.343,3:manual
 The Best Of The Lovin' Spoonful,The Lovin' Spoonful,1967-04-15,3,48,50.822,1:title
 Now 5,Various Artists,2000-12-02,2,42,50.245,2:various-artists
 Best Of Cream,Cream,1969-07-19,3,44,49.907,1:title
@@ -53,8 +59,10 @@ Whitney: The Greatest Hits,Whitney Houston,2000-06-03,2,63,49.316,1:title
 Now 6,Various Artists,2001-04-21,1,39,49.243,2:various-artists
 "Barbra Streisand's Greatest Hits, Volume 2",Barbra Streisand,1978-12-02,1,46,48.843,1:title
 Greatest Hits,Bob Seger & The Silver Bullet Band,1994-11-12,8,632,48.799,1:title
+Endless Summer,The Beach Boys,1974-07-20,1,156,48.292,3:manual
 Common Thread: The Songs Of The Eagles,Various Artists,1993-10-30,3,55,48.235,2:various-artists
 Greatest Hits... So Far!!!,P!nk,2010-12-04,5,133,47.910,1:title
+Farewell To The First Golden Era,The Mamas & The Papas,1967-11-11,5,65,47.812,3:manual
 Greatest Hits Volume II And Some Other Stuff,Alan Jackson,2003-08-30,1,35,47.803,1:title
 50 Number Ones,George Strait,2004-10-23,1,410,47.779,1:title
 The Very Best Of Cher,Cher,2003-04-19,4,51,47.706,1:title
@@ -65,6 +73,7 @@ Now 14,Various Artists,2003-11-22,3,32,46.608,2:various-artists
 Greatest Hits Volume Two,Reba McEntire,1993-10-16,5,94,45.786,1:title
 Bee Gee's Greatest,Bee Gees,1979-11-17,1,33,45.566,1:title
 Now 17,Various Artists,2004-11-20,1,33,45.337,2:various-artists
+Living With The Past,Jethro Tull,1972-11-11,3,31,45.172,3:manual
 Now 16,Various Artists,2004-08-14,1,35,45.166,2:various-artists
 Now 4,Various Artists,2000-08-05,1,43,44.806,2:various-artists
 Now 9,Various Artists,2002-04-06,1,37,44.360,2:various-artists
@@ -87,6 +96,7 @@ Greatest Hits 2,Toby Keith,2004-11-27,3,106,39.671,1:title
 NOW 28,Various Artists,2008-06-21,2,35,39.606,2:various-artists
 NOW 29,Various Artists,2008-11-29,3,34,39.066,2:various-artists
 (Songbook) A Collection Of Hits,Trisha Yearwood,1997-09-13,4,54,38.998,1:title
+History Of Eric Clapton,Eric Clapton,1972-04-15,6,42,38.926,3:manual
 NOW 49,Various Artists,2014-02-22,1,30,38.513,2:various-artists
 NOW 22,Various Artists,2006-07-29,1,28,38.349,2:various-artists
 NOW 31,Various Artists,2009-07-18,1,40,37.445,2:various-artists
@@ -745,9 +755,9 @@ Only Hits,Various Artists,2006-11-25,32,9,1.240,1:title
 The Best Of,Radiohead,2008-06-21,26,11,1.238,1:title
 The Very Best Of ZZ Top: Rancho Texicano,ZZ Top,2004-07-03,30,4,1.235,1:title
 The Singles 86>98,Depeche Mode,1998-10-24,38,10,1.232,1:title
-The Voice: The Complete Season 12 Collection,Lauren Duski,2017-06-10,26,1,1.214,1:title
 The Voice: The Complete Season 7 Collection,Matt McAndrew,2015-01-03,26,1,1.214,1:title
 "And All That Could Have Been, Live: Deluxe Edition",Nine Inch Nails,2002-02-09,26,2,1.214,re-release
+The Voice: The Complete Season 12 Collection,Lauren Duski,2017-06-10,26,1,1.214,1:title
 We're A Happy Family: A Tribute To Ramones,Various Artists,2003-03-01,43,5,1.214,2:various-artists
 Greatest Hits,Eurythmics,1991-06-15,72,23,1.208,1:title
 One Night Only -- The Greatest Hits,Elton John,2000-12-09,65,18,1.208,1:title
@@ -772,16 +782,16 @@ NOW That's What I Call Merry Christmas,Various Artists,2016-12-03,54,7,1.124,2:v
 Greatest Hits,The Judds,1988-08-27,76,97,1.122,1:title
 Greatest Hits Of All Times,Gene Pitney,1967-04-15,61,34,1.113,1:title
 Marvin Gaye Anthology,Marvin Gaye,1974-04-20,61,21,1.109,1:title
-The 99 Most Essential Beethoven Masterpieces,Various Artists,2009-01-17,29,1,1.106,1:title
 Grimmest Hits,Black Label Society,2018-02-03,29,1,1.106,1:title
+The 99 Most Essential Beethoven Masterpieces,Various Artists,2009-01-17,29,1,1.106,1:title
 Anthology (1962-1969),Diana Ross & The Supremes,1974-06-29,66,15,1.088,1:title
 Letters To Santa: A Holiday Musical Collection,Various Artists,2009-11-28,66,11,1.086,1:title
 It's Not Over... The Hits So Far,Daughtry,2016-03-05,43,5,1.085,1:title
 The Best Of Pantera: Far Beyond The Great Southern Cowboys' Vulgar Hits!,Pantera,2003-10-11,38,6,1.081,1:title
 The 99 Most Essential Masterpiecs Of The Classical Era,Various Artists,2011-07-16,30,1,1.072,1:title
 Boiling Point (K.O.D. Collection) (EP),Tech N9ne,2012-11-17,30,1,1.072,1:title
-The Voice: The Complete Season 11 Collection,Sundance Head,2016-12-31,30,1,1.072,1:title
 Diamond Diana: The Legacy Collection,Diana Ross,2018-01-27,30,1,1.072,1:title
+The Voice: The Complete Season 11 Collection,Sundance Head,2016-12-31,30,1,1.072,1:title
 Sun Splashin' 16 Hot Summer Hits,Various Artists,1996-07-06,66,14,1.070,1:title
 If I Could Turn Back Time -- Cher's Greatest Hits,Cher,1999-03-27,57,23,1.069,1:title
 The Best Of Eric Clapton: 20th Century Masters The Millennium Collection,Eric Clapton,2005-05-07,66,107,1.067,1:title
@@ -796,8 +806,8 @@ NOW That's What I Call  #1's,Various Artists,2015-05-23,34,6,1.033,2:various-art
 High School Musical: Hits Remixed (EP),Various Artists,2007-12-29,42,3,1.021,1:title
 The Essential Eartha Kitt,Eartha Kitt,2022-01-08,51,11,1.011,1:title
 Playlist: The Very Best '80s Radio Hits,Various Artists,2013-03-30,32,1,1.007,1:title
-Anthology: Through The Years,Tom Petty And The Heartbreakers,2000-11-18,32,6,1.007,1:title
 NOW 69,Various Artists,2019-02-16,32,5,1.007,2:various-artists
+Anthology: Through The Years,Tom Petty And The Heartbreakers,2000-11-18,32,6,1.007,1:title
 Greatest Hits,Scarface,2002-11-09,40,5,0.993,1:title
 One Love: The Very Best Of Bob Marley And The Wailers,Bob Marley And The Wailers,2001-06-09,60,16,0.991,1:title
 Greatest Hits,Huey Lewis & The News,2006-06-10,61,24,0.987,1:title
@@ -808,9 +818,9 @@ The Definitive Collection,Chuck Berry,2017-04-08,33,1,0.976,1:title
 Big Hits (High Tide And Green Grass),The Rolling Stones,1967-04-15,75,47,0.958,1:title
 Crunk Hits Vol. 2,Various Artists,2006-09-09,48,6,0.957,1:title
 Nativity In Black: A Tribute To Black Sabbath,Various Artists,1994-10-22,50,9,0.955,2:various-artists
-The 99 Most Essential Mozart Masterpieces,Various Artists,2009-03-14,34,1,0.947,1:title
 The Hits,Billy Joel,2011-03-19,34,30,0.947,1:title
 The Voice: The Complete Season 10 Collection,Adam Wakefield,2016-06-11,34,1,0.947,1:title
+The 99 Most Essential Mozart Masterpieces,Various Artists,2009-03-14,34,1,0.947,1:title
 The Very Best Of Jackson Browne,Jackson Browne,2004-04-03,46,10,0.940,1:title
 Greatest Hits,'N Sync,2005-11-12,47,10,0.937,1:title
 Just Tell Me That You Want Me: A Tribute To Fleetwood Mac,Various Artists,2012-09-01,45,4,0.936,2:various-artists
@@ -845,8 +855,8 @@ NOW That's What I Call Music! 71,Various Artists,2019-08-17,39,3,0.839,2:various
 Bad Boy's Greatest Hits Volume 1,Various Artists,1998-10-31,51,7,0.838,1:title
 Live And Swingin': The Ultimate Rat Pack Collection,"Frank Sinatra, Dean Martin & Sammy Davis Jr",2003-11-01,38,8,0.836,1:title
 16 Biggest Hits,Joe Diffie,2020-04-11,38,1,0.836,1:title
-The Second Decade: 1993-2003,Michael W. Smith,2003-10-25,38,9,0.836,1:title
 Ain't No Mountain High Enough: A Tribute To Hitsville U.S.A.,Michael Bolton,2013-03-16,38,1,0.836,1:title
+The Second Decade: 1993-2003,Michael W. Smith,2003-10-25,38,9,0.836,1:title
 This Is Ultimate Dance!,Various Artists,2002-07-13,61,8,0.835,1:title
 Looking Into You: A Tribute To Jackson Browne,Various Artists,2014-04-19,44,4,0.832,2:various-artists
 The Ultimate Bee Gees,Bee Gees,2009-11-21,49,19,0.829,1:title
@@ -862,8 +872,8 @@ Tales Of A Librarian: A Tori Amos Collection,Tori Amos,2003-12-06,40,9,0.784,1:t
 Greatest Hits Vol. 2,Alabama,1991-10-26,72,31,0.781,1:title
 The Singles 1996 -> 2006,Staind,2006-12-02,41,13,0.773,1:title
 The Soundtrack Of Summer: The Very Best Of Foreigner & Styx,Foreigner/Styx,2014-05-24,69,12,0.770,1:title
-Ultimate Aaliyah,Aaliyah,2021-10-23,41,2,0.760,1:title
 The Voice: The Complete Season 7 Collection,Craig Wayne Boyd,2015-01-03,41,1,0.760,1:title
+Ultimate Aaliyah,Aaliyah,2021-10-23,41,2,0.760,1:title
 "NOW That's What I Call Country, Volume 11",Various Artists,2018-06-23,44,4,0.760,2:various-artists
 The Essential Paul Simon,Paul Simon,2007-07-14,42,5,0.759,1:title
 Greatest Hits,Pat Benatar,2005-06-25,47,16,0.757,1:title
@@ -877,13 +887,13 @@ Greatest Hits,Waterparks,2021-06-05,42,1,0.736,1:title
 Greatest Hits,Joe Nichols,2011-02-12,52,6,0.734,1:title
 Hits And More,Martina McBride,2012-02-04,47,4,0.720,1:title
 The Best Of The James Gang Featuring Joe Walsh,The James Gang,1973-02-10,79,16,0.718,1:title
-Let It Snow: A Holiday Collection,Jewel,2014-01-11,43,2,0.713,1:title
 20 Greatest Hits,Glen Campbell,2017-08-26,43,2,0.713,1:title
+Let It Snow: A Holiday Collection,Jewel,2014-01-11,43,2,0.713,1:title
 The Voice: The Complete Season 9 Collection,Emily Ann Roberts,2016-01-02,43,1,0.713,1:title
 Lennon Legend: The Very Best Of John Lennon,John Lennon,1998-03-14,65,9,0.710,1:title
 Coal Miner's Daughter: A Tribute to Loretta Lynn,Various Artists,2010-11-27,46,2,0.694,2:various-artists
-The Voice: The Complete Season 10 Collection,Laith Al-Saadi,2016-06-11,44,1,0.690,1:title
 NBC Sounds Of The Season: The Nat King Cole Holiday Collection (EP),Nat King Cole,2008-12-06,44,7,0.690,1:title
+The Voice: The Complete Season 10 Collection,Laith Al-Saadi,2016-06-11,44,1,0.690,1:title
 The Very Best Of Enya,Enya,2009-12-19,55,12,0.686,1:title
 The Best Of Bonnie Raitt On Capitol 1989-2003,Bonnie Raitt,2003-10-18,47,5,0.672,1:title
 The Best Of Toby Keith: 20th Century Masters The Millenium Collection,Toby Keith,2003-05-03,45,11,0.667,1:title
@@ -906,9 +916,9 @@ Greatest Hitz,Limp Bizkit,2005-11-26,47,3,0.625,1:title
 Greatest Hits 1990-1992,Tanya Tucker,1993-05-15,65,15,0.624,1:title
 Natural Renegade: Opus Collection,Willie Nelson,2014-07-05,61,4,0.618,1:title
 NOW That's What I Call Club Hits 2,Various Artists,2010-10-30,56,4,0.617,1:title+2:various-artists
-The Best Of Eddie Money,Eddie Money,2019-09-28,48,1,0.604,1:title
-Forever Man: The Best Of Eric Clapton,Eric Clapton,2015-05-16,48,2,0.604,1:title
 The Voice: The Complete Season 7 Collection,Chris Jamison,2015-01-03,48,1,0.604,1:title
+Forever Man: The Best Of Eric Clapton,Eric Clapton,2015-05-16,48,2,0.604,1:title
+The Best Of Eddie Money,Eddie Money,2019-09-28,48,1,0.604,1:title
 Anthology 4,The Beatles,2025-12-06,48,1,0.604,1:title
 Anthology,Gladys Knight And The Pips,1974-02-16,77,23,0.600,1:title
 "The Best Of Wilson Pickett, Vol. II",Wilson Pickett,1971-05-22,73,13,0.594,1:title
@@ -918,40 +928,40 @@ The Best Of... The Great American Songbook,Rod Stewart,2011-02-19,49,4,0.584,1:t
 The Best Of Aerosmith: 20th Century Masters...,Aerosmith,2011-04-23,67,74,0.572,1:title
 Greatest Hits,The Who,2010-01-09,56,14,0.569,1:title
 All My Life: Their Greatest Hits,K-Ci & JoJo,2005-02-26,52,7,0.567,1:title
-NOW That's What I Call Movies,Various Artists,2015-02-21,50,2,0.564,2:various-artists
 The Voice: The Complete Season 12 Collection,Chris Blue,2017-06-10,50,1,0.564,1:title
+NOW That's What I Call Movies,Various Artists,2015-02-21,50,2,0.564,2:various-artists
 The Live Anthology,Tom Petty & The Heartbreakers,2009-12-12,51,7,0.558,1:title
-The Collection,Alanis Morissette,2005-12-03,51,11,0.544,1:title
-Greatest Hits: You Never Saw Coming,Kid Rock,2018-10-06,51,11,0.544,1:title
-NOW That's What I Call Power Ballads Hits,Various Artists,2016-02-27,51,2,0.544,1:title+2:various-artists
 The Voice: The Complete Season 10 Collection,Hannah Huston,2016-06-11,51,1,0.544,1:title
+The Collection,Alanis Morissette,2005-12-03,51,11,0.544,1:title
+NOW That's What I Call Power Ballads Hits,Various Artists,2016-02-27,51,2,0.544,1:title+2:various-artists
+Greatest Hits: You Never Saw Coming,Kid Rock,2018-10-06,51,11,0.544,1:title
 NOW 68,Various Artists,2018-11-10,52,7,0.543,2:various-artists
 The Best Of Skeletons From The Closet,Grateful Dead,1974-03-09,75,10,0.535,1:title
 "16 Original Big Hits, Volume 7",Various Artists,1967-10-14,79,18,0.532,1:title
 The Definitive Greatest Hits: Til The Last Shot's Fired,Trace Adkins,2010-10-30,62,5,0.530,1:title
 The Best Of Boyz II Men: 20th Century Masters The Millennium Collection,Boyz II Men,2011-02-12,70,50,0.529,1:title
-Ultimate Alabama: 20 #1 Hits,Alabama,2004-10-30,52,5,0.525,1:title
 The Greatest Video Game Music 2,London Philharmonic Orchestra,2012-11-24,52,1,0.525,1:title
-The Very Best Of Kiss,KISS,2002-09-14,52,6,0.525,1:title
 The Best Of John Denver Live,John Denver,1997-11-01,52,30,0.525,1:title
+Ultimate Alabama: 20 #1 Hits,Alabama,2004-10-30,52,5,0.525,1:title
+The Very Best Of Kiss,KISS,2002-09-14,52,6,0.525,1:title
 Opus Collection,Linda Ronstadt,2014-09-27,65,4,0.512,1:title
 Richard Pryor's Greatest Hits,Richard Pryor,1977-06-25,68,12,0.511,1:title
 The Best Of Hootie & The Blowfish: 1993 Thru 2003,Hootie & The Blowfish,2004-03-20,62,7,0.508,1:title
-"Stranger Things: The WSQK Collection, Compiled By Rockin' Robin",Various Artists,2025-12-13,53,3,0.507,1:title
 Solo Anthology: The Best of Lindsey Buckingham,Lindsey Buckingham,2018-10-20,53,1,0.507,1:title
 Now & Forever: The Hits,TLC,2005-07-09,53,12,0.507,1:title
+"Stranger Things: The WSQK Collection, Compiled By Rockin' Robin",Various Artists,2025-12-13,53,3,0.507,1:title
 NOW That's What I Call Country Christmas,Various Artists,2015-12-05,75,6,0.503,2:various-artists
 The Source Presents: Hip Hip Hits 10,Various Artists,2005-08-13,60,6,0.501,1:title
 NOW That's What I Call Merry Christmas (2017),Various Artists,2017-12-02,65,6,0.494,2:various-artists
 Billy Ocean's Greatest Hits,Billy Ocean,1989-11-04,77,16,0.493,1:title
 The Best Of Gerald Levert,Gerald Levert,2010-09-18,62,5,0.489,1:title
-The Best Of Bob Dylan,Bob Dylan,2013-03-30,54,1,0.489,1:title
 The Papercut Chronicles II,Gym Class Heroes,2011-12-03,54,1,0.489,1:title
+The Best Of Bob Dylan,Bob Dylan,2013-03-30,54,1,0.489,1:title
 Believers Never Die: Greatest Hits,Fall Out Boy,2009-12-05,77,40,0.485,1:title
 NOW Party Hits!,Various Artists,2007-12-01,60,18,0.483,1:title+2:various-artists
 Ultimate Smash Hits,Various Artists,2003-06-21,55,6,0.473,1:title
-Crunk Hits,Various Artists,2005-12-03,55,11,0.471,1:title
 Greatest Hits: 30 Years Of Rock,George Thorogood & The Destroyers,2004-06-05,55,18,0.471,1:title
+Crunk Hits,Various Artists,2005-12-03,55,11,0.471,1:title
 A Philly Special Christmas Special (The Deluxe Album 2022 & 2023),The Philly Specials,2023-12-16,55,1,0.471,re-release
 Women & Song: 18 Hits From The World's Greatest Female Artists,Various Artists,2004-05-15,67,5,0.459,1:title
 The RZA Hits,Various Artists,1999-07-10,61,5,0.458,1:title
@@ -959,24 +969,24 @@ The Very Best Of Cat Stevens,Cat Stevens,2000-04-15,58,38,0.455,1:title
 "YS Collection, Vol. 1",Logic,2021-07-10,56,1,0.454,1:title
 Greatest Hits,The Cure,2001-12-01,58,4,0.449,1:title
 Keepers/Greatest Hits,Tracy Byrd,1999-03-13,70,10,0.448,1:title
-"The Paul Simon Collection: On My Way, Don't Know Where I'm Goin'",Paul Simon,2002-11-23,57,7,0.437,1:title
 Opera: The Ultimate Collection,Andrea Bocelli,2014-11-08,57,4,0.437,1:title
 The Voice: The Complete Season 4 Collection,Michelle Chamuel,2013-07-06,57,1,0.437,1:title
+"The Paul Simon Collection: On My Way, Don't Know Where I'm Goin'",Paul Simon,2002-11-23,57,7,0.437,1:title
 Somewhere Back In Time: The Best Of: 1980-1989,Iron Maiden,2008-05-31,58,6,0.420,1:title
-Songs 4 Worship 50: 50 Greatest Praise And Worship Songs,Various Artists,2009-10-24,58,6,0.420,1:title
 The Voice: The Complete Season 8 Collection,Joshua Davis,2015-06-06,58,1,0.420,1:title
+Songs 4 Worship 50: 50 Greatest Praise And Worship Songs,Various Artists,2009-10-24,58,6,0.420,1:title
 Opus Collection,Roy Orbison,2011-05-28,65,3,0.417,1:title
 The Essential Bob Dylan,Bob Dylan,2000-11-18,67,22,0.414,1:title
 Greatest Hits,Steven Curtis Chapman,1997-11-08,85,16,0.404,1:title
-"Believers Never Die, Volume Two: Greatest Hits",Fall Out Boy,2019-11-30,59,8,0.404,1:title
 The Complete Collection,B.B. King,2015-05-30,59,1,0.404,1:title
+"Believers Never Die, Volume Two: Greatest Hits",Fall Out Boy,2019-11-30,59,8,0.404,1:title
 A Decade Of Hits,The Charlie Daniels Band,1983-07-23,84,12,0.402,1:title
 Greatest Hits II,Diamond Rio,2006-05-27,62,13,0.398,1:title
 21 Totally 80s Hits,Various Artists,2014-11-08,60,5,0.393,1:title
 Ultimate Dance Party 2000,Various Artists,2000-06-24,70,14,0.388,1:title
 The Best Of Me,Yolanda Adams,2007-05-26,60,2,0.388,1:title
-Another Self Portrait: The Bootleg Series Vol. 10 (1969-1971) (Deluxe),Bob Dylan,2013-09-14,60,1,0.388,re-release
 The 99 Most Essential Classical Pieces For Your Mind,Various Artists,2010-09-25,60,1,0.388,1:title
+Another Self Portrait: The Bootleg Series Vol. 10 (1969-1971) (Deluxe),Bob Dylan,2013-09-14,60,1,0.388,re-release
 Ultimate Christmas,Various Artists,1998-12-05,71,6,0.386,1:title
 Platinum Hits,Jason Derulo,2016-08-20,68,12,0.375,1:title
 Collection,Wynonna,1997-04-26,72,10,0.373,1:title
@@ -985,10 +995,10 @@ The Greatest Story Never Told,Saigon,2011-03-05,61,3,0.372,1:title
 Prelude: The Best Of Charlotte Church,Charlotte Church,2002-12-14,76,10,0.368,1:title
 Kool & The Gang Greatest Hits!,Kool & The Gang,1975-03-08,81,23,0.366,1:title
 Opus Collection,Fleetwood Mac,2013-09-21,72,3,0.363,1:title
+Winwood: Greatest Hits Live,Steve Winwood,2017-09-23,62,1,0.357,1:title
 The Best Imitation Of Myself: A Retrospective,Ben Folds,2011-10-29,62,1,0.357,1:title
 The Collection II,Van Halen,2023-10-21,62,1,0.357,1:title
 Drew's Famous: Ultimate Halloween Party Favorites,The Hit Crew,2010-10-23,62,5,0.357,1:title
-Winwood: Greatest Hits Live,Steve Winwood,2017-09-23,62,1,0.357,1:title
 20 Greatest Hits,Merle Haggard,2016-04-23,75,8,0.354,1:title
 Turn It On Again -- The Hits,Genesis,1999-11-13,65,9,0.354,1:title
 A Collection Of Hits,Kathy Mattea,1990-09-22,80,34,0.352,1:title
@@ -996,104 +1006,104 @@ Ray Conniff's World Of Hits,Ray Conniff,1967-04-15,78,6,0.352,1:title
 Television's Greatest Hits,Various Artists,1985-11-09,82,34,0.350,1:title
 Ultimate Daryl Hall + John Oates,Daryl Hall John Oates,2004-04-03,63,3,0.342,1:title
 The Phantom Of The Opera (Special Edition),Soundtrack,2005-01-15,71,19,0.328,re-release
-The Voice: The Complete Season 13 Collection,Chloe Kohanski,2018-01-03,64,1,0.327,1:title
 NOW 73,Various Artists,2020-02-08,64,2,0.327,2:various-artists
+The Voice: The Complete Season 13 Collection,Chloe Kohanski,2018-01-03,64,1,0.327,1:title
 My World: The Definitive Collection,Smokey Robinson,2005-05-21,64,2,0.327,1:title
 More Of The Best Of Bill Cosby,Bill Cosby,1970-03-14,80,16,0.321,1:title
 Canned Heat Cook Book (The Best Of Canned Heat),Canned Heat,1969-12-06,86,19,0.321,1:title
 The Absolute Hits,Various Artists,1999-04-03,75,11,0.319,1:title
 Greatest Hits: Back To The Start,Megadeth,2005-07-16,65,8,0.315,1:title
-The Atlantic Singles Collection 1967-1970,Aretha Franklin,2018-10-13,65,1,0.313,1:title
+Broken Hearts & Dirty Windows: Songs Of John Prine,Various Artists,2010-07-10,65,1,0.313,2:various-artists
+The 99 Most Essential Brahms Masterpieces,Various Artists,2010-02-06,65,1,0.313,1:title
+16 Biggest Hits,Johnny Cash,1999-05-08,65,4,0.313,1:title
+NOW That's What I Call Party Anthems 3,Various Artists,2016-08-27,65,2,0.313,2:various-artists
+Sticky Fingers (Super Deluxe),The Rolling Stones,2015-06-27,65,1,0.313,re-release
+The Best Of 2Pac - Part 1: Thug,2Pac,2007-12-22,65,35,0.313,1:title
+The Voice: The Complete Season 4 Collection,The Swon Brothers,2013-07-06,65,1,0.313,1:title
 The Platinum Collection,David Bowie,2016-01-30,65,1,0.313,1:title
 Anthology,Bryan Adams,2005-11-05,65,4,0.313,1:title
-Broken Hearts & Dirty Windows: Songs Of John Prine,Various Artists,2010-07-10,65,1,0.313,2:various-artists
-Sticky Fingers (Super Deluxe),The Rolling Stones,2015-06-27,65,1,0.313,re-release
-16 Biggest Hits,Johnny Cash,1999-05-08,65,4,0.313,1:title
-The Best Of 2Pac - Part 1: Thug,2Pac,2007-12-22,65,35,0.313,1:title
-Awake: The Best Of Live,Live,2004-11-20,65,3,0.313,1:title
-The Voice: The Complete Season 4 Collection,The Swon Brothers,2013-07-06,65,1,0.313,1:title
+The Atlantic Singles Collection 1967-1970,Aretha Franklin,2018-10-13,65,1,0.313,1:title
 The Best Of Anthony Burger: From The Homecoming Series,Anthony Burger,2006-05-06,65,4,0.313,1:title
-The 99 Most Essential Brahms Masterpieces,Various Artists,2010-02-06,65,1,0.313,1:title
-NOW That's What I Call Party Anthems 3,Various Artists,2016-08-27,65,2,0.313,2:various-artists
+Awake: The Best Of Live,Live,2004-11-20,65,3,0.313,1:title
 Dean Martin's Greatest Hits! Vol. 2,Dean Martin,1968-09-07,83,21,0.310,1:title
-Encore: The Very Best Of Rod Stewart Vol. 2,Rod Stewart,2003-09-13,66,5,0.299,1:title
 100 Christmas Hits,Various Artists,2014-01-11,66,1,0.299,1:title
+Encore: The Very Best Of Rod Stewart Vol. 2,Rod Stewart,2003-09-13,66,5,0.299,1:title
 "Frank Sinatra's Greatest Hits, Vol. 2",Frank Sinatra,1972-06-10,88,17,0.297,1:title
 Greatest Hits Live,Carly Simon,1988-08-27,87,13,0.295,1:title
 The Best Of David Phelps: From The Homecoming Series,David Phelps,2011-04-09,67,1,0.285,1:title
 Halloween 2: Creatures Collection,Mannheim Steamroller,2006-10-28,68,4,0.272,1:title
 Greatest Hits,Little Texas,1995-10-14,82,16,0.268,1:title
 The Greatest Hits From England,Various Artists,1967-05-13,87,18,0.263,1:title
-The Very Best Of Grateful Dead,Grateful Dead,2003-10-04,69,4,0.258,1:title
 Chronicles Of A Diamond,Black Pumas,2023-11-11,69,1,0.258,1:title
+The Very Best Of Grateful Dead,Grateful Dead,2003-10-04,69,4,0.258,1:title
 Power To The People And The Beats: Public Enemy's Greatest Hits,Public Enemy,2005-08-20,69,1,0.258,1:title
 Dove Hits 2002,Various Artists,2002-05-04,74,10,0.255,1:title
 Wu-Tang Records Presents: Wu-Chronicles Chapter II,Various Artists,2001-07-21,72,4,0.250,1:title
 Ultimate Country Party,Various Artists,1998-08-01,83,14,0.246,1:title
 Greatest Hits,Billy Idol,2001-04-14,74,27,0.246,1:title
 The Best Of The Art Of Noise,The Art Of Noise,1988-12-17,83,14,0.246,1:title
-So: (25th Anniversary Deluxe Edition),Peter Gabriel,2012-11-10,70,1,0.246,re-release+1:title
 All This For A King: The Essential Collection,David Crowder Band,2013-06-08,70,1,0.246,1:title
+So: (25th Anniversary Deluxe Edition),Peter Gabriel,2012-11-10,70,1,0.246,re-release+1:title
 WoW-The 90s: 30 Top Christian Songs Of The Decade,Various Artists,1999-08-07,84,19,0.241,1:title+2:various-artists
 Golden Hits,Roger Williams,1967-09-09,87,29,0.235,1:title
-4 Album Collection,Eric Church,2014-03-01,71,2,0.233,1:title
 Music From The North Country: The Jayhawks Anthology,The Jayhawks,2009-07-25,71,1,0.233,1:title
 NOW 70,Various Artists,2019-05-18,71,2,0.233,2:various-artists
+4 Album Collection,Eric Church,2014-03-01,71,2,0.233,1:title
 Greatest Hits,Diamond Rio,1997-08-02,75,15,0.225,1:title
-Hits,Dru Hill,2005-10-29,72,3,0.221,1:title
-All Over The World: The Very Best Of Electric Light Orchestra,Electric Light Orchestra,2012-09-01,72,9,0.221,1:title
 The Best Of N.W.A: The Strength Of Street Knowledge,N.W.A,2007-01-13,72,7,0.221,1:title
+All Over The World: The Very Best Of Electric Light Orchestra,Electric Light Orchestra,2012-09-01,72,9,0.221,1:title
 Legend Of The Wu-Tang: Wu-Tang Clan's Greatest Hits,Wu-Tang Clan,2004-11-13,72,2,0.221,1:title
+Hits,Dru Hill,2005-10-29,72,3,0.221,1:title
 Best Of The Temptations-The 60's: 20th Century Masters...,The Temptations,2011-08-13,73,62,0.218,1:title
 The Greatest Journey: Essential Collection,Celtic Woman,2008-11-15,75,12,0.215,1:title
 Greatest Hits Live,Journey,1998-04-11,79,7,0.213,1:title
-The 99 Most Essential Chopin Masterpieces,Various Artists,2010-01-16,73,2,0.209,1:title
-Greatest Hits,Jewel,2013-02-23,73,2,0.209,1:title
 Sight & Sound Collection,AC/DC,2007-12-08,73,3,0.209,1:title
-Idolize Yourself: The Very Best Of Billy Idol,Billy Idol,2008-07-12,73,3,0.209,1:title
 Got Hits!,Various Artists,2003-04-26,73,8,0.209,1:title
+The 99 Most Essential Chopin Masterpieces,Various Artists,2010-01-16,73,2,0.209,1:title
+Idolize Yourself: The Very Best Of Billy Idol,Billy Idol,2008-07-12,73,3,0.209,1:title
+Greatest Hits,Jewel,2013-02-23,73,2,0.209,1:title
 Bobby Sherman's Greatest Hits,Bobby Sherman,1972-03-25,83,9,0.206,1:title
 Working Man's Poet: A Tribute To Merle Haggard,Various Artists,2014-04-19,82,3,0.200,2:various-artists
-WOW Gospel #1s: 30 Of The Greatest Gospel Hits Ever!,Various Artists,2007-05-26,74,4,0.197,1:title
 Ultimate Yanni,Yanni,2003-02-08,74,5,0.197,1:title
+WOW Gospel #1s: 30 Of The Greatest Gospel Hits Ever!,Various Artists,2007-05-26,74,4,0.197,1:title
 Secret Of Giving: A Christmas Collection,Reba McEntire,1999-11-20,85,9,0.193,1:title
 Jackson 5 Anthology,Jackson 5,1976-07-17,84,9,0.192,1:title
 "Greatest Hits, Vol. III 1979-1987",Elton John,1987-10-03,84,23,0.190,1:title
 "Greatest Hits, Volume 1",B.J. Thomas,1969-11-08,90,28,0.186,1:title
 A Collection Of His Greatest Hits,Babyface,2000-12-02,75,7,0.185,1:title
-The Best Of Joe Cocker: 20th Century Masters The Millennium Collection,Joe Cocker,2015-01-10,75,1,0.185,1:title
-The Essential Red Collection,Sammy Hagar,2004-08-28,75,2,0.185,1:title
-Radio Disney: Ultimate Jams-Greatest Hits From Volumes 1-6,Various Artists,2004-04-24,75,2,0.185,1:title
-NOW That's What I Call The 80's Hits,Various Artists,2011-05-21,75,3,0.185,1:title+2:various-artists
 The King's Gift: A Celtic Christmas Collection,Trace Adkins,2013-11-16,75,8,0.185,1:title
+Radio Disney: Ultimate Jams-Greatest Hits From Volumes 1-6,Various Artists,2004-04-24,75,2,0.185,1:title
+The Essential Red Collection,Sammy Hagar,2004-08-28,75,2,0.185,1:title
+The Best Of Joe Cocker: 20th Century Masters The Millennium Collection,Joe Cocker,2015-01-10,75,1,0.185,1:title
+NOW That's What I Call The 80's Hits,Various Artists,2011-05-21,75,3,0.185,1:title+2:various-artists
 The Best Of George Strait: 20th Century Masters The Millennium Collection,George Strait,2002-04-13,76,49,0.184,1:title
 Last Chance For A Thousand Years: Greatest Hits From The 90's,Dwight Yoakam,1999-06-05,80,19,0.179,1:title
 "Elvis Sings Hits From His Movies, Volume 1",Elvis Presley,1972-07-08,87,15,0.176,1:title
 "The Best Of Jeff Foxworthy: Double Wide, Single Minded",Jeff Foxworthy,2003-09-20,76,5,0.175,1:title
+The Essential Bob Dylan (2014),Bob Dylan,2016-11-05,76,1,0.174,1:title
+NOW That's What I Call Country #1's,Various Artists,2016-11-26,76,4,0.174,2:various-artists
+The Bridge School Concerts: 25th Anniversary Edition: Volume 1,Various Artists,2011-11-12,76,1,0.174,1:title
 Greatest Hits,Avril Lavigne,2024-07-06,76,3,0.174,1:title
+The 99 Most Essential Baroque Masterpieces,Various Artists,2009-10-03,76,1,0.174,1:title
 The Voice: The Complete Season 13 Collection,Addison Agen,2018-01-03,76,1,0.174,1:title
 The 99 Most Essential Christmas Masterpieces,Various Artists,2010-11-20,76,5,0.174,1:title
-NOW That's What I Call Country #1's,Various Artists,2016-11-26,76,4,0.174,2:various-artists
-The 99 Most Essential Baroque Masterpieces,Various Artists,2009-10-03,76,1,0.174,1:title
-The Bridge School Concerts: 25th Anniversary Edition: Volume 1,Various Artists,2011-11-12,76,1,0.174,1:title
-The Essential Bob Dylan (2014),Bob Dylan,2016-11-05,76,1,0.174,1:title
 Singles Collection - The London Years,The Rolling Stones,1989-09-09,91,22,0.172,1:title
 The All Time Greatest Movie Songs,Various Artists,1999-04-03,82,12,0.172,1:title
 The Best Of Sam & Dave,Sam & Dave,1969-02-15,87,17,0.171,1:title
 Pavarotti's Greatest Hits,Luciano Pavarotti,1980-06-07,85,26,0.169,1:title
+The 99 Most Essential Pieces of the Romantic Era,Various Artists,2009-09-12,77,1,0.163,1:title
+The Voice: The Complete Season 11 Collection,Billy Gilman,2016-12-31,77,1,0.163,1:title
+Playlist: The Very Best Of Destiny's Child,Destiny's Child,2012-12-08,77,2,0.163,1:title
+The Best Of 2Pac - Part 2: Life,2Pac,2007-12-22,77,5,0.163,1:title
+The Very Best Of John Michael Montgomery,John Michael Montgomery,2003-09-13,77,4,0.163,1:title
 Through The Years: The Best Of The Fray,The Fray,2016-11-26,77,1,0.163,1:title
 Greatest Kiss,KISS,1997-04-26,77,4,0.163,1:title
-The Voice: The Complete Season 11 Collection,Billy Gilman,2016-12-31,77,1,0.163,1:title
 The Very Best Of Mick Jagger,Mick Jagger,2007-10-20,77,2,0.163,1:title
-The 99 Most Essential Pieces of the Romantic Era,Various Artists,2009-09-12,77,1,0.163,1:title
-The Very Best Of John Michael Montgomery,John Michael Montgomery,2003-09-13,77,4,0.163,1:title
-The Best Of 2Pac - Part 2: Life,2Pac,2007-12-22,77,5,0.163,1:title
-Playlist: The Very Best Of Destiny's Child,Destiny's Child,2012-12-08,77,2,0.163,1:title
 Greatest Hits (1980-1994),Aretha Franklin,1994-03-12,85,29,0.163,1:title
 Songs Of The Siren: Irresistible Voices,Various Artists,2008-05-03,79,4,0.161,2:various-artists
 The Best Of Barry White: 20th Century Masters The Millennium Collection,Barry White,2003-09-06,78,55,0.154,1:title
-50th Anniversary Collection,Neil Diamond,2017-04-22,78,2,0.153,1:title
 The Journey (Livin Hits),Craig Morgan,2013-09-21,78,2,0.153,1:title
+50th Anniversary Collection,Neil Diamond,2017-04-22,78,2,0.153,1:title
 The Very Best Of The Doors,The Doors,2001-10-06,84,25,0.148,1:title
 Opus Collection,Billy Joel,2012-04-07,80,3,0.146,1:title
 Manhattans Greatest Hits,The Manhattans,1980-12-13,87,10,0.146,1:title
@@ -1102,26 +1112,26 @@ Hits I Missed...And One I Didn't,George Jones,2005-10-01,79,12,0.142,1:title
 Intermission: The Greatest Hits,dc Talk,2000-12-09,81,14,0.141,1:title
 The Christmas Collection,Frank Sinatra,2004-11-27,87,12,0.140,1:title
 Latter Days: The Best Of Led Zeppelin Volume Two,Led Zeppelin,2000-04-08,81,6,0.136,1:title
-The 99 Most Essential Spring Classics,Various Artists,2011-04-23,80,1,0.132,1:title
-Greatest Hits,Enrique Iglesias,2008-11-29,80,2,0.132,1:title
-Sweet Home Alabama: The Country Music Tribute To Lynyrd Skynyrd (EP),Various Artists,2010-08-07,80,3,0.132,2:various-artists
 Complete Greatest Hits,Foreigner,2002-05-25,80,7,0.132,1:title
+Greatest Hits,Enrique Iglesias,2008-11-29,80,2,0.132,1:title
 The Very Best Of Randy Travis,Randy Travis,2004-08-21,80,7,0.132,1:title
+The 99 Most Essential Spring Classics,Various Artists,2011-04-23,80,1,0.132,1:title
+Sweet Home Alabama: The Country Music Tribute To Lynyrd Skynyrd (EP),Various Artists,2010-08-07,80,3,0.132,2:various-artists
 The Best Of Charlie Rich,Charlie Rich,1974-04-27,89,19,0.132,1:title
 Best Of Love -- 16 Great Soft Rock Hits,Various Artists,1998-02-07,82,8,0.127,1:title
-The Best Of (2-CD Limited Edition),Radiohead,2008-06-21,81,3,0.123,1:title
-Sharp Dressed Men: A Tribute To ZZ Top,Various Artists,2002-05-18,81,3,0.123,2:various-artists
-The Anthology,A Tribe Called Quest,1999-11-13,81,6,0.123,1:title
 "Rock 'N Soul, Part 1: Greatest Hits",Daryl Hall John Oates,2021-11-27,81,1,0.123,1:title
+The Anthology,A Tribe Called Quest,1999-11-13,81,6,0.123,1:title
+Sharp Dressed Men: A Tribute To ZZ Top,Various Artists,2002-05-18,81,3,0.123,2:various-artists
 Record Collection,Mark Ronson & The Business Intl,2010-10-16,81,1,0.123,1:title
+The Best Of (2-CD Limited Edition),Radiohead,2008-06-21,81,3,0.123,1:title
 Elvis: The Very Best Of Love,Elvis Presley,2002-03-02,81,8,0.123,1:title
 NOW Latino 2,Various Artists,2006-12-09,84,10,0.113,2:various-artists
-Greatest Hits: 40 Trips Around The Sun,Toto,2018-02-24,82,1,0.113,1:title
-The Best Of Santana,Santana,1998-04-18,82,20,0.113,1:title
-The Fine Print (A Collection Of Oddities And Rarities) 2003 - 2008,Drive-By Truckers,2009-09-19,82,1,0.113,1:title
-Solo Collection,Glenn Frey,2016-02-06,82,1,0.113,1:title
-"The Album Collection, Vol. 1: 1973-1984",Bruce Springsteen,2014-12-06,82,1,0.113,1:title
 Opus Collection: Something To Talk About,Bonnie Raitt,2011-04-30,82,3,0.113,1:title
+The Fine Print (A Collection Of Oddities And Rarities) 2003 - 2008,Drive-By Truckers,2009-09-19,82,1,0.113,1:title
+"The Album Collection, Vol. 1: 1973-1984",Bruce Springsteen,2014-12-06,82,1,0.113,1:title
+Solo Collection,Glenn Frey,2016-02-06,82,1,0.113,1:title
+The Best Of Santana,Santana,1998-04-18,82,20,0.113,1:title
+Greatest Hits: 40 Trips Around The Sun,Toto,2018-02-24,82,1,0.113,1:title
 The Ventures 10th Anniversary Album,The Ventures,1970-10-10,91,21,0.112,1:title
 The World's Greatest Entertainer,Doug E. Fresh & The Get Fresh Crew,1988-06-18,88,13,0.107,1:title
 NOW That's What I Call Disney Princess,Various Artists,2015-11-21,90,6,0.106,2:various-artists
@@ -1133,966 +1143,966 @@ Epiphany: The Best Of Chaka Khan Volume One,Chaka Khan,1996-11-30,84,10,0.095,1:
 Their Greatest Hits: Volumes 1 & 2,Eagles,2017-08-05,86,16,0.092,1:title
 Greatest Hits 1966-1992,Neil Diamond,1992-06-06,90,23,0.090,1:title
 Holiday Collection,Kenny G,2006-11-25,85,30,0.087,1:title
-The Voice: The Complete Season 8 Collection,Koryn Hawthorne,2015-06-06,85,1,0.086,1:title
-Cryptic Collection 3,Twiztid,2004-06-05,85,1,0.086,1:title
-NOW 72,Various Artists,2019-11-09,85,2,0.086,2:various-artists
-Greatest Hits: HIStory -- Volume 1,Michael Jackson,2001-12-01,85,27,0.086,1:title
 20 Greatest Hits,Don Williams,2017-09-30,85,1,0.086,1:title
+The Voice: The Complete Season 8 Collection,Koryn Hawthorne,2015-06-06,85,1,0.086,1:title
+Greatest Hits: HIStory -- Volume 1,Michael Jackson,2001-12-01,85,27,0.086,1:title
+NOW 72,Various Artists,2019-11-09,85,2,0.086,2:various-artists
+Cryptic Collection 3,Twiztid,2004-06-05,85,1,0.086,1:title
 The Essential Dolly Parton,Dolly Parton,2026-09-05,85,1,0.086,1:title
 The Source Presents Hip Hop Hits Vol. 7,Various Artists,2003-12-27,89,13,0.084,1:title
 The Journey: The Very Best Of Donna Summer,Donna Summer,2003-10-18,88,6,0.081,1:title
-Greatest Hits,Social Distortion,2007-07-14,86,3,0.078,1:title
-Legacy: A Tribute To Fleetwood Mac's Rumours,Various Artists,1998-04-11,86,7,0.078,2:various-artists
 From Fear To Eternity: The Best Of 1990-2010,Iron Maiden,2011-06-25,86,1,0.078,1:title
 Limited Edition: 50th Anniversary Retrospective,The Beach Boys,2012-05-26,86,1,0.078,1:title
+Legacy: A Tribute To Fleetwood Mac's Rumours,Various Artists,1998-04-11,86,7,0.078,2:various-artists
+Greatest Hits,Social Distortion,2007-07-14,86,3,0.078,1:title
 The Very Best Of Dwight Yoakam,Dwight Yoakam,2004-08-14,87,22,0.070,1:title
 Greatest Remixes Vol. 1,Clivilles & Cole,1992-02-29,87,9,0.070,1:title
 Twenty Years Of Rascal Flatts: The Greatest Hits,Rascal Flatts,2020-10-17,87,11,0.070,1:title
 Legacy: The Greatest Hits Collection,Boyz II Men,2001-12-01,89,15,0.068,1:title
 "Greatest Hits, Volume Two",B.J. Thomas,1971-11-20,92,13,0.067,1:title
 The Best Of ZZ Top,ZZ Top,1977-12-17,94,8,0.065,1:title
-Pacific Northwest '73-'74: The Complete Collection,Grateful Dead,2018-09-22,88,1,0.062,1:title
-"40 Greatest Hits, V. 1",Merle Haggard,2016-04-23,88,2,0.062,1:title
 A Collection Of My Best Recollection,George Jones,2009-09-19,88,4,0.062,1:title
+"40 Greatest Hits, V. 1",Merle Haggard,2016-04-23,88,2,0.062,1:title
 Cash Money Records Platinum Hits Volume One,Various Artists,2002-12-07,88,2,0.062,1:title
+Pacific Northwest '73-'74: The Complete Collection,Grateful Dead,2018-09-22,88,1,0.062,1:title
 Ohio Players Greatest Hits,Ohio Players,1975-02-22,92,7,0.062,1:title
 NOW Latino 3,Various Artists,2007-10-27,89,6,0.058,2:various-artists
 Aretha Franklin's Greatest Hits,Aretha Franklin,1967-06-10,94,14,0.057,1:title
+The Best Of The '68 Comeback Special (Soundtrack),Elvis Presley,2019-03-02,89,2,0.055,1:title
 Legend: Remixed,Bob Marley And The Wailers,2013-07-13,89,1,0.055,1:title
 Stop The Clocks (Best Of),Oasis,2006-12-09,89,2,0.055,1:title
-The Best Of The '68 Comeback Special (Soundtrack),Elvis Presley,2019-03-02,89,2,0.055,1:title
 "Repeat-The Best Of Jethro Tull, Vol. II",Jethro Tull,1977-12-03,94,6,0.049,1:title
-Blackout!: 10th Anniversary Collector's Edition,Method Man & Redman,2009-06-06,90,1,0.048,1:title
 The Essential Neil Diamond,Neil Diamond,2001-12-22,90,11,0.048,1:title
 Endless Summer: Donna Summer's Greatest Hits,Donna Summer,2012-06-02,90,1,0.048,1:title
+Blackout!: 10th Anniversary Collector's Edition,Method Man & Redman,2009-06-06,90,1,0.048,1:title
 All-Time Greatest Hits,The Judds,2022-05-14,90,1,0.048,1:title
 Spanky's Greatest Hit(s),Spanky And Our Gang,1969-11-01,91,17,0.047,1:title
 10th Anniversary - Golden Piano Hits,Ferrante & Teicher,1969-10-11,93,27,0.047,1:title
 "The Johnny Cash Collection (His Greatest Hits, Volume II)",Johnny Cash,1971-10-23,94,8,0.041,1:title
 Greatest Hits,Janis Joplin,2012-02-04,91,1,0.041,1:title
+The Best of The Original Mono Recordings,Bob Dylan,2010-11-06,91,1,0.041,1:title
 Opus Collection,The Band,2013-06-22,91,3,0.041,1:title
 The Love Song Collection,Al Green,2003-02-15,91,3,0.041,1:title
-The Best of The Original Mono Recordings,Bob Dylan,2010-11-06,91,1,0.041,1:title
 The Greatest Hits Volume 1: 20 Good Vibrations,The Beach Boys,2000-03-18,95,16,0.036,1:title
 "Original Golden Hits, Volume I",Johnny Cash,1969-09-27,95,13,0.036,1:title
-Greatest Hits Vol. II,Gloria Estefan,2001-02-24,92,3,0.035,1:title
-The Best Of Tracy Lawrence,Tracy Lawrence,1998-09-19,92,6,0.035,1:title
-The Best Of Guy Penrod,Guy Penrod,2005-08-06,92,3,0.035,1:title
 The Voice: The Complete Season 6 Collection,Josh Kaufman,2014-06-07,92,1,0.035,1:title
-Sounds Of The Season: The KT Tunstall Holiday Collection (EP),KT Tunstall,2007-12-15,92,2,0.035,1:title
-The Definitive Collection,Steely Dan,2006-08-19,92,6,0.035,1:title
+The Best Of Tracy Lawrence,Tracy Lawrence,1998-09-19,92,6,0.035,1:title
 The Essential George Jones,George Jones,2013-05-11,92,1,0.035,1:title
+The Definitive Collection,Steely Dan,2006-08-19,92,6,0.035,1:title
+Sounds Of The Season: The KT Tunstall Holiday Collection (EP),KT Tunstall,2007-12-15,92,2,0.035,1:title
+Greatest Hits Vol. II,Gloria Estefan,2001-02-24,92,3,0.035,1:title
+The Best Of Guy Penrod,Guy Penrod,2005-08-06,92,3,0.035,1:title
 Ray Stevens' Greatest Hits,Ray Stevens,1971-09-04,95,8,0.032,1:title
-Dylan: Deluxe Edition,Bob Dylan,2007-10-20,93,1,0.029,re-release
-The Who Hits 50!,The Who,2014-11-15,93,9,0.029,1:title
 Chronicles Of The Juice Man: Underground Album,Juicy J,2002-08-03,93,4,0.029,1:title
-Bad Boy's R&B Hits,Various Artists,2004-12-11,93,2,0.029,1:title
-Greatest Hits 2,Journey,2011-11-19,93,1,0.029,1:title
 Greatest Hits,Spice Girls,2008-02-02,93,4,0.029,1:title
+The Who Hits 50!,The Who,2014-11-15,93,9,0.029,1:title
+Dylan: Deluxe Edition,Bob Dylan,2007-10-20,93,1,0.029,re-release
+Greatest Hits 2,Journey,2011-11-19,93,1,0.029,1:title
+Bad Boy's R&B Hits,Various Artists,2004-12-11,93,2,0.029,1:title
 The Who's Greatest Hits,The Who,1983-05-21,94,13,0.029,1:title
-Live: The 50th Anniversary Tour,The Beach Boys,2013-06-08,94,2,0.023,1:title
 Kidz Bop Greatest Hits,Kidz Bop Kids,2009-07-18,94,7,0.023,1:title
 Working Class Hero: A Tribute To John Lennon,Various Artists,1995-10-28,94,3,0.023,2:various-artists
 The Very Best Of Death Row,Various Artists,2005-05-14,94,5,0.023,1:title
 Graduation: The Best Of pureNRG,pureNRG,2010-08-07,94,1,0.023,1:title
+Live: The 50th Anniversary Tour,The Beach Boys,2013-06-08,94,2,0.023,1:title
 The Unplugged Collection Volume One,Various Artists,1994-12-24,97,10,0.018,1:title
-Best Of 50 Cent,50 Cent,2017-04-22,95,11,0.018,1:title
 Fifty Big Ones: Greatest Hits,The Beach Boys,2012-10-27,95,6,0.018,1:title
 Finest Hour: The Best Of Gavin DeGraw,Gavin DeGraw,2014-11-08,95,1,0.018,1:title
-Greatest Hits,Bone Thugs-N-Harmony,2004-12-04,95,69,0.018,1:title
+Best Of 50 Cent,50 Cent,2017-04-22,95,11,0.018,1:title
 Nativity In Black II: A Tribute To Black Sabbath,Various Artists,2000-06-24,95,3,0.018,2:various-artists
+Greatest Hits,Bone Thugs-N-Harmony,2004-12-04,95,69,0.018,1:title
 Greatest Hits,The Bangles,1990-05-26,97,9,0.015,1:title
-Greatest Hits,David Gray,2007-12-01,96,9,0.013,1:title
+Opus Collection,Dusty Springfield,2014-02-22,96,4,0.013,1:title
 Greatest Hits 1970-1978,Black Sabbath,2006-04-01,96,10,0.013,1:title
 All Star: The Smash Hits,Smash Mouth,2005-09-10,96,2,0.013,1:title
-Opus Collection,Dusty Springfield,2014-02-22,96,4,0.013,1:title
 The Ultimate Collection,B.B. King,2005-04-02,96,1,0.013,1:title
+Greatest Hits,David Gray,2007-12-01,96,9,0.013,1:title
 Bing Crosby's Greatest Hits,Bing Crosby,1977-12-10,98,9,0.011,1:title
 Smokey Robinson & The Miracles' Anthology,The Miracles,1974-02-16,97,17,0.010,1:title
-Superunknown (Super Deluxe),Soundgarden,2014-06-21,97,1,0.009,re-release
-The Best Of The Seekers,The Seekers,1967-08-19,97,10,0.009,1:title
-The Very Best Of After 7,After 7,1997-03-29,97,8,0.009,1:title
-Playlist: The Very Best Of Bob Dylan '70s,Bob Dylan,2009-09-19,97,5,0.009,1:title
-Marvin Is 60: A Tribute Album,Various Artists,1999-07-10,97,6,0.009,2:various-artists
 Greatest Hits Volume 2,James Taylor,2000-11-25,97,12,0.009,1:title
+Marvin Is 60: A Tribute Album,Various Artists,1999-07-10,97,6,0.009,2:various-artists
 Greatest Hits II,Clint Black,2001-12-08,97,7,0.009,1:title
+The Very Best Of After 7,After 7,1997-03-29,97,8,0.009,1:title
+Superunknown (Super Deluxe),Soundgarden,2014-06-21,97,1,0.009,re-release
 Greatest Disco Hits/Music For Non-Stop Dancing,The Salsoul Orchestra,1978-09-09,97,13,0.009,1:title
+Playlist: The Very Best Of Bob Dylan '70s,Bob Dylan,2009-09-19,97,5,0.009,1:title
+The Best Of The Seekers,The Seekers,1967-08-19,97,10,0.009,1:title
 Greatest Hits...And Then Some,Aaron Tippin,1997-05-03,97,5,0.009,1:title
-Dove Hits 2003,Various Artists,2003-04-05,98,8,0.006,1:title
-The Best Of Sam The Sham And The Pharaohs,Sam The Sham and the Pharaohs,1967-04-15,98,12,0.006,1:title
-"Best Of Bee Gees, Vol. 2",Bee Gees,1973-08-04,98,16,0.006,1:title
-Super Hits,Willie Nelson,1995-01-21,98,110,0.006,1:title
-100 Hits: 60's,Various Artists,2013-03-09,98,1,0.006,1:title
 "Original Golden Hits, Volume II",Johnny Cash,1969-09-27,98,8,0.006,1:title
 The Best Of Herman's Hermits,Herman's Hermits,1967-04-15,98,32,0.006,1:title
+The Best Of Sam The Sham And The Pharaohs,Sam The Sham and the Pharaohs,1967-04-15,98,12,0.006,1:title
+Dove Hits 2003,Various Artists,2003-04-05,98,8,0.006,1:title
+"Best Of Bee Gees, Vol. 2",Bee Gees,1973-08-04,98,16,0.006,1:title
+100 Hits: 60's,Various Artists,2013-03-09,98,1,0.006,1:title
+Super Hits,Willie Nelson,1995-01-21,98,110,0.006,1:title
 Nancy's Greatest Hits,Nancy Sinatra,1970-10-03,99,7,0.004,1:title
-John Lennon Anthology,John Lennon,1998-11-21,99,2,0.003,1:title
-The Best Of Ken Burns Jazz,Various Artists,2001-01-27,99,7,0.003,1:title
-Greatest Hits,The Oak Ridge Boys,1980-11-22,99,21,0.003,1:title
-Enjoy Every Sandwich: The Songs Of Warren Zevon,Various Artists,2004-11-06,99,3,0.003,2:various-artists
-Decades Of Worship,Michael W. Smith,2012-05-26,99,1,0.003,1:title
-"New Edition's Greatest Hits, Volume 1",New Edition,1991-10-19,99,6,0.003,1:title
-Goodbye Yellow Brick Road (Super Deluxe),Elton John,2014-04-12,99,1,0.003,re-release
-WOW Hits 1,Various Artists,2008-04-26,99,10,0.003,1:title
 The Essential Clash,The Clash,2003-03-29,99,2,0.003,1:title
-The Best Of Ritchie Valens,Ritchie Valens,1987-08-29,100,10,0.001,1:title
+"New Edition's Greatest Hits, Volume 1",New Edition,1991-10-19,99,6,0.003,1:title
+WOW Hits 1,Various Artists,2008-04-26,99,10,0.003,1:title
+Decades Of Worship,Michael W. Smith,2012-05-26,99,1,0.003,1:title
+Greatest Hits,The Oak Ridge Boys,1980-11-22,99,21,0.003,1:title
+The Best Of Ken Burns Jazz,Various Artists,2001-01-27,99,7,0.003,1:title
+Goodbye Yellow Brick Road (Super Deluxe),Elton John,2014-04-12,99,1,0.003,re-release
+Enjoy Every Sandwich: The Songs Of Warren Zevon,Various Artists,2004-11-06,99,3,0.003,2:various-artists
+John Lennon Anthology,John Lennon,1998-11-21,99,2,0.003,1:title
 The Manilow Collection/20 Classic Hits,Barry Manilow,1985-06-29,100,12,0.001,1:title
+The Best Of Ritchie Valens,Ritchie Valens,1987-08-29,100,10,0.001,1:title
+A Tribute To Dan Fogelberg,Various Artists,2017-12-09,100,1,0.000,2:various-artists
 Neil Diamond's Greatest Hits,Neil Diamond,1968-08-03,100,40,0.000,1:title
-The Best Of Chicago: 40th Anniversary Edition,Chicago,2007-10-20,100,7,0.000,1:title
+NOW That's What I Call Love Songs,Various Artists,2013-02-09,100,5,0.000,2:various-artists
 Street Life 20 Great Hits,Bryan Ferry + Roxy Music,1989-08-26,100,11,0.000,1:title
 Best Of The Lion King,Various Artists,2011-10-22,100,2,0.000,1:title
-NOW That's What I Call Love Songs,Various Artists,2013-02-09,100,5,0.000,2:various-artists
-A Tribute To Dan Fogelberg,Various Artists,2017-12-09,100,1,0.000,2:various-artists
-Diva: The Singles Collection,Sarah Brightman,2006-10-21,100,5,0.000,1:title
+The Best Of Chicago: 40th Anniversary Edition,Chicago,2007-10-20,100,7,0.000,1:title
 Pinkfong Presents: The Best Of Baby Shark,Pinkfong,2019-01-26,100,13,0.000,1:title
 Platinum Collection,Genesis,2005-10-01,100,3,0.000,1:title
-The Voice: The Complete Season 16 Collection (EP),Maelyn Jarmon,2019-06-01,173,1,0.000,1:title
-The Best Of The New Birth,The New Birth,1975-07-19,175,2,0.000,1:title
-The Best Of - The First 10 Years,Elvis Costello,2007-05-19,110,1,0.000,1:title
-The Voice: The Complete Season 14 Collection,Brynn Cartelli,2018-06-02,154,1,0.000,1:title
-Tony Sings The Great Hits Of Today!,Tony Bennett,1970-02-28,144,11,0.000,1:title
-The Best Of The Cowsills,The Cowsills,1969-01-18,127,9,0.000,1:title
-"Touch Me Tonight, Best Of Shooting Star",Shooting Star,1989-11-04,151,7,0.000,1:title
-Tough Love: Best Of The Ballads,Aerosmith,2011-05-28,109,2,0.000,1:title
-The Best Of The Pointer Sisters,The Pointer Sisters,1976-12-04,164,6,0.000,1:title
-The Best Of The Rest,Lynyrd Skynyrd,1982-11-20,171,7,0.000,1:title
-The Voice: The Complete Season 13 Collection,Red Marlow,2018-01-03,138,1,0.000,1:title
-The Best Of The Commodores: 20th Century Masters...,Commodores,2013-07-20,155,20,0.000,1:title
-The Voice: The Complete Season 13 Collection,Brooke Simpson,2018-01-03,169,1,0.000,1:title
-"Tony Bennett's Greatest Hits, Volume IV",Tony Bennett,1969-05-10,174,8,0.000,1:title
-"The Best Of The Byrds (Greatest Hits, Volume II)",The Byrds,1972-12-16,114,13,0.000,1:title
-The Voice: The Complete Season 12 Collection,Jesse Larson,2017-06-10,163,1,0.000,1:title
-Tower Of Song: The Songs Of Leonard Cohen,Various Artists,1995-10-14,198,1,0.000,2:various-artists
-The Vogues' Greatest Hits,The Vogues,1970-01-10,148,9,0.000,1:title
-The Best Of The Blues Brothers,Blues Brothers,1982-01-09,143,3,0.000,1:title
-The Best Of The Best Of Merle Haggard,Merle Haggard,1972-10-07,137,9,0.000,1:title
-The Best Of The Beach Boys,The Beach Boys,1967-04-29,101,43,0.000,1:title
-The Very Best Of War,War,2003-08-02,133,1,0.000,1:title
-T-Pain Presents Happy Hour: The Greatest Hits,T-Pain,2021-03-13,109,39,0.000,1:title
-T.R.A.S.H. (Tubes Rarities And Smash Hits),The Tubes,1981-08-29,148,6,0.000,1:title
-The Very Best Of Travis Tritt,Travis Tritt,2007-02-17,124,38,0.000,1:title
-The Best Of The Carpenters: 20th Century Masters The Millennium Collection,Carpenters,2012-02-18,172,1,0.000,1:title
-The Best Of The Hoppers: From The Homecoming Series,The Hoppers,2010-08-14,184,1,0.000,1:title
-"The Best Of The Guess Who, Volume II",The Guess Who,1974-01-12,186,4,0.000,1:title
-The Voice: The Complete Season 9 Collection,Barrett Baber,2016-01-02,137,1,0.000,1:title
-The Best Of The Impressions,The Impressions,1968-09-21,172,15,0.000,1:title
-The Voice: The Complete Season 9 Collection,Jeffery Austin,2016-01-02,106,1,0.000,1:title
-The Best Of The Jackson 5: 20th Century Masters: The Christmas Collection,Jackson 5,2017-12-23,105,10,0.000,1:title
-These Dreams -- Heart's Greatest Hits,Heart,1997-03-29,131,13,0.000,1:title
-Thompson Twins Greatest Mixes,Thompson Twins,1988-08-27,175,6,0.000,1:title
-ThriveMix Presents: DanceNation: The Ultimate Party Mix!,DJ Skribble,2010-02-27,152,2,0.000,1:title
-Trio: The Complete Trio Collection,"Dolly Parton, Emmylou Harris, Linda Ronstadt",2016-10-01,124,1,0.000,1:title
-Time Flies...The Best Of Huey Lewis & The News,Huey Lewis & The News,1996-11-16,185,1,0.000,1:title
-The Voice: The Complete Season 7 Collection,Damien,2015-01-03,136,1,0.000,1:title
-The Best Of The Grateful Dead,Grateful Dead,2015-04-18,128,3,0.000,1:title
-Time In A Bottle/jim Croce's Greatest Love Songs,Jim Croce,1977-02-26,170,3,0.000,1:title
-Time Pieces -- The Best Of Eric Clapton,Eric Clapton,1982-05-22,101,14,0.000,1:title
-Timeless Hits From The Past: Bluegrassed,Russell Moore & IIIrd Tyme Out,2013-01-26,161,1,0.000,1:title
-Time's Makin' Changes - The Best Of Tesla,Tesla,1996-01-20,197,1,0.000,1:title
-The Voice: The Complete Season 6 Collection,Christina Grimmie,2016-07-02,192,1,0.000,1:title
-Tom Jones' Greatest Hits,Tom Jones,1974-01-05,185,7,0.000,1:title
-The Voice: The Complete Season 3 Collection,Cassadee Pope,2013-01-05,125,3,0.000,1:title
-Tomorrow's Hits,The Men,2014-03-22,172,1,0.000,1:title
-Tony Bennett's All-Time Greatest Hits,Tony Bennett,1972-10-21,175,7,0.000,1:title
-"The Best Of The Lovin' Spoonful, Volume 2",The Lovin' Spoonful,1968-03-30,156,5,0.000,1:title
-The Best Of The Grateful Dead: Live,Grateful Dead,2018-04-07,167,1,0.000,1:title
-The Best Of The Gipsy Kings,Gipsy Kings,1995-04-22,105,22,0.000,1:title
-"The Best Of The Lettermen, Vol. 2",The Lettermen,1969-02-22,128,10,0.000,1:title
-Young Lust:  The Aerosmith Anthology,Aerosmith,2001-12-08,191,1,0.000,1:title
-The Best Of Rob Zombie: 20th Century Masters The Millenium Collection,Rob Zombie,2006-11-04,166,2,0.000,1:title
-The Best Of Rascal Flatts Live,Rascal Flatts,2011-11-26,167,1,0.000,1:title
-The Best Of Rap City,Various Artists,1999-10-23,178,3,0.000,1:title
-The Best Of Ramsey Lewis,Ramsey Lewis,1970-03-14,172,12,0.000,1:title
-You're The Inspiration: A Collection,Peter Cetera,1997-06-07,134,13,0.000,1:title
-"16 Original Big Hits, Volume 9",Various Artists,1968-11-16,173,9,0.000,1:title
-The Best Of Procol Harum,Procol Harum,1973-10-20,131,10,0.000,1:title
-16 Greatest Hits,Steppenwolf,1973-02-24,152,9,0.000,1:title
-The Best Of Percy Sledge,Percy Sledge,1969-03-01,133,11,0.000,1:title
-16 Greatest Hits,The Impressions,1971-03-20,180,6,0.000,1:title
-The Best Of Passion {So Far},Passion Worship Band,2007-01-20,168,1,0.000,1:title
-16 Greatest Hits,The James Gang,1973-12-08,181,5,0.000,1:title
-"16 Original Big Hits, Volume 6",Various Artists,1967-04-15,108,18,0.000,1:title
-"16 Original Big Hits, Volume 8",Various Artists,1967-12-30,163,7,0.000,1:title
-Ultimate Christmas 2,Various Artists,2004-12-11,150,3,0.000,1:title
-17 Greatest Hits,David Allan Coe,2014-10-18,197,1,0.000,1:title
-The Best Of Oingo Boingo: Skeletons In The Closet,Oingo Boingo,1989-02-11,150,6,0.000,1:title
+Diva: The Singles Collection,Sarah Brightman,2006-10-21,100,5,0.000,1:title
+Vicennial: 2 Decades Of Seether,Seether,2026-08-15,195,1,0.000,1:title
+Ultimate Toni Braxton,Toni Braxton,2003-11-22,119,2,0.000,1:title
 20 All-Time Greatest Hits!,James Brown,2014-08-16,133,2,0.000,1:title
+ZZ Top: A Tribute From Friends,Various Artists,2011-10-29,121,1,0.000,2:various-artists
+Working Class Hero: The Definitive Lennon,John Lennon,2005-10-22,135,3,0.000,1:title
+"WOW Gold: 30 Landmark Christian Songs Of The 70's, 80's And 90's",Various Artists,2000-07-08,111,11,0.000,2:various-artists
+WOW Gospel Essentials: All-Time Favorite Songs,Various Artists,2008-10-04,124,2,0.000,1:title
+25 Number Ones,Conway Twitty,2004-09-11,183,1,0.000,1:title
+25th Anniversary,Diana Ross & The Supremes,1986-05-17,112,17,0.000,1:title
+25th Anniversary,The Temptations,1986-05-17,140,16,0.000,1:title
+What Was Done: Volume 1: A Decade Revisited,The Classic Crime,2014-11-22,153,1,0.000,1:title
+Whitesnake's Greatest Hits,Whitesnake,1994-08-06,161,2,0.000,1:title
+Wilson Pickett's Greatest Hits,Wilson Pickett,1973-02-10,178,8,0.000,1:title
 20 Golden Hits,The Mamas & The Papas,1973-03-03,186,4,0.000,1:title
 20 Greatest Hits,Chris LeDoux,1999-06-26,145,7,0.000,1:title
 20/20 Twenty No.1 Hits From Twenty Years At Motown,Various Artists,1980-04-12,150,6,0.000,1:title
-The Best Of Nina Simone,Nina Simone,1969-04-19,187,6,0.000,1:title
 21 Classic #1 Hits,Various Artists,2015-09-05,115,1,0.000,1:title
-25 Number Ones,Conway Twitty,2004-09-11,183,1,0.000,1:title
-The Best Of Nat King Cole,Nat King Cole,1968-09-14,187,5,0.000,1:title
-The Best Of Nancy Wilson,Nancy Wilson,1968-08-31,145,14,0.000,1:title
-25th Anniversary,Diana Ross & The Supremes,1986-05-17,112,17,0.000,1:title
-25th Anniversary,The Temptations,1986-05-17,140,16,0.000,1:title
-The Best Of Michael Jackson: 20th Century Masters The Millenium Collection,Michael Jackson,1975-09-27,156,5,0.000,1:title
-30 Trips Around the Sun: The Definitive Live Story 1965-1995,Grateful Dead,2015-10-10,161,1,0.000,1:title
-"WOW Gold: 30 Landmark Christian Songs Of The 70's, 80's And 90's",Various Artists,2000-07-08,111,11,0.000,2:various-artists
-The Best Of The Andrews Sisters,The Andrews Sisters,1973-10-06,126,9,0.000,1:title
-Turn It On Again: The Hits: The Tour Edition,Genesis,2007-09-29,132,3,0.000,1:title
-Ultimate,Ultimate,1979-03-03,157,11,0.000,1:title
-Ultimate Air Supply,Air Supply,2003-06-21,186,1,0.000,1:title
-The Best Of The 50 Guitars Of Tommy Garrett,Tom,1969-05-03,147,9,0.000,1:title
-The Best Of The 4 Tops,Four Tops,1973-05-12,103,9,0.000,1:title
-The Best Of Sugar Ray,Sugar Ray,2005-07-09,136,3,0.000,1:title
-The Very Best Of Tracy Lawrence,Tracy Lawrence,2007-07-28,163,1,0.000,1:title
-The Best Of Sublime: 20th Century Masters The Millenium Collection,Sublime,2003-12-13,190,1,0.000,1:title
-Ultimate Christmas Collection,Jackson 5,2009-11-14,108,9,0.000,1:title
-The Best Of Spirit,Spirit,1973-07-21,119,12,0.000,1:title
-Ultimate Collection,Eurythmics,2005-11-26,116,2,0.000,1:title
-The Best Of S.O.S. Band,The S.O.S. Band,1995-11-04,185,1,0.000,1:title
-Ultimate Collection,Joe Cocker,2004-01-31,122,5,0.000,1:title
-Ultimate Country Party 2,Various Artists,2000-05-06,141,5,0.000,1:title
-The Best Of Rod McKuen,Rod McKuen,1969-08-16,175,4,0.000,1:title
-The Best Of Roy Clark,Roy Clark,1971-04-03,178,8,0.000,1:title
-WOW Hits 2018,Various Artists,2017-10-28,113,3,0.000,1:title
-The Best Of Sandi Patty: From The Homecoming Series,Sandi Patty,2011-09-10,165,1,0.000,1:title
-WOW Gospel Essentials: All-Time Favorite Songs,Various Artists,2008-10-04,124,2,0.000,1:title
-Up From The Catacombs: The Best Of Jane's Addiction,Jane's Addiction,2006-10-07,188,1,0.000,1:title
-Universal Smash Hits 3,Various Artists,2005-02-26,118,2,0.000,1:title
-Unchaind Melody: Best Of Righteous Brothers,The Righteous Brothers,1990-11-24,161,3,0.000,1:title
+16 Greatest Hits,The Impressions,1971-03-20,180,6,0.000,1:title
+Lynn Anderson's Greatest Hits,Lynn Anderson,1972-11-11,129,14,0.000,1:title
+Magic: The Very Best Of Olivia Newton-John,Olivia Newton-John,2001-09-29,150,2,0.000,1:title
+Major Lazer Essentials,Major Lazer,2018-11-03,188,1,0.000,1:title
+Make Your Mark: Ultimate Playlist,Various Artists,2012-11-10,144,4,0.000,1:title
+Marianne Faithfull's Greatest Hits,Marianne Faithfull,1969-04-05,171,10,0.000,1:title
+"Marty Robbin's Greatest Hits,volume Iv",Marty Robbins,1971-05-08,143,10,0.000,1:title
+Lil' Flip And Sucka Free Present 7-1-3 And The Undaground Legend: Remixed,Various Artists,2003-04-19,167,2,0.000,1:title
+Little Richard's Greatest Hits,Little Richard,1967-08-19,184,3,0.000,1:title
+16 Biggest Hits,Merle Haggard,2016-05-07,167,3,0.000,1:title
+Marvin Gaye Super Hits,Marvin Gaye,1970-11-07,117,6,0.000,1:title
+Marvin Gaye & Tammi Terrell Greatest Hits,Tammi Terrell,1970-06-13,171,3,0.000,1:title
+"Marvin Gaye/Greatest Hits, Vol. 2",Marvin Gaye,1967-09-30,178,5,0.000,1:title
+Master Of Puppets (Super Deluxe),Metallica,2017-12-02,165,1,0.000,re-release
+MELT (Deluxe),SHAED,2020-01-18,152,2,0.000,re-release
+Milestones - Greatest Hits,Holly Dunn,1991-08-17,162,1,0.000,1:title
+Luciano Pavarotti: The Greatest Tenor Of All Time,Luciano Pavarotti,2007-09-22,150,1,0.000,1:title
+A Treasury Of Great Contemporary Hits,Various Artists,1969-07-26,144,7,0.000,1:title
+Tough Love: Best Of The Ballads,Aerosmith,2011-05-28,109,2,0.000,1:title
+Tower Of Song: The Songs Of Leonard Cohen,Various Artists,1995-10-14,198,1,0.000,2:various-artists
+T-Pain Presents Happy Hour: The Greatest Hits,T-Pain,2021-03-13,109,39,0.000,1:title
+T.R.A.S.H. (Tubes Rarities And Smash Hits),The Tubes,1981-08-29,148,6,0.000,1:title
+"16 Original Big Hits, Volume 8",Various Artists,1967-12-30,163,7,0.000,1:title
+"16 Original Big Hits, Volume 9",Various Artists,1968-11-16,173,9,0.000,1:title
+17 Greatest Hits,David Allan Coe,2014-10-18,197,1,0.000,1:title
+Achtung Baby (Super Deluxe),U2,2011-11-19,128,1,0.000,re-release
+Adios: The Greatest Hits,Audio Adrenaline,2006-08-19,103,2,0.000,1:title
+"Aerobic Dance Hits, Volume One",Carla Capuano,1982-03-13,152,8,0.000,1:title
+Africa Unite: The Singles Collection,Bob Marley And The Wailers,2005-11-26,101,4,0.000,1:title
+A Donny Hathaway Collection,Donny Hathaway,2020-01-04,108,11,0.000,1:title
+A GRP Christmas Collection,Various Artists,1989-01-07,140,4,0.000,1:title
+A Retrospective,KRS-One,2000-09-09,200,1,0.000,1:title
+A Symphony Of Hits,Michael Bolton,2019-02-23,156,1,0.000,1:title
+Greatest Hits,Nilsson,1978-06-17,140,5,0.000,1:title
+Rip It To Shreds-The Animals Greatest Hits Live,The Animals,1984-09-22,193,3,0.000,1:title
+Rita Coolidge/Greatest Hits,Rita Coolidge,1981-02-14,107,8,0.000,1:title
+Road To The Riche$: The Best Of The Purple City Mixtapes,Purple City,2005-04-09,164,1,0.000,1:title
+Greatest Hits,Joe,2008-11-01,125,1,0.000,1:title
+Greatest Hits,Joe Diffie,1998-06-27,131,6,0.000,1:title
+Greatest Hits,Juice Newton,1984-07-21,178,4,0.000,1:title
+Ray Price's All-Time Greatest Hits,Ray Price,1972-09-09,165,10,0.000,1:title
+She Was Country When Country Wasn't Cool: A Tribute To Barbara Mandrell,Various Artists,2006-11-04,121,1,0.000,2:various-artists
+Shine: The Hits,newsboys,2000-11-11,122,10,0.000,1:title
+Greatest Hits,KC And The Sunshine Band,1980-03-22,132,11,0.000,1:title
+Greatest Hits,Lee Greenwood,1985-05-18,163,8,0.000,1:title
+Greatest Hits,Mark Chesnutt,1996-12-07,130,14,0.000,1:title
+Greatest Hits,Mark Wills,2002-11-23,140,14,0.000,1:title
+Greatest Hits,Morrissey,2008-04-12,178,1,0.000,1:title
+Greatest Hits,Nas,2007-11-24,124,1,0.000,1:title
+Shout To The Lord: The Platinum Collection Featuring Darlene Zschech,Various Artists,2001-01-27,168,3,0.000,1:title
+Silky Soul Music... An All-Star Tribute To Maze Featuring Frankie Beverly,Various Artists,2009-10-17,102,3,0.000,2:various-artists
+Premiere Collection,Andrew Lloyd Webber,1991-05-25,130,14,0.000,1:title
+Prince Of The South... The Hits,Mystikal,2004-08-28,140,1,0.000,1:title
+Rod McKuen's Greatest Hits-2,Rod McKuen,1970-09-19,148,8,0.000,1:title
+{Rotten Apples}: The Smashing Pumpkins Greatest Hits,The Smashing Pumpkins,2024-08-24,120,1,0.000,1:title
+Ruthless Records Tenth Anniversary Compilation -- Decade Of Game,Various Artists,1998-04-11,119,2,0.000,1:title
+Score: 20th Anniversary World Tour Live,Dream Theater With The Octavarium Orchestra,2006-09-16,134,1,0.000,1:title
+Greatest Hits,George Strait,1985-04-20,157,8,0.000,1:title
+Greatest Hits,Gretchen Wilson,2010-02-06,168,1,0.000,1:title
+Greatest Hits,Hank Williams Jr.,1983-12-03,152,15,0.000,1:title
+Greatest Hits,Jazzy Jeff & The Fresh Prince,1998-06-06,144,6,0.000,1:title
+Greatest Hits,"Dave Dee, Dozy, Beaky, Mick And Tich",1967-08-05,155,3,0.000,1:title
+Greatest Hits,Dave Koz,2008-10-04,184,1,0.000,1:title
+Greatest Hits,Dave & Sugar,1981-03-07,179,4,0.000,1:title
+Greatest Hits,Donna Summer,2012-06-02,194,1,0.000,1:title
+Songs Of The Humpback Whale,Various Artists,1971-03-27,176,8,0.000,2:various-artists
+Songs Of The Siren,Various Artists,2013-07-13,188,1,0.000,2:various-artists
+Spencer Davis' Greatest Hits,The Spencer Davis Group,1968-03-30,195,3,0.000,1:title
+The 99 Most Essential Autumn Classics,Various Artists,2011-10-29,187,1,0.000,1:title
+The 99 Most Essential Opera Classics,Various Artists,2011-04-23,102,1,0.000,1:title
+The 99 Most Essential Piano Pieces,Various Artists,2010-11-27,194,1,0.000,1:title
+Ten Years Gone: The Best Of Everclear 1994-2004,Everclear,2004-10-23,182,1,0.000,1:title
+Tennessee Christmas: A Holiday Collection,Point Of Grace,2008-12-13,174,1,0.000,1:title
+Greatest Hits,Bjork,2002-11-23,115,2,0.000,1:title
+Greatest Hits,BlackHawk,2000-06-03,152,3,0.000,1:title
+Stax 50th Anniversary Celebration,Various Artists,2007-03-31,120,2,0.000,1:title
+Greatest Hit (...And 21 Other Pretty Cool Songs),Dream Theater,2008-04-19,122,1,0.000,1:title
+Greatest Hits,Al Green,1995-08-19,127,31,0.000,1:title
+Greatest Hits,Alice In Chains,2001-09-15,112,4,0.000,1:title
+Greatest Hits,Amy Grant,2007-10-27,196,2,0.000,1:title
+Greatest Hits,Anne Murray,1983-12-24,177,5,0.000,1:title
+Greatest Hits,Cher,1974-11-16,152,7,0.000,1:title
+Greatest Hits,Craig Morgan,2008-10-18,113,4,0.000,1:title
+Still Stills-The Best Of Stephen Stills,Stephen Stills,1977-01-08,127,5,0.000,1:title
+Stone Country: Country Artists Perform The Songs Of The Rolling Stones,Various Artists,1997-10-25,150,3,0.000,2:various-artists
+Greatest Hits,Baja Marimba Band,1970-04-04,180,6,0.000,1:title
+Greatest Hits,B.B. King,2015-05-30,118,1,0.000,1:title
+Greatest Hits,Big & Rich,2009-10-17,148,2,0.000,1:title
+Greatest Hits,Billy Dean,1994-04-02,148,11,0.000,1:title
+Reloaded: Greatest Hits,Tom Jones,2003-11-01,127,10,0.000,1:title
+Six Hits (EP),Weezer,2011-07-09,168,1,0.000,1:title
+Skydog: The Duane Allman Retrospective,Duane Allman,2013-04-06,190,1,0.000,1:title
+Slammin' Wrestling Hits,Various Artists,1999-02-13,111,10,0.000,1:title
+Smile!/The Best Of Tim Weisberg,Tim Weisberg,1979-06-09,169,4,0.000,1:title
+Greatest Hits,Charley Pride,1981-11-21,185,7,0.000,1:title
+Greatest Hits,Charlie Rich,1975-06-21,148,10,0.000,1:title
+Greatest Hits,Cheap Trick,1991-10-19,174,3,0.000,1:title
+Greatest Hits,*NSYNC,2024-08-17,136,3,0.000,1:title
+Greatest Hits,Queensryche,2000-07-15,149,3,0.000,1:title
+Greatest Hits,Reba McEntire,1987-06-06,139,23,0.000,1:title
+Greatest Hits,Richard Marx,1997-11-22,140,11,0.000,1:title
+Greatest Hits,Rodney Carrington,2004-03-13,112,4,0.000,1:title
+Greatest Hits,Run-D.M.C.,2002-09-28,117,3,0.000,1:title
+Greatest Hits,Selena,2003-07-12,117,1,0.000,1:title
+Greatest Hits,Sergio Mendes,1970-07-04,101,20,0.000,1:title
+Rap's Greatest Hits,Various Artists,1969-07-05,114,24,0.000,1:title
+"Rap's Greatest Hits, Volume 2",Various Artists,1987-05-02,167,4,0.000,1:title
+Ray Conniff's Greatest Hits,Ray Conniff,1969-07-12,158,5,0.000,1:title
+Greatest Hits,Simply Red,1996-11-09,116,5,0.000,1:title
+Greatest Hits,Snow Patrol,2013-06-15,113,1,0.000,1:title
+Greatest Hits,Sonny & Cher,1974-09-28,146,6,0.000,1:title
+Private Collection,Jon And Vangelis,1983-08-13,148,7,0.000,1:title
+Profiles II - The Best Of Emmylou Harris,Emmylou Harris,1984-10-06,176,6,0.000,1:title
+"Tammy's Greatest Hits, Volume II",Tammy Wynette,1971-09-18,118,8,0.000,1:title
+Television's Greatest Hits Volume II,Various Artists,1986-11-15,149,16,0.000,1:title
+Stray Arrows: A Collection Of Favorites,Chevelle,2012-12-22,195,1,0.000,1:title
+Original Hits,Pitbull,2012-05-26,134,2,0.000,1:title
+Passion: The Essential Collection,Passion,2014-11-29,133,1,0.000,1:title
+Pure 80's Hits,Various Artists,2001-03-31,184,1,0.000,1:title
+Pure 80's Love: The #1 Hits,Various Artists,2003-02-15,197,1,0.000,1:title
+"Ramsey Lewis' Newly Recorded All-Time, Non-Stop Golden Hits",Ramsey Lewis,1973-10-13,198,3,0.000,1:title
+T.g. Sheppard's Greatest Hits,T.G. Sheppard,1983-06-18,189,2,0.000,1:title
+The 100 Most Essential Pieces Of Classical Music,Various Artists,2008-07-19,128,2,0.000,1:title
+The 4 Seasons' Gold Vault of Hits,The 4 Seasons,1967-04-29,130,23,0.000,1:title
+The 50 Greatest Pieces Of Classical Music,London Philharmonic Orchestra,2011-05-07,136,2,0.000,1:title
+The 50 Most Essential Pieces Of Classical Music,Various Artists,2009-01-24,179,3,0.000,1:title
+The 99 Most Essential Allegros,Various Artists,2010-09-11,121,1,0.000,1:title
+Super Hits,Roy Orbison,2011-02-19,104,10,0.000,1:title
+Take A Bite Outta Rhyme: A Rock Tribute To Rap,Various Artists,2000-11-11,195,1,0.000,2:various-artists
+The 99 Most Essential Schubert Masterpieces,Various Artists,2010-07-24,183,1,0.000,1:title
+The 99 Most Essential Vivaldi Masterpieces,Various Artists,2009-11-14,106,1,0.000,1:title
+The Album Collection,Joey + Rory,2016-04-23,192,1,0.000,1:title
+Greatest Highs,Kottonmouth Kings,2008-02-02,168,1,0.000,1:title
+Greatest Hints,Michael Stanley Band,1979-08-04,148,5,0.000,1:title
+The Best Of B.B. King,B.B. King,1973-02-24,101,11,0.000,1:title
+The Best Of B.B. King: 20th Century Masters The Millenium Collection,B.B. King,2001-01-13,145,2,0.000,1:title
+The Best Of Bill Deal & The Rhondels,Bill Deal & The Rhondels,1970-04-11,185,2,0.000,1:title
+The Best Of,DMX,2015-03-21,154,1,0.000,1:title
+The Best Of ABBA: 20th Century Masters The Millennium Collection,ABBA,2011-12-10,189,1,0.000,1:title
+The Alligator 20th Anniversary Collection,Various Artists,1991-05-18,187,1,0.000,1:title
+The Andrew Lloyd Webber Collection,Sarah Brightman,1999-06-26,110,17,0.000,1:title
+The Anita Kerr Singers Reflect On The Hits Of Burt Bacharach & Hal David,The Anita Kerr Singers,1969-03-22,162,6,0.000,1:title
+The Anthology 1962 - 1974,The Righteous Brothers,1990-10-27,178,3,0.000,1:title
+The Archies Greatest Hits,The Archies,1970-11-28,114,12,0.000,1:title
+The Best Hits,Enrique Iglesias,2000-03-04,175,2,0.000,1:title
+The Best Of Al Martino,Al Martino,1968-08-31,108,16,0.000,1:title
+The Best Of Allman Brothers Band: 20th Century Masters: The Millennium Coll,The Allman Brothers Band,1981-11-21,189,3,0.000,1:title
+The Best Of America,Various Artists,2002-07-20,187,1,0.000,1:title
+The Best Of Amy Grant: 20th Century Masters The Christmas Collection,Amy Grant,2003-12-20,166,1,0.000,1:title
+The Best Of Andrew Lloyd Webber,The Starlight Orchestra And Singers,1997-05-03,184,1,0.000,1:title
+The Best Of Anita Baker,Anita Baker,2002-07-06,118,16,0.000,1:title
+The Best Of Atreyu,Atreyu,2007-02-10,103,3,0.000,1:title
+The Best Of,Creed,2025-12-06,103,5,0.000,1:title
+Pointer Sisters' Greatest Hits,The Pointer Sisters,1982-11-13,178,3,0.000,1:title
+Pop! The First 20 Hits,Erasure,1992-12-12,112,15,0.000,1:title
+Portrait Of A Legend: 1951-1964,Sam Cooke,2012-08-04,135,1,0.000,1:title
+Power Of Great Music: Best Of James Ingram,James Ingram,1991-10-19,168,3,0.000,1:title
+Super Hits,Bob Dylan,2012-07-14,175,2,0.000,1:title
+Super Hits,Janis Joplin,2011-04-23,113,16,0.000,1:title
+Super Hits,Johnny Cash,2012-02-18,166,8,0.000,1:title
+Super Hits,Mindy McCready,2013-03-09,156,1,0.000,1:title
+"The Best Of Earth, Wind & Fire, Vol. II","Earth, Wind & Fire",1988-12-10,190,4,0.000,1:title
+The Best Of Ed Ames,Ed Ames,1969-10-18,119,16,0.000,1:title
+The Best Of Eddie Harris,Eddie Harris,1970-04-18,191,3,0.000,1:title
+The Best Of Eddie Rabbitt,Eddie Rabbitt,1979-11-24,151,12,0.000,1:title
+The Best Of Dark Horse,George Harrison,1989-11-04,132,6,0.000,1:title
+The Best Of Dave Edmunds,Dave Edmunds,1982-01-09,163,5,0.000,1:title
+The Best Of Dave Mason,Dave Mason,1974-06-29,183,9,0.000,1:title
+"The Best Of Dean Martin, Vol. 2",Dean Martin,1969-02-22,145,7,0.000,1:title
+Go-Go's Greatest,Go-Go's,1990-11-17,127,4,0.000,1:title
+Goin' Home: A Tribute To Fats Domino,Various Artists,2007-10-13,104,2,0.000,2:various-artists
+Goin' Home/their Greatest Hits,Ten Years After,1975-07-19,174,5,0.000,1:title
+Gold: A 50th Anniversary Christmas Celebration,Johnny Mathis,2013-11-23,104,26,0.000,1:title
+Gold Star Music: Reggaeton Hits,Various Artists,2006-01-21,188,1,0.000,1:title
+The Best Of Donna Summer: 20th Century Masters: The Millennium Collection,Donna Summer,2012-06-30,101,10,0.000,1:title
+The Best Of Donovan,Donovan,1969-11-08,135,7,0.000,1:title
+"The Best Of E-40: Yesterday, Today & Tomorrow",E-40,2004-09-11,133,1,0.000,1:title
+Golden Butter/The Best Of The Paul Butterfield Blues Band,The Paul Butterfield Blues Band,1972-05-20,136,6,0.000,1:title
+Golden Hits/The Best Of Billy Vaughn,Billy Vaughn And His Orchestra,1967-09-23,159,8,0.000,1:title
+Golden Hits/The Best Of Lawrence Welk,Lawrence Welk,1967-10-14,130,12,0.000,1:title
+Got Hits 2: More Perfect Pop!,Various Artists,2005-07-23,110,3,0.000,1:title
+Go-The Very Best Of Moby,Moby,2006-11-11,153,1,0.000,1:title
+The Best Of Barbara Mandrell,Barbara Mandrell,1979-02-24,170,4,0.000,1:title
+Glenn Miller's Biggest Hits,Boston Pops Orchestra,1969-04-05,192,2,0.000,1:title
+Global Hits 2002,Various Artists,2002-03-23,173,1,0.000,1:title
+The Best Of Bill Withers,Bill Withers,1975-05-17,182,2,0.000,1:title
+The Best Of Bill Withers: Lean On Me,Bill Withers,2015-06-13,131,7,0.000,1:title
+Grand Funk Hits,Grand Funk Railroad,1976-11-20,126,5,0.000,1:title
+Great Contemporary Instrumental Hits,Ray Conniff,1971-09-11,185,5,0.000,1:title
+Great Gonzos!: The Best Of Ted Nugent,Ted Nugent,1981-11-28,140,8,0.000,1:title
+Greatest,Duran Duran,1999-04-24,170,1,0.000,1:title
+Greatest Bits,Jeff Foxworthy,1999-11-06,189,1,0.000,1:title
+Greatest Funkin' Hits,George Clinton,1996-11-16,138,4,0.000,1:title
+Playlist: The Very Best Of Britney Spears,Britney Spears,2012-12-08,111,1,0.000,1:title
+Playlist: The Very Best Of Clay Aiken,Clay Aiken,2009-04-18,173,1,0.000,1:title
+Playlist: The Very Best Of Elvis Presley,Elvis Presley,2008-08-30,188,1,0.000,1:title
+Peaches & Herb's Greatest Hits,Peaches & Herb,1968-09-21,187,3,0.000,1:title
+Personal Christmas Collection,Andy Williams,2012-11-24,115,21,0.000,1:title
+Phil Ochs Greatest Hits,Phil Ochs,1970-03-14,194,2,0.000,1:title
+Photograph: The Very Best Of Ringo,Ringo Starr,2007-09-15,130,2,0.000,1:title
+Platinum & Gold Collection,Eartha Kitt,2023-12-23,116,5,0.000,1:title
+Playlist: The Very Best Of Montgomery Gentry,Montgomery Gentry,2017-09-30,143,1,0.000,1:title
+Playlist: The Very Best Of Simon & Garfunkel,Simon & Garfunkel,2016-02-13,159,9,0.000,1:title
+Playlist: The Very Best Of Teddy Pendergrass,Teddy Pendergrass,2010-02-20,173,1,0.000,1:title
+Playlist: The Very Best Of The Dixie Chicks,Dixie Chicks,2010-06-19,115,2,0.000,1:title
+Point At You & Four More Hits  (EP),Justin Moore,2013-04-20,172,1,0.000,1:title
+Play It How It Go: Collection,B.G.,2006-08-26,191,1,0.000,1:title
+Played In Space!: The Best Of Something Corporate,Something Corporate,2010-05-15,155,1,0.000,1:title
+Playlist: The Very Best Of Alan Jackson,Alan Jackson,2012-12-08,146,1,0.000,1:title
+The Best Of Crosby/Nash,David Crosby/Graham Nash,1978-10-28,150,4,0.000,1:title
+The Best Of Booker T. & The MG's,Booker T. & The MG's,1968-11-23,167,11,0.000,1:title
+Greatest Hits,Sublime,1999-11-27,114,9,0.000,1:title
+Greatest Hits,Suzy Bogguss,1994-04-02,190,1,0.000,1:title
+Greatest Hits,Thalia,2004-02-28,128,5,0.000,1:title
+Playlist: The Very Best Of Johnny Cash,Johnny Cash,2012-12-08,140,1,0.000,1:title
+Playlist: The Very Best Of Marvin Sapp,Marvin Sapp,2011-02-12,141,3,0.000,1:title
+Playlist: The Very Best Of Meat Loaf,Meat Loaf,2012-12-08,116,1,0.000,1:title
+The Best Of Depeche Mode: Volume 1,Depeche Mode,2006-12-02,148,1,0.000,1:title
+The Best of Diana Ross & The Supremes: 20th Century Masters The Millennum C,Diana Ross & The Supremes,2013-08-24,200,1,0.000,1:title
+The Best Of Donell Jones,Donell Jones,2007-10-13,123,1,0.000,1:title
+"The Best Of Charley Pride, Vol. III",Charley Pride,1977-01-22,188,2,0.000,1:title
+The Best Of Chuck Berry: 20th Century Masters The Millennium Collection,Chuck Berry,2012-02-18,134,4,0.000,1:title
+The Best Of Chuck Mangione,Chuck Mangione,1978-09-16,105,6,0.000,1:title
+The Best Of Clarence Carter,Clarence Carter,1971-05-22,103,10,0.000,1:title
+The Best Of Country Sing The Best Of Disney,Various Artists,1996-10-12,107,26,0.000,1:title
+"The Best Of Emerson, Lake And Palmer","Emerson, Lake & Palmer",1980-11-29,108,7,0.000,1:title
+The Best Of England Dan & John Ford Coley,England Dan & John Ford Coley,1980-01-05,194,2,0.000,1:title
+"The Best Of Fare Thee Well Chicago-IL, Soldier Field, July 3rd-4th-5th-2015",Grateful Dead,2015-12-12,130,1,0.000,1:title
+The Best Of Ferrante & Teicher,Ferrante & Teicher,1971-03-06,134,9,0.000,1:title
+The Best Of Firefall,Firefall,1981-12-26,186,4,0.000,1:title
+The Best Of Foreigner 4 & More,Foreigner,2015-03-07,162,4,0.000,1:title
+The Best Of Freda Payne,Freda Payne,1972-04-15,152,8,0.000,1:title
+The Best Of Kool And The Gang,Kool & The Gang,1971-09-25,157,8,0.000,1:title
+The Best Of Isaac Hayes,Isaac Hayes,1975-08-23,165,4,0.000,1:title
+The Best Of Ivan Parker: From The Homecoming Series,Ivan Parker,2008-06-14,188,1,0.000,1:title
+The Best Of Jackson 5: 20th Century Masters The Millennium Collection,Jackson 5,2012-01-28,114,13,0.000,1:title
+The Best Of Gino Vannelli,Gino Vannelli,1981-09-19,172,2,0.000,1:title
+The Best Of Hank & Hank,"Hank Williams Jr. & Hank Williams, Sr.",1993-01-23,179,1,0.000,1:title
+The Best Of Hanson: Live And Electric,Hanson,2005-10-29,182,1,0.000,1:title
+The Best Of Herbie Mann,Herbie Mann,1970-03-28,189,2,0.000,1:title
+"The Best Of Eddy Arnold, Volume II",Eddy Arnold,1970-05-30,146,2,0.000,1:title
+The Best Of Jerry Lee Lewis,Jerry Lee Lewis,1970-05-09,114,14,0.000,1:title
+The Best Of Jerry Reed,Jerry Reed,1972-07-15,116,12,0.000,1:title
+The Best Of Jimmy Smith,Jimmy Smith,1967-12-09,185,4,0.000,1:title
+The Best Of Joe Simon,Joe Simon,1972-12-30,147,8,0.000,1:title
+"The Best Of Herman's Hermits, Volume 2",Herman's Hermits,1967-04-15,106,13,0.000,1:title
+"The Best Of Herman's Hermits, Volume III",Herman's Hermits,1968-01-13,102,8,0.000,1:title
+The Best Of INXS,INXS,2002-11-02,144,1,0.000,1:title
+The Best Of Iron Butterfly/Evolution,Iron Butterfly,1971-12-25,137,6,0.000,1:title
+Original Golden Hits - Volume 1,Jerry Lee Lewis,1969-09-27,119,4,0.000,1:title
+Original Golden Hits - Volume 2,Jerry Lee Lewis,1969-09-27,122,5,0.000,1:title
+The Best Of Buble,Michael Buble,2024-10-12,159,1,0.000,1:title
+The Best Of Buddy Holly: 20th Century Masters The Millennium Collection,Buddy Holly,2012-02-04,157,2,0.000,1:title
+The Best Of Buffy Sainte-Marie,Buffy Sainte-Marie,1970-10-24,142,7,0.000,1:title
+The Best Of Carla Thomas,Carla Thomas,1969-07-19,190,4,0.000,1:title
+The Best Of Jerry Butler,Jerry Butler,1970-06-27,167,5,0.000,1:title
+The Best Of Jerry Jeff Walker,Jerry Jeff Walker,1980-07-19,185,3,0.000,1:title
 The Best Of Snoop Dogg,Snoop Dogg,2005-10-22,121,3,0.000,1:title
+The Best Of S.O.S. Band,The S.O.S. Band,1995-11-04,185,1,0.000,1:title
+The Best Of Spirit,Spirit,1973-07-21,119,12,0.000,1:title
+The Best Of Sublime: 20th Century Masters The Millenium Collection,Sublime,2003-12-13,190,1,0.000,1:title
+The Best Of Sugar Ray,Sugar Ray,2005-07-09,136,3,0.000,1:title
+The Best Of The 4 Tops,Four Tops,1973-05-12,103,9,0.000,1:title
+The Best Of The 50 Guitars Of Tommy Garrett,Tom,1969-05-03,147,9,0.000,1:title
+The Best Of Roy Clark,Roy Clark,1971-04-03,178,8,0.000,1:title
+"Four Tops Greatest Hits, Vol. 2",Four Tops,1971-09-25,106,10,0.000,1:title
+Full Irish: The Best Of Gaelic Storm - 2004-2014,Gaelic Storm,2014-08-16,169,1,0.000,1:title
+The Best Of Joe Tex,Joe Tex,1967-09-02,168,4,0.000,1:title
+Experience Hendrix: The Best Of Jimi Hendrix,Jimi Hendrix,1998-11-21,133,52,0.000,1:title
+Extended Versions: The Encore Collection,Lynyrd Skynyrd,2011-02-19,183,1,0.000,1:title
+Eydie Gorme's Greatest Hits,Eydie Gorme,1967-12-02,148,9,0.000,1:title
+Fame And Fashion - David Bowie's All Time Greatest Hits,David Bowie,1984-04-21,147,6,0.000,1:title
+Favorite Country Hits,Ricky Skaggs,1985-03-09,181,4,0.000,1:title
+Genius: The Best Of Warren Zevon,Warren Zevon,2003-09-27,168,1,0.000,1:title
+The Best Of John Klemmer-volume I/mosaic,John Klemmer,1979-11-24,187,2,0.000,1:title
+The Best Of Johnny Mathis 1975-1980,Johnny Mathis,1980-12-27,140,7,0.000,1:title
+The Best of King Curtis,King Curtis,1968-12-21,190,4,0.000,1:title
+The Best Of Kiss: 20th Century Masters The Millenium Collection,KISS,2003-08-23,132,1,0.000,1:title
+Footsteps In The Dark: Greatest Hits Volume 2,Cat Stevens,1984-12-15,165,8,0.000,1:title
+"For The Lonely: An Anthology, 1956-1965",Roy Orbison,1989-01-07,110,13,0.000,1:title
+"Forever More (Love Songs, Hits & Duets)",James Ingram,1999-05-01,165,1,0.000,1:title
+The Best Of Lou Rawls,Lou Rawls,1968-08-31,103,16,0.000,1:title
+The Best Of Louis Armstrong: 20th Century Masters The Millennium Collection,Louis Armstrong,2000-07-15,192,1,0.000,1:title
+The Best Of Lynn Anderson,Lynn Anderson,1969-05-03,180,3,0.000,1:title
+The Best Of Mandrill,Mandrill,1975-07-26,194,2,0.000,1:title
+The Best Of Mandy Moore,Mandy Moore,2004-12-04,148,1,0.000,1:title
+The Best Of Manhattan Transfer,The Manhattan Transfer,1981-12-12,103,11,0.000,1:title
+The Best Of Mark-Almond,Mark-Almond,1973-05-26,177,7,0.000,1:title
+Gems: The Duets Collection,Michael Bolton,2011-07-09,128,1,0.000,1:title
+Greatest Hits,The Doobie Brothers,2001-09-22,142,2,0.000,1:title
+Greatest Hits,The Moody Blues,1989-12-09,113,16,0.000,1:title
+Greatest Hits,The Offspring,2022-05-07,116,1,0.000,1:title
+Greatest Hits,The Sandpipers,1970-04-18,160,10,0.000,1:title
+One Step Up / Two Steps Down: The Songs Of Bruce Springsteen,Various Artists,1997-10-11,193,1,0.000,2:various-artists
+Only Love - The Best Of Nana Mouskouri,Nana Mouskouri,1991-10-05,141,6,0.000,1:title
+Greatest Hits,Styx,1995-09-23,138,7,0.000,1:title
+The Best Of Nina Simone,Nina Simone,1969-04-19,187,6,0.000,1:title
+Opus Collection,Leonard Cohen,2015-02-07,177,1,0.000,1:title
+Opus Collection,The Who,2012-11-17,161,1,0.000,1:title
+Opus Collection: A Man Called Trane,John Coltrane,2008-06-28,107,7,0.000,1:title
+Opus Collection: Rockaway Beach,The Ramones,2012-09-01,153,2,0.000,1:title
+Greatest Hits,TKA,1992-04-25,131,9,0.000,1:title
+Greatest Hits,Tracy Chapman,2015-12-12,105,1,0.000,1:title
+Greatest Hits,Train,2018-11-24,105,10,0.000,1:title
+Greatest Hits,The Beach Boys,1996-04-20,198,1,0.000,1:title
+The Best Of Rascal Flatts Live,Rascal Flatts,2011-11-26,167,1,0.000,1:title
+The Best Of Rob Zombie: 20th Century Masters The Millenium Collection,Rob Zombie,2006-11-04,166,2,0.000,1:title
+The Best Of Rod McKuen,Rod McKuen,1969-08-16,175,4,0.000,1:title
+The Best Of Michael Jackson: 20th Century Masters The Millenium Collection,Michael Jackson,1975-09-27,156,5,0.000,1:title
+The Best Of Nancy Wilson,Nancy Wilson,1968-08-31,145,14,0.000,1:title
+The Best Of Nat King Cole,Nat King Cole,1968-09-14,187,5,0.000,1:title
+Greatest Hits,Wet Willie,1978-03-18,158,6,0.000,1:title
+Greatest Hits 1972-1978,10cc,1979-12-22,188,4,0.000,1:title
+The Best Of Sandi Patty: From The Homecoming Series,Sandi Patty,2011-09-10,165,1,0.000,1:title
+The Best Of Scarface,Scarface,2008-05-10,121,2,0.000,1:title
 The Best Of Scorpions: 20th Century Masters The Millennium Collection,Scorpions,2011-02-19,198,1,0.000,1:title
 The Best Of Shekinah Glory Ministry,Shekinah Glory Ministry,2009-04-11,168,1,0.000,1:title
-Ultimate Waylon Jennings,Waylon Jennings,2004-04-10,139,1,0.000,1:title
-Ultimate Toni Braxton,Toni Braxton,2003-11-22,119,2,0.000,1:title
-Ultimate Sinatra: The Centennial Collection,Frank Sinatra,2015-05-09,145,1,0.000,1:title
-Ultimate New Wave Party 1998,Various Artists,1997-09-13,124,10,0.000,1:title
-Ultimate Isaac Hayes: Can You Dig It?,Isaac Hayes,2005-11-19,171,1,0.000,1:title
-Ultimate Divas,Various Artists,1999-06-26,174,1,0.000,1:title
-The Best Of Scarface,Scarface,2008-05-10,121,2,0.000,1:title
-The Essential Tony Bennett,Tony Bennett,2002-08-10,125,4,0.000,1:title
-The Essential Van Morrison,Van Morrison,2015-09-19,101,1,0.000,1:title
-The Essential 'Weird Al' Yankovic,'Weird Al' Yankovic,2009-11-14,178,1,0.000,1:title
-The Collection,98 Degrees,2002-05-25,153,1,0.000,1:title
-The Essential Willie Nelson,Willie Nelson,2003-04-19,179,5,0.000,1:title
-The Essentials,Tommy James And The Shondells,2011-02-19,131,7,0.000,1:title
-The Everly Brothers' Original Greatest Hits,The Everly Brothers,1970-07-18,180,8,0.000,1:title
-The Classic Chillout Album: A Collection Of Classics For A Modern World,Various Artists,2002-05-11,179,1,0.000,1:title
-The Fatboy Slim/Norman Cook Collection,Fatboy Slim,2000-04-08,195,1,0.000,1:title
-The First 25 Years-the Silver Anniversary Album,Johnny Mathis,1981-07-25,173,4,0.000,1:title
-The Future Starts Here: The Essential Doors Hits,The Doors,2008-08-02,161,9,0.000,1:title
-The Gospel Collection: George Jones Sings The Greatest Stories Ever Told,George Jones,2003-04-19,131,7,0.000,1:title
-The Great Memphis Hits,King Curtis,1967-06-03,185,12,0.000,1:title
-The Greatest Classical Music Ever!: 50 Best Romantic Classical Music,Various Artists,2012-09-15,140,2,0.000,1:title
+The Best Of Percy Sledge,Percy Sledge,1969-03-01,133,11,0.000,1:title
+The Best Of Procol Harum,Procol Harum,1973-10-20,131,10,0.000,1:title
+The Best Of Ramsey Lewis,Ramsey Lewis,1970-03-14,172,12,0.000,1:title
+The Best Of Rap City,Various Artists,1999-10-23,178,3,0.000,1:title
+"The Best Of The Byrds (Greatest Hits, Volume II)",The Byrds,1972-12-16,114,13,0.000,1:title
+The Best Of The Carpenters: 20th Century Masters The Millennium Collection,Carpenters,2012-02-18,172,1,0.000,1:title
+The Best Of Tom Rush,Tom Rush,1976-02-07,184,3,0.000,1:title
+The Best Of Van Morrison Vol. 2,Van Morrison,1993-03-27,176,3,0.000,1:title
+The Best Of Van Morrison Volume 3,Van Morrison,2007-07-07,149,1,0.000,1:title
+The Best Of War,War,1987-05-30,156,10,0.000,1:title
+The Best Of Wayne Newton,Wayne Newton,1967-10-07,194,4,0.000,1:title
+"The Best Of Wes Montgomery, Vol. 2",Wes Montgomery,1968-09-07,187,8,0.000,1:title
+The Best Of The Gipsy Kings,Gipsy Kings,1995-04-22,105,22,0.000,1:title
+The Best Of The Grateful Dead,Grateful Dead,2015-04-18,128,3,0.000,1:title
+The Best Of The Grateful Dead: Live,Grateful Dead,2018-04-07,167,1,0.000,1:title
+"The Best Of The Guess Who, Volume II",The Guess Who,1974-01-12,186,4,0.000,1:title
+The Best Of The Andrews Sisters,The Andrews Sisters,1973-10-06,126,9,0.000,1:title
+The Best Of The Beach Boys,The Beach Boys,1967-04-29,101,43,0.000,1:title
+The Best Of The Best Of Merle Haggard,Merle Haggard,1972-10-07,137,9,0.000,1:title
+The Best Of The Blues Brothers,Blues Brothers,1982-01-09,143,3,0.000,1:title
+The Best Of The Impressions,The Impressions,1968-09-21,172,15,0.000,1:title
+The Best Of The Jackson 5: 20th Century Masters: The Christmas Collection,Jackson 5,2017-12-23,105,10,0.000,1:title
+"The Best Of The Lettermen, Vol. 2",The Lettermen,1969-02-22,128,10,0.000,1:title
+"The Best Of The Lovin' Spoonful, Volume 2",The Lovin' Spoonful,1968-03-30,156,5,0.000,1:title
+The Best Of The New Birth,The New Birth,1975-07-19,175,2,0.000,1:title
+The Best Of The Commodores: 20th Century Masters...,Commodores,2013-07-20,155,20,0.000,1:title
+The Best Of The Cowsills,The Cowsills,1969-01-18,127,9,0.000,1:title
+The Best Of - The First 10 Years,Elvis Costello,2007-05-19,110,1,0.000,1:title
+The Best Of Oingo Boingo: Skeletons In The Closet,Oingo Boingo,1989-02-11,150,6,0.000,1:title
+The Best Of Passion {So Far},Passion Worship Band,2007-01-20,168,1,0.000,1:title
+The Best Of The Pointer Sisters,The Pointer Sisters,1976-12-04,164,6,0.000,1:title
+The Best Of The Rest,Lynyrd Skynyrd,1982-11-20,171,7,0.000,1:title
+"The Best Of The Statler Bros. Rides Again, Vol. II",The Statler Brothers,1980-02-02,153,11,0.000,1:title
+Dr. Hook/Greatest Hits,Dr. Hook,1980-12-20,142,12,0.000,1:title
+Early Days & Latter Days: The Best Of Led Zeppelin Volumes One And Two,Led Zeppelin,2002-12-07,114,68,0.000,1:title
+The Best Of The Hoppers: From The Homecoming Series,The Hoppers,2010-08-14,184,1,0.000,1:title
+Greatest Hits Album Versions,A.B. Quintanilla III Presents Kumbia Kings,2007-04-21,147,4,0.000,1:title
+Greatest Hits Collection,Bananarama,1988-12-03,151,9,0.000,1:title
+NOW That's What I Call Rock,Various Artists,2016-02-13,137,1,0.000,2:various-artists
+NOW That's What I Call Tailgate Anthems,Various Artists,2017-08-26,191,1,0.000,2:various-artists
+Greatest Hits 1979-1990,Dionne Warwick,1989-12-23,177,7,0.000,1:title
+Greatest Hits: 1983 - 1991,Run-D.M.C.,1991-12-07,199,1,0.000,1:title
+Greatest Hits 1990--1999: A Tribute To A Work In Progress...,The Black Crowes,2000-07-08,143,4,0.000,1:title
+NOW That's What I Call Merry Christmas (2018),Various Artists,2018-12-08,164,2,0.000,2:various-artists
+NOW That's What I Call 90's Pop,Various Artists,2017-02-18,154,1,0.000,2:various-artists
+NOW That's What I Call A Workout,Various Artists,2013-01-19,115,2,0.000,2:various-artists
+NOW That's What I Call The 1990s,Various Artists,2010-11-27,173,1,0.000,2:various-artists
+NOW That's What I Call The Modern Songbook,Various Artists,2011-02-26,136,2,0.000,2:various-artists
+Number One Hits,The Judds,1995-06-03,187,1,0.000,1:title
+N.W.A. Straight Outta Compton 10th Anniversary Tribute,Various Artists,1998-12-19,142,2,0.000,1:title+2:various-artists
+O.C. Smith's Greatest Hits,O.C. Smith,1970-09-19,177,5,0.000,1:title
+On The Other Hand: All The Number Ones,Randy Travis,2015-05-09,191,2,0.000,1:title
+"Elvis-The Other Sides - Worldwide Gold Award Hits, Vol. 2",Elvis Presley,1971-08-28,120,7,0.000,1:title
+End Hits,Fugazi,1998-05-16,138,2,0.000,1:title
+England's Greatest Hits,Various Artists,1967-09-09,197,1,0.000,1:title
+Essential Dance 2000,DJ Skribble,2000-09-30,158,4,0.000,1:title
+Eee-O 11: The Best Of The Rat Pack,"Frank Sinatra, Dean Martin & Sammy Davis Jr",2002-01-19,103,3,0.000,1:title
+Elvira Presents Monster Hits,Various Artists,1994-11-12,125,1,0.000,1:title
+Elvis: Best Of Love,Elvis Presley,2011-10-29,139,7,0.000,1:title
+NOW Latino 4,Various Artists,2009-04-11,165,2,0.000,2:various-artists
+The Best Of Whitesnake: 20th Century Masters The Millennium Collection,Whitesnake,2012-02-18,194,1,0.000,1:title
+Essential Spring Break -- Summer 2001,DJ Skribble,2001-04-28,124,6,0.000,1:title
+Essential Tremors,J Roddy Walston & The Business,2013-09-28,156,1,0.000,1:title
+The Best Of The Statler Brothers,The Statler Brothers,1975-09-13,121,20,0.000,1:title
+The Best Of The Temptations Christmas,The Temptations,2012-12-15,102,18,0.000,1:title
+The Best Of The Whispers,The Whispers,1982-03-13,180,5,0.000,1:title
+The Best Of The Youngbloods,The Youngbloods,1970-09-05,144,10,0.000,1:title
+The Best Of Three Dog Night: 20th Century Masters...,Three Dog Night,2011-03-12,109,73,0.000,1:title
+Dion's Greatest Hits,Dion,1973-03-24,194,5,0.000,1:title
+Discography - Complete Singles Collection,Pet Shop Boys,1991-11-23,111,14,0.000,1:title
+The Definitive Pop Collection,Frankie Valli & The 4 Seasons,2014-07-12,159,2,0.000,1:title
+The Delfonics Super Hits,The Delfonics,1969-11-29,111,19,0.000,1:title
+The Dells Greatest Hits,The Dells,1969-06-14,102,22,0.000,1:title
+The Dells Sing Dionne Warwicke's Greatest Hits,The Dells,1972-06-24,162,5,0.000,1:title
+The Drifters' Golden Hits,The Drifters,1968-03-16,122,8,0.000,1:title
+Daytime Friends: The Very Best Of Kenny Rogers,Kenny Rogers,2020-04-04,190,1,0.000,1:title
+Disney Princess: The Ultimate Song Collection,Various Artists,2011-02-05,124,3,0.000,1:title
+Disney/Pixar Greatest,Various Artists,2010-12-11,183,1,0.000,1:title
+Disney's Christmas Collection,Various Artists,1996-11-30,192,1,0.000,1:title
+Disney's Greatest: Vol. 1,Various Artists,2001-03-31,181,2,0.000,1:title
+Disney's Superstar Hits,Various Artists,2002-03-23,127,6,0.000,1:title
+The Best Of ZZ Top: 10 Legendary Texas Tales,ZZ Top,1983-12-17,182,11,0.000,1:title
+The Big Hits Now,Various Artists,1970-08-08,197,2,0.000,1:title
+The Chambers Brothers' Greatest Hits,The Chambers Brothers,1970-12-05,166,9,0.000,1:title
+"The Country Music Hall Of Fame Hits, Vol. 1",Jerry Lee Lewis,1969-05-10,127,10,0.000,1:title
+Divided & United: The Songs Of The Civil War,Various Artists,2013-11-23,190,1,0.000,2:various-artists
+Don Ho-Greatest Hits!,Don Ho,1969-08-23,162,6,0.000,1:title
+Dove Hits 2004,Various Artists,2004-05-22,185,1,0.000,1:title
 "The Christmas Music Of Johnny Mathis, A Personal Collection",Johnny Mathis,1993-12-18,162,3,0.000,1:title
-The Very Best Of Nat King Cole,Nat King Cole,2006-05-20,131,2,0.000,1:title
+The Classic Chillout Album: A Collection Of Classics For A Modern World,Various Artists,2002-05-11,179,1,0.000,1:title
+Disney Channel Hits: Take 1,Various Artists,2004-11-20,174,6,0.000,1:title
+Disney Channel Ultimate Holiday,Various Artists,2012-12-22,180,1,0.000,1:title
+NOW That's What I Call New Wave 80s,Various Artists,2015-08-29,106,1,0.000,2:various-artists
+Greatest Hits,Wes Montgomery,1970-04-04,175,9,0.000,1:title
+Elvis: The 50 Greatest Love Songs,Elvis Presley,2001-09-29,150,3,0.000,1:title
+Elvis: Ultimate Christmas,Elvis Presley,2015-12-19,107,4,0.000,1:title
+The Collection,98 Degrees,2002-05-25,153,1,0.000,1:title
+The Complete Collection,Barry Manilow,1993-01-02,182,1,0.000,1:title
+The Complete Greatest Hits,America,2001-10-06,152,5,0.000,1:title
+The Complete Greatest Hits,Gordon Lightfoot,2002-04-20,128,7,0.000,1:title
+Greatest Hits: The Atlantic Years,P.O.D.,2006-12-09,152,1,0.000,1:title
+"Greatest Hits, Vol. 1",Hank Williams Jr.,2011-02-12,101,43,0.000,1:title
+Now That's What I Call A Workout 2016,Various Artists,2016-06-18,171,2,0.000,2:various-artists
+NOW That's What I Call A Workout 2017,Various Artists,2017-01-28,101,5,0.000,2:various-artists
+NOW That's What I Call Broadway,Various Artists,2016-05-21,121,1,0.000,2:various-artists
+NOW That's What I Call Classic Rock Hits,Various Artists,2012-05-19,106,3,0.000,1:title+2:various-artists
+NOW 79,Various Artists,2021-08-21,187,1,0.000,2:various-artists
+The Definitive Collection,Asia,2006-09-30,183,1,0.000,1:title
+"Hank Williams, Jr.'s Greatest Hits",Hank Williams Jr.,1982-11-13,107,55,0.000,1:title
+Hannah Montana: Hits Remixed,Hannah Montana,2008-09-06,103,5,0.000,1:title
+"NOW That's What I Call Country, Volume 12",Various Artists,2019-04-20,181,1,0.000,2:various-artists
+NOW That's What I Call Dance Classics,Various Artists,2009-11-21,108,2,0.000,2:various-artists
+NOW That's What I Call Faith,Various Artists,2010-04-10,143,2,0.000,2:various-artists
+Greatest Hits Of Rod McKuen,Rod McKuen,1969-03-01,149,10,0.000,1:title
+Greatest Hits Of The Outlaws/High Tides Forever,Outlaws,1982-11-27,136,9,0.000,1:title
+Greatest Hits: Songs From An Aging Sex Bomb,K.T. Oslin,1993-05-22,126,7,0.000,1:title
+Dance & Exercise With The Hits,Linda Fratianne,1982-02-20,174,7,0.000,1:title
+Dance Hits Supermix 2,Various Artists,1997-05-17,144,11,0.000,1:title
+Dave Grusin Collection,Dave Grusin,1989-02-25,110,12,0.000,1:title
+"The Country Music Hall Of Fame Hits, Vol. 2",Jerry Lee Lewis,1969-05-10,124,10,0.000,1:title
+The Dave Clark Five's Greatest Hits,The Dave Clark Five,1967-07-08,166,7,0.000,1:title
+The Decade EP: X,Alesana,2014-04-19,138,1,0.000,1:title
+The Definitive Collection,ABBA,2001-11-24,186,1,0.000,1:title
+Halloween Hits,Various Artists,1991-11-16,190,1,0.000,1:title
+Decade,Sticky Fingaz,2003-05-17,176,1,0.000,1:title
+Decadence,Head Automatica,2004-09-04,169,1,0.000,1:title
+Decades,Nightwish,2018-03-24,119,7,0.000,1:title
+Deepest Purple: The Very Best Of Deep Purple,Deep Purple,1980-11-01,148,4,0.000,1:title
+Crunk Hits Vol. 3,Various Artists,2007-01-27,110,4,0.000,1:title
+Crunk Hits Vol. 4,Various Artists,2007-12-22,196,1,0.000,1:title
+Cryptic Collection 4,Twiztid,2011-10-01,108,2,0.000,1:title
+Crystal Gayle's Greatest Hits,Crystal Gayle,1983-09-10,169,8,0.000,1:title
+The Essential Britney Spears,Britney Spears,2017-03-11,185,1,0.000,1:title
+The Essential Chicks,The Chicks,2021-11-27,161,1,0.000,1:title
 The Greatest Hits From Memphis,Various Artists,1969-09-27,189,2,0.000,1:title
 The Greatest Hits Of All,George Benson,2003-07-26,138,1,0.000,1:title
 The Greatest Hits Of Eric Burdon And The Animals,The Animals,1969-03-15,153,6,0.000,1:title
 The Greatest Hits Volume 2: 20 More Good Vibrations,The Beach Boys,2000-03-18,192,1,0.000,1:title
 The Greatest Of Baroque,London Symphony Orchestra,2012-12-01,143,2,0.000,1:title
+Come Sail Away: The Styx Anthology,Styx,2004-05-22,136,1,0.000,1:title
+The Essential Jimi Hendrix,Jimi Hendrix,1978-08-12,114,15,0.000,1:title
+The Essential Jimi Hendrix Vol.II,Jimi Hendrix,1979-08-18,156,7,0.000,1:title
+The Essential Kenny Loggins,Kenny Loggins,2022-06-11,181,2,0.000,1:title
+The Essential Lou Reed,Lou Reed,2013-11-16,155,1,0.000,1:title
+The Elvis Presley Collection -- Country,Elvis Presley,2000-10-14,159,4,0.000,1:title
+The Essential Aerosmith,Aerosmith,2011-09-24,104,1,0.000,1:title
+The Essential Alan Jackson,Alan Jackson,2018-07-21,145,6,0.000,1:title
+The Essential Alice In Chains,Alice In Chains,2006-09-23,139,1,0.000,1:title
+The Fatboy Slim/Norman Cook Collection,Fatboy Slim,2000-04-08,195,1,0.000,1:title
+The Essential Luther Vandross,Luther Vandross,2003-06-28,154,1,0.000,1:title
+The Essential Merle Haggard: The Epic Years,Merle Haggard,2016-04-23,139,2,0.000,1:title
+The Essential R. Kelly,R. Kelly,2019-01-19,144,2,0.000,1:title
+The Essential Santana,Santana,2002-11-09,125,1,0.000,1:title
+The Essential Stevie Ray Vaughan And Double Trouble,Stevie Ray Vaughan And Double Trouble,2002-10-19,165,2,0.000,1:title
+The Essential Teddy Pendergrass,Teddy Pendergrass,2010-01-30,136,1,0.000,1:title
+The Essential Dixie Chicks,Dixie Chicks,2016-06-25,179,2,0.000,1:title
+The Definitive Collection,Dave Hollister,2006-09-09,140,1,0.000,1:title
+The Definitive Collection,Diana Ross & The Supremes,2009-03-28,142,1,0.000,1:title
+The Essential Tony Bennett,Tony Bennett,2002-08-10,125,4,0.000,1:title
+The Essential Van Morrison,Van Morrison,2015-09-19,101,1,0.000,1:title
+The Essential 'Weird Al' Yankovic,'Weird Al' Yankovic,2009-11-14,178,1,0.000,1:title
+The Essential Willie Nelson,Willie Nelson,2003-04-19,179,5,0.000,1:title
+The Essentials,Tommy James And The Shondells,2011-02-19,131,7,0.000,1:title
+The Everly Brothers' Original Greatest Hits,The Everly Brothers,1970-07-18,180,8,0.000,1:title
+Greatest Hits - Vol. II,Eddie Rabbitt,1983-10-01,131,11,0.000,1:title
+"Greatest Hits, Vol. II",Hank Williams Jr.,1986-01-11,183,8,0.000,1:title
+Greatest Hits Volume 1,Doug Stone,1994-12-17,142,12,0.000,1:title
+Hearts Of Gold - The Pop Collection,Various Artists,1991-06-15,198,1,0.000,1:title
+Heavy Hits!,Various Artists,1969-08-09,151,2,0.000,1:title
+NOW 74,Various Artists,2020-05-16,141,1,0.000,2:various-artists
+Now 75,Various Artists,2020-08-22,150,1,0.000,2:various-artists
+Greatest Story Never Told Chapter 2: Bread And Circuses,Saigon,2012-11-24,189,1,0.000,1:title
+Greatest Hits Volume 3,Bob Dylan,1994-12-03,126,2,0.000,1:title
+Greatest Hits Volume I,Natalie Cole,2000-12-23,154,2,0.000,1:title
+Greatest Hits Volume II,'Weird Al' Yankovic,1994-12-17,198,1,0.000,1:title
+Greatest Hits Volume One,Elvis Presley,1981-12-19,142,7,0.000,1:title
+NOW 77,Various Artists,2021-02-13,125,1,0.000,2:various-artists
+NOW 78,Various Artists,2021-05-15,185,1,0.000,2:various-artists
+Greatest Hits Vol. 2,Ronnie Milsap,1985-08-31,102,20,0.000,1:title
+"Greatest Hits, Vol. 2",The Righteous Brothers,1969-04-05,126,5,0.000,1:title
+Collection,Larry Carlton,1990-06-30,156,5,0.000,1:title
+Collection,Spyro Gyra,1991-07-06,156,2,0.000,1:title
+The First 25 Years-the Silver Anniversary Album,Johnny Mathis,1981-07-25,173,4,0.000,1:title
+The Future Starts Here: The Essential Doors Hits,The Doors,2008-08-02,161,9,0.000,1:title
+The Gospel Collection: George Jones Sings The Greatest Stories Ever Told,George Jones,2003-04-19,131,7,0.000,1:title
+Johnny's Greatest Hits,Johnny Mathis,1967-05-13,144,63,0.000,1:title
+History: America's Greatest Hits,America,2026-04-18,180,5,0.000,1:title
+Hits,Joni Mitchell,1996-11-16,161,2,0.000,1:title
+Commodores Anthology,Commodores,1983-06-11,141,7,0.000,1:title
+The Great Memphis Hits,King Curtis,1967-06-03,185,12,0.000,1:title
+The Greatest Classical Music Ever!: 50 Best Romantic Classical Music,Various Artists,2012-09-15,140,2,0.000,1:title
+The Greatest Hits,INXS,1994-11-19,112,3,0.000,1:title
+Cinderella: Tribute To A Classic,Various Artists,1995-10-28,176,3,0.000,2:various-artists
+City On A Hill--Songs Of Worship And Praise,Various Artists,2000-09-09,148,9,0.000,2:various-artists
+Classic Lightfoot (The Best Of Lightfoot/Volume 2),Gordon Lightfoot,1971-06-26,178,5,0.000,1:title
+Collaborations: 25th Anniversary Collection,Dave Koz,2015-08-22,187,1,0.000,1:title
+Bobby Goldsboro's Greatest Hits,Bobby Goldsboro,1970-07-04,103,10,0.000,1:title
+Bobby Vinton Sings The Golden Decade Of Love,Bobby Vinton,1975-06-28,154,5,0.000,1:title
+Bobby Vinton's All-Time Greatest Hits,Bobby Vinton,1972-11-25,119,16,0.000,1:title
+Blame It On Love And All The Great Hits,Smokey Robinson,1983-09-03,124,7,0.000,1:title
+Blast! (The Latest And The Greatest),The Brothers Johnson,1983-01-22,138,5,0.000,1:title
+Blondie 4(0)-Ever: Greatest Hits Deluxe Redux / Ghosts Of Download,Blondie,2014-05-31,109,1,0.000,1:title
+Blur: The Best Of,Blur,2000-12-09,186,1,0.000,1:title
+The Marx Bros. (The Original Voice Tracks From Their Greatest Movies),Groucho Marx,1969-10-11,155,3,0.000,1:title
+Bobby Womack's Greatest Hits,Bobby Womack,1974-12-14,142,7,0.000,1:title
+Booker T. & The M.G.'s Greatest Hits,Booker T. & The MG's,1970-11-14,132,8,0.000,1:title
+Boots Randolph Plays The Great Hits Of Today,Boots Randolph,1972-12-02,192,3,0.000,1:title
+Bowie At The BEEB: The Best Of The BBC Sessions 68-72,David Bowie,2000-10-14,181,1,0.000,1:title
+Burt Bacharach's Greatest Hits,Burt Bacharach,1974-12-14,173,5,0.000,1:title
 The Greatest: The Number Ones,Johnny Cash,2012-08-25,125,2,0.000,1:title
+Bobbie Gentry's Greatest!,Bobbie Gentry,1969-12-27,180,2,0.000,1:title
+Bobby Goldsboro's 10th Anniversary Album,Bobby Goldsboro,1974-11-16,174,3,0.000,1:title
+"The Jerry Garcia Collection, Vol. 1: Legion Of Mary",Jerry Garcia,2005-09-10,190,1,0.000,1:title
+Carpenters Gold: 35th Anniversary Edition,Carpenters,2004-02-28,101,10,0.000,1:title
+Cash: Ultimate Gospel,Johnny Cash,2007-03-24,184,1,0.000,1:title
+"Chicago - Greatest Hits, Volume II",Chicago,1981-12-12,171,5,0.000,1:title
+Christmas Collection,Carpenters,2023-12-23,158,2,0.000,1:title
+Chronicle I,Creedence Clearwater Revival,1986-11-01,165,16,0.000,1:title
 The Happenings Golden Hits!,The Happenings,1968-08-10,156,4,0.000,1:title
+Bobby Vinton's Greatest Hits Of Love,Bobby Vinton,1970-01-17,138,8,0.000,1:title
+"GRP Christmas Collection, Volume 2",Various Artists,1991-12-14,137,4,0.000,1:title
+GRP Christmas Collection Volume 3,Various Artists,1993-12-25,185,1,0.000,1:title
+Chubby Checker's Greatest Hits,Chubby Checker,1972-12-23,152,10,0.000,1:title
+"Chuck Berry's Golden Decade, Vol. 2",Chuck Berry,1973-02-24,110,8,0.000,1:title
+Church: Songs Of Soul & Inspiration,Various Artists,2003-06-21,157,2,0.000,2:various-artists
 The Hits Of Broadway And Hollywood,Ed Ames,1968-12-21,186,6,0.000,1:title
 The Hustle And Best Of Van McCoy,Van Mccoy,1977-01-08,193,2,0.000,1:title
 The Intruders Greatest Hits,The Intruders,1969-01-25,144,6,0.000,1:title
-"The Jerry Garcia Collection, Vol. 1: Legion Of Mary",Jerry Garcia,2005-09-10,190,1,0.000,1:title
-The Kinks Greatest Hits!,The Kinks,1967-04-15,134,31,0.000,1:title
-The Luv Collection: Hot Luv Dance Songs,Various Artists,1997-01-18,188,2,0.000,1:title
+Best Of Crusaders,The Crusaders,1976-12-18,122,10,0.000,1:title
+The Singles,The Doors,2017-10-07,147,1,0.000,1:title
+The Singles 81>85,Depeche Mode,1999-02-06,114,3,0.000,1:title
+The Sing-Off: Songs Of The Season,Various Artists,2011-12-17,164,2,0.000,2:various-artists
+The South's Greatest Hits,Various Artists,1977-07-30,142,11,0.000,1:title
+The Story So Far.The Best Of Def Leppard,Def Leppard,2018-12-15,101,4,0.000,1:title
+"The Super Hits, Vol. 4",Various Artists,1969-07-19,164,10,0.000,1:title
+The Premiere Collection Encore,Andrew Lloyd Webber,1993-04-03,191,6,0.000,1:title
 The Luv Collection: Movie Luv,Various Artists,1996-12-28,155,9,0.000,1:title
 The Magic Hour Collection,Jhene Aiko,2024-12-07,136,2,0.000,1:title
-The Greatest Hits,INXS,1994-11-19,112,3,0.000,1:title
-The Definitive Collection,ABBA,2001-11-24,186,1,0.000,1:title
-The Definitive Collection,Asia,2006-09-30,183,1,0.000,1:title
-The Definitive Collection,Dave Hollister,2006-09-09,140,1,0.000,1:title
-The Decade EP: X,Alesana,2014-04-19,138,1,0.000,1:title
-The Definitive Collection,Diana Ross & The Supremes,2009-03-28,142,1,0.000,1:title
-The Definitive Pop Collection,Frankie Valli & The 4 Seasons,2014-07-12,159,2,0.000,1:title
-The Dave Clark Five's Greatest Hits,The Dave Clark Five,1967-07-08,166,7,0.000,1:title
-"The Country Music Hall Of Fame Hits, Vol. 2",Jerry Lee Lewis,1969-05-10,124,10,0.000,1:title
-"The Country Music Hall Of Fame Hits, Vol. 1",Jerry Lee Lewis,1969-05-10,127,10,0.000,1:title
-The Delfonics Super Hits,The Delfonics,1969-11-29,111,19,0.000,1:title
-The Dells Greatest Hits,The Dells,1969-06-14,102,22,0.000,1:title
-The Dells Sing Dionne Warwicke's Greatest Hits,The Dells,1972-06-24,162,5,0.000,1:title
-The Drifters' Golden Hits,The Drifters,1968-03-16,122,8,0.000,1:title
-The Elvis Presley Collection -- Country,Elvis Presley,2000-10-14,159,4,0.000,1:title
-The Essential Aerosmith,Aerosmith,2011-09-24,104,1,0.000,1:title
-The Essential Teddy Pendergrass,Teddy Pendergrass,2010-01-30,136,1,0.000,1:title
-The Essential Stevie Ray Vaughan And Double Trouble,Stevie Ray Vaughan And Double Trouble,2002-10-19,165,2,0.000,1:title
-The Essential Santana,Santana,2002-11-09,125,1,0.000,1:title
-The Essential R. Kelly,R. Kelly,2019-01-19,144,2,0.000,1:title
-The Essential Merle Haggard: The Epic Years,Merle Haggard,2016-04-23,139,2,0.000,1:title
-The Essential Luther Vandross,Luther Vandross,2003-06-28,154,1,0.000,1:title
-The Essential Lou Reed,Lou Reed,2013-11-16,155,1,0.000,1:title
-The Essential Kenny Loggins,Kenny Loggins,2022-06-11,181,2,0.000,1:title
-The Complete Greatest Hits,Gordon Lightfoot,2002-04-20,128,7,0.000,1:title
-The Essential Jimi Hendrix,Jimi Hendrix,1978-08-12,114,15,0.000,1:title
-The Complete Collection,Barry Manilow,1993-01-02,182,1,0.000,1:title
-The Essential Dixie Chicks,Dixie Chicks,2016-06-25,179,2,0.000,1:title
-The Essential Chicks,The Chicks,2021-11-27,161,1,0.000,1:title
-The Essential Britney Spears,Britney Spears,2017-03-11,185,1,0.000,1:title
-The Essential Alice In Chains,Alice In Chains,2006-09-23,139,1,0.000,1:title
-The Essential Alan Jackson,Alan Jackson,2018-07-21,145,6,0.000,1:title
-The Complete Greatest Hits,America,2001-10-06,152,5,0.000,1:title
-The Essential Jimi Hendrix Vol.II,Jimi Hendrix,1979-08-18,156,7,0.000,1:title
-The Best Of Van Morrison Volume 3,Van Morrison,2007-07-07,149,1,0.000,1:title
-The Ultimate Collection,Barry White,2000-05-13,148,4,0.000,1:title
-The Ultimate Collection,Michael Jackson,2004-12-04,154,1,0.000,1:title
-The Ultimate Collection,Nicole C. Mullen,2012-05-26,185,1,0.000,1:title
-The Ultimate Collection,The Temptations,1998-11-21,137,2,0.000,1:title
-The Ultimate Video Collection,Jagged Edge,2004-05-15,131,1,0.000,1:title
-The Ultimate Yes: 35th Anniversary Collection,Yes,2004-02-14,131,1,0.000,1:title
-The Very Best And Beyond,Foreigner,1992-10-10,123,20,0.000,1:title
-The Best Of Van Morrison Vol. 2,Van Morrison,1993-03-27,176,3,0.000,1:title
-"The Very Best Of Aretha Franklin, The '60s",Aretha Franklin,2013-04-13,105,3,0.000,1:title
-The Very Best Of Avalon: Testify To Love,Avalon,2003-04-12,112,12,0.000,1:title
-The Very Best Of Bonnie Tyler,Bonnie Tyler,2017-09-09,180,1,0.000,1:title
-The Very Best Of Celtic Thunder,Celtic Thunder,2015-03-28,149,1,0.000,1:title
-The Very Best Of Dave Mason,Dave Mason,1978-10-28,179,4,0.000,1:title
-The Very Best Of Emmylou Harris: Heartaches & Highways,Emmylou Harris,2005-08-06,133,3,0.000,1:title
-The Chambers Brothers' Greatest Hits,The Chambers Brothers,1970-12-05,166,9,0.000,1:title
-The Very Best Of The Manhattan Transfer,The Manhattan Transfer,1995-09-02,157,1,0.000,1:title
-The Very Best Of The Animals,The Animals,2013-08-24,188,1,0.000,1:title
-"The Best Of The Statler Bros. Rides Again, Vol. II",The Statler Brothers,1980-02-02,153,11,0.000,1:title
-The Best Of The Statler Brothers,The Statler Brothers,1975-09-13,121,20,0.000,1:title
-The Very Best Of Roy Orbison,Roy Orbison,1997-04-26,186,1,0.000,1:title
-The Very Best Of Ray Stevens,Ray Stevens,1975-12-27,173,4,0.000,1:title
-The Best Of The Temptations Christmas,The Temptations,2012-12-15,102,18,0.000,1:title
-The Very Best Of Frank Sinatra,Frank Sinatra,1998-06-06,124,2,0.000,1:title
-The Very Best Of Marvin Gaye,Marvin Gaye,2001-08-04,167,3,0.000,1:title
-The Very Best Of Love,Elvis Presley,2008-02-16,181,3,0.000,1:title
-The Best Of The Youngbloods,The Youngbloods,1970-09-05,144,10,0.000,1:title
-The Best Of Three Dog Night: 20th Century Masters...,Three Dog Night,2011-03-12,109,73,0.000,1:title
-The Very Best Of Linda Ronstadt,Linda Ronstadt,2002-10-12,165,3,0.000,1:title
-The Very Best Of Jerry Garcia,Jerry Garcia,2006-10-14,166,1,0.000,1:title
-The Very Best Of Gordon Lightfoot,Gordon Lightfoot,1974-07-27,155,9,0.000,1:title
-The Best Of Tom Rush,Tom Rush,1976-02-07,184,3,0.000,1:title
-The Best Of The Whispers,The Whispers,1982-03-13,180,5,0.000,1:title
-The Marx Bros. (The Original Voice Tracks From Their Greatest Movies),Groucho Marx,1969-10-11,155,3,0.000,1:title
+"Best Of The Beach Boys, Vol. 3",The Beach Boys,1968-09-07,153,6,0.000,1:title
+The Time Life: Treasury Of Christmas: The Greatest Holiday Duets,Various Artists,2006-12-16,191,1,0.000,1:title
+The Top Ten Hits,Elvis Presley,1987-08-15,117,8,0.000,1:title
+The Turtles' Greatest Hits/Happy Together Again,The Turtles,1974-12-21,194,7,0.000,1:title
+Best Of Both Worlds,Davina,1998-04-25,180,2,0.000,1:title
+Best Of Brian Auger,Brian Auger,1977-04-23,151,3,0.000,1:title
+Best Of The Blues Project,The Blues Project,1969-08-09,199,2,0.000,1:title
+Best Of The Gaither Vocal Band,Gaither Vocal Band,2004-10-23,177,3,0.000,1:title
+Best Of The J. Geils Band Two,The J. Geils Band,1979-07-21,129,5,0.000,1:title
+Best Of Trammps,The Trammps,1978-09-09,139,6,0.000,1:title
+BET -- Best Of Planet Groove,Various Artists,1999-04-10,102,10,0.000,1:title
+Beth Moore Presents: Songs Of Deliverance,Various Artists,2007-03-17,143,1,0.000,2:various-artists
+The Kinks Greatest Hits!,The Kinks,1967-04-15,134,31,0.000,1:title
+The Luv Collection: Hot Luv Dance Songs,Various Artists,1997-01-18,188,2,0.000,1:title
 The Narada Wilderness Collection,Various Artists,1990-10-13,125,14,0.000,1:title
-The Number One Hits,Elvis Presley,1987-08-08,143,9,0.000,1:title
-The `Original' Bad Co. Anthology,Bad Company,1999-04-10,189,1,0.000,1:title
-The Original Hits Of Right Now,Various Artists,1969-12-13,166,5,0.000,1:title
-The Osmonds Greatest Hits,The Osmonds,1978-01-14,192,3,0.000,1:title
+Big Band Hits Of The 30's & 40's!,Enoch Light & The Light Brigade,1971-07-24,176,5,0.000,1:title
+Big Hits [High Tide And Green Grass] (UK),The Rolling Stones,2019-04-27,176,1,0.000,1:title
+Big Waves: Five Decades Of Surf Rock,Various Artists,2013-07-13,116,3,0.000,1:title
+Biggest Hits,Marty Robbins,1983-01-22,170,9,0.000,1:title
+Bill Black's Greatest Hits,Bill Black's Combo,1967-08-19,195,2,0.000,1:title
+Bill Gaither's Best Of Homecoming 2001,Various Artists,2002-05-11,118,1,0.000,1:title
+Bill Withers Greatest Hits,Bill Withers,1981-05-16,183,3,0.000,1:title
+Hits Of The 90's,Various Artists,2013-07-13,137,6,0.000,1:title
+Johnny Mathis' All-Time Greatest Hits,Johnny Mathis,1972-06-24,141,15,0.000,1:title
+Johnny Mathis Gold: A 50th Anniversary Celebration,Johnny Mathis,2006-12-30,171,1,0.000,1:title
+Johnny Mathis Gold: A 50th Anniversary Christmas,Johnny Mathis,2006-12-30,191,1,0.000,1:title
+Johnny Rivers' Golden Hits,Johnny Rivers,1967-07-01,150,11,0.000,1:title
 The Patsy Cline Collection,Patsy Cline,1992-01-04,166,1,0.000,1:title
 The Peabo Bryson Collection,Peabo Bryson,1984-07-14,168,10,0.000,1:title
-The Premiere Collection Encore,Andrew Lloyd Webber,1993-04-03,191,6,0.000,1:title
+The Ultimate Collection,Michael Jackson,2004-12-04,154,1,0.000,1:title
+I Am An Elvis Fan: A Collection Of Elvis Songs Chosen By The Fans,Elvis Presley,2012-08-18,137,2,0.000,1:title
+I Did My Best - Greatest Hits,Dane Cook,2010-12-11,165,1,0.000,1:title
+Hits,New Found Glory,2008-04-05,167,1,0.000,1:title
+Hits 1979-1989,Rosanne Cash,1989-04-01,152,7,0.000,1:title
+"Hits, Chapter One",Sammy Kershaw,1995-09-30,131,6,0.000,1:title
+Hits & Hymns,Jimmy Fortune,2015-11-14,156,1,0.000,1:title
+Hits Mix,Celia Cruz,2003-08-02,106,7,0.000,1:title
+Hits Of The 70s,Various Artists,2007-06-30,200,1,0.000,1:title
+Neal Sedaka's Greatest Hits,Neil Sedaka,1977-10-22,143,5,0.000,1:title
+Greatest Hymns,Selah,2005-09-10,117,5,0.000,1:title
+Greatest Sports Rock And Jams,Various Artists,1997-05-03,129,15,0.000,1:title
+Greatest Sports Rock And Jams Volume 2,Various Artists,1997-10-04,192,4,0.000,1:title
+"Hits, Rarities & Remixes",A Tribe Called Quest,2003-07-05,190,1,0.000,1:title
+Hits Unlimited,2 Unlimited,1996-03-09,107,8,0.000,1:title
+Hits/Greatest & Others,Joan Baez,1973-07-07,163,8,0.000,1:title
+Hustle Hits,Various Artists,1976-04-10,177,2,0.000,1:title
 The R. In R&B: The Video Collection,R. Kelly,2003-11-08,135,2,0.000,1:title
 The Reprise Collection,Frank Sinatra,1991-04-27,185,4,0.000,1:title
 The Second Decade of Rock & Roll 1981-1991,REO Speedwagon,2011-02-19,108,9,0.000,1:title
 The Singles,Blessid Union Of Souls,2001-03-17,178,1,0.000,1:title
-The Singles,The Doors,2017-10-07,147,1,0.000,1:title
-The Best Of Mark-Almond,Mark-Almond,1973-05-26,177,7,0.000,1:title
-The Best Of War,War,1987-05-30,156,10,0.000,1:title
-The Ultimate Christmas Collection,The Brian Setzer Orchestra,2008-12-20,180,3,0.000,1:title
-The Best Of Wayne Newton,Wayne Newton,1967-10-07,194,4,0.000,1:title
+The Number One Hits,Elvis Presley,1987-08-08,143,9,0.000,1:title
+The `Original' Bad Co. Anthology,Bad Company,1999-04-10,189,1,0.000,1:title
+The Original Hits Of Right Now,Various Artists,1969-12-13,166,5,0.000,1:title
+The Osmonds Greatest Hits,The Osmonds,1978-01-14,192,3,0.000,1:title
+Best Of Joan Baez,Joan Baez,1977-12-17,121,8,0.000,1:title
+Best Of Johnny Cash,Johnny Cash,2012-02-18,196,1,0.000,1:title
+Best Of Ballads & Blues,Poison,2003-08-23,141,1,0.000,1:title
+The Very Best Of Dave Mason,Dave Mason,1978-10-28,179,4,0.000,1:title
+The Very Best Of Emmylou Harris: Heartaches & Highways,Emmylou Harris,2005-08-06,133,3,0.000,1:title
+The Very Best Of Frank Sinatra,Frank Sinatra,1998-06-06,124,2,0.000,1:title
+The Very Best Of Gordon Lightfoot,Gordon Lightfoot,1974-07-27,155,9,0.000,1:title
+Believe: Songs Of Faith From Today's Top Country & Christian Artists,Various Artists,2006-09-09,142,4,0.000,2:various-artists
+Best Of Scorpions Vol. 2,Scorpions,1984-08-04,175,4,0.000,1:title
+Best Of Sevendust (Chapter One 1997-2004),Sevendust,2006-01-14,156,2,0.000,1:title
+Best Of Duke Ellington,Duke Ellington,2009-07-25,186,1,0.000,1:title
+Best Of Elvis Costello/The Attractions,Elvis Costello And The Attractions,1985-11-30,116,16,0.000,1:title
+Best Of Freddy Fender,Freddy Fender,1977-05-21,155,7,0.000,1:title
+Best Of Free,Free,1975-05-24,120,7,0.000,1:title
+Best Of Glen Campbell,Glen Campbell,1976-11-27,116,6,0.000,1:title
+Best Of Hilary Duff,Hilary Duff,2008-11-29,125,1,0.000,1:title
 The Ultimate Christmas Album Volume 2,Various Artists,1995-12-23,147,2,0.000,1:title
-"The Best Of Wes Montgomery, Vol. 2",Wes Montgomery,1968-09-07,187,8,0.000,1:title
-The Ultimate Christmas Album,Various Artists,1994-12-17,139,4,0.000,1:title
+The Ultimate Christmas Collection,The Brian Setzer Orchestra,2008-12-20,180,3,0.000,1:title
+The Ultimate Collection,Barry White,2000-05-13,148,4,0.000,1:title
+Best Of Kansas,Kansas,1984-09-08,154,5,0.000,1:title
+Best Of Me,Maxi Priest,1991-12-07,189,2,0.000,1:title
+Best Of Norman Connors + Friends,Norman Connors,1979-01-13,175,5,0.000,1:title
+Best Of Restless Heart,Restless Heart,1991-11-16,144,12,0.000,1:title
+Best Of Scorpions,Scorpions,1979-11-17,180,4,0.000,1:title
+The Ultimate Collection,Nicole C. Mullen,2012-05-26,185,1,0.000,1:title
+The Ultimate Collection,The Temptations,1998-11-21,137,2,0.000,1:title
+The Ultimate Video Collection,Jagged Edge,2004-05-15,131,1,0.000,1:title
+The Ultimate Yes: 35th Anniversary Collection,Yes,2004-02-14,131,1,0.000,1:title
+Best Of Spinners,The Spinners,1973-05-12,115,19,0.000,1:title
+Best Of The 80s,Various Artists,2011-04-09,181,1,0.000,1:title
 The Turtles! More Golden Hits,The Turtles,1970-04-11,146,9,0.000,1:title
-The Best Of Whitesnake: 20th Century Masters The Millennium Collection,Whitesnake,2012-02-18,194,1,0.000,1:title
-The Singles 81>85,Depeche Mode,1999-02-06,114,3,0.000,1:title
-The Top Ten Hits,Elvis Presley,1987-08-15,117,8,0.000,1:title
-The Time Life: Treasury Of Christmas: The Greatest Holiday Duets,Various Artists,2006-12-16,191,1,0.000,1:title
-"The Super Hits, Vol. 4",Various Artists,1969-07-19,164,10,0.000,1:title
-The Story So Far.The Best Of Def Leppard,Def Leppard,2018-12-15,101,4,0.000,1:title
-The South's Greatest Hits,Various Artists,1977-07-30,142,11,0.000,1:title
-The Best Of ZZ Top: 10 Legendary Texas Tales,ZZ Top,1983-12-17,182,11,0.000,1:title
-The Sing-Off: Songs Of The Season,Various Artists,2011-12-17,164,2,0.000,2:various-artists
-The Big Hits Now,Various Artists,1970-08-08,197,2,0.000,1:title
-The Turtles' Greatest Hits/Happy Together Again,The Turtles,1974-12-21,194,7,0.000,1:title
-Golden Butter/The Best Of The Paul Butterfield Blues Band,The Paul Butterfield Blues Band,1972-05-20,136,6,0.000,1:title
-Gold Star Music: Reggaeton Hits,Various Artists,2006-01-21,188,1,0.000,1:title
-Gold: A 50th Anniversary Christmas Celebration,Johnny Mathis,2013-11-23,104,26,0.000,1:title
-Goin' Home/their Greatest Hits,Ten Years After,1975-07-19,174,5,0.000,1:title
-Goin' Home: A Tribute To Fats Domino,Various Artists,2007-10-13,104,2,0.000,2:various-artists
-Go-Go's Greatest,Go-Go's,1990-11-17,127,4,0.000,1:title
-Global Hits 2002,Various Artists,2002-03-23,173,1,0.000,1:title
-Glenn Miller's Biggest Hits,Boston Pops Orchestra,1969-04-05,192,2,0.000,1:title
-Now That's What I Call A Workout 2016,Various Artists,2016-06-18,171,2,0.000,2:various-artists
-Gems: The Duets Collection,Michael Bolton,2011-07-09,128,1,0.000,1:title
-Full Irish: The Best Of Gaelic Storm - 2004-2014,Gaelic Storm,2014-08-16,169,1,0.000,1:title
-"Four Tops Greatest Hits, Vol. 2",Four Tops,1971-09-25,106,10,0.000,1:title
-"Forever More (Love Songs, Hits & Duets)",James Ingram,1999-05-01,165,1,0.000,1:title
-"For The Lonely: An Anthology, 1956-1965",Roy Orbison,1989-01-07,110,13,0.000,1:title
-Footsteps In The Dark: Greatest Hits Volume 2,Cat Stevens,1984-12-15,165,8,0.000,1:title
-Favorite Country Hits,Ricky Skaggs,1985-03-09,181,4,0.000,1:title
-Fame And Fashion - David Bowie's All Time Greatest Hits,David Bowie,1984-04-21,147,6,0.000,1:title
-Genius: The Best Of Warren Zevon,Warren Zevon,2003-09-27,168,1,0.000,1:title
-Greatest Hits,B.B. King,2015-05-30,118,1,0.000,1:title
-Greatest Hits,Baja Marimba Band,1970-04-04,180,6,0.000,1:title
-Greatest Hits,Anne Murray,1983-12-24,177,5,0.000,1:title
-Greatest Hits,Amy Grant,2007-10-27,196,2,0.000,1:title
-Greatest Hits,Alice In Chains,2001-09-15,112,4,0.000,1:title
-Greatest Hits,Al Green,1995-08-19,127,31,0.000,1:title
-Greatest Hit (...And 21 Other Pretty Cool Songs),Dream Theater,2008-04-19,122,1,0.000,1:title
-Greatest Hints,Michael Stanley Band,1979-08-04,148,5,0.000,1:title
-Golden Hits/The Best Of Billy Vaughn,Billy Vaughn And His Orchestra,1967-09-23,159,8,0.000,1:title
-Greatest Funkin' Hits,George Clinton,1996-11-16,138,4,0.000,1:title
-Greatest Bits,Jeff Foxworthy,1999-11-06,189,1,0.000,1:title
-Greatest,Duran Duran,1999-04-24,170,1,0.000,1:title
-Great Gonzos!: The Best Of Ted Nugent,Ted Nugent,1981-11-28,140,8,0.000,1:title
-Great Contemporary Instrumental Hits,Ray Conniff,1971-09-11,185,5,0.000,1:title
-Grand Funk Hits,Grand Funk Railroad,1976-11-20,126,5,0.000,1:title
-Go-The Very Best Of Moby,Moby,2006-11-11,153,1,0.000,1:title
-Got Hits 2: More Perfect Pop!,Various Artists,2005-07-23,110,3,0.000,1:title
-Golden Hits/The Best Of Lawrence Welk,Lawrence Welk,1967-10-14,130,12,0.000,1:title
-Greatest Highs,Kottonmouth Kings,2008-02-02,168,1,0.000,1:title
-Disney's Greatest: Vol. 1,Various Artists,2001-03-31,181,2,0.000,1:title
-Disney's Christmas Collection,Various Artists,1996-11-30,192,1,0.000,1:title
-Disney/Pixar Greatest,Various Artists,2010-12-11,183,1,0.000,1:title
-Disney Princess: The Ultimate Song Collection,Various Artists,2011-02-05,124,3,0.000,1:title
-Disney Channel Ultimate Holiday,Various Artists,2012-12-22,180,1,0.000,1:title
-Disney Channel Hits: Take 1,Various Artists,2004-11-20,174,6,0.000,1:title
-Discography - Complete Singles Collection,Pet Shop Boys,1991-11-23,111,14,0.000,1:title
-Dion's Greatest Hits,Dion,1973-03-24,194,5,0.000,1:title
-Eydie Gorme's Greatest Hits,Eydie Gorme,1967-12-02,148,9,0.000,1:title
-Decades,Nightwish,2018-03-24,119,7,0.000,1:title
-Decadence,Head Automatica,2004-09-04,169,1,0.000,1:title
-Decade,Sticky Fingaz,2003-05-17,176,1,0.000,1:title
-Daytime Friends: The Very Best Of Kenny Rogers,Kenny Rogers,2020-04-04,190,1,0.000,1:title
-Dave Grusin Collection,Dave Grusin,1989-02-25,110,12,0.000,1:title
-Dance Hits Supermix 2,Various Artists,1997-05-17,144,11,0.000,1:title
-Dance & Exercise With The Hits,Linda Fratianne,1982-02-20,174,7,0.000,1:title
-Crystal Gayle's Greatest Hits,Crystal Gayle,1983-09-10,169,8,0.000,1:title
-Cryptic Collection 4,Twiztid,2011-10-01,108,2,0.000,1:title
-Deepest Purple: The Very Best Of Deep Purple,Deep Purple,1980-11-01,148,4,0.000,1:title
-Extended Versions: The Encore Collection,Lynyrd Skynyrd,2011-02-19,183,1,0.000,1:title
-Experience Hendrix: The Best Of Jimi Hendrix,Jimi Hendrix,1998-11-21,133,52,0.000,1:title
-Essential Tremors,J Roddy Walston & The Business,2013-09-28,156,1,0.000,1:title
-Essential Spring Break -- Summer 2001,DJ Skribble,2001-04-28,124,6,0.000,1:title
-Essential Dance 2000,DJ Skribble,2000-09-30,158,4,0.000,1:title
-England's Greatest Hits,Various Artists,1967-09-09,197,1,0.000,1:title
-End Hits,Fugazi,1998-05-16,138,2,0.000,1:title
-"Elvis-The Other Sides - Worldwide Gold Award Hits, Vol. 2",Elvis Presley,1971-08-28,120,7,0.000,1:title
-Disney's Superstar Hits,Various Artists,2002-03-23,127,6,0.000,1:title
-Elvis: The 50 Greatest Love Songs,Elvis Presley,2001-09-29,150,3,0.000,1:title
-Elvis: Best Of Love,Elvis Presley,2011-10-29,139,7,0.000,1:title
-Elvira Presents Monster Hits,Various Artists,1994-11-12,125,1,0.000,1:title
-Eee-O 11: The Best Of The Rat Pack,"Frank Sinatra, Dean Martin & Sammy Davis Jr",2002-01-19,103,3,0.000,1:title
-Early Days & Latter Days: The Best Of Led Zeppelin Volumes One And Two,Led Zeppelin,2002-12-07,114,68,0.000,1:title
-Dr. Hook/Greatest Hits,Dr. Hook,1980-12-20,142,12,0.000,1:title
-Dove Hits 2004,Various Artists,2004-05-22,185,1,0.000,1:title
-Don Ho-Greatest Hits!,Don Ho,1969-08-23,162,6,0.000,1:title
-Divided & United: The Songs Of The Civil War,Various Artists,2013-11-23,190,1,0.000,2:various-artists
-Elvis: Ultimate Christmas,Elvis Presley,2015-12-19,107,4,0.000,1:title
-Greatest Hits 1972-1978,10cc,1979-12-22,188,4,0.000,1:title
-Greatest Hits,Wet Willie,1978-03-18,158,6,0.000,1:title
-Greatest Hits,Wes Montgomery,1970-04-04,175,9,0.000,1:title
-Greatest Hits,Train,2018-11-24,105,10,0.000,1:title
-Greatest Hits,Tracy Chapman,2015-12-12,105,1,0.000,1:title
-Greatest Hits,TKA,1992-04-25,131,9,0.000,1:title
-Greatest Hits,The Sandpipers,1970-04-18,160,10,0.000,1:title
-Greatest Hits,The Offspring,2022-05-07,116,1,0.000,1:title
-Greatest Hits,Big & Rich,2009-10-17,148,2,0.000,1:title
-Greatest Hits,The Doobie Brothers,2001-09-22,142,2,0.000,1:title
-Greatest Hits,The Beach Boys,1996-04-20,198,1,0.000,1:title
-Greatest Hits,Thalia,2004-02-28,128,5,0.000,1:title
-Greatest Hits,Suzy Bogguss,1994-04-02,190,1,0.000,1:title
-Greatest Hits,Sublime,1999-11-27,114,9,0.000,1:title
-Greatest Hits,Styx,1995-09-23,138,7,0.000,1:title
-Greatest Hits,Sonny & Cher,1974-09-28,146,6,0.000,1:title
-Greatest Hits,Snow Patrol,2013-06-15,113,1,0.000,1:title
-Greatest Hits,The Moody Blues,1989-12-09,113,16,0.000,1:title
-Greatest Hits Volume One,Elvis Presley,1981-12-19,142,7,0.000,1:title
-Greatest Hits Volume II,'Weird Al' Yankovic,1994-12-17,198,1,0.000,1:title
-Greatest Hits Volume I,Natalie Cole,2000-12-23,154,2,0.000,1:title
-Greatest Hits Volume 3,Bob Dylan,1994-12-03,126,2,0.000,1:title
-Greatest Hits Volume 1,Doug Stone,1994-12-17,142,12,0.000,1:title
-"Greatest Hits, Vol. II",Hank Williams Jr.,1986-01-11,183,8,0.000,1:title
-Greatest Hits - Vol. II,Eddie Rabbitt,1983-10-01,131,11,0.000,1:title
-"Greatest Hits, Vol. 2",The Righteous Brothers,1969-04-05,126,5,0.000,1:title
-Greatest Hits 1979-1990,Dionne Warwick,1989-12-23,177,7,0.000,1:title
-"Greatest Hits, Vol. 1",Hank Williams Jr.,2011-02-12,101,43,0.000,1:title
-Greatest Hits: The Atlantic Years,P.O.D.,2006-12-09,152,1,0.000,1:title
-Greatest Hits: Songs From An Aging Sex Bomb,K.T. Oslin,1993-05-22,126,7,0.000,1:title
-Greatest Hits Of The Outlaws/High Tides Forever,Outlaws,1982-11-27,136,9,0.000,1:title
-Greatest Hits Of Rod McKuen,Rod McKuen,1969-03-01,149,10,0.000,1:title
-Greatest Hits Collection,Bananarama,1988-12-03,151,9,0.000,1:title
-Greatest Hits Album Versions,A.B. Quintanilla III Presents Kumbia Kings,2007-04-21,147,4,0.000,1:title
-Greatest Hits 1990--1999: A Tribute To A Work In Progress...,The Black Crowes,2000-07-08,143,4,0.000,1:title
-Greatest Hits: 1983 - 1991,Run-D.M.C.,1991-12-07,199,1,0.000,1:title
-Greatest Hits Vol. 2,Ronnie Milsap,1985-08-31,102,20,0.000,1:title
-Greatest Hits,Jim Brickman,2004-05-22,134,3,0.000,1:title
-Greatest Hits,Jazzy Jeff & The Fresh Prince,1998-06-06,144,6,0.000,1:title
-Greatest Hits,Hank Williams Jr.,1983-12-03,152,15,0.000,1:title
-Greatest Hits,Gretchen Wilson,2010-02-06,168,1,0.000,1:title
-Greatest Hits,George Strait,1985-04-20,157,8,0.000,1:title
-Greatest Hits,Engelbert Humperdinck,1974-12-21,103,14,0.000,1:title
-Greatest Hits,Donna Summer,2012-06-02,194,1,0.000,1:title
-Greatest Hits,Dave & Sugar,1981-03-07,179,4,0.000,1:title
-Greatest Hits,Simply Red,1996-11-09,116,5,0.000,1:title
-Greatest Hits,"Dave Dee, Dozy, Beaky, Mick And Tich",1967-08-05,155,3,0.000,1:title
-Greatest Hits,Craig Morgan,2008-10-18,113,4,0.000,1:title
-Greatest Hits,Cher,1974-11-16,152,7,0.000,1:title
-Greatest Hits,Cheap Trick,1991-10-19,174,3,0.000,1:title
-Greatest Hits,Charlie Rich,1975-06-21,148,10,0.000,1:title
-Greatest Hits,Charley Pride,1981-11-21,185,7,0.000,1:title
-Greatest Hits,BlackHawk,2000-06-03,152,3,0.000,1:title
-Greatest Hits,Bjork,2002-11-23,115,2,0.000,1:title
-Greatest Hits,Billy Dean,1994-04-02,148,11,0.000,1:title
-Greatest Hits,Dave Koz,2008-10-04,184,1,0.000,1:title
-Greatest Hits,Sergio Mendes,1970-07-04,101,20,0.000,1:title
-Greatest Hits,Selena,2003-07-12,117,1,0.000,1:title
-Greatest Hits,Run-D.M.C.,2002-09-28,117,3,0.000,1:title
-Greatest Hits,Rodney Carrington,2004-03-13,112,4,0.000,1:title
-Greatest Hits,Richard Marx,1997-11-22,140,11,0.000,1:title
-Greatest Hits,Reba McEntire,1987-06-06,139,23,0.000,1:title
-Greatest Hits,Queensryche,2000-07-15,149,3,0.000,1:title
-Greatest Hits,*NSYNC,2024-08-17,136,3,0.000,1:title
-Greatest Hits,Joan Jett & the Blackhearts,2010-03-27,141,4,0.000,1:title
-Greatest Hits,Nas,2007-11-24,124,1,0.000,1:title
-Greatest Hits,Morrissey,2008-04-12,178,1,0.000,1:title
-Greatest Hits,Mark Wills,2002-11-23,140,14,0.000,1:title
-Greatest Hits,Mark Chesnutt,1996-12-07,130,14,0.000,1:title
-Greatest Hits,Lee Greenwood,1985-05-18,163,8,0.000,1:title
-Greatest Hits,KC And The Sunshine Band,1980-03-22,132,11,0.000,1:title
-Greatest Hits,Juice Newton,1984-07-21,178,4,0.000,1:title
-Greatest Hits,Joe Diffie,1998-06-27,131,6,0.000,1:title
-Greatest Hits,Joe,2008-11-01,125,1,0.000,1:title
-Greatest Hits,Nilsson,1978-06-17,140,5,0.000,1:title
-All-Time Greatest Hits,Paul Revere & The Raiders,1972-07-08,143,8,0.000,1:title
-All The Good Sh**: 14 Solid Gold Hits 2000 - 2008,Sum 41,2009-04-04,154,1,0.000,1:title
-All My Hits -- Todos Mis Exitos Vol. 2,Selena,2000-03-18,149,6,0.000,1:title
-All Hits At The House Of Blues,Raphael Saadiq,2003-11-01,182,1,0.000,1:title
-Al Green's Greatest Hits Volume II,Al Green,1977-07-02,134,9,0.000,1:title
-Africa Unite: The Singles Collection,Bob Marley And The Wailers,2005-11-26,101,4,0.000,1:title
-"Aerobic Dance Hits, Volume One",Carla Capuano,1982-03-13,152,8,0.000,1:title
-Adios: The Greatest Hits,Audio Adrenaline,2006-08-19,103,2,0.000,1:title
-Crunk Hits Vol. 4,Various Artists,2007-12-22,196,1,0.000,1:title
-A Winter's Solstice: Silver Anniversary Edition,Various Artists,2001-12-01,176,3,0.000,re-release+1:title
-A Tribute To Woody Guthrie - Part Two,Various Artists,1972-04-29,189,2,0.000,2:various-artists
-A Tribute To Woody Guthrie - Part One,Various Artists,1972-04-29,183,2,0.000,2:various-artists
-A Tribute To Joni Mitchell,Various Artists,2007-05-12,103,3,0.000,2:various-artists
-A Treasury Of Great Contemporary Hits,Various Artists,1969-07-26,144,7,0.000,1:title
-A Symphony Of Hits,Michael Bolton,2019-02-23,156,1,0.000,1:title
-A Retrospective,KRS-One,2000-09-09,200,1,0.000,1:title
-A GRP Christmas Collection,Various Artists,1989-01-07,140,4,0.000,1:title
-Achtung Baby (Super Deluxe),U2,2011-11-19,128,1,0.000,re-release
+The Ultimate Christmas Album,Various Artists,1994-12-17,139,4,0.000,1:title
+I've Always Been Crazy: A Tribute To Waylon Jennings,Various Artists,2003-09-06,131,2,0.000,2:various-artists
+Jerry Butler's Golden Hits Live,Jerry Butler,1968-03-16,178,2,0.000,1:title
+Jerry Clower's Greatest Hits,Jerry Clower,2011-04-30,189,1,0.000,1:title
+Jerry Vale Sings 16 Greatest Hits Of The 60's,Jerry Vale,1970-02-14,196,2,0.000,1:title
+Neil Sedaka Sings His Greatest Hits,Neil Sedaka,1975-03-01,161,4,0.000,1:title
+Nevermind (Super Deluxe Edition),Nirvana,2011-10-15,131,1,0.000,re-release
+Nina Revisited... A Tribute To Nina Simone,Various Artists,2015-08-01,143,1,0.000,2:various-artists
+No End In Sight: The Very Best Of Foreigner,Foreigner,2008-08-02,132,11,0.000,1:title
+Jerry Vale Sings The Great Hits Of Nat King Cole,Jerry Vale,1972-02-12,200,2,0.000,1:title
+Jimmy Smith's Greatest Hits!,Jimmy Smith,1968-06-08,128,4,0.000,1:title
+Joe Cocker's Greatest Hits,Joe Cocker,1977-12-10,114,8,0.000,1:title
+Joe South's Greatest Hits,Joe South,1970-09-12,125,11,0.000,1:title
+John Conlee's Greatest Hits,John Conlee,1983-06-11,166,6,0.000,1:title
+Johnnie Taylor's Greatest Hits,Johnnie Taylor,1970-12-19,141,5,0.000,1:title
+"Inspired By The Chronicles Of Narnia: The Lion, The Witch And The Wardrobe",Various Artists,2005-10-15,110,10,0.000,1:title
+Isleys' Greatest Hits,The Isley Brothers,1973-12-22,195,3,0.000,1:title
+Bad For Good: The Very Best Of Scorpions,Scorpions,2002-06-22,161,1,0.000,1:title
+The Very Best And Beyond,Foreigner,1992-10-10,123,20,0.000,1:title
+"The Very Best Of Aretha Franklin, The '60s",Aretha Franklin,2013-04-13,105,3,0.000,1:title
+The Very Best Of Avalon: Testify To Love,Avalon,2003-04-12,112,12,0.000,1:title
+More Sun Splashin' -- 16 Hot Summer Hits!,Various Artists,1997-07-26,179,1,0.000,1:title
+Most Known Hits,Three 6 Mafia,2005-12-03,154,1,0.000,1:title
+Mothermania/The Best Of The Mothers,Mothers Of Invention,1969-04-05,151,9,0.000,1:title
+"Motown Winners' Circle/No. 1 Hits, Vol. 1",Various Artists,1969-02-22,159,4,0.000,1:title
+Bella Donna (Deluxe Edition),Stevie Nicks,2016-11-26,128,1,0.000,re-release
+Best Of,Bruce Springsteen,2024-05-04,121,1,0.000,1:title
+Best Of 25 Years,Sting,2011-11-05,104,1,0.000,1:title
+Best Of: All My Rowdy Friends,Hank Williams Jr.,2012-04-14,153,1,0.000,1:title
 "Anthology, Volume 1",Chris LeDoux,2005-09-03,126,2,0.000,1:title
-"Anthology Of British Blues Vol. 2, An",Various Artists,1968-12-28,200,2,0.000,1:title
-Anthology Collection,The Beatles,2025-12-06,113,1,0.000,1:title
-Anthology,Thrice,2012-11-17,104,1,0.000,1:title
-Anthology,The Babys,1981-11-07,138,7,0.000,1:title
+Anthology Volume One: Cowboy Man,Lyle Lovett,2001-11-10,195,1,0.000,1:title
+At Worst...The Best Of,Boy George And Culture Club,1993-11-20,169,3,0.000,1:title
+Back To Basics/Essential Collection 1971-1992,Olivia Newton-John,1992-06-27,121,8,0.000,1:title
+The Very Best Of Marvin Gaye,Marvin Gaye,2001-08-04,167,3,0.000,1:title
+The Voice: The Complete Season 9 Collection,Barrett Baber,2016-01-02,137,1,0.000,1:title
+The Voice: The Complete Season 9 Collection,Jeffery Austin,2016-01-02,106,1,0.000,1:title
 Anthology,Selena,1998-04-25,131,6,0.000,1:title
-Anthology,Quicksilver Messenger Service,1973-05-19,108,10,0.000,1:title
-Anthology,Marvin Gaye,1984-04-21,109,8,0.000,1:title
-All-Time Greatest Hits,The Drifters,2013-03-30,166,10,0.000,1:title
-Anniversary Special Vol.i,Earl Scruggs Revue,1975-06-21,104,10,0.000,1:title
-"Andy Williams' Greatest Hits, Vol. 2",Andy Williams,1973-07-07,174,5,0.000,1:title
-Andy Kim's Greatest Hits,Andy Kim,1974-12-21,190,6,0.000,1:title
-And I Feel Fine... The Best Of The I.R.S. Years 1982-1987 (2 CD),R.E.M.,2006-09-30,116,1,0.000,1:title
+Anthology,The Babys,1981-11-07,138,7,0.000,1:title
+Anthology,Thrice,2012-11-17,104,1,0.000,1:title
+Anthology Collection,The Beatles,2025-12-06,113,1,0.000,1:title
+"Anthology Of British Blues Vol. 2, An",Various Artists,1968-12-28,200,2,0.000,1:title
+The Very Best Of Nat King Cole,Nat King Cole,2006-05-20,131,2,0.000,1:title
+The Very Best Of Ray Stevens,Ray Stevens,1975-12-27,173,4,0.000,1:title
+The Very Best Of Roy Orbison,Roy Orbison,1997-04-26,186,1,0.000,1:title
+The Very Best Of The Animals,The Animals,2013-08-24,188,1,0.000,1:title
+The Very Best Of The Manhattan Transfer,The Manhattan Transfer,1995-09-02,157,1,0.000,1:title
+The Very Best Of Jerry Garcia,Jerry Garcia,2006-10-14,166,1,0.000,1:title
+The Very Best Of Linda Ronstadt,Linda Ronstadt,2002-10-12,165,3,0.000,1:title
+The Very Best Of Love,Elvis Presley,2008-02-16,181,3,0.000,1:title
+The Voice: The Complete Season 13 Collection,Red Marlow,2018-01-03,138,1,0.000,1:title
+The Voice: The Complete Season 14 Collection,Brynn Cartelli,2018-06-02,154,1,0.000,1:title
+The Voice: The Complete Season 16 Collection (EP),Maelyn Jarmon,2019-06-01,173,1,0.000,1:title
+The Voice: The Complete Season 3 Collection,Cassadee Pope,2013-01-05,125,3,0.000,1:title
+The Very Best Of Tracy Lawrence,Tracy Lawrence,2007-07-28,163,1,0.000,1:title
+The Very Best Of Travis Tritt,Travis Tritt,2007-02-17,124,38,0.000,1:title
+The Very Best Of War,War,2003-08-02,133,1,0.000,1:title
+The Vogues' Greatest Hits,The Vogues,1970-01-10,148,9,0.000,1:title
+In Utero: 20th Anniversary Super Deluxe,Nirvana,2013-10-12,112,1,0.000,re-release+1:title
+Indecent Exposure (Some Of The Best Of George Carlin),George Carlin,1979-01-06,112,8,0.000,1:title
+My Girl: The Very Best Of The Temptations,The Temptations,2002-05-04,167,1,0.000,1:title
+Narada Christmas Collection Volume 2,Various Artists,1992-12-19,166,2,0.000,1:title
+The Very Best Of Bonnie Tyler,Bonnie Tyler,2017-09-09,180,1,0.000,1:title
+The Very Best Of Celtic Thunder,Celtic Thunder,2015-03-28,149,1,0.000,1:title
+The Voice: The Complete Season 12 Collection,Jesse Larson,2017-06-10,163,1,0.000,1:title
+The Voice: The Complete Season 13 Collection,Brooke Simpson,2018-01-03,169,1,0.000,1:title
+Just Another Band From East L.A.: A Collection,Los Lobos,1993-09-18,196,1,0.000,1:title
+Just Can't Get Enough: Hits Of '80s Boxed Set,Various Artists,2015-07-18,167,1,0.000,1:title
+Moments Greatest Hits,The Moments,1971-03-27,184,7,0.000,1:title
+Monster Ballads: The Ultimate Set,Various Artists,2009-09-05,109,4,0.000,1:title
+Monster Mash & Other Terrifying Hits,The Countdown Singers,2010-10-02,107,7,0.000,1:title
 And I Feel Fine... The Best Of The I.R.S. Years 1982-1987,R.E.M.,2006-09-30,148,1,0.000,1:title
-America's Greatest Hero,Joey Scarbury,1981-08-22,104,9,0.000,1:title
-American Idol: 10th Anniversary: The Hits: Volume 1,Various Artists,2011-04-02,136,1,0.000,1:title
-Alternative Press: Summer Of Rock: Your Ultimate Guide,Various Artists,2009-07-25,165,2,0.000,1:title
-All-Time Greatest Hits,The Lettermen,1974-02-23,186,4,0.000,1:title
+And I Feel Fine... The Best Of The I.R.S. Years 1982-1987 (2 CD),R.E.M.,2006-09-30,116,1,0.000,1:title
+Andy Kim's Greatest Hits,Andy Kim,1974-12-21,190,6,0.000,1:title
+Kidz Bop Party Hits!,Kidz Bop Kids,2013-06-01,108,1,0.000,1:title
+Killer Queen / A Tribute To Queen,Various Artists,2005-08-27,104,1,0.000,2:various-artists
+"Motown Winners' Circle/No. 1 Hits, Vol. 2",Various Artists,1969-02-22,135,5,0.000,1:title
+Mr. Blue Sky: The Very Best Of Electric Light Orchestra,Electric Light Orchestra,2012-10-27,118,1,0.000,1:title
+Joy: A Christmas Collection,Avalon,2000-11-18,115,8,0.000,1:title
+Joy To The World: A Christmas Collection,Lincoln Brewster,2012-11-03,132,1,0.000,1:title
+Judy Garland's Greatest Hits,Judy Garland,1969-08-16,161,3,0.000,1:title
+Jugganauts: The Best Of ICP,Insane Clown Posse,2007-11-17,124,1,0.000,1:title
+Kindred Spirits: A Tribute To The Songs Of Johnny Cash,Various Artists,2002-10-12,140,2,0.000,2:various-artists
+Kinks' Greatest-celluloid Heroes,The Kinks,1976-06-26,144,5,0.000,1:title
+Larry Gatlin's Greatest Hits Vol.1,Larry Gatlin & The Gatlin Brothers,1978-12-23,171,9,0.000,1:title
+MTV Music Televison: The Best Of TRL Pop,Various Artists,2002-04-13,195,1,0.000,1:title
+Keith Whitley/A Tribute Album,Various Artists,1995-05-13,145,8,0.000,2:various-artists
+Ken Burns Jazz - The Definitive Billie Holiday,Billie Holiday,2001-02-10,174,2,0.000,1:title
+Ken Burns Jazz - The Definitive Louis Armstrong,Louis Armstrong,2001-01-27,142,5,0.000,1:title
+Kidz Bop Halloween Hits!,Kidz Bop Kids,2012-11-10,111,7,0.000,1:title
+The Voice: The Complete Season 7 Collection,Damien,2015-01-03,136,1,0.000,1:title
+"Andy Williams' Greatest Hits, Vol. 2",Andy Williams,1973-07-07,174,5,0.000,1:title
+Anniversary Special Vol.i,Earl Scruggs Revue,1975-06-21,104,10,0.000,1:title
 Anthology,"Grover Washington, Jr.",1981-10-24,149,7,0.000,1:title
-Wave Of Mutilation: Best Of Pixies,Pixies,2004-05-22,161,3,0.000,1:title
-Wallows Singles Collection 2017-2020,Wallows,2022-05-07,108,1,0.000,1:title
-Walk On The Wild Side-The Best Of Lou Reed,Lou Reed,1977-04-16,156,6,0.000,1:title
-ZZ Top: A Tribute From Friends,Various Artists,2011-10-29,121,1,0.000,2:various-artists
-Volume: The Best Of Paul Van Dyk,Paul Van Dyk,2009-06-27,115,1,0.000,1:title
-Voices: The Ultimate Gospel Collection,Various Artists,2008-04-26,127,12,0.000,1:title
-Voices In The Sky-Best Of The Moody Blues,The Moody Blues,1985-03-23,132,9,0.000,1:title
-Vicennial: 2 Decades Of Seether,Seether,2026-08-15,195,1,0.000,1:title
-A Donny Hathaway Collection,Donny Hathaway,2020-01-04,108,11,0.000,1:title
+Anthology,Marvin Gaye,1984-04-21,109,8,0.000,1:title
+Anthology,Quicksilver Messenger Service,1973-05-19,108,10,0.000,1:title
+The Voice: The Complete Season 6 Collection,Christina Grimmie,2016-07-02,192,1,0.000,1:title
+Let It Snow: A Holiday Musical Collection,Various Artists,2010-12-25,112,2,0.000,1:title
+Trio: The Complete Trio Collection,"Dolly Parton, Emmylou Harris, Linda Ronstadt",2016-10-01,124,1,0.000,1:title
+Turn It On Again: The Hits: The Tour Edition,Genesis,2007-09-29,132,3,0.000,1:title
+Ultimate,Ultimate,1979-03-03,157,11,0.000,1:title
+Ultimate Air Supply,Air Supply,2003-06-21,186,1,0.000,1:title
+A Tribute To Joni Mitchell,Various Artists,2007-05-12,103,3,0.000,2:various-artists
+A Tribute To Woody Guthrie - Part One,Various Artists,1972-04-29,183,2,0.000,2:various-artists
+A Tribute To Woody Guthrie - Part Two,Various Artists,1972-04-29,189,2,0.000,2:various-artists
+A Winter's Solstice: Silver Anniversary Edition,Various Artists,2001-12-01,176,3,0.000,re-release+1:title
+All The Good Sh**: 14 Solid Gold Hits 2000 - 2008,Sum 41,2009-04-04,154,1,0.000,1:title
+All-Time Greatest Hits,Paul Revere & The Raiders,1972-07-08,143,8,0.000,1:title
+These Dreams -- Heart's Greatest Hits,Heart,1997-03-29,131,13,0.000,1:title
+Thompson Twins Greatest Mixes,Thompson Twins,1988-08-27,175,6,0.000,1:title
+ThriveMix Presents: DanceNation: The Ultimate Party Mix!,DJ Skribble,2010-02-27,152,2,0.000,1:title
+Time Flies...The Best Of Huey Lewis & The News,Huey Lewis & The News,1996-11-16,185,1,0.000,1:title
+Time In A Bottle/jim Croce's Greatest Love Songs,Jim Croce,1977-02-26,170,3,0.000,1:title
+Al Green's Greatest Hits Volume II,Al Green,1977-07-02,134,9,0.000,1:title
+All-Time Greatest Hits,The Lettermen,1974-02-23,186,4,0.000,1:title
+Alternative Press: Summer Of Rock: Your Ultimate Guide,Various Artists,2009-07-25,165,2,0.000,1:title
+American Idol: 10th Anniversary: The Hits: Volume 1,Various Artists,2011-04-02,136,1,0.000,1:title
+America's Greatest Hero,Joey Scarbury,1981-08-22,104,9,0.000,1:title
+Time Pieces -- The Best Of Eric Clapton,Eric Clapton,1982-05-22,101,14,0.000,1:title
+Timeless Hits From The Past: Bluegrassed,Russell Moore & IIIrd Tyme Out,2013-01-26,161,1,0.000,1:title
+All Hits At The House Of Blues,Raphael Saadiq,2003-11-01,182,1,0.000,1:title
+All My Hits -- Todos Mis Exitos Vol. 2,Selena,2000-03-18,149,6,0.000,1:title
+Time's Makin' Changes - The Best Of Tesla,Tesla,1996-01-20,197,1,0.000,1:title
+Tom Jones' Greatest Hits,Tom Jones,1974-01-05,185,7,0.000,1:title
+Tomorrow's Hits,The Men,2014-03-22,172,1,0.000,1:title
+Tony Bennett's All-Time Greatest Hits,Tony Bennett,1972-10-21,175,7,0.000,1:title
+"Tony Bennett's Greatest Hits, Volume IV",Tony Bennett,1969-05-10,174,8,0.000,1:title
+Tony Sings The Great Hits Of Today!,Tony Bennett,1970-02-28,144,11,0.000,1:title
+"Touch Me Tonight, Best Of Shooting Star",Shooting Star,1989-11-04,151,7,0.000,1:title
+All-Time Greatest Hits,The Drifters,2013-03-30,166,10,0.000,1:title
+Ultimate Christmas 2,Various Artists,2004-12-11,150,3,0.000,1:title
+Ultimate Christmas Collection,Jackson 5,2009-11-14,108,9,0.000,1:title
+Ultimate Collection,Eurythmics,2005-11-26,116,2,0.000,1:title
+Ultimate Collection,Joe Cocker,2004-01-31,122,5,0.000,1:title
+Up From The Catacombs: The Best Of Jane's Addiction,Jane's Addiction,2006-10-07,188,1,0.000,1:title
 Very Best Of...Broadway Collection,Andrew Lloyd Webber,1996-12-21,155,7,0.000,1:title
-Voodoo Child: The Jimi Hendrix Collection,Jimi Hendrix,2001-05-26,112,4,0.000,1:title
-16 Biggest Hits,Merle Haggard,2016-05-07,167,3,0.000,1:title
+VH1 Storytellers/Greatest Moments,Culture Club,1998-08-29,148,2,0.000,1:title
+16 Greatest Hits,The James Gang,1973-12-08,181,5,0.000,1:title
+A Bouquet Of Hits,Ferrante & Teicher,1968-12-21,198,4,0.000,1:title
+A Collection,Third Eye Blind,2006-08-05,103,3,0.000,1:title
+Ultimate Divas,Various Artists,1999-06-26,174,1,0.000,1:title
+Ultimate Isaac Hayes: Can You Dig It?,Isaac Hayes,2005-11-19,171,1,0.000,1:title
+30 Trips Around the Sun: The Definitive Live Story 1965-1995,Grateful Dead,2015-10-10,161,1,0.000,1:title
+35 Biggest Hits,Hank Williams Jr.,2015-07-04,121,2,0.000,1:title
+40 #1 Hits,Ronnie Milsap,2001-01-27,178,2,0.000,1:title
+40: Forty Hits From Forty Years - 1977-2017,Foreigner,2017-06-17,106,9,0.000,1:title
+Ultimate New Wave Party 1998,Various Artists,1997-09-13,124,10,0.000,1:title
+Ultimate Sinatra: The Centennial Collection,Frank Sinatra,2015-05-09,145,1,0.000,1:title
 16 Biggest Hits,Johnny Cash & June Carter Cash,2006-03-18,126,4,0.000,1:title
+50 Years Of Hits,George Jones,2004-11-27,118,3,0.000,1:title
+50th Anniversary Reunion Concert,The Osmonds,2008-04-19,177,1,0.000,1:title
+83/93: An Anthology,Uncle Tupelo,2002-04-06,173,1,0.000,1:title
+99 Essential Chants,Various Artists,2009-07-04,133,1,0.000,1:title
+A 25th Anniversary In Show Business Salute To Ray Charles,Ray Charles,1971-11-20,152,10,0.000,1:title
+Live: Greatest Hits From Around The World,ZZ Top,2016-10-01,111,1,0.000,1:title
+Livin' Lovin' Rockin' Rollin': The 25th Anniversary Collection,Alabama,2006-02-18,120,1,0.000,1:title
+Loaded With Hits,Various Artists,2000-05-06,175,2,0.000,1:title
+Look At All The Love We Found: A Tribute To Sublime,Various Artists,2005-07-09,105,3,0.000,2:various-artists
+Legends Of The Lost And Found - New Greatest Stories Live,Harry Chapin,1979-10-27,163,3,0.000,1:title
+"A Decade Of Destruction, Volume 2",Five Finger Death Punch,2020-10-24,130,1,0.000,1:title
+A Decade Of Laughs,Bill Engvall,2004-11-13,183,1,0.000,1:title
+A Decade Of Steely Dan,Steely Dan,2017-09-23,122,1,0.000,1:title
+Retrospective,Indigo Girls,2000-10-21,128,4,0.000,1:title
+Return Of The Grievous Angel: A Tribute To Gram Parsons,Various Artists,1999-07-31,185,1,0.000,2:various-artists
+Greatest Hits,Jim Brickman,2004-05-22,134,3,0.000,1:title
+Greatest Hits,Joan Jett & the Blackhearts,2010-03-27,141,4,0.000,1:title
+Smooth Grooves -- The Essential Collection,Various Artists,2000-09-09,110,3,0.000,1:title
+Solid Goldsboro - Bobby Goldsboro's Greatest Hits,Bobby Goldsboro,1967-05-06,165,3,0.000,1:title
+Something Special! The Best Of Tommy James & The Shondells,Tommy James,1968-02-24,174,5,0.000,1:title
+Greatest Hits,Engelbert Humperdinck,1974-12-21,103,14,0.000,1:title
+Walk On The Wild Side-The Best Of Lou Reed,Lou Reed,1977-04-16,156,6,0.000,1:title
+Wallows Singles Collection 2017-2020,Wallows,2022-05-07,108,1,0.000,1:title
+Wave Of Mutilation: Best Of Pixies,Pixies,2004-05-22,161,3,0.000,1:title
+We Are Love: Special Edition,Il Volo,2013-06-15,111,4,0.000,re-release
+Ultimate Waylon Jennings,Waylon Jennings,2004-04-10,139,1,0.000,1:title
+Unchaind Melody: Best Of Righteous Brothers,The Righteous Brothers,1990-11-24,161,3,0.000,1:title
+Universal Smash Hits 3,Various Artists,2005-02-26,118,2,0.000,1:title
+Re-Machined: A Tribute To Deep Purple's Machine Head,Various Artists,2012-10-13,182,1,0.000,2:various-artists
 16 Biggest Hits,Charlie Daniels,2020-07-18,105,1,0.000,1:title
 16 Biggest Hits,Alan Jackson,2007-08-25,141,12,0.000,1:title
+WOW Hits 2018,Various Artists,2017-10-28,113,3,0.000,1:title
 14 Greatest Hits,Michael Jackson & The Jackson 5,1984-06-23,168,7,0.000,1:title
+Voices In The Sky-Best Of The Moody Blues,The Moody Blues,1985-03-23,132,9,0.000,1:title
+Voices: The Ultimate Gospel Collection,Various Artists,2008-04-26,127,12,0.000,1:title
+Volume: The Best Of Paul Van Dyk,Paul Van Dyk,2009-06-27,115,1,0.000,1:title
+Voodoo Child: The Jimi Hendrix Collection,Jimi Hendrix,2001-05-26,112,4,0.000,1:title
+"16 Original Big Hits, Volume 6",Various Artists,1967-04-15,108,18,0.000,1:title
+Ultimate Country Party 2,Various Artists,2000-05-06,141,5,0.000,1:title
 10th Anniversary,The Statler Brothers,1980-09-06,169,5,0.000,1:title
 #1 Hits Of The 50s And 60s,Various Artists,2007-06-23,123,2,0.000,1:title
-VH1 Storytellers/Greatest Moments,Culture Club,1998-08-29,148,2,0.000,1:title
-A Decade Of Steely Dan,Steely Dan,2017-09-23,122,1,0.000,1:title
-A Decade Of Laughs,Bill Engvall,2004-11-13,183,1,0.000,1:title
-"A Decade Of Destruction, Volume 2",Five Finger Death Punch,2020-10-24,130,1,0.000,1:title
-A Collection,Third Eye Blind,2006-08-05,103,3,0.000,1:title
-A Bouquet Of Hits,Ferrante & Teicher,1968-12-21,198,4,0.000,1:title
-A 25th Anniversary In Show Business Salute To Ray Charles,Ray Charles,1971-11-20,152,10,0.000,1:title
-99 Essential Chants,Various Artists,2009-07-04,133,1,0.000,1:title
-83/93: An Anthology,Uncle Tupelo,2002-04-06,173,1,0.000,1:title
-We Are Love: Special Edition,Il Volo,2013-06-15,111,4,0.000,re-release
-50 Years Of Hits,George Jones,2004-11-27,118,3,0.000,1:title
-40: Forty Hits From Forty Years - 1977-2017,Foreigner,2017-06-17,106,9,0.000,1:title
-40 #1 Hits,Ronnie Milsap,2001-01-27,178,2,0.000,1:title
-35 Biggest Hits,Hank Williams Jr.,2015-07-04,121,2,0.000,1:title
-Working Class Hero: The Definitive Lennon,John Lennon,2005-10-22,135,3,0.000,1:title
-Wilson Pickett's Greatest Hits,Wilson Pickett,1973-02-10,178,8,0.000,1:title
-Whitesnake's Greatest Hits,Whitesnake,1994-08-06,161,2,0.000,1:title
-What Was Done: Volume 1: A Decade Revisited,The Classic Crime,2014-11-22,153,1,0.000,1:title
+Young Lust:  The Aerosmith Anthology,Aerosmith,2001-12-08,191,1,0.000,1:title
+You're The Inspiration: A Collection,Peter Cetera,1997-06-07,134,13,0.000,1:title
+16 Greatest Hits,Steppenwolf,1973-02-24,152,9,0.000,1:title
 West Coast Seattle Boy: The Jimi Hendrix Anthology,Jimi Hendrix,2010-12-04,153,1,0.000,1:title
-50th Anniversary Reunion Concert,The Osmonds,2008-04-19,177,1,0.000,1:title
-Boots Randolph Plays The Great Hits Of Today,Boots Randolph,1972-12-02,192,3,0.000,1:title
-Booker T. & The M.G.'s Greatest Hits,Booker T. & The MG's,1970-11-14,132,8,0.000,1:title
-Bobby Womack's Greatest Hits,Bobby Womack,1974-12-14,142,7,0.000,1:title
-Bobby Vinton's Greatest Hits Of Love,Bobby Vinton,1970-01-17,138,8,0.000,1:title
-Bobby Vinton's All-Time Greatest Hits,Bobby Vinton,1972-11-25,119,16,0.000,1:title
-Bobby Vinton Sings The Golden Decade Of Love,Bobby Vinton,1975-06-28,154,5,0.000,1:title
-Bobby Goldsboro's Greatest Hits,Bobby Goldsboro,1970-07-04,103,10,0.000,1:title
-Bobby Goldsboro's 10th Anniversary Album,Bobby Goldsboro,1974-11-16,174,3,0.000,1:title
-Anthology Volume One: Cowboy Man,Lyle Lovett,2001-11-10,195,1,0.000,1:title
-Blur: The Best Of,Blur,2000-12-09,186,1,0.000,1:title
-Blondie 4(0)-Ever: Greatest Hits Deluxe Redux / Ghosts Of Download,Blondie,2014-05-31,109,1,0.000,1:title
-Blast! (The Latest And The Greatest),The Brothers Johnson,1983-01-22,138,5,0.000,1:title
-Blame It On Love And All The Great Hits,Smokey Robinson,1983-09-03,124,7,0.000,1:title
-Bill Withers Greatest Hits,Bill Withers,1981-05-16,183,3,0.000,1:title
-Bill Gaither's Best Of Homecoming 2001,Various Artists,2002-05-11,118,1,0.000,1:title
-Bill Black's Greatest Hits,Bill Black's Combo,1967-08-19,195,2,0.000,1:title
-Biggest Hits,Marty Robbins,1983-01-22,170,9,0.000,1:title
-Big Waves: Five Decades Of Surf Rock,Various Artists,2013-07-13,116,3,0.000,1:title
-Bobbie Gentry's Greatest!,Bobbie Gentry,1969-12-27,180,2,0.000,1:title
-Crunk Hits Vol. 3,Various Artists,2007-01-27,110,4,0.000,1:title
-Commodores Anthology,Commodores,1983-06-11,141,7,0.000,1:title
-Come Sail Away: The Styx Anthology,Styx,2004-05-22,136,1,0.000,1:title
-Collection,Spyro Gyra,1991-07-06,156,2,0.000,1:title
-Collection,Larry Carlton,1990-06-30,156,5,0.000,1:title
-Collaborations: 25th Anniversary Collection,Dave Koz,2015-08-22,187,1,0.000,1:title
-Classic Lightfoot (The Best Of Lightfoot/Volume 2),Gordon Lightfoot,1971-06-26,178,5,0.000,1:title
-City On A Hill--Songs Of Worship And Praise,Various Artists,2000-09-09,148,9,0.000,2:various-artists
-Bowie At The BEEB: The Best Of The BBC Sessions 68-72,David Bowie,2000-10-14,181,1,0.000,1:title
-Church: Songs Of Soul & Inspiration,Various Artists,2003-06-21,157,2,0.000,2:various-artists
-"Chuck Berry's Golden Decade, Vol. 2",Chuck Berry,1973-02-24,110,8,0.000,1:title
-Chubby Checker's Greatest Hits,Chubby Checker,1972-12-23,152,10,0.000,1:title
-Chronicle I,Creedence Clearwater Revival,1986-11-01,165,16,0.000,1:title
-Christmas Collection,Carpenters,2023-12-23,158,2,0.000,1:title
-"Chicago - Greatest Hits, Volume II",Chicago,1981-12-12,171,5,0.000,1:title
-Cash: Ultimate Gospel,Johnny Cash,2007-03-24,184,1,0.000,1:title
-Carpenters Gold: 35th Anniversary Edition,Carpenters,2004-02-28,101,10,0.000,1:title
-Burt Bacharach's Greatest Hits,Burt Bacharach,1974-12-14,173,5,0.000,1:title
-Cinderella: Tribute To A Classic,Various Artists,1995-10-28,176,3,0.000,2:various-artists
-Best Of Hilary Duff,Hilary Duff,2008-11-29,125,1,0.000,1:title
-Best Of Glen Campbell,Glen Campbell,1976-11-27,116,6,0.000,1:title
-Best Of Free,Free,1975-05-24,120,7,0.000,1:title
-Best Of Freddy Fender,Freddy Fender,1977-05-21,155,7,0.000,1:title
-Best Of Elvis Costello/The Attractions,Elvis Costello And The Attractions,1985-11-30,116,16,0.000,1:title
-Best Of Duke Ellington,Duke Ellington,2009-07-25,186,1,0.000,1:title
-Best Of Crusaders,The Crusaders,1976-12-18,122,10,0.000,1:title
-Best Of Brian Auger,Brian Auger,1977-04-23,151,3,0.000,1:title
-Big Hits [High Tide And Green Grass] (UK),The Rolling Stones,2019-04-27,176,1,0.000,1:title
-Best Of Ballads & Blues,Poison,2003-08-23,141,1,0.000,1:title
-Best Of: All My Rowdy Friends,Hank Williams Jr.,2012-04-14,153,1,0.000,1:title
-Best Of 25 Years,Sting,2011-11-05,104,1,0.000,1:title
-Best Of,Bruce Springsteen,2024-05-04,121,1,0.000,1:title
-Bella Donna (Deluxe Edition),Stevie Nicks,2016-11-26,128,1,0.000,re-release
-Believe: Songs Of Faith From Today's Top Country & Christian Artists,Various Artists,2006-09-09,142,4,0.000,2:various-artists
-Bad For Good: The Very Best Of Scorpions,Scorpions,2002-06-22,161,1,0.000,1:title
-Back To Basics/Essential Collection 1971-1992,Olivia Newton-John,1992-06-27,121,8,0.000,1:title
-At Worst...The Best Of,Boy George And Culture Club,1993-11-20,169,3,0.000,1:title
-Best Of Both Worlds,Davina,1998-04-25,180,2,0.000,1:title
-Big Band Hits Of The 30's & 40's!,Enoch Light & The Light Brigade,1971-07-24,176,5,0.000,1:title
-Beth Moore Presents: Songs Of Deliverance,Various Artists,2007-03-17,143,1,0.000,2:various-artists
-BET -- Best Of Planet Groove,Various Artists,1999-04-10,102,10,0.000,1:title
-Best Of Trammps,The Trammps,1978-09-09,139,6,0.000,1:title
-Best Of The J. Geils Band Two,The J. Geils Band,1979-07-21,129,5,0.000,1:title
-Best Of The Gaither Vocal Band,Gaither Vocal Band,2004-10-23,177,3,0.000,1:title
-Best Of The Blues Project,The Blues Project,1969-08-09,199,2,0.000,1:title
-"Best Of The Beach Boys, Vol. 3",The Beach Boys,1968-09-07,153,6,0.000,1:title
-Best Of Joan Baez,Joan Baez,1977-12-17,121,8,0.000,1:title
-Best Of Spinners,The Spinners,1973-05-12,115,19,0.000,1:title
-Best Of Sevendust (Chapter One 1997-2004),Sevendust,2006-01-14,156,2,0.000,1:title
-Best Of Scorpions Vol. 2,Scorpions,1984-08-04,175,4,0.000,1:title
-Best Of Scorpions,Scorpions,1979-11-17,180,4,0.000,1:title
-Best Of Restless Heart,Restless Heart,1991-11-16,144,12,0.000,1:title
-Best Of Norman Connors + Friends,Norman Connors,1979-01-13,175,5,0.000,1:title
-Best Of Me,Maxi Priest,1991-12-07,189,2,0.000,1:title
-Best Of Kansas,Kansas,1984-09-08,154,5,0.000,1:title
-Best Of Johnny Cash,Johnny Cash,2012-02-18,196,1,0.000,1:title
-Best Of The 80s,Various Artists,2011-04-09,181,1,0.000,1:title
-The 100 Most Essential Pieces Of Classical Music,Various Artists,2008-07-19,128,2,0.000,1:title
-T.g. Sheppard's Greatest Hits,T.G. Sheppard,1983-06-18,189,2,0.000,1:title
-Tennessee Christmas: A Holiday Collection,Point Of Grace,2008-12-13,174,1,0.000,1:title
-Ten Years Gone: The Best Of Everclear 1994-2004,Everclear,2004-10-23,182,1,0.000,1:title
-Television's Greatest Hits Volume II,Various Artists,1986-11-15,149,16,0.000,1:title
-"Tammy's Greatest Hits, Volume II",Tammy Wynette,1971-09-18,118,8,0.000,1:title
-Take A Bite Outta Rhyme: A Rock Tribute To Rap,Various Artists,2000-11-11,195,1,0.000,2:various-artists
-Super Hits,Roy Orbison,2011-02-19,104,10,0.000,1:title
-Greatest Hymns,Selah,2005-09-10,117,5,0.000,1:title
-Super Hits,Johnny Cash,2012-02-18,166,8,0.000,1:title
-Super Hits,Janis Joplin,2011-04-23,113,16,0.000,1:title
-Super Hits,Bob Dylan,2012-07-14,175,2,0.000,1:title
-Stray Arrows: A Collection Of Favorites,Chevelle,2012-12-22,195,1,0.000,1:title
-Stone Country: Country Artists Perform The Songs Of The Rolling Stones,Various Artists,1997-10-25,150,3,0.000,2:various-artists
-Still Stills-The Best Of Stephen Stills,Stephen Stills,1977-01-08,127,5,0.000,1:title
-Stax 50th Anniversary Celebration,Various Artists,2007-03-31,120,2,0.000,1:title
-Spencer Davis' Greatest Hits,The Spencer Davis Group,1968-03-30,195,3,0.000,1:title
-Super Hits,Mindy McCready,2013-03-09,156,1,0.000,1:title
-The Best Of ABBA: 20th Century Masters The Millennium Collection,ABBA,2011-12-10,189,1,0.000,1:title
-The Best Of,DMX,2015-03-21,154,1,0.000,1:title
-The Best Of,Creed,2025-12-06,103,5,0.000,1:title
-The Best Hits,Enrique Iglesias,2000-03-04,175,2,0.000,1:title
-The Archies Greatest Hits,The Archies,1970-11-28,114,12,0.000,1:title
-The Anthology 1962 - 1974,The Righteous Brothers,1990-10-27,178,3,0.000,1:title
-The Anita Kerr Singers Reflect On The Hits Of Burt Bacharach & Hal David,The Anita Kerr Singers,1969-03-22,162,6,0.000,1:title
-The Andrew Lloyd Webber Collection,Sarah Brightman,1999-06-26,110,17,0.000,1:title
-The 4 Seasons' Gold Vault of Hits,The 4 Seasons,1967-04-29,130,23,0.000,1:title
-The Album Collection,Joey + Rory,2016-04-23,192,1,0.000,1:title
-The 99 Most Essential Vivaldi Masterpieces,Various Artists,2009-11-14,106,1,0.000,1:title
-The 99 Most Essential Schubert Masterpieces,Various Artists,2010-07-24,183,1,0.000,1:title
-The 99 Most Essential Piano Pieces,Various Artists,2010-11-27,194,1,0.000,1:title
-The 99 Most Essential Opera Classics,Various Artists,2011-04-23,102,1,0.000,1:title
-The 99 Most Essential Autumn Classics,Various Artists,2011-10-29,187,1,0.000,1:title
-The 99 Most Essential Allegros,Various Artists,2010-09-11,121,1,0.000,1:title
-The 50 Most Essential Pieces Of Classical Music,Various Artists,2009-01-24,179,3,0.000,1:title
-The 50 Greatest Pieces Of Classical Music,London Philharmonic Orchestra,2011-05-07,136,2,0.000,1:title
-The Alligator 20th Anniversary Collection,Various Artists,1991-05-18,187,1,0.000,1:title
-Return Of The Grievous Angel: A Tribute To Gram Parsons,Various Artists,1999-07-31,185,1,0.000,2:various-artists
-Retrospective,Indigo Girls,2000-10-21,128,4,0.000,1:title
-Re-Machined: A Tribute To Deep Purple's Machine Head,Various Artists,2012-10-13,182,1,0.000,2:various-artists
-Reloaded: Greatest Hits,Tom Jones,2003-11-01,127,10,0.000,1:title
-Ray Price's All-Time Greatest Hits,Ray Price,1972-09-09,165,10,0.000,1:title
-Ray Conniff's Greatest Hits,Ray Conniff,1969-07-12,158,5,0.000,1:title
-"Rap's Greatest Hits, Volume 2",Various Artists,1987-05-02,167,4,0.000,1:title
-Rap's Greatest Hits,Various Artists,1969-07-05,114,24,0.000,1:title
-Songs Of The Siren,Various Artists,2013-07-13,188,1,0.000,2:various-artists
-Pure 80's Love: The #1 Hits,Various Artists,2003-02-15,197,1,0.000,1:title
-Pure 80's Hits,Various Artists,2001-03-31,184,1,0.000,1:title
-Profiles II - The Best Of Emmylou Harris,Emmylou Harris,1984-10-06,176,6,0.000,1:title
-Private Collection,Jon And Vangelis,1983-08-13,148,7,0.000,1:title
-Prince Of The South... The Hits,Mystikal,2004-08-28,140,1,0.000,1:title
-Premiere Collection,Andrew Lloyd Webber,1991-05-25,130,14,0.000,1:title
-Power Of Great Music: Best Of James Ingram,James Ingram,1991-10-19,168,3,0.000,1:title
-Portrait Of A Legend: 1951-1964,Sam Cooke,2012-08-04,135,1,0.000,1:title
-Pop! The First 20 Hits,Erasure,1992-12-12,112,15,0.000,1:title
-"Ramsey Lewis' Newly Recorded All-Time, Non-Stop Golden Hits",Ramsey Lewis,1973-10-13,198,3,0.000,1:title
-Songs Of The Humpback Whale,Various Artists,1971-03-27,176,8,0.000,2:various-artists
-Something Special! The Best Of Tommy James & The Shondells,Tommy James,1968-02-24,174,5,0.000,1:title
-Solid Goldsboro - Bobby Goldsboro's Greatest Hits,Bobby Goldsboro,1967-05-06,165,3,0.000,1:title
-Smooth Grooves -- The Essential Collection,Various Artists,2000-09-09,110,3,0.000,1:title
-Smile!/The Best Of Tim Weisberg,Tim Weisberg,1979-06-09,169,4,0.000,1:title
-Slammin' Wrestling Hits,Various Artists,1999-02-13,111,10,0.000,1:title
-Skydog: The Duane Allman Retrospective,Duane Allman,2013-04-06,190,1,0.000,1:title
-Six Hits (EP),Weezer,2011-07-09,168,1,0.000,1:title
-Rip It To Shreds-The Animals Greatest Hits Live,The Animals,1984-09-22,193,3,0.000,1:title
-Shout To The Lord: The Platinum Collection Featuring Darlene Zschech,Various Artists,2001-01-27,168,3,0.000,1:title
-Shine: The Hits,newsboys,2000-11-11,122,10,0.000,1:title
-She Was Country When Country Wasn't Cool: A Tribute To Barbara Mandrell,Various Artists,2006-11-04,121,1,0.000,2:various-artists
-Score: 20th Anniversary World Tour Live,Dream Theater With The Octavarium Orchestra,2006-09-16,134,1,0.000,1:title
-Ruthless Records Tenth Anniversary Compilation -- Decade Of Game,Various Artists,1998-04-11,119,2,0.000,1:title
-{Rotten Apples}: The Smashing Pumpkins Greatest Hits,The Smashing Pumpkins,2024-08-24,120,1,0.000,1:title
-Rod McKuen's Greatest Hits-2,Rod McKuen,1970-09-19,148,8,0.000,1:title
-Road To The Riche$: The Best Of The Purple City Mixtapes,Purple City,2005-04-09,164,1,0.000,1:title
-Rita Coolidge/Greatest Hits,Rita Coolidge,1981-02-14,107,8,0.000,1:title
-Silky Soul Music... An All-Star Tribute To Maze Featuring Frankie Beverly,Various Artists,2009-10-17,102,3,0.000,2:various-artists
-The Best Of Ivan Parker: From The Homecoming Series,Ivan Parker,2008-06-14,188,1,0.000,1:title
-The Best Of Isaac Hayes,Isaac Hayes,1975-08-23,165,4,0.000,1:title
-The Best Of Iron Butterfly/Evolution,Iron Butterfly,1971-12-25,137,6,0.000,1:title
-The Best Of INXS,INXS,2002-11-02,144,1,0.000,1:title
-"The Best Of Herman's Hermits, Volume III",Herman's Hermits,1968-01-13,102,8,0.000,1:title
-"The Best Of Herman's Hermits, Volume 2",Herman's Hermits,1967-04-15,106,13,0.000,1:title
-The Best Of Herbie Mann,Herbie Mann,1970-03-28,189,2,0.000,1:title
-The Best Of Hanson: Live And Electric,Hanson,2005-10-29,182,1,0.000,1:title
-The Best Of Al Martino,Al Martino,1968-08-31,108,16,0.000,1:title
-The Best Of Gino Vannelli,Gino Vannelli,1981-09-19,172,2,0.000,1:title
-The Best Of Freda Payne,Freda Payne,1972-04-15,152,8,0.000,1:title
-The Best Of Foreigner 4 & More,Foreigner,2015-03-07,162,4,0.000,1:title
-The Best Of Firefall,Firefall,1981-12-26,186,4,0.000,1:title
-The Best Of Ferrante & Teicher,Ferrante & Teicher,1971-03-06,134,9,0.000,1:title
-"The Best Of Fare Thee Well Chicago-IL, Soldier Field, July 3rd-4th-5th-2015",Grateful Dead,2015-12-12,130,1,0.000,1:title
-The Best Of England Dan & John Ford Coley,England Dan & John Ford Coley,1980-01-05,194,2,0.000,1:title
-"The Best Of Emerson, Lake And Palmer","Emerson, Lake & Palmer",1980-11-29,108,7,0.000,1:title
-The Best Of Hank & Hank,"Hank Williams Jr. & Hank Williams, Sr.",1993-01-23,179,1,0.000,1:title
-The Best Of Manhattan Transfer,The Manhattan Transfer,1981-12-12,103,11,0.000,1:title
-The Best Of Mandy Moore,Mandy Moore,2004-12-04,148,1,0.000,1:title
-The Best Of Mandrill,Mandrill,1975-07-26,194,2,0.000,1:title
-The Best Of Lynn Anderson,Lynn Anderson,1969-05-03,180,3,0.000,1:title
-The Best Of Louis Armstrong: 20th Century Masters The Millennium Collection,Louis Armstrong,2000-07-15,192,1,0.000,1:title
-The Best Of Lou Rawls,Lou Rawls,1968-08-31,103,16,0.000,1:title
-The Best Of Kool And The Gang,Kool & The Gang,1971-09-25,157,8,0.000,1:title
-The Best Of Kiss: 20th Century Masters The Millenium Collection,KISS,2003-08-23,132,1,0.000,1:title
-The Best Of Jackson 5: 20th Century Masters The Millennium Collection,Jackson 5,2012-01-28,114,13,0.000,1:title
-The Best Of Johnny Mathis 1975-1980,Johnny Mathis,1980-12-27,140,7,0.000,1:title
-The Best Of John Klemmer-volume I/mosaic,John Klemmer,1979-11-24,187,2,0.000,1:title
-The Best Of Joe Tex,Joe Tex,1967-09-02,168,4,0.000,1:title
-The Best Of Joe Simon,Joe Simon,1972-12-30,147,8,0.000,1:title
-The Best Of Jimmy Smith,Jimmy Smith,1967-12-09,185,4,0.000,1:title
-The Best Of Jerry Reed,Jerry Reed,1972-07-15,116,12,0.000,1:title
-The Best Of Jerry Lee Lewis,Jerry Lee Lewis,1970-05-09,114,14,0.000,1:title
-The Best Of Jerry Jeff Walker,Jerry Jeff Walker,1980-07-19,185,3,0.000,1:title
-The Best Of Jerry Butler,Jerry Butler,1970-06-27,167,5,0.000,1:title
-The Best of King Curtis,King Curtis,1968-12-21,190,4,0.000,1:title
-"The Best Of Charley Pride, Vol. III",Charley Pride,1977-01-22,188,2,0.000,1:title
-The Best Of Carla Thomas,Carla Thomas,1969-07-19,190,4,0.000,1:title
-The Best Of Buffy Sainte-Marie,Buffy Sainte-Marie,1970-10-24,142,7,0.000,1:title
-The Best Of Buddy Holly: 20th Century Masters The Millennium Collection,Buddy Holly,2012-02-04,157,2,0.000,1:title
-The Best Of Buble,Michael Buble,2024-10-12,159,1,0.000,1:title
-The Best Of Booker T. & The MG's,Booker T. & The MG's,1968-11-23,167,11,0.000,1:title
-The Best Of Bill Withers: Lean On Me,Bill Withers,2015-06-13,131,7,0.000,1:title
-The Best Of Bill Withers,Bill Withers,1975-05-17,182,2,0.000,1:title
-"The Best Of Eddy Arnold, Volume II",Eddy Arnold,1970-05-30,146,2,0.000,1:title
-The Best Of B.B. King: 20th Century Masters The Millenium Collection,B.B. King,2001-01-13,145,2,0.000,1:title
-The Best Of B.B. King,B.B. King,1973-02-24,101,11,0.000,1:title
-The Best Of Barbara Mandrell,Barbara Mandrell,1979-02-24,170,4,0.000,1:title
-The Best Of Atreyu,Atreyu,2007-02-10,103,3,0.000,1:title
-The Best Of Anita Baker,Anita Baker,2002-07-06,118,16,0.000,1:title
-The Best Of Andrew Lloyd Webber,The Starlight Orchestra And Singers,1997-05-03,184,1,0.000,1:title
-The Best Of Amy Grant: 20th Century Masters The Christmas Collection,Amy Grant,2003-12-20,166,1,0.000,1:title
-The Best Of America,Various Artists,2002-07-20,187,1,0.000,1:title
-The Best Of Allman Brothers Band: 20th Century Masters: The Millennium Coll,The Allman Brothers Band,1981-11-21,189,3,0.000,1:title
-The Best Of Bill Deal & The Rhondels,Bill Deal & The Rhondels,1970-04-11,185,2,0.000,1:title
-The Best Of Eddie Rabbitt,Eddie Rabbitt,1979-11-24,151,12,0.000,1:title
-The Best Of Eddie Harris,Eddie Harris,1970-04-18,191,3,0.000,1:title
-The Best Of Ed Ames,Ed Ames,1969-10-18,119,16,0.000,1:title
-"The Best Of Earth, Wind & Fire, Vol. II","Earth, Wind & Fire",1988-12-10,190,4,0.000,1:title
-"The Best Of E-40: Yesterday, Today & Tomorrow",E-40,2004-09-11,133,1,0.000,1:title
-The Best Of Donovan,Donovan,1969-11-08,135,7,0.000,1:title
-The Best Of Donna Summer: 20th Century Masters: The Millennium Collection,Donna Summer,2012-06-30,101,10,0.000,1:title
-The Best Of Donell Jones,Donell Jones,2007-10-13,123,1,0.000,1:title
-The Best Of Chuck Berry: 20th Century Masters The Millennium Collection,Chuck Berry,2012-02-18,134,4,0.000,1:title
-The Best Of Depeche Mode: Volume 1,Depeche Mode,2006-12-02,148,1,0.000,1:title
-"The Best Of Dean Martin, Vol. 2",Dean Martin,1969-02-22,145,7,0.000,1:title
-The Best Of Dave Mason,Dave Mason,1974-06-29,183,9,0.000,1:title
-The Best Of Dave Edmunds,Dave Edmunds,1982-01-09,163,5,0.000,1:title
-The Best Of Dark Horse,George Harrison,1989-11-04,132,6,0.000,1:title
-The Best Of Crosby/Nash,David Crosby/Graham Nash,1978-10-28,150,4,0.000,1:title
-The Best Of Country Sing The Best Of Disney,Various Artists,1996-10-12,107,26,0.000,1:title
-The Best Of Clarence Carter,Clarence Carter,1971-05-22,103,10,0.000,1:title
-The Best Of Chuck Mangione,Chuck Mangione,1978-09-16,105,6,0.000,1:title
-The Best of Diana Ross & The Supremes: 20th Century Masters The Millennum C,Diana Ross & The Supremes,2013-08-24,200,1,0.000,1:title
-Kidz Bop Party Hits!,Kidz Bop Kids,2013-06-01,108,1,0.000,1:title
-Kidz Bop Halloween Hits!,Kidz Bop Kids,2012-11-10,111,7,0.000,1:title
-Ken Burns Jazz - The Definitive Louis Armstrong,Louis Armstrong,2001-01-27,142,5,0.000,1:title
-Ken Burns Jazz - The Definitive Billie Holiday,Billie Holiday,2001-02-10,174,2,0.000,1:title
-Keith Whitley/A Tribute Album,Various Artists,1995-05-13,145,8,0.000,2:various-artists
-Just Can't Get Enough: Hits Of '80s Boxed Set,Various Artists,2015-07-18,167,1,0.000,1:title
-Just Another Band From East L.A.: A Collection,Los Lobos,1993-09-18,196,1,0.000,1:title
-Jugganauts: The Best Of ICP,Insane Clown Posse,2007-11-17,124,1,0.000,1:title
-Pointer Sisters' Greatest Hits,The Pointer Sisters,1982-11-13,178,3,0.000,1:title
-Joy To The World: A Christmas Collection,Lincoln Brewster,2012-11-03,132,1,0.000,1:title
-Joy: A Christmas Collection,Avalon,2000-11-18,115,8,0.000,1:title
-Johnny's Greatest Hits,Johnny Mathis,1967-05-13,144,63,0.000,1:title
-Johnny Rivers' Golden Hits,Johnny Rivers,1967-07-01,150,11,0.000,1:title
-Johnny Mathis Gold: A 50th Anniversary Christmas,Johnny Mathis,2006-12-30,191,1,0.000,1:title
-Johnny Mathis Gold: A 50th Anniversary Celebration,Johnny Mathis,2006-12-30,171,1,0.000,1:title
-Johnny Mathis' All-Time Greatest Hits,Johnny Mathis,1972-06-24,141,15,0.000,1:title
-Johnnie Taylor's Greatest Hits,Johnnie Taylor,1970-12-19,141,5,0.000,1:title
-Judy Garland's Greatest Hits,Judy Garland,1969-08-16,161,3,0.000,1:title
-"Marty Robbin's Greatest Hits,volume Iv",Marty Robbins,1971-05-08,143,10,0.000,1:title
-Marianne Faithfull's Greatest Hits,Marianne Faithfull,1969-04-05,171,10,0.000,1:title
-Make Your Mark: Ultimate Playlist,Various Artists,2012-11-10,144,4,0.000,1:title
-Major Lazer Essentials,Major Lazer,2018-11-03,188,1,0.000,1:title
-Magic: The Very Best Of Olivia Newton-John,Olivia Newton-John,2001-09-29,150,2,0.000,1:title
-Lynn Anderson's Greatest Hits,Lynn Anderson,1972-11-11,129,14,0.000,1:title
-Luciano Pavarotti: The Greatest Tenor Of All Time,Luciano Pavarotti,2007-09-22,150,1,0.000,1:title
-Look At All The Love We Found: A Tribute To Sublime,Various Artists,2005-07-09,105,3,0.000,2:various-artists
-Killer Queen / A Tribute To Queen,Various Artists,2005-08-27,104,1,0.000,2:various-artists
-Livin' Lovin' Rockin' Rollin': The 25th Anniversary Collection,Alabama,2006-02-18,120,1,0.000,1:title
-Live: Greatest Hits From Around The World,ZZ Top,2016-10-01,111,1,0.000,1:title
-Little Richard's Greatest Hits,Little Richard,1967-08-19,184,3,0.000,1:title
-Lil' Flip And Sucka Free Present 7-1-3 And The Undaground Legend: Remixed,Various Artists,2003-04-19,167,2,0.000,1:title
-Let It Snow: A Holiday Musical Collection,Various Artists,2010-12-25,112,2,0.000,1:title
-Legends Of The Lost And Found - New Greatest Stories Live,Harry Chapin,1979-10-27,163,3,0.000,1:title
-Larry Gatlin's Greatest Hits Vol.1,Larry Gatlin & The Gatlin Brothers,1978-12-23,171,9,0.000,1:title
-Kinks' Greatest-celluloid Heroes,The Kinks,1976-06-26,144,5,0.000,1:title
-Kindred Spirits: A Tribute To The Songs Of Johnny Cash,Various Artists,2002-10-12,140,2,0.000,2:various-artists
-Loaded With Hits,Various Artists,2000-05-06,175,2,0.000,1:title
-Hits Of The 70s,Various Artists,2007-06-30,200,1,0.000,1:title
-Hits Mix,Celia Cruz,2003-08-02,106,7,0.000,1:title
-Hits & Hymns,Jimmy Fortune,2015-11-14,156,1,0.000,1:title
-"Hits, Chapter One",Sammy Kershaw,1995-09-30,131,6,0.000,1:title
-Hits 1979-1989,Rosanne Cash,1989-04-01,152,7,0.000,1:title
-Hits,New Found Glory,2008-04-05,167,1,0.000,1:title
-Hits,Joni Mitchell,1996-11-16,161,2,0.000,1:title
-History: America's Greatest Hits,America,2026-04-18,180,5,0.000,1:title
-John Conlee's Greatest Hits,John Conlee,1983-06-11,166,6,0.000,1:title
-Hearts Of Gold - The Pop Collection,Various Artists,1991-06-15,198,1,0.000,1:title
-Hannah Montana: Hits Remixed,Hannah Montana,2008-09-06,103,5,0.000,1:title
-"Hank Williams, Jr.'s Greatest Hits",Hank Williams Jr.,1982-11-13,107,55,0.000,1:title
-Halloween Hits,Various Artists,1991-11-16,190,1,0.000,1:title
-GRP Christmas Collection Volume 3,Various Artists,1993-12-25,185,1,0.000,1:title
-"GRP Christmas Collection, Volume 2",Various Artists,1991-12-14,137,4,0.000,1:title
-Greatest Story Never Told Chapter 2: Bread And Circuses,Saigon,2012-11-24,189,1,0.000,1:title
-Greatest Sports Rock And Jams Volume 2,Various Artists,1997-10-04,192,4,0.000,1:title
-Greatest Sports Rock And Jams,Various Artists,1997-05-03,129,15,0.000,1:title
-Heavy Hits!,Various Artists,1969-08-09,151,2,0.000,1:title
-Joe South's Greatest Hits,Joe South,1970-09-12,125,11,0.000,1:title
-Joe Cocker's Greatest Hits,Joe Cocker,1977-12-10,114,8,0.000,1:title
-Jimmy Smith's Greatest Hits!,Jimmy Smith,1968-06-08,128,4,0.000,1:title
-Jerry Vale Sings The Great Hits Of Nat King Cole,Jerry Vale,1972-02-12,200,2,0.000,1:title
-Jerry Vale Sings 16 Greatest Hits Of The 60's,Jerry Vale,1970-02-14,196,2,0.000,1:title
-Jerry Clower's Greatest Hits,Jerry Clower,2011-04-30,189,1,0.000,1:title
-Jerry Butler's Golden Hits Live,Jerry Butler,1968-03-16,178,2,0.000,1:title
-I've Always Been Crazy: A Tribute To Waylon Jennings,Various Artists,2003-09-06,131,2,0.000,2:various-artists
-Hits Of The 90's,Various Artists,2013-07-13,137,6,0.000,1:title
-"Inspired By The Chronicles Of Narnia: The Lion, The Witch And The Wardrobe",Various Artists,2005-10-15,110,10,0.000,1:title
-Indecent Exposure (Some Of The Best Of George Carlin),George Carlin,1979-01-06,112,8,0.000,1:title
-In Utero: 20th Anniversary Super Deluxe,Nirvana,2013-10-12,112,1,0.000,re-release+1:title
-I Did My Best - Greatest Hits,Dane Cook,2010-12-11,165,1,0.000,1:title
-I Am An Elvis Fan: A Collection Of Elvis Songs Chosen By The Fans,Elvis Presley,2012-08-18,137,2,0.000,1:title
-Hustle Hits,Various Artists,1976-04-10,177,2,0.000,1:title
-Hits/Greatest & Others,Joan Baez,1973-07-07,163,8,0.000,1:title
-Hits Unlimited,2 Unlimited,1996-03-09,107,8,0.000,1:title
-"Hits, Rarities & Remixes",A Tribe Called Quest,2003-07-05,190,1,0.000,1:title
-Isleys' Greatest Hits,The Isley Brothers,1973-12-22,195,3,0.000,1:title
-Passion: The Essential Collection,Passion,2014-11-29,133,1,0.000,1:title
-Original Hits,Pitbull,2012-05-26,134,2,0.000,1:title
-Original Golden Hits - Volume 2,Jerry Lee Lewis,1969-09-27,122,5,0.000,1:title
-Original Golden Hits - Volume 1,Jerry Lee Lewis,1969-09-27,119,4,0.000,1:title
-Opus Collection: Rockaway Beach,The Ramones,2012-09-01,153,2,0.000,1:title
-Opus Collection: A Man Called Trane,John Coltrane,2008-06-28,107,7,0.000,1:title
-Opus Collection,The Who,2012-11-17,161,1,0.000,1:title
-Opus Collection,Leonard Cohen,2015-02-07,177,1,0.000,1:title
-Marvin Gaye Super Hits,Marvin Gaye,1970-11-07,117,6,0.000,1:title
-One Step Up / Two Steps Down: The Songs Of Bruce Springsteen,Various Artists,1997-10-11,193,1,0.000,2:various-artists
-On The Other Hand: All The Number Ones,Randy Travis,2015-05-09,191,2,0.000,1:title
-O.C. Smith's Greatest Hits,O.C. Smith,1970-09-19,177,5,0.000,1:title
-N.W.A. Straight Outta Compton 10th Anniversary Tribute,Various Artists,1998-12-19,142,2,0.000,1:title+2:various-artists
-Number One Hits,The Judds,1995-06-03,187,1,0.000,1:title
-NOW That's What I Call The Modern Songbook,Various Artists,2011-02-26,136,2,0.000,2:various-artists
-NOW That's What I Call The 1990s,Various Artists,2010-11-27,173,1,0.000,2:various-artists
-NOW That's What I Call Tailgate Anthems,Various Artists,2017-08-26,191,1,0.000,2:various-artists
-NOW That's What I Call Rock,Various Artists,2016-02-13,137,1,0.000,2:various-artists
-Only Love - The Best Of Nana Mouskouri,Nana Mouskouri,1991-10-05,141,6,0.000,1:title
-Point At You & Four More Hits  (EP),Justin Moore,2013-04-20,172,1,0.000,1:title
-Playlist: The Very Best Of The Dixie Chicks,Dixie Chicks,2010-06-19,115,2,0.000,1:title
-Playlist: The Very Best Of Teddy Pendergrass,Teddy Pendergrass,2010-02-20,173,1,0.000,1:title
-Playlist: The Very Best Of Simon & Garfunkel,Simon & Garfunkel,2016-02-13,159,9,0.000,1:title
-Playlist: The Very Best Of Montgomery Gentry,Montgomery Gentry,2017-09-30,143,1,0.000,1:title
-Playlist: The Very Best Of Meat Loaf,Meat Loaf,2012-12-08,116,1,0.000,1:title
-Playlist: The Very Best Of Marvin Sapp,Marvin Sapp,2011-02-12,141,3,0.000,1:title
-Playlist: The Very Best Of Johnny Cash,Johnny Cash,2012-12-08,140,1,0.000,1:title
-Peaches & Herb's Greatest Hits,Peaches & Herb,1968-09-21,187,3,0.000,1:title
-Playlist: The Very Best Of Clay Aiken,Clay Aiken,2009-04-18,173,1,0.000,1:title
-Playlist: The Very Best Of Britney Spears,Britney Spears,2012-12-08,111,1,0.000,1:title
-Playlist: The Very Best Of Alan Jackson,Alan Jackson,2012-12-08,146,1,0.000,1:title
-Played In Space!: The Best Of Something Corporate,Something Corporate,2010-05-15,155,1,0.000,1:title
-Play It How It Go: Collection,B.G.,2006-08-26,191,1,0.000,1:title
-Platinum & Gold Collection,Eartha Kitt,2023-12-23,116,5,0.000,1:title
-Photograph: The Very Best Of Ringo,Ringo Starr,2007-09-15,130,2,0.000,1:title
-Phil Ochs Greatest Hits,Phil Ochs,1970-03-14,194,2,0.000,1:title
-Personal Christmas Collection,Andy Williams,2012-11-24,115,21,0.000,1:title
-Playlist: The Very Best Of Elvis Presley,Elvis Presley,2008-08-30,188,1,0.000,1:title
-Neal Sedaka's Greatest Hits,Neil Sedaka,1977-10-22,143,5,0.000,1:title
-Narada Christmas Collection Volume 2,Various Artists,1992-12-19,166,2,0.000,1:title
-My Girl: The Very Best Of The Temptations,The Temptations,2002-05-04,167,1,0.000,1:title
-MTV Music Televison: The Best Of TRL Pop,Various Artists,2002-04-13,195,1,0.000,1:title
-Mr. Blue Sky: The Very Best Of Electric Light Orchestra,Electric Light Orchestra,2012-10-27,118,1,0.000,1:title
-"Motown Winners' Circle/No. 1 Hits, Vol. 2",Various Artists,1969-02-22,135,5,0.000,1:title
-"Motown Winners' Circle/No. 1 Hits, Vol. 1",Various Artists,1969-02-22,159,4,0.000,1:title
-Mothermania/The Best Of The Mothers,Mothers Of Invention,1969-04-05,151,9,0.000,1:title
-NOW That's What I Call New Wave 80s,Various Artists,2015-08-29,106,1,0.000,2:various-artists
-More Sun Splashin' -- 16 Hot Summer Hits!,Various Artists,1997-07-26,179,1,0.000,1:title
-Monster Mash & Other Terrifying Hits,The Countdown Singers,2010-10-02,107,7,0.000,1:title
-Monster Ballads: The Ultimate Set,Various Artists,2009-09-05,109,4,0.000,1:title
-Moments Greatest Hits,The Moments,1971-03-27,184,7,0.000,1:title
-Milestones - Greatest Hits,Holly Dunn,1991-08-17,162,1,0.000,1:title
-MELT (Deluxe),SHAED,2020-01-18,152,2,0.000,re-release
-Master Of Puppets (Super Deluxe),Metallica,2017-12-02,165,1,0.000,re-release
-"Marvin Gaye/Greatest Hits, Vol. 2",Marvin Gaye,1967-09-30,178,5,0.000,1:title
-Marvin Gaye & Tammi Terrell Greatest Hits,Tammi Terrell,1970-06-13,171,3,0.000,1:title
-Most Known Hits,Three 6 Mafia,2005-12-03,154,1,0.000,1:title
-NOW That's What I Call Merry Christmas (2018),Various Artists,2018-12-08,164,2,0.000,2:various-artists
-NOW That's What I Call Faith,Various Artists,2010-04-10,143,2,0.000,2:various-artists
-NOW That's What I Call Dance Classics,Various Artists,2009-11-21,108,2,0.000,2:various-artists
-"NOW That's What I Call Country, Volume 12",Various Artists,2019-04-20,181,1,0.000,2:various-artists
-NOW That's What I Call Classic Rock Hits,Various Artists,2012-05-19,106,3,0.000,1:title+2:various-artists
-NOW That's What I Call Broadway,Various Artists,2016-05-21,121,1,0.000,2:various-artists
-NOW That's What I Call A Workout 2017,Various Artists,2017-01-28,101,5,0.000,2:various-artists
-NOW That's What I Call A Workout,Various Artists,2013-01-19,115,2,0.000,2:various-artists
-Neil Sedaka Sings His Greatest Hits,Neil Sedaka,1975-03-01,161,4,0.000,1:title
-NOW Latino 4,Various Artists,2009-04-11,165,2,0.000,2:various-artists
-NOW 79,Various Artists,2021-08-21,187,1,0.000,2:various-artists
-NOW 78,Various Artists,2021-05-15,185,1,0.000,2:various-artists
-NOW 77,Various Artists,2021-02-13,125,1,0.000,2:various-artists
-Now 75,Various Artists,2020-08-22,150,1,0.000,2:various-artists
-NOW 74,Various Artists,2020-05-16,141,1,0.000,2:various-artists
-No End In Sight: The Very Best Of Foreigner,Foreigner,2008-08-02,132,11,0.000,1:title
-Nina Revisited... A Tribute To Nina Simone,Various Artists,2015-08-01,143,1,0.000,2:various-artists
-Nevermind (Super Deluxe Edition),Nirvana,2011-10-15,131,1,0.000,re-release
-NOW That's What I Call 90's Pop,Various Artists,2017-02-18,154,1,0.000,2:various-artists
