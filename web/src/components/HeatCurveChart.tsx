@@ -54,8 +54,8 @@ export function HeatCurveChart({ heats, backdrop }: { heats: number[]; backdrop?
 
         {heats.length > 0 && (
           <>
-            <path d={area} fill="url(#heat-curve-grad)" opacity="0.28" />
-            <path d={line} fill="none" stroke="url(#heat-curve-grad)" strokeWidth="2.5" strokeLinejoin="round" />
+            <path d={area} fill="url(#heat-curve-grad)" opacity="0.45" />
+            <path d={line} fill="none" stroke="url(#heat-curve-grad)" strokeWidth="5" strokeLinejoin="round" />
           </>
         )}
         {heats.length < 2 && (
