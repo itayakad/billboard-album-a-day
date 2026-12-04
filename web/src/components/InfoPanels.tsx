@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 
 import { chartTime } from "../lib/chart";
+import { dataUrl } from "../lib/data";
 
 type Extra = Record<string, { weeks_at_1: number; weeks_top10: number; first: string; last: string; tracks?: number }>;
 type Songs = Record<string, string>;
 let songsCache: Promise<Songs> | null = null;
 const loadSongs = () =>
-  (songsCache ??= fetch("./top_songs.json")
+  (songsCache ??= fetch(dataUrl("top_songs.json"))
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({})));
 let extraCache: Promise<Extra> | null = null;
 const loadExtra = () =>
-  (extraCache ??= fetch("./extra_stats.json")
+  (extraCache ??= fetch(dataUrl("extra_stats.json"))
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({})));
 import type { Album } from "../types";

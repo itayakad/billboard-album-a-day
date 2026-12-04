@@ -12,6 +12,7 @@ import { ProviderPicker } from "./components/ProviderPicker";
 import { History } from "./components/History";
 import { Stats } from "./components/Stats";
 import { Settings } from "./components/Settings";
+import { dataUrl } from "./lib/data";
 
 type Tab = "today" | "history" | "stats" | "settings";
 
@@ -68,7 +69,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    fetch("./albums.json")
+    fetch(dataUrl("albums.json"))
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then(setAlbums)
       .catch((e) => setError(String(e.message ?? e)));

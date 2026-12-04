@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
+import { dataUrl } from "./data";
 
 /** colors.json: album id -> [primary, secondary] hex colors taken from the cover. */
 export type ColorsFile = Record<string, [string, string]>;
 
 let cache: Promise<ColorsFile> | null = null;
 const loadColors = () =>
-  (cache ??= fetch("./colors.json")
+  (cache ??= fetch(dataUrl("colors.json"))
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({})));
 
