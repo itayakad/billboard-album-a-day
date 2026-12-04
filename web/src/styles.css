@@ -2787,3 +2787,8 @@ header.topbar {
 .catalog-sort-btn {
   flex: none;
 }
+
+/* Menu lists (sort sheet): flat rows split by a straight line, like All Albums, not the global pill button shape */
+.sort-list button {
+  border-radius: 0 !important;
+}
