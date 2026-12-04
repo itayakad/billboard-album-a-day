@@ -2800,3 +2800,14 @@ header.topbar {
   padding: 4px 16px 8px;
   box-shadow: 0 -24px 0 var(--bg);
 }
+
+/* Mount Rushmore: bigger covers, raised so the front ridge hides less of them */
+.rushmore-covers {
+  left: 2.5%;
+  right: 2.5%;
+  bottom: 25%;
+  height: 62%;
+}
+.rm-slot {
+  width: 23.5%;
+}
