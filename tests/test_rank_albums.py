@@ -102,6 +102,7 @@ def test_main_end_to_end(tmp_path, monkeypatch):
             "keep.csv",
             "--top-k",
             "2",
+            "--no-critics",
         ],
     )
     ra.main()
@@ -109,3 +110,62 @@ def test_main_end_to_end(tmp_path, monkeypatch):
     assert list(out["title"]) == ["Big Album", "Mid Album"]  # compilation and zero-score albums dropped
     assert list(out["rank"]) == [1, 2]
     assert out.loc[0, "peak"] == 1 and out.loc[0, "weeks_charted"] == 6
+
+
+def test_weekly_points_curve_rewards_top_spots():
+    flat, steep = ra.weekly_points([1, 3, 10], [200] * 3), ra.weekly_points([1, 3, 10], [200] * 3, curve=1.5)
+    assert steep[0] == pytest.approx(4.70, abs=0.01)
+    assert steep[0] / steep[1] > flat[0] / flat[1]  # #1 pulls further ahead of #3
+
+
+def _ranked(n=6):
+    return pd.DataFrame(
+        {
+            "rank": range(1, n + 1),
+            "title": [f"Album {i}" for i in range(1, n + 1)],
+            "performer": ["Band"] * n,
+            "debut_week": ["1980-01-05"] * n,
+        }
+    )
+
+
+LISTS = pd.DataFrame({"key": ["all", "ye"], "weight": [1.0, 0.3], "from_year": [0, 2007], "to_year": [2022, 2026]})
+
+
+def test_apply_critics_unlisted_albums_keep_order_and_critics_only_help():
+    pts = pd.DataFrame(
+        {"title": ["Album 6", "Album 2"], "performer": ["Band"] * 2, "points": [1.0, 0.01], "release_year": [1980] * 2}
+    )
+    out = ra.apply_critics(_ranked(), pts, LISTS)
+    unlisted = out[out["critic_score"].isna()]["chart_rank"].tolist()
+    assert unlisted == sorted(unlisted)  # no critic entry -> relative order unchanged
+    assert out.loc[out["title"] == "Album 6", "rank"].item() < 6  # strong critic score lifts it
+    # a weak critic entry never pushes an album below where it would be with none
+    assert out.loc[out["title"] == "Album 2", "rank"].item() <= 3
+
+
+def test_apply_critics_new_album_prior_damps_recent_albums():
+    pts = pd.DataFrame(
+        {"title": ["Album 5", "Album 6"], "performer": ["Band"] * 2, "points": [1.0, 0.3], "release_year": [1980, 2025]}
+    )
+    out = ra.apply_critics(_ranked(), pts, LISTS, prior=2.5).set_index("title")
+    # 2025 album topped the only list it could be on (0.3/0.3) but still scores below the classic (1.0/1.0)
+    assert out.loc["Album 6", "critic_score"] < out.loc["Album 5", "critic_score"]
+
+
+def test_main_writes_model_version(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    rows = [(w.date(), 1, "Only Album", "Star") for w in pd.date_range("1990-01-06", periods=3, freq="7D")]
+    pd.DataFrame(rows, columns=["chart_week", "current_week", "title", "performer"]).to_csv("chart.csv", index=False)
+    for f in ("ex.csv", "keep.csv"):
+        (tmp_path / f).write_text("title,performer\n")
+    (tmp_path / "pts.csv").write_text("title,performer,points,release_year\nOnly Album,Star,1.0,1990\n")
+    LISTS.to_csv(tmp_path / "lists.csv", index=False)
+    args = ["--csv", "chart.csv", "--out", "out.csv", "--exclusions", "ex.csv", "--keep-list", "keep.csv"]
+    monkeypatch.setattr("sys.argv", ["rank_albums.py", *args, "--critics", "pts.csv", "--critic-lists", "lists.csv"])
+    ra.main()
+    import json
+
+    info = json.loads((tmp_path / "model_version.json").read_text())
+    assert info["model_version"] == ra.MODEL_VERSION and info["critics"] is True
+    assert {"chart_rank", "critic_score", "score"} <= set(pd.read_csv("out.csv").columns)
