@@ -13,9 +13,10 @@ describe("InfoPanels", () => {
       "Peak",
       "Tracks",
       "Time on Chart",
+      "Genre",
       "Most Popular Song",
-      "Average Temperature",
     ]);
+    expect(container.querySelector(".stat-genre dd")).toHaveTextContent("Rock");
     expect(await screen.findByText("Start Me Up")).toBeInTheDocument();
     expect(screen.getByText("40 yrs, 2 mo")).toBeInTheDocument();
     expect(screen.getByText("11")).toBeInTheDocument();
@@ -23,10 +24,11 @@ describe("InfoPanels", () => {
   });
 
   it("shows dashes when extra data is missing for an album", async () => {
-    const { container } = render(<InfoPanels album={album({ id: "unknown" })} />);
+    const { container } = render(<InfoPanels album={album({ id: "unknown", genre: null })} />);
     await screen.findAllByText("–");
     const song = container.querySelector(".stat-song dd")!;
     expect(song).toHaveTextContent("–");
+    expect(container.querySelector(".stat-genre dd")).toHaveTextContent("–");
   });
 
   it("has no blurb panel or dots without a blurb", () => {

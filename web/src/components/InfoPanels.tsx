@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-import { heatColor, tierFor } from "../lib/heat";
-import { formatTemp, useUnit } from "../lib/units";
 import { chartTime } from "../lib/chart";
 
 type Extra = Record<string, { weeks_at_1: number; weeks_top10: number; first: string; last: string; tracks?: number }>;
-// Placeholder until ratings are shared across users.
-const AVG_TEMP = 60;
 type Songs = Record<string, string>;
 let songsCache: Promise<Songs> | null = null;
 const loadSongs = () =>
@@ -34,7 +30,6 @@ export function InfoPanels({ album, blurb, source }: { album: Album; blurb?: str
     loadSongs().then(setSongs);
   }, []);
   const song = songs[album.id];
-  const unit = useUnit();
   const x = extra[album.id];
 
   const GAP = 16; // keep in sync with .panels gap in styles.css
@@ -65,15 +60,13 @@ export function InfoPanels({ album, blurb, source }: { album: Album; blurb?: str
               <dt>Time on Chart</dt>
               <dd>{x ? chartTime(x.first, x.last) : "–"}</dd>
             </div>
+            <div className="stat-genre">
+              <dt>Genre</dt>
+              <dd title={album.genre ?? undefined}>{album.genre ?? "–"}</dd>
+            </div>
             <div className="stat-song">
               <dt>Most Popular Song</dt>
               <dd title={song}>{song ?? "–"}</dd>
-            </div>
-            <div>
-              <dt>Average Temperature</dt>
-              <dd style={{ color: heatColor(AVG_TEMP) }}>
-                {tierFor(AVG_TEMP).emoji} {formatTemp(AVG_TEMP, unit)}
-              </dd>
             </div>
           </dl>
         </section>
