@@ -5,6 +5,7 @@ import { CoverFlow, type CoverFlowHandle } from "./CoverFlow";
 import { HeatChip } from "./HeatSlider";
 import { Rushmore } from "./Rushmore";
 import { Sheet } from "./Sheet";
+import { HeatCurveChart } from "./HeatCurveChart";
 
 interface Props {
   state: AppState;
@@ -24,6 +25,11 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState<Open>(null);
   const flow = useRef<CoverFlowHandle>(null);
+  const hero = useRef<HTMLDivElement>(null);
+  const [heroPage, setHeroPage] = useState(0);
+  const GAP = 16; // keep in sync with .hero-panels gap in styles.css
+  const goHero = (i: number) =>
+    hero.current?.scrollTo?.({ left: i * (hero.current.clientWidth + GAP), behavior: "smooth" });
 
   const mine = useMemo(() => rated(state, byId, todayDate), [state, byId, todayDate]);
   const list = useMemo(() => sortDiscovered(mine, sort), [mine, sort]);
@@ -40,12 +46,35 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
 
   return (
     <div className="collection">
-      <Rushmore
-        backdrop={backdrop}
-        slots={slots}
-        onSlot={(slot) => setOpen({ kind: "slot", slot })}
-        onEditBackdrop={() => setOpen({ kind: "backdrop" })}
-      />
+      <div
+        className="hero-panels"
+        ref={hero}
+        onScroll={(e) => setHeroPage(Math.round(e.currentTarget.scrollLeft / (e.currentTarget.clientWidth + GAP)))}
+      >
+        <section className="hero-panel" aria-label="Mount Rushmore">
+          <Rushmore
+            backdrop={backdrop}
+            slots={slots}
+            onSlot={(slot) => setOpen({ kind: "slot", slot })}
+            onEditBackdrop={() => setOpen({ kind: "backdrop" })}
+          />
+        </section>
+        <section className="hero-panel" aria-label="Your temperatures">
+          <HeatCurveChart heats={mine.map((d) => d.heat!)} />
+        </section>
+      </div>
+      <div className="dots" role="tablist">
+        {["Mount Rushmore", "Temperatures"].map((label, i) => (
+          <button
+            key={label}
+            role="tab"
+            aria-selected={heroPage === i}
+            aria-label={label}
+            className={heroPage === i ? "dot on" : "dot"}
+            onClick={() => goHero(i)}
+          />
+        ))}
+      </div>
 
       <div className="col-head">
         <h2 className="col-title">Your Albums</h2>

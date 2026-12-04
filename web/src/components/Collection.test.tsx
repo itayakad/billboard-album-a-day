@@ -90,4 +90,12 @@ describe("Collection", () => {
     expect(screen.getByText(/Albums you rate on the Today screen collect here/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Shuffle" })).not.toBeInTheDocument();
   });
+
+  it("has a second hero panel with the temperature curve, and dots to switch", () => {
+    setup();
+    expect(screen.getByRole("region", { name: "Your temperatures" })).toHaveTextContent("2 rated");
+    const dots = screen.getAllByRole("tab");
+    expect(dots.map((d) => d.getAttribute("aria-label"))).toEqual(["Mount Rushmore", "Temperatures"]);
+    expect(dots[0]).toHaveAttribute("aria-selected", "true");
+  });
 });
