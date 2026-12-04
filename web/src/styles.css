@@ -2681,3 +2681,8 @@ header.topbar {
   text-align: left;
   cursor: pointer;
 }
+/* All Albums rows: square, just a straight divider line between albums (not the default pill button shape) */
+.catalog-row {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}

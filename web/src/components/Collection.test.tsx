@@ -36,10 +36,10 @@ describe("Collection", () => {
     expect(container.querySelector(".col-caption .heat-chip")).toBeInTheDocument();
   });
 
-  it("opens the day when the center cover is tapped", () => {
+  it("opens the album when the center cover is tapped", () => {
     const { container, onOpen } = setup();
     fireEvent.click(container.querySelector(".cf-card")!);
-    expect(onOpen).toHaveBeenCalledWith("2026-12-03");
+    expect(onOpen).toHaveBeenCalledWith("a2");
   });
 
   it("goes to All Albums", () => {

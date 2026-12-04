@@ -10,7 +10,8 @@ interface Props {
   state: AppState;
   byId: Map<string, Album>;
   todayDate: string;
-  onOpen: (date: string) => void;
+  /** Open an album's page (tapping the center cover). */
+  onOpen: (albumId: string) => void;
   onRushmore: (slots: (string | null)[]) => void;
   onBackdrop: (id: BackdropId) => void;
   onAllAlbums: () => void;
@@ -78,7 +79,7 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
             ref={flow}
             albums={list.map((d) => d.album)}
             onIndex={setIndex}
-            onOpen={(i) => onOpen(list[i].date)}
+            onOpen={(i) => onOpen(list[i].album.id)}
           />
           {current && (
             <div className="col-caption">

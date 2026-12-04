@@ -132,4 +132,25 @@ describe("App", () => {
     await screen.findByRole("heading", { name: "Loose" });
     expect(screen.getByRole("slider")).toHaveValue("64");
   });
+
+  it("opens the tapped album from Your Albums (not today's) and goes back to Collection", async () => {
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({
+        version: 2,
+        provider: "spotify",
+        days: {},
+        albumRatings: { a3: { heat: 70, date: "2026-12-03" } }, // rated from All Albums
+      }),
+    );
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
+    fireEvent.click(document.querySelector(".cf-card")!);
+    expect(screen.getByRole("heading", { name: "Tragic Kingdom" })).toBeInTheDocument();
+    expect(screen.getByRole("slider")).toHaveValue("70");
+    fireEvent.click(screen.getByRole("button", { name: "Back to collection" }));
+    expect(screen.getByRole("heading", { name: "Your Albums" })).toBeInTheDocument();
+  });
 });

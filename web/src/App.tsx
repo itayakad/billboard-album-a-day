@@ -117,7 +117,8 @@ export default function App() {
   }, [albums, date]);
 
   const byId = useMemo(() => new Map((albums ?? []).map((a) => [a.id, a])), [albums]);
-  const viewingCatalogAlbum = tab === "catalog" && catalogAlbum !== null;
+  // An album opened from Your Albums (Collection) or All Albums, shown over that screen.
+  const viewingCatalogAlbum = (tab === "catalog" || tab === "collection") && catalogAlbum !== null;
   // The day a catalogue album was the user's album of the day (its rating and blurb live there), if any.
   const catalogDay = viewingCatalogAlbum ? albumDay(state, catalogAlbum, date) : null;
   const blurbDate = viewingCatalogAlbum ? (catalogDay ?? "") : (openDate ?? date);
@@ -209,16 +210,21 @@ export default function App() {
                 ←
               </button>
             )}
-            {tab === "catalog" &&
-              (catalogAlbum ? (
-                <button className="link back" onClick={() => closeCatalogAlbum()} aria-label="Back to all albums">
-                  ←
-                </button>
-              ) : (
+            {viewingCatalogAlbum ? (
+              <button
+                className="link back"
+                onClick={() => closeCatalogAlbum()}
+                aria-label={tab === "catalog" ? "Back to all albums" : "Back to collection"}
+              >
+                ←
+              </button>
+            ) : (
+              tab === "catalog" && (
                 <button className="link back" onClick={() => setTab("collection")} aria-label="Back to collection">
                   ←
                 </button>
-              ))}
+              )
+            )}
             {tab === "today" ? (
               <FitDate key={shownDate} date={shownDate} />
             ) : (
@@ -294,18 +300,17 @@ export default function App() {
             />
           )}
           {tab === "collection" && (
-            <Collection
-              state={state}
-              byId={byId}
-              todayDate={date}
-              onOpen={(d) => {
-                setOpenDate(d);
-                setTab("today");
-              }}
-              onRushmore={(rushmore) => setState((s) => ({ ...s, rushmore }))}
-              onBackdrop={(backdrop) => setState((s) => ({ ...s, backdrop }))}
-              onAllAlbums={() => setTab("catalog")}
-            />
+            <div hidden={viewingCatalogAlbum}>
+              <Collection
+                state={state}
+                byId={byId}
+                todayDate={date}
+                onOpen={openCatalogAlbum}
+                onRushmore={(rushmore) => setState((s) => ({ ...s, rushmore }))}
+                onBackdrop={(backdrop) => setState((s) => ({ ...s, backdrop }))}
+                onAllAlbums={() => setTab("catalog")}
+              />
+            </div>
           )}
           {tab === "catalog" && (
             <div hidden={viewingCatalogAlbum}>
