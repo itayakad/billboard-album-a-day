@@ -2686,3 +2686,7 @@ header.topbar {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
+/* Your Albums cover flow: smaller cards so two neighbors show on each side of the selected album */
+.coverflow {
+  --cf-w: min(44vw, 260px);
+}
