@@ -26,4 +26,11 @@ describe("CoverFlow", () => {
     fireEvent.scroll(flow);
     expect(onIndex).toHaveBeenLastCalledWith(2);
   });
+
+  it("moves each card into place before tilting it, so far cards still face the center", () => {
+    const { container } = render(<CoverFlow albums={ALBUMS} onIndex={() => {}} onOpen={() => {}} />);
+    const t = (container.querySelectorAll(".cf-card")[2] as HTMLElement).style.transform;
+    expect(t.indexOf("translateX")).toBeLessThan(t.indexOf("perspective"));
+    expect(t).toMatch(/rotateY\(-\d/); // right-hand cards turn left, toward the center
+  });
 });

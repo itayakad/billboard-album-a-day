@@ -37,7 +37,7 @@ export const CoverFlow = forwardRef<
               aria-label={a.title}
               style={
                 {
-                  transform: `perspective(900px) translateX(${c.shift * 100}%) scale(${c.scale}) rotateY(${c.rotate}deg)`,
+                  transform: `translateX(${c.shift * 100}%) perspective(900px) scale(${c.scale}) rotateY(${c.rotate}deg)`,
                   zIndex: c.z,
                   visibility: c.hidden ? "hidden" : undefined,
                 } as CSSProperties
