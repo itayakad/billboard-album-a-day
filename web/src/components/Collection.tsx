@@ -7,7 +7,7 @@ import { HeatChip } from "./HeatSlider";
 import { Rushmore } from "./Rushmore";
 import { Sheet } from "./Sheet";
 import { HeatCurveChart } from "./HeatCurveChart";
-import { EditBackdropButton } from "./EditBackdropButton";
+import { HeroEditButton } from "./HeroEditButton";
 
 interface Props {
   state: AppState;
@@ -20,7 +20,7 @@ interface Props {
   onAllAlbums: () => void;
 }
 
-type Open = { kind: "backdrop" } | { kind: "slot"; slot: number } | null;
+type Open = { kind: "backdrop" } | { kind: "goats"; slot: number } | null;
 
 export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackdrop, onAllAlbums }: Props) {
   const mine = useMemo(() => rated(state, byId, todayDate), [state, byId, todayDate]);
@@ -38,10 +38,11 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
   const list = mine;
   const backdrop = state.backdrop ?? "sunset";
   const slots = [0, 1, 2, 3].map((i) => byId.get(state.rushmore?.[i] ?? "") ?? null);
+  const firstEmpty = Math.max(slots.indexOf(null), 0);
   const current = list[Math.min(index, list.length - 1)];
 
   return (
-    <div className="collection">
+    <div className={`collection theme-${backdrop}`}>
       {/* sun/moon, stars and clouds stay behind the swipe; only the mountains and covers move */}
       <div className="hero-sky" aria-hidden="true">
         <BackdropBack id={backdrop} layer="sky" wide />
@@ -53,15 +54,21 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
       >
         <section className="hero-panel" aria-label="Mount Rushmore">
           <h2 className="col-title hero-title">Your GOATs</h2>
-          <EditBackdropButton onClick={() => setOpen({ kind: "backdrop" })} />
-          <Rushmore backdrop={backdrop} land slots={slots} onSlot={(slot) => setOpen({ kind: "slot", slot })} />
+          <HeroEditButton label="Edit GOATs" onClick={() => setOpen({ kind: "goats", slot: firstEmpty })} />
+          <Rushmore
+            backdrop={backdrop}
+            land
+            slots={slots}
+            onSlot={(slot) => {
+              const a = slots[slot];
+              // a filled cover opens its album page; an empty one opens the GOATs menu on that spot
+              if (a) onOpen(a.id);
+              else setOpen({ kind: "goats", slot });
+            }}
+          />
         </section>
         <section className="hero-panel" aria-label="Your temperatures">
-          <HeatCurveChart
-            heats={mine.map((d) => d.heat!)}
-            backdrop={backdrop}
-            onEditBackdrop={() => setOpen({ kind: "backdrop" })}
-          />
+          <HeatCurveChart heats={mine.map((d) => d.heat!)} backdrop={backdrop} />
         </section>
       </div>
       <div className="dots" role="tablist">
@@ -82,11 +89,11 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
         {list.length > 1 && (
           <div className="col-actions">
             <button
-              className="icon-btn"
+              className="icon-btn round-btn"
               aria-label="Shuffle"
               onClick={() => flow.current?.scrollTo(Math.floor(Math.random() * list.length))}
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" strokeLinecap="round" />
               </svg>
             </button>
@@ -117,17 +124,17 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
         </>
       )}
 
-      <button className="all-albums-btn" onClick={onAllAlbums}>
-        All Albums
-        <span aria-hidden="true">›</span>
-      </button>
+      <div className="col-buttons">
+        <button className="all-albums-btn" onClick={() => setOpen({ kind: "backdrop" })}>
+          Customize
+        </button>
+        <button className="all-albums-btn" onClick={onAllAlbums}>
+          All Albums
+        </button>
+      </div>
 
       {open?.kind === "backdrop" && (
-        <Sheet
-          title="Choose a Backdrop"
-          subtitle="Customize the Mount Rushmore background."
-          onClose={() => setOpen(null)}
-        >
+        <Sheet title="Choose a Backdrop" onClose={() => setOpen(null)}>
           <div className="backdrop-grid">
             {BACKDROPS.map((b) => (
               <button
@@ -135,8 +142,7 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
                 className={`backdrop-opt${b.id === backdrop ? " selected" : ""}`}
                 aria-pressed={b.id === backdrop}
                 onClick={() => {
-                  onBackdrop(b.id);
-                  setOpen(null);
+                  onBackdrop(b.id); // stays open, so backdrops can be compared
                 }}
               >
                 <Rushmore backdrop={b.id} slots={slots} />
@@ -147,22 +153,54 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
         </Sheet>
       )}
 
-      {open?.kind === "slot" && (
+      {open?.kind === "goats" && (
         <Sheet
-          title={`Favorite #${open.slot + 1}`}
-          subtitle={mine.length ? "Pick from albums you've rated." : "Rate albums to add them here."}
+          title="Your GOATs"
+          subtitle={mine.length ? "Tap a spot, then an album to put there." : "Rate albums to add them to your GOATs."}
           onClose={() => setOpen(null)}
         >
-          <div className="pick-grid">
+          <div className="pick-grid goat-row">
+            {slots.map((a, i) => (
+              <div key={i} className={`pick goat-slot${i === open.slot ? " selected" : ""}`}>
+                <button
+                  className="goat-pick"
+                  aria-label={a ? `GOAT ${i + 1}: ${a.title}` : `GOAT ${i + 1}: empty`}
+                  aria-pressed={i === open.slot}
+                  onClick={() => setOpen({ kind: "goats", slot: i })}
+                >
+                  {a?.artwork ? (
+                    <img src={a.artwork.replace("600x600", "300x300")} alt="" />
+                  ) : (
+                    <span className="pick-text">{a ? a.title : "+"}</span>
+                  )}
+                  <span className="pick-title">{a ? a.title : "\u00a0"}</span>
+                </button>
+                {a && (
+                  <button
+                    className="goat-remove"
+                    aria-label={`Remove ${a.title} from GOATs`}
+                    onClick={() => onRushmore(setRushmoreSlot(state.rushmore, i, null))}
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+          <hr className="sheet-divider" />
+          <div className="pick-grid goat-grid">
             {mine.map(({ album: a }) => {
               const placed = state.rushmore?.indexOf(a.id) ?? -1;
               return (
                 <button
                   key={a.id}
-                  className={`pick${placed === open.slot ? " selected" : ""}`}
+                  className={`pick${placed >= 0 ? " placed" : ""}`}
                   onClick={() => {
-                    onRushmore(setRushmoreSlot(state.rushmore, open.slot, a.id));
-                    setOpen(null);
+                    const next = setRushmoreSlot(state.rushmore, open.slot, a.id);
+                    onRushmore(next);
+                    // move on to the next empty spot, if any, so several GOATs can be picked in a row
+                    const empty = next.indexOf(null);
+                    setOpen({ kind: "goats", slot: empty >= 0 ? empty : open.slot });
                   }}
                 >
                   {a.artwork ? (
@@ -171,22 +209,15 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
                     <span className="pick-text">{a.title}</span>
                   )}
                   <span className="pick-title">{a.title}</span>
-                  {placed >= 0 && <span className="pick-badge">#{placed + 1}</span>}
+                  {placed >= 0 && (
+                    <span className="pick-badge" aria-label="In your GOATs">
+                      ★
+                    </span>
+                  )}
                 </button>
               );
             })}
           </div>
-          {slots[open.slot] && (
-            <button
-              className="sheet-remove"
-              onClick={() => {
-                onRushmore(setRushmoreSlot(state.rushmore, open.slot, null));
-                setOpen(null);
-              }}
-            >
-              Remove from Mount Rushmore
-            </button>
-          )}
         </Sheet>
       )}
     </div>

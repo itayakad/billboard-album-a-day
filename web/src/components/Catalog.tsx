@@ -41,39 +41,42 @@ export function Catalog({ albums, onOpen }: { albums: Album[]; onOpen: (albumId:
         </button>
       </div>
 
-      {hits.length === 0 ? (
-        <p className="muted">No albums match “{query}”.</p>
-      ) : (
-        <ul className="catalog-list">
-          {hits.slice(0, shown).map((a) => {
-            return (
-              <li key={a.id}>
-                <button className="catalog-row" onClick={() => onOpen(a.id)}>
-                  {a.artwork ? (
-                    <img src={a.artwork.replace("600x600", "100x100")} alt="" loading="lazy" />
-                  ) : (
-                    <span className="catalog-noart" aria-hidden="true" />
-                  )}
-                  <span className="catalog-text">
-                    <span className="catalog-title">{a.title}</span>
-                    <span className="catalog-meta">
-                      {a.performer} · {a.releaseYear}
+      {/* only the list scrolls, below the search row, so nothing passes behind the search bar */}
+      <div className="catalog-scroll">
+        {hits.length === 0 ? (
+          <p className="muted">No albums match “{query}”.</p>
+        ) : (
+          <ul className="catalog-list">
+            {hits.slice(0, shown).map((a) => {
+              return (
+                <li key={a.id}>
+                  <button className="catalog-row" onClick={() => onOpen(a.id)}>
+                    {a.artwork ? (
+                      <img src={a.artwork.replace("600x600", "100x100")} alt="" loading="lazy" />
+                    ) : (
+                      <span className="catalog-noart" aria-hidden="true" />
+                    )}
+                    <span className="catalog-text">
+                      <span className="catalog-title">{a.title}</span>
+                      <span className="catalog-meta">
+                        {a.performer} · {a.releaseYear}
+                      </span>
                     </span>
-                  </span>
-                  <span className="catalog-side">
-                    <span className="catalog-rank">#{a.rank}</span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-      {shown < hits.length && (
-        <button className="catalog-more" onClick={() => setShown((n) => n + PAGE * 2)}>
-          Show more
-        </button>
-      )}
+                    <span className="catalog-side">
+                      <span className="catalog-rank">#{a.rank}</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {shown < hits.length && (
+          <button className="catalog-more" onClick={() => setShown((n) => n + PAGE * 2)}>
+            Show more
+          </button>
+        )}
+      </div>
 
       {sorting && (
         <Sheet title="Sort All Albums" onClose={() => setSorting(false)}>

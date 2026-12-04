@@ -1,11 +1,11 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { EditBackdropButton } from "./EditBackdropButton";
+import { HeroEditButton } from "./HeroEditButton";
 
-describe("EditBackdropButton", () => {
+describe("HeroEditButton", () => {
   it("is labelled and reports taps", () => {
     const onClick = vi.fn();
-    render(<EditBackdropButton onClick={onClick} />);
+    render(<HeroEditButton label="Change backdrop" onClick={onClick} />);
     fireEvent.click(screen.getByRole("button", { name: "Change backdrop" }));
     expect(onClick).toHaveBeenCalledOnce();
   });

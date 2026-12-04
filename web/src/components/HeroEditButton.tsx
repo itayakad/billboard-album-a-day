@@ -1,7 +1,7 @@
-/** Pencil button that opens the backdrop picker; sits at the right end of a Collection hero heading. */
-export function EditBackdropButton({ onClick }: { onClick: () => void }) {
+/** Round pencil button at the right end of a Collection hero heading. */
+export function HeroEditButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button className="rushmore-edit hero-edit" aria-label="Change backdrop" onClick={onClick}>
+    <button className="rushmore-edit hero-edit" aria-label={label} onClick={onClick}>
       <svg
         width="16"
         height="16"

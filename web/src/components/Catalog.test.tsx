@@ -15,6 +15,13 @@ describe("Catalog", () => {
     expect(container.querySelector(".catalog-side")).toHaveTextContent(/^#10$/);
   });
 
+  it("keeps the search row outside the scrolling list", () => {
+    const { container } = render(<Catalog albums={ALBUMS} onOpen={() => {}} />);
+    const scroll = container.querySelector(".catalog-scroll")!;
+    expect(scroll.querySelector(".catalog-list")).not.toBeNull();
+    expect(scroll.contains(screen.getByRole("searchbox"))).toBe(false);
+  });
+
   it("opens an album's page", () => {
     const onOpen = vi.fn();
     render(<Catalog albums={ALBUMS} onOpen={onOpen} />);

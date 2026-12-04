@@ -80,6 +80,8 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: /All Albums/ }));
     expect(screen.getByRole("searchbox", { name: "Search albums" })).toBeInTheDocument();
     expect(screen.getByText("All 3 Albums")).toBeInTheDocument(); // title counts the catalogue
+    expect(document.querySelector(".page-sky")).toHaveClass("sky-sunset"); // themed like Collection
+    expect(document.querySelector(".app")).toHaveClass("theme-sunset");
     fireEvent.click(screen.getByRole("button", { name: "Back to collection" }));
     expect(screen.getByRole("heading", { name: "Your Albums" })).toBeInTheDocument();
   });
@@ -93,7 +95,7 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
     fireEvent.click(screen.getByRole("button", { name: "Choose favorite 1" }));
     fireEvent.click(screen.getByText("Loose", { selector: ".pick-title" }));
-    fireEvent.click(screen.getAllByRole("button", { name: "Change backdrop" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Customize" }));
     fireEvent.click(screen.getByRole("button", { name: /Night Sky/ }));
     const saved = JSON.parse(localStorage.getItem(KEY)!);
     expect(saved.rushmore).toEqual(["a2", null, null, null]);

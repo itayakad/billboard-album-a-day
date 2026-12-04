@@ -112,8 +112,10 @@ export default function App() {
   const colors = useAlbumColors(blurbAlbumId);
   const albumView = tab === "today" || viewingCatalogAlbum;
   // Status bar / Dynamic Island color: the glow's top color on an album view, else the plain background.
-  // On Collection, the chosen backdrop's sky fills the page, so the bar takes its top color.
-  const collectionSky = tab === "collection" && !viewingCatalogAlbum ? (state.backdrop ?? "sunset") : null;
+  // On Collection and All Albums, the chosen backdrop's sky fills the page (and themes menus and buttons),
+  // so the status bar takes its top color.
+  const collectionSky =
+    (tab === "collection" || tab === "catalog") && !viewingCatalogAlbum ? (state.backdrop ?? "sunset") : null;
   const topColor = albumView && colors ? tint(colors[0]) : collectionSky ? SKY_TOP[collectionSky] : "#111214";
   useStatusTint(topColor);
 
@@ -151,13 +153,16 @@ export default function App() {
       albumRatings: { ...s.albumRatings, [albumId]: { heat, review: review || undefined, date } },
     }));
   const catalogViewed = catalogAlbum ? byId.get(catalogAlbum) : undefined;
+  // The scrolling element of the list screen: All Albums scrolls its own list (under a fixed search row),
+  // Collection scrolls the whole main area.
+  const listScroller = () => mainRef.current?.querySelector<HTMLElement>(".catalog-scroll") ?? mainRef.current;
   const openCatalogAlbum = (id: string) => {
-    listScroll.current = mainRef.current?.scrollTop ?? 0;
+    listScroll.current = listScroller()?.scrollTop ?? 0;
     setCatalogAlbum(id);
   };
   const closeCatalogAlbum = () => {
     setCatalogAlbum(null);
-    requestAnimationFrame(() => mainRef.current?.scrollTo?.({ top: listScroll.current }));
+    requestAnimationFrame(() => listScroller()?.scrollTo?.({ top: listScroll.current }));
   };
 
   const todayAlbum = albumForDate(albums, date);
@@ -173,7 +178,7 @@ export default function App() {
 
   return (
     <UnitContext.Provider value={state.unit ?? defaultUnit()}>
-      <div className="app">
+      <div className={collectionSky ? `app theme-${collectionSky}` : "app"}>
         <div
           className={`backdrop${albumView && colors ? " tinted" : ""}`}
           aria-hidden="true"

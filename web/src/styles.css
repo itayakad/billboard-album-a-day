@@ -3121,3 +3121,266 @@ header.topbar {
   height: 32px;
   min-height: 0;
 }
+
+/* Collection fits the screen height: the hero art and the cover-flow cards share the height left after
+   the fixed rows (top bar, headings, dots, caption, All Albums button, about 430px), so the button is
+   visible without scrolling on short phones. On tall screens the width-based sizes win, as before. */
+.collection {
+  --fit-h: max(calc(var(--app-h, 100dvh) - 430px), 160px);
+  --hero-h: min(calc(min(100vw, 800px) * 0.6), calc(var(--fit-h) * 0.55));
+}
+.collection .hero-panel > .rushmore,
+.collection .hero-panel > .heat-curve {
+  width: calc(var(--hero-h) / 0.6);
+  max-width: 100%;
+}
+.hero-sky {
+  height: var(--hero-h);
+}
+.collection .coverflow {
+  --cf-w: min(44vw, 260px, calc(var(--fit-h) * 0.45));
+}
+@media (max-height: 760px) {
+  .collection .col-head {
+    margin-top: 8px;
+  }
+  .collection .all-albums-btn {
+    margin-top: 10px;
+  }
+}
+.hero-sky {
+  top: calc(var(--hero-title-h) + 4px); /* lines up with the Rushmore art */
+}
+
+/* Your GOATs menu: the four GOAT spots in a row, a divider, then every rated album in rows of four */
+.goat-row,
+.goat-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.goat-slot {
+  cursor: default;
+}
+.goat-pick {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.goat-slot .pick-text {
+  font-size: 1.6rem;
+  font-weight: 300;
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  box-sizing: border-box;
+}
+.goat-slot.selected img,
+.goat-slot.selected .pick-text {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.goat-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50% !important;
+  border: 0;
+  background: #2b2d33;
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 22px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+.sheet-divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 16px 0;
+}
+.goat-grid .pick-title {
+  font-size: 0.72rem;
+}
+
+/* Collection: Customize (backdrop) and All Albums side by side, centered */
+.col-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.col-buttons .all-albums-btn {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Your Albums shuffle: same round button as the GOATs pencil (32px circle, dark glass, white icon) */
+.icon-btn.round-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50% !important;
+  border: 0;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+/* Hero heading row (Your GOATs / Average Rating, with the pencil) sits 32px lower, closer to the art;
+   nothing else moves */
+.collection .hero-title,
+.collection .rushmore-edit.hero-edit {
+  transform: translateY(32px);
+}
+
+/* Collection theme: the slide-up menus (Your GOATs, backdrop picker) and the Customize / All Albums
+   buttons take their colors from the chosen backdrop's sky instead of the plain dark panel */
+.collection.theme-sunset,
+.app.theme-sunset {
+  --theme-1: #4a1d17;
+  --theme-2: #1f1012;
+  --theme-line: rgba(232, 180, 108, 0.3);
+}
+.collection.theme-night,
+.app.theme-night {
+  --theme-1: #3b2c74;
+  --theme-2: #14122e;
+  --theme-line: rgba(146, 119, 230, 0.35);
+}
+.collection.theme-retro,
+.app.theme-retro {
+  --theme-1: #4c1559;
+  --theme-2: #1a0828;
+  --theme-line: rgba(255, 79, 163, 0.35);
+}
+.collection.theme-alpine,
+.app.theme-alpine {
+  --theme-1: #3f6c9c;
+  --theme-2: #1c2f45;
+  --theme-line: rgba(169, 200, 228, 0.4);
+}
+.collection .sheet {
+  background: linear-gradient(var(--theme-1), var(--theme-2) 60%);
+  border-color: var(--theme-line);
+}
+.collection .sheet-handle {
+  background: var(--theme-line);
+}
+.collection .sheet-divider {
+  border-top-color: var(--theme-line);
+}
+.collection .col-buttons .all-albums-btn {
+  background: color-mix(in srgb, var(--theme-1) 75%, transparent);
+  border-color: var(--theme-line);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Sheets without a subtitle (Choose a Backdrop): more room between the title and the content */
+.sheet-title + .sheet-body {
+  margin-top: 16px;
+}
+
+/* All Albums follows the backdrop theme too (the sky is behind it): the sticky search row takes the sky's
+   top color instead of the plain background, and the search, sort button, sort menu and rows are tinted */
+.app.theme-sunset {
+  --theme-top: #141012;
+}
+.app.theme-night {
+  --theme-top: #0f1130;
+}
+.app.theme-retro {
+  --theme-top: #170a2c;
+}
+.app.theme-alpine {
+  --theme-top: #3f6c9c;
+}
+.app[class*="theme-"] .catalog-controls {
+  background: var(--theme-top);
+  box-shadow: 0 -24px 0 var(--theme-top);
+}
+.app[class*="theme-"] .catalog-search,
+.app[class*="theme-"] .catalog-sort-btn {
+  background: color-mix(in srgb, var(--theme-1) 75%, transparent);
+  border-color: var(--theme-line);
+  color: #fff;
+}
+.app[class*="theme-"] .catalog-row {
+  border-bottom-color: var(--theme-line);
+}
+.app[class*="theme-"] .sheet {
+  background: linear-gradient(var(--theme-1), var(--theme-2) 60%);
+  border-color: var(--theme-line);
+}
+.app[class*="theme-"] .sheet-handle {
+  background: var(--theme-line);
+}
+
+/* All Albums search row on a themed sky: see-through with a blur instead of a solid box, so it matches
+   the sky behind it on every backdrop (a solid color stood out on the lighter Alpine sky); rows that
+   scroll under it are blurred. Lighter placeholder so it reads on the tinted field. */
+.app[class*="theme-"] .catalog-controls {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.app[class*="theme-"] .catalog-search::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* All Albums: the search row stays put above the list and only the list scrolls, so no rows pass behind
+   the search bar and it needs no background box (the pill field sits right on the sky) */
+.app > main.tab-catalog {
+  overflow: hidden;
+}
+.app > main.tab-catalog > div,
+.catalog {
+  height: 100%;
+}
+.catalog {
+  display: flex;
+  flex-direction: column;
+}
+.catalog-controls,
+.app[class*="theme-"] .catalog-controls {
+  position: static;
+  flex: none;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.catalog-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -16px;
+  padding: 0 16px 24px;
+}
+
+/* All Albums on a themed sky: artist · year and rank in a light translucent white instead of the grey
+   muted color, which was hard to read on the colored background */
+.app[class*="theme-"] .catalog-meta,
+.app[class*="theme-"] .catalog-rank {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Divided lists: no line under the last item (sort menu's last option, All Albums' last row) */
+.sort-list button:last-child,
+.catalog-list li:last-child .catalog-row {
+  border-bottom: 0;
+}

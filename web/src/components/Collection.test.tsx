@@ -55,40 +55,70 @@ describe("Collection", () => {
     expect(onAllAlbums).toHaveBeenCalled();
   });
 
-  it("fills a Mount Rushmore slot from rated albums", () => {
+  it("fills an empty GOAT spot from the GOATs menu, then moves on to the next empty spot", () => {
     const { onRushmore } = setup();
     fireEvent.click(screen.getByRole("button", { name: "Choose favorite 2" }));
-    const sheet = screen.getByRole("dialog", { name: "Favorite #2" });
+    const sheet = screen.getByRole("dialog", { name: "Your GOATs" });
+    expect(within(sheet).getByRole("button", { name: "GOAT 2: empty" })).toHaveAttribute("aria-pressed", "true");
     expect(within(sheet).queryByText("Tragic Kingdom")).not.toBeInTheDocument(); // seen but not rated
-    fireEvent.click(within(sheet).getByText("Tattoo You", { selector: ".pick-title" }));
+    fireEvent.click(within(sheet).getByText("Tattoo You", { selector: ".goat-grid .pick-title" }));
     expect(onRushmore).toHaveBeenCalledWith([null, "a1", null, null]);
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Your GOATs" })).toBeInTheDocument(); // stays open
   });
 
-  it("removes an album from a filled slot", () => {
+  it("opens the GOATs menu from its pencil: four spots, a divider, then every rated album", () => {
+    const { container, onRushmore } = setup({ ...STATE, rushmore: ["a1", null, null, null] });
+    fireEvent.click(screen.getByRole("button", { name: "Edit GOATs" }));
+    const sheet = screen.getByRole("dialog", { name: "Your GOATs" });
+    expect(container.querySelectorAll(".goat-row .goat-slot")).toHaveLength(4);
+    expect(container.querySelector(".goat-row + .sheet-divider + .goat-grid")).not.toBeNull();
+    expect(container.querySelectorAll(".goat-grid .pick")).toHaveLength(2); // the two rated albums
+    // starts on the first empty spot; choosing another spot then an album puts it there
+    expect(within(sheet).getByRole("button", { name: "GOAT 2: empty" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(within(sheet).getByRole("button", { name: "GOAT 1: Tattoo You" }));
+    fireEvent.click(within(sheet).getByText("Loose", { selector: ".goat-grid .pick-title" }));
+    expect(onRushmore).toHaveBeenCalledWith(["a2", null, null, null]);
+    // GOATs are starred in the album list, not numbered
+    expect(within(sheet).getByLabelText("In your GOATs")).toHaveTextContent("★");
+    expect(within(sheet).queryByText(/#\d/)).toBeNull();
+  });
+
+  it("removes a GOAT from the menu", () => {
     const { onRushmore } = setup({ ...STATE, rushmore: ["a1", null, null, null] });
-    fireEvent.click(screen.getByRole("button", { name: "Favorite 1: Tattoo You" }));
-    fireEvent.click(screen.getByRole("button", { name: "Remove from Mount Rushmore" }));
+    fireEvent.click(screen.getByRole("button", { name: "Edit GOATs" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove Tattoo You from GOATs" }));
     expect(onRushmore).toHaveBeenCalledWith([null, null, null, null]);
+  });
+
+  it("opens a GOAT's album page when its cover is tapped", () => {
+    const { onOpen } = setup({ ...STATE, rushmore: ["a1", null, null, null] });
+    fireEvent.click(screen.getByRole("button", { name: "Favorite 1: Tattoo You" }));
+    expect(onOpen).toHaveBeenCalledWith("a1");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("titles the Mount Rushmore", () => {
     setup();
     expect(screen.getByRole("heading", { name: "Your GOATs" })).toBeInTheDocument();
+    // the Your Albums shuffle button is the same round style as the GOATs pencil
+    expect(screen.getByRole("button", { name: "Shuffle" })).toHaveClass("round-btn");
   });
 
-  it("changes the backdrop from the pencil beside the headings", () => {
+  it("changes the backdrop from the Customize button, left of All Albums", () => {
     const { container, onBackdrop } = setup();
     expect(container.querySelector(".hero-panels .rushmore")).toHaveClass("rushmore-sunset"); // default
-    const pencils = screen.getAllByRole("button", { name: "Change backdrop" });
-    expect(pencils).toHaveLength(2); // one per hero panel, swiping with its heading
-    pencils.forEach((p) => expect(p.closest(".hero-panel")).not.toBeNull());
-    fireEvent.click(pencils[1]);
+    expect(container.querySelector(".collection")).toHaveClass("theme-sunset"); // menus and buttons follow it
+    expect(screen.queryByRole("button", { name: "Change backdrop" })).toBeNull(); // no pencil on the graph
+    const customize = screen.getByRole("button", { name: "Customize" });
+    expect(customize.nextElementSibling).toBe(screen.getByRole("button", { name: /All Albums/ }));
+    expect(screen.getByRole("button", { name: /All Albums/ })).toHaveTextContent(/^All Albums$/); // no chevron
+    fireEvent.click(customize);
     const sheet = screen.getByRole("dialog", { name: "Choose a Backdrop" });
     expect(within(sheet).getByRole("button", { name: /Sunset Peaks/ })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(within(sheet).getByRole("button", { name: /Retro Wave/ }));
     expect(onBackdrop).toHaveBeenCalledWith("retro");
-    expect(screen.queryByRole("dialog", { name: "Choose a Backdrop" })).toBeNull();
+    expect(screen.getByRole("dialog", { name: "Choose a Backdrop" })).toBeInTheDocument(); // stays open
+    expect(screen.queryByText(/Customize the Mount Rushmore/)).toBeNull(); // no subtitle
   });
 
   it("shows an empty state until an album is rated", () => {
