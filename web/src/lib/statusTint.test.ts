@@ -9,7 +9,9 @@ describe("useStatusTint", () => {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
     expect(meta.content).toBe("rgb(120, 20, 30)");
     rerender({ c: "#111214" });
-    expect(meta.content).toBe("#111214");
+    const next = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
+    expect(next).not.toBe(meta); // a fresh tag, so iOS re-reads it
+    expect(next.content).toBe("#111214");
     expect(document.querySelectorAll('meta[name="theme-color"]')).toHaveLength(1);
   });
 });

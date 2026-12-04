@@ -13,12 +13,11 @@ export function useStatusTint(color: string) {
   useEffect(() => {
     // <html>, not <body>: a body background would paint over the fixed backdrop glow (z-index -1).
     document.documentElement.style.backgroundColor = color;
-    let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.name = "theme-color";
-      document.head.appendChild(meta);
-    }
+    // Replace the tag rather than edit it: iOS Home Screen apps can ignore in-place content changes.
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+    const meta = document.createElement("meta");
+    meta.name = "theme-color";
     meta.content = color;
+    document.head.appendChild(meta);
   }, [color]);
 }

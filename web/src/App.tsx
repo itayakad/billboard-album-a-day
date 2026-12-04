@@ -177,7 +177,8 @@ export default function App() {
           aria-hidden="true"
           style={colors ? ({ "--c1": tint(colors[0]), "--c2": tint(colors[1], 0.26) } as CSSProperties) : undefined}
         />
-        <div className="status-tint" aria-hidden="true" style={{ backgroundColor: topColor }} />
+        {/* keyed by color: a new element each change, so iOS re-samples it */}
+        <div key={topColor} className="status-tint" aria-hidden="true" style={{ backgroundColor: topColor }} />
         <header className="topbar">
           <div className="topbar-title">
             {tab === "today" && openDate && openDate !== date && (

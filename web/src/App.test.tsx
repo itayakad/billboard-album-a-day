@@ -53,18 +53,20 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     fireEvent.click(screen.getByRole("menuitem", { name: /Settings/ }));
     expect(backdrop).not.toHaveClass("tinted");
-    expect(strip.style.backgroundColor).toBe("rgb(17, 18, 20)"); // plain background elsewhere
+    const plain = container.querySelector(".status-tint") as HTMLElement;
+    expect(plain).not.toBe(strip); // replaced, so iOS re-samples it
+    expect(plain.style.backgroundColor).toBe("rgb(17, 18, 20)"); // plain background elsewhere
   });
 
   it("uses the plain status-bar color on Collection", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     const { container } = render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
-    const strip = container.querySelector(".status-tint") as HTMLElement;
-    await waitFor(() => expect(strip.style.backgroundColor).not.toBe("rgb(17, 18, 20)"));
+    const strip = () => container.querySelector(".status-tint") as HTMLElement;
+    await waitFor(() => expect(strip().style.backgroundColor).not.toBe("rgb(17, 18, 20)"));
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
-    expect(strip.style.backgroundColor).toBe("rgb(17, 18, 20)");
+    expect(strip().style.backgroundColor).toBe("rgb(17, 18, 20)");
     expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content).toBe("#111214");
   });
 
