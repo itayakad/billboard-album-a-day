@@ -10,9 +10,9 @@ describe("cardStyle", () => {
   });
 
   it("shows two cards on each side, turned toward the center and stacked behind", () => {
-    expect(pos(1)).toBeCloseTo(0.55);
-    expect(pos(2)).toBeCloseTo(0.9);
-    expect(pos(-2)).toBeCloseTo(-0.9);
+    expect(pos(1)).toBeCloseTo(0.45);
+    expect(pos(2)).toBeCloseTo(0.75);
+    expect(pos(-2)).toBeCloseTo(-0.75);
     expect(cardStyle(1).rotate).toBe(-48);
     expect(cardStyle(-1).rotate).toBe(48);
     expect(cardStyle(2).scale).toBeLessThan(cardStyle(1).scale);

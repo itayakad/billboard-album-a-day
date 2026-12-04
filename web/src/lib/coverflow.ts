@@ -1,14 +1,14 @@
 /**
  * Where a card sits `d` positions from the center (d is fractional while scrolling). Two cards show on each
- * side of the selected one: neighbors at 55% of a card width, second neighbors at 90%; further cards tuck
+ * side of the selected one: neighbors at 45% of a card width, second neighbors at 75%; further cards tuck
  * in behind them. Values between the knots are interpolated so swiping is smooth.
  */
 const KNOTS: [d: number, x: number, scale: number, rotate: number][] = [
   [0, 0, 1, 0],
-  [1, 0.55, 0.8, 48],
-  [2, 0.9, 0.66, 56],
-  [3, 1.08, 0.56, 60],
-  [6, 1.2, 0.5, 60],
+  [1, 0.45, 0.8, 48],
+  [2, 0.75, 0.66, 56],
+  [3, 0.9, 0.56, 60],
+  [6, 1, 0.5, 60],
 ];
 
 function at(d: number) {
