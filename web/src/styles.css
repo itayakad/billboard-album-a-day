@@ -2095,7 +2095,8 @@ header.topbar {
   height: 12px;
   pointer-events: none;
   z-index: 5;
-  transition: background-color 0.8s ease;
+  /* no transition: Safari re-samples the strip the moment theme-color changes, so a fade
+     left the bar stuck on the album color after leaving Today (e.g. on Collection) */
 }
 /* Home Screen app: 5px more room above the date (6px -> 11px) */
 @media (max-width: 640px) {
