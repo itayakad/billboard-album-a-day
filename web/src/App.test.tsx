@@ -65,6 +65,7 @@ describe("App", () => {
     expect(screen.getByRole("heading", { name: "Your Albums" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /All Albums/ }));
     expect(screen.getByRole("searchbox", { name: "Search albums" })).toBeInTheDocument();
+    expect(screen.getByText("All 3 Albums")).toBeInTheDocument(); // title counts the catalogue
     fireEvent.click(screen.getByRole("button", { name: "Back to collection" }));
     expect(screen.getByRole("heading", { name: "Your Albums" })).toBeInTheDocument();
   });

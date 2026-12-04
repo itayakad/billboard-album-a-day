@@ -2773,3 +2773,17 @@ header.topbar {
   font-family: inherit;
   font-weight: 700;
 }
+
+/* All Albums: search and the sort menu button share one row */
+.catalog-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.catalog-search {
+  flex: 1;
+  min-width: 0;
+}
+.catalog-sort-btn {
+  flex: none;
+}

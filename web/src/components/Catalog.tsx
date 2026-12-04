@@ -1,33 +1,17 @@
 import { useMemo, useState } from "react";
-import type { Album, AppState } from "../types";
-import { discovered, rated, searchCatalog, type CatalogSort } from "../lib/collection";
+import type { Album } from "../types";
+import { searchCatalog, type CatalogSort } from "../lib/collection";
+import { Sheet } from "./Sheet";
 
 const SORT_LABEL: Record<CatalogSort, string> = { rank: "Rank", title: "Title", artist: "Artist", year: "Year" };
 const PAGE = 60;
 
 /** The full catalogue: search, sort, and open any album's page. */
-export function Catalog({
-  albums,
-  state,
-  byId,
-  todayDate,
-  onOpen,
-}: {
-  albums: Album[];
-  state: AppState;
-  byId: Map<string, Album>;
-  todayDate: string;
-  onOpen: (albumId: string) => void;
-}) {
+export function Catalog({ albums, onOpen }: { albums: Album[]; onOpen: (albumId: string) => void }) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<CatalogSort>("rank");
   const [shown, setShown] = useState(PAGE);
-  // Albums the user has seen or rated (marked Discovered; ratings aren't shown in the list).
-  const mine = useMemo(
-    () =>
-      new Map([...discovered(state, byId, todayDate), ...rated(state, byId, todayDate)].map((d) => [d.album.id, d])),
-    [state, byId, todayDate],
-  );
+  const [sorting, setSorting] = useState(false);
   const hits = useMemo(() => searchCatalog(albums, query, sort), [albums, query, sort]);
 
   return (
@@ -36,7 +20,7 @@ export function Catalog({
         <input
           className="catalog-search"
           type="search"
-          placeholder="Search albums, artists, genres, years"
+          placeholder="Search albums or artists"
           aria-label="Search albums"
           value={query}
           onChange={(e) => {
@@ -44,24 +28,17 @@ export function Catalog({
             setShown(PAGE);
           }}
         />
-        <div className="catalog-sorts" role="group" aria-label="Sort by">
-          {(Object.keys(SORT_LABEL) as CatalogSort[]).map((k) => (
-            <button
-              key={k}
-              className={k === sort ? "selected" : ""}
-              aria-pressed={k === sort}
-              onClick={() => {
-                setSort(k);
-                setShown(PAGE);
-              }}
-            >
-              {SORT_LABEL[k]}
-            </button>
-          ))}
-        </div>
-        <p className="catalog-count muted small">
-          {hits.length.toLocaleString()} {hits.length === 1 ? "album" : "albums"} · {mine.size} discovered
-        </p>
+        <button
+          className="icon-btn catalog-sort-btn"
+          aria-label={`Sort: ${SORT_LABEL[sort]}`}
+          onClick={() => setSorting(true)}
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M4 7h10M18 7h2M4 17h4M12 17h8" strokeLinecap="round" />
+            <circle cx="16" cy="7" r="2" />
+            <circle cx="10" cy="17" r="2" />
+          </svg>
+        </button>
       </div>
 
       {hits.length === 0 ? (
@@ -96,6 +73,28 @@ export function Catalog({
         <button className="catalog-more" onClick={() => setShown((n) => n + PAGE * 2)}>
           Show more
         </button>
+      )}
+
+      {sorting && (
+        <Sheet title="Sort All Albums" onClose={() => setSorting(false)}>
+          <div className="sort-list">
+            {(Object.keys(SORT_LABEL) as CatalogSort[]).map((k) => (
+              <button
+                key={k}
+                className={k === sort ? "selected" : ""}
+                aria-pressed={k === sort}
+                onClick={() => {
+                  setSort(k);
+                  setShown(PAGE);
+                  setSorting(false);
+                }}
+              >
+                {SORT_LABEL[k]}
+                {k === sort && <span aria-hidden="true">✓</span>}
+              </button>
+            ))}
+          </div>
+        </Sheet>
       )}
     </div>
   );

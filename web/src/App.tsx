@@ -229,7 +229,7 @@ export default function App() {
               <FitDate key={shownDate} date={shownDate} />
             ) : (
               <span className="date" key={tab}>
-                {TAB_LABEL[tab]}
+                {tab === "catalog" ? `All ${albums.length} Albums` : TAB_LABEL[tab]}
               </span>
             )}
           </div>
@@ -314,7 +314,7 @@ export default function App() {
           )}
           {tab === "catalog" && (
             <div hidden={viewingCatalogAlbum}>
-              <Catalog albums={albums} state={state} byId={byId} todayDate={date} onOpen={openCatalogAlbum} />
+              <Catalog albums={albums} onOpen={openCatalogAlbum} />
             </div>
           )}
           {viewingCatalogAlbum && catalogViewed && (

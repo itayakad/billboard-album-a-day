@@ -3,20 +3,13 @@ import { describe, expect, it, vi } from "vitest";
 import { ALBUMS } from "../test/fixtures";
 import { Catalog } from "./Catalog";
 
-const byId = new Map(ALBUMS.map((a) => [a.id, a]));
-const state = {
-  version: 2 as const,
-  days: { "2026-12-02": { albumId: "a1", heat: 90 }, "2026-12-03": { albumId: "a2" } },
-};
 const titles = (c: HTMLElement) => [...c.querySelectorAll(".catalog-title")].map((e) => e.textContent);
 
 describe("Catalog", () => {
-  it("lists the whole catalogue by model rank, marking discovered albums", () => {
-    const { container } = render(
-      <Catalog albums={ALBUMS} state={state} byId={byId} todayDate="2026-12-03" onOpen={() => {}} />,
-    );
+  it("lists the whole catalogue by model rank", () => {
+    const { container } = render(<Catalog albums={ALBUMS} onOpen={() => {}} />);
     expect(titles(container)).toEqual(["Loose", "Tragic Kingdom", "Tattoo You"]);
-    expect(screen.getByText("3 albums · 2 discovered")).toBeInTheDocument();
+    expect(screen.queryByText(/discovered/)).toBeNull(); // no count line
     expect(screen.queryByText("Discovered")).toBeNull(); // rows show only the rank
     expect(container.querySelector(".heat-chip")).toBeNull();
     expect(container.querySelector(".catalog-side")).toHaveTextContent(/^#10$/);
@@ -24,20 +17,22 @@ describe("Catalog", () => {
 
   it("opens an album's page", () => {
     const onOpen = vi.fn();
-    render(<Catalog albums={ALBUMS} state={state} byId={byId} todayDate="2026-12-03" onOpen={onOpen} />);
+    render(<Catalog albums={ALBUMS} onOpen={onOpen} />);
     fireEvent.click(screen.getByRole("button", { name: /Tragic Kingdom/ }));
     expect(onOpen).toHaveBeenCalledWith("a3");
   });
 
   it("searches and sorts", () => {
-    const { container } = render(
-      <Catalog albums={ALBUMS} state={state} byId={byId} todayDate="2026-12-03" onOpen={() => {}} />,
-    );
+    const { container } = render(<Catalog albums={ALBUMS} onOpen={() => {}} />);
     fireEvent.change(screen.getByRole("searchbox", { name: "Search albums" }), { target: { value: "doubt" } });
     expect(titles(container)).toEqual(["Tragic Kingdom"]);
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "" } });
+    expect(screen.queryByRole("button", { name: "Year" })).toBeNull(); // sorts live in a menu
+    fireEvent.click(screen.getByRole("button", { name: "Sort: Rank" }));
     fireEvent.click(screen.getByRole("button", { name: "Year" }));
     expect(titles(container)).toEqual(["Tattoo You", "Tragic Kingdom", "Loose"]);
+    expect(screen.queryByRole("dialog")).toBeNull(); // menu closes after picking
+    expect(screen.getByRole("button", { name: "Sort: Year" })).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
     expect(screen.getByText(/No albums match/)).toBeInTheDocument();
   });
