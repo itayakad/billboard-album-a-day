@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { heatColor } from "../lib/heat";
 import { heatCurve, niceMax, tempTicks } from "../lib/heatCurve";
 import { formatTemp, useUnit } from "../lib/units";
+import type { BackdropId } from "../types";
 
 const W = 400;
 const H = 240;
@@ -11,8 +12,8 @@ const PH = H - PAD.top - PAD.bottom;
 const x = (heat: number) => PAD.left + (heat / 100) * PW;
 const GRADIENT_STOPS = [0, 25, 40, 55, 75, 100];
 
-/** How the user's ratings spread over the heat scale, as a smooth curve, with their average in the title. */
-export function HeatCurveChart({ heats }: { heats: number[] }) {
+/** Sits on the backdrop's sky (no mountains) when `backdrop` is given. How the user's ratings spread over the heat scale, as a smooth curve, with their average in the title. */
+export function HeatCurveChart({ heats, backdrop }: { heats: number[]; backdrop?: BackdropId }) {
   const unit = useUnit();
   const curve = useMemo(() => heatCurve(heats), [heats]);
   const top = niceMax(Math.max(...curve.map((p) => p.albums), 0.1));
@@ -23,7 +24,7 @@ export function HeatCurveChart({ heats }: { heats: number[] }) {
   const area = `${line}L${x(100)} ${y(0)}L${x(0)} ${y(0)}Z`;
 
   return (
-    <figure className="heat-curve" aria-label="Your temperatures">
+    <figure className={`heat-curve${backdrop ? ` sky sky-${backdrop}` : ""}`} aria-label="Your temperatures">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"

@@ -25,6 +25,11 @@ describe("HeatCurveChart", () => {
     expect(screen.getByText("40°")).toBeInTheDocument();
   });
 
+  it("sits on the chosen backdrop's sky", () => {
+    const { container } = render(<HeatCurveChart heats={[50, 60]} backdrop="night" />);
+    expect(container.querySelector(".heat-curve")).toHaveClass("sky", "sky-night");
+  });
+
   it("asks for more ratings when there are fewer than two", () => {
     render(<HeatCurveChart heats={[]} />);
     expect(screen.getByText("Rate a few albums to see your curve")).toBeInTheDocument();

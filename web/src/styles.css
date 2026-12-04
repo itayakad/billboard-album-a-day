@@ -2811,3 +2811,37 @@ header.topbar {
 .rm-slot {
   width: 23.5%;
 }
+
+/* Temperature chart on the Mount Rushmore backdrop's sky (no mountains), so swiping between them is seamless */
+.heat-curve.sky {
+  border: 0;
+}
+.heat-curve.sky-sunset {
+  background: linear-gradient(#141012, #4a1d17 55%, #c0522a);
+}
+.heat-curve.sky-night {
+  background: linear-gradient(#0f1130, #3b2c74);
+}
+.heat-curve.sky-retro {
+  background: linear-gradient(#170a2c, #4c1559);
+}
+.heat-curve.sky-alpine {
+  background: linear-gradient(#3f6c9c, #a9c8e4);
+}
+.heat-curve.sky .hc-title,
+.heat-curve.sky .hc-axis,
+.heat-curve.sky .hc-empty {
+  fill: #fff;
+}
+.heat-curve.sky .hc-axis,
+.heat-curve.sky .hc-empty {
+  opacity: 0.85;
+}
+.heat-curve.sky .hc-grid {
+  stroke: rgba(255, 255, 255, 0.35);
+}
+.heat-curve.sky text {
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 3px;
+}

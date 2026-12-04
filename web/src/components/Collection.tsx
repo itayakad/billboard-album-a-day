@@ -54,7 +54,7 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
           />
         </section>
         <section className="hero-panel" aria-label="Your temperatures">
-          <HeatCurveChart heats={mine.map((d) => d.heat!)} />
+          <HeatCurveChart heats={mine.map((d) => d.heat!)} backdrop={backdrop} />
         </section>
       </div>
       <div className="dots" role="tablist">
