@@ -16,7 +16,7 @@ describe("Catalog", () => {
       <Catalog albums={ALBUMS} state={state} byId={byId} todayDate="2026-12-03" onOpen={() => {}} />,
     );
     expect(titles(container)).toEqual(["Loose", "Tragic Kingdom", "Tattoo You"]);
-    expect(screen.getByText("3 albums · 2 discovered")).toBeInTheDocument();
+    expect(screen.getByText("3 albums · 2 yours")).toBeInTheDocument();
     expect(screen.getByText("Discovered")).toBeInTheDocument(); // Loose: discovered, not rated
   });
 

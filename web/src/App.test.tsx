@@ -85,7 +85,7 @@ describe("App", () => {
     expect(saved.backdrop).toBe("night");
   });
 
-  it("opens an album from All Albums with placeholders, and goes back to the list with the search kept", async () => {
+  it("opens and rates any album from All Albums, and goes back to the list with the search kept", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
@@ -95,11 +95,15 @@ describe("App", () => {
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "tragic" } });
     fireEvent.click(screen.getByRole("button", { name: /Tragic Kingdom/ }));
     expect(screen.getByRole("heading", { name: "Tragic Kingdom" })).toBeInTheDocument();
-    expect(screen.queryByRole("slider")).not.toBeInTheDocument(); // not this user's album of the day yet
-    expect(screen.getByText(/Rate it when it.s your album of the day/)).toBeInTheDocument();
     expect(screen.getByText(/write-up for this album arrives/)).toBeInTheDocument();
+    // any album can be rated, even if it was never this user's album of the day
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "82" } });
+    const saved = JSON.parse(localStorage.getItem(KEY)!);
+    expect(saved.albumRatings.a3).toMatchObject({ heat: 82, date: "2026-12-03" });
     fireEvent.click(screen.getByRole("button", { name: "Back to all albums" }));
     expect(screen.getByRole("searchbox")).toHaveValue("tragic");
+    fireEvent.click(screen.getByRole("button", { name: "Back to collection" }));
+    expect(document.querySelector(".cf-card")).toHaveAttribute("aria-label", "Tragic Kingdom"); // now in Your Albums
   });
 
   it("lets you rate an album from All Albums that was already your album of the day", async () => {
@@ -112,5 +116,20 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: /Loose/ }));
     fireEvent.change(screen.getByRole("slider"), { target: { value: "55" } });
     expect(JSON.parse(localStorage.getItem(KEY)!).days["2026-12-03"].heat).toBe(55);
+  });
+
+  it("shows a rating given earlier from All Albums when that album becomes the album of the day", async () => {
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({
+        version: 2,
+        provider: "spotify",
+        days: {},
+        albumRatings: { a2: { heat: 64, date: "2026-12-01" } },
+      }),
+    );
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    expect(screen.getByRole("slider")).toHaveValue("64");
   });
 });

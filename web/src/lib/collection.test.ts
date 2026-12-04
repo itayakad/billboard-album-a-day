@@ -41,6 +41,24 @@ describe("rated", () => {
   });
 });
 
+describe("rated with ratings from All Albums", () => {
+  it("includes them, and the newest rating of an album wins", () => {
+    const state = {
+      version: 2 as const,
+      days: { "2026-12-02": { albumId: "a1", heat: 20 } },
+      albumRatings: {
+        a3: { heat: 80, date: "2026-12-03" },
+        a1: { heat: 60, date: "2026-12-04" }, // re-rated later from All Albums
+        a2: { heat: 50, date: "2026-12-09" }, // future date: ignored
+      },
+    };
+    expect(rated(state, byId, "2026-12-05").map((d) => [d.album.id, d.heat])).toEqual([
+      ["a1", 60],
+      ["a3", 80],
+    ]);
+  });
+});
+
 describe("albumDay", () => {
   it("finds the latest day an album was shown, preferring a rated one, never a future day", () => {
     const state = {

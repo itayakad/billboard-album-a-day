@@ -32,4 +32,20 @@ describe("Stats", () => {
     expect(kpi).toHaveTextContent("75°F"); // avg heat 60
     expect(screen.getByText("rated").parentElement).toHaveTextContent("2");
   });
+
+  it("counts ratings given from All Albums, but not toward the daily streak", () => {
+    const { container } = render(
+      <Stats
+        state={{
+          version: 2,
+          days: { "2026-12-02": { albumId: "a1" } },
+          albumRatings: { a2: { heat: 80, date: "2026-12-02" } },
+        }}
+        byId={byId}
+        todayDate="2026-12-02"
+      />,
+    );
+    expect(screen.queryByText(/Rate a few albums/)).not.toBeInTheDocument();
+    expect(container.textContent).toContain("Loose"); // among the hottest
+  });
 });

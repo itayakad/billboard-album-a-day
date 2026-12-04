@@ -36,16 +36,20 @@ export function discovered(state: AppState, byId: Map<string, Album>, todayDate:
   return [...seen.values()];
 }
 
-/** Your Albums: albums the user has rated (days up to today), one per album, using its latest rating. */
+/**
+ * Your Albums: every album the user has rated, one per album with its latest rating, newest first. Covers
+ * ratings on their days (up to today) and ratings given from All Albums (`albumRatings`).
+ */
 export function rated(state: AppState, byId: Map<string, Album>, todayDate: string): Discovered[] {
   const out = new Map<string, Discovered>();
-  for (const date of Object.keys(state.days).sort().reverse()) {
-    const e = state.days[date];
-    const album = byId.get(e.albumId);
-    if (date <= todayDate && e.heat !== undefined && album && !out.has(album.id))
-      out.set(album.id, { album, date, heat: e.heat });
-  }
-  return [...out.values()];
+  const offer = (albumId: string, date: string, heat: number) => {
+    const album = byId.get(albumId);
+    const cur = out.get(albumId);
+    if (album && date <= todayDate && (!cur || date > cur.date)) out.set(albumId, { album, date, heat });
+  };
+  for (const [date, e] of Object.entries(state.days)) if (e.heat !== undefined) offer(e.albumId, date, e.heat);
+  for (const [id, r] of Object.entries(state.albumRatings ?? {})) offer(id, r.date, r.heat);
+  return [...out.values()].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 /** The latest day (up to today) an album was the user's album of the day, preferring a rated day. */

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Album, AppState } from "../types";
-import { discovered, searchCatalog, type CatalogSort } from "../lib/collection";
+import { discovered, rated, searchCatalog, type CatalogSort } from "../lib/collection";
 import { HeatChip } from "./HeatSlider";
 
 const SORT_LABEL: Record<CatalogSort, string> = { rank: "Rank", title: "Title", artist: "Artist", year: "Year" };
@@ -23,8 +23,10 @@ export function Catalog({
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<CatalogSort>("rank");
   const [shown, setShown] = useState(PAGE);
+  // Seen albums (Discovered) overlaid with every rating, including ones given from this screen.
   const mine = useMemo(
-    () => new Map(discovered(state, byId, todayDate).map((d) => [d.album.id, d])),
+    () =>
+      new Map([...discovered(state, byId, todayDate), ...rated(state, byId, todayDate)].map((d) => [d.album.id, d])),
     [state, byId, todayDate],
   );
   const hits = useMemo(() => searchCatalog(albums, query, sort), [albums, query, sort]);
@@ -59,7 +61,7 @@ export function Catalog({
           ))}
         </div>
         <p className="catalog-count muted small">
-          {hits.length.toLocaleString()} {hits.length === 1 ? "album" : "albums"} · {mine.size} discovered
+          {hits.length.toLocaleString()} {hits.length === 1 ? "album" : "albums"} · {mine.size} yours
         </p>
       </div>
 

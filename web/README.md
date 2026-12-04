@@ -67,6 +67,7 @@ calendar date. Changing `EPOCH`, the file order or its length changes everyone's
 ```ts
 { version: 2, provider?: "spotify" | "apple", unit?: "F" | "C",
   days: { "YYYY-MM-DD": { albumId, heat?: 0-100, review?: string } },
+  albumRatings?: { [albumId]: { heat, review?, date } },   // rated from All Albums, not on its day
   rushmore?: (albumId | null)[4], backdrop?: "sunset" | "night" | "retro" | "alpine" }
 ```
 
@@ -82,12 +83,15 @@ Export/Import in Settings is the only backup.
 Rank, peak and genre come from `albums.json`; tracks and chart span from `extra_stats.json`; the song from
 `top_songs.json`. Missing data shows "–".
 
-**Collection.** "Your Albums" are the albums the user has rated (days up to today, never future days),
-one entry per album with its latest rating. The Mount Rushmore picks come only from those; an album can
+**Collection.** "Your Albums" are the albums the user has rated, on their day (up to today) or from
+All Albums (`albumRatings`), one entry per album with its latest rating. The Mount Rushmore picks come only from those; an album can
 sit in one slot.
 "All Albums" lists the whole catalogue (including upcoming albums). Tapping one opens the same album view
-as Today (stats + blurb panel). If it was one of the user's days, that day's rating and blurb are used and
-it can be rated; otherwise the slider is replaced by a note and the blurb panel shows a placeholder.
+as Today (stats + blurb panel), and any album can be rated there. If it was one of the user's days, the
+rating goes on that day and its blurb is shown; otherwise the rating goes in `albumRatings` and the blurb
+panel shows a placeholder. Stats include `albumRatings`; the daily streak counts only rated days. When an
+album rated from All Albums later comes up as the album of the day, Today shows that rating until it's
+re-rated.
 Missing stats (top song, tracks…) show "–" as usual until the daily job fills them in.
 
 **Blurb.** `useBlurb(date, albumId)` fetches `blurbs/<date>.json` (no-cache) and ignores it if the

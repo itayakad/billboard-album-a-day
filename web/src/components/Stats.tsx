@@ -3,6 +3,7 @@ import type { Album, AppState } from "../types";
 import { daysBetween } from "../lib/schedule";
 import { TIERS, heatColor } from "../lib/heat";
 import { HeatChip } from "./HeatSlider";
+import { rated as ratedAlbums } from "../lib/collection";
 
 function streaks(dates: string[], todayDate: string) {
   // dates: rated days, ascending
@@ -21,10 +22,14 @@ function streaks(dates: string[], todayDate: string) {
 
 export function Stats({ state, byId, todayDate }: { state: AppState; byId: Map<string, Album>; todayDate: string }) {
   const unit = useUnit();
-  const rated = Object.entries(state.days)
-    .filter(([d, e]) => e.heat !== undefined && d <= todayDate && byId.has(e.albumId))
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([date, e]) => ({ date, heat: e.heat!, a: byId.get(e.albumId)! }));
+  // Every rated album (its latest rating), including ones rated from All Albums.
+  const rated = ratedAlbums(state, byId, todayDate)
+    .reverse()
+    .map((d) => ({ date: d.date, heat: d.heat!, a: d.album }));
+  // Streaks count days the user rated their album of the day.
+  const ratedDays = Object.keys(state.days)
+    .filter((d) => d <= todayDate && state.days[d].heat !== undefined)
+    .sort();
   if (rated.length === 0) return <p className="muted">Rate a few albums to see your stats.</p>;
 
   const avg = Math.round(rated.reduce((s, x) => s + x.heat, 0) / rated.length);
@@ -33,10 +38,7 @@ export function Stats({ state, byId, todayDate }: { state: AppState; byId: Map<s
     n: rated.filter((x) => x.heat >= t.min && x.heat < (TIERS[i + 1]?.min ?? 101)).length,
   }));
   const maxDist = Math.max(...dist.map((d) => d.n));
-  const { current, best } = streaks(
-    rated.map((x) => x.date),
-    todayDate,
-  );
+  const { current, best } = streaks(ratedDays, todayDate);
 
   const decades = new Map<string, number[]>();
   for (const x of rated) {

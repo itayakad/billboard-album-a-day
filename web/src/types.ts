@@ -35,6 +35,11 @@ export interface AppState {
   provider?: Provider;
   unit?: "F" | "C";
   days: Record<string, DayEntry>; // key: local date YYYY-MM-DD
+  /**
+   * Ratings given to albums that weren't one of the user's days (rated from All Albums), by album id.
+   * `date` is when it was rated. Ratings of an album on its own day stay in `days`.
+   */
+  albumRatings?: Record<string, { heat: number; review?: string; date: string }>;
   /** Collection screen: the user's four favorite album ids, left to right (null = empty slot). */
   rushmore?: (string | null)[];
   /** Collection screen: the scene behind the Mount Rushmore. */

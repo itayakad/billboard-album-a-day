@@ -147,8 +147,11 @@ export default function App() {
     );
 
   const shownDate = openDate ?? date;
-  const entry = state.days[shownDate];
-  const album = (entry && byId.get(entry.albumId)) || albumForDate(albums, shownDate);
+  const dayEntry = state.days[shownDate];
+  const album = (dayEntry && byId.get(dayEntry.albumId)) || albumForDate(albums, shownDate);
+  // An album rated earlier from All Albums shows that rating until it's rated on its day.
+  const earlier = state.albumRatings?.[album.id];
+  const entry = dayEntry?.heat === undefined && earlier ? { ...dayEntry, heat: earlier.heat } : dayEntry;
 
   if (!state.provider) {
     return <ProviderPicker onPick={(provider) => setState((s) => ({ ...s, provider }))} />;
@@ -157,6 +160,12 @@ export default function App() {
   const rate = (d: string, albumId: string, heat: number, review: string) =>
     setState((s) => ({ ...s, days: { ...s.days, [d]: { albumId, heat, review: review || undefined } } }));
 
+  // Rating an album that wasn't one of the user's days (from All Albums).
+  const rateAlbum = (albumId: string, heat: number, review: string) =>
+    setState((s) => ({
+      ...s,
+      albumRatings: { ...s.albumRatings, [albumId]: { heat, review: review || undefined, date } },
+    }));
   const catalogViewed = catalogAlbum ? byId.get(catalogAlbum) : undefined;
   const openCatalogAlbum = (id: string) => {
     listScroll.current = mainRef.current?.scrollTop ?? 0;
@@ -167,7 +176,7 @@ export default function App() {
     requestAnimationFrame(() => mainRef.current?.scrollTo?.({ top: listScroll.current }));
   };
 
-  const rated = Object.values(state.days).filter((e) => e.heat !== undefined).length;
+  const rated = ratedAlbums(state, byId, date).length;
   const daysSeen = Object.keys(state.days).filter((d) => d <= date).length;
   const todayAlbum = albumForDate(albums, date);
   const found = ratedAlbums(state, byId, date).length;
@@ -307,7 +316,7 @@ export default function App() {
             <div className="today">
               <AlbumDetail
                 album={catalogViewed}
-                entry={catalogDay ? state.days[catalogDay] : undefined}
+                entry={catalogDay ? state.days[catalogDay] : state.albumRatings?.[catalogViewed.id]}
                 provider={state.provider}
                 blurb={blurb?.blurb}
                 source={blurb?.source}
@@ -316,8 +325,9 @@ export default function App() {
                     ? "There's no write-up for this album yet."
                     : "The write-up for this album arrives the day it's your album of the day."
                 }
-                onRate={catalogDay ? (h, r) => rate(catalogDay, catalogViewed.id, h, r) : undefined}
-                rateNote="Rate it when it's your album of the day."
+                onRate={(h, r) =>
+                  catalogDay ? rate(catalogDay, catalogViewed.id, h, r) : rateAlbum(catalogViewed.id, h, r)
+                }
               />
             </div>
           )}
