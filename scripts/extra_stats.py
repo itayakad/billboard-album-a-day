@@ -73,7 +73,12 @@ def main():
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
     albums = json.loads((ROOT / "web/public/albums.json").read_text())
     out = build(albums, chart_stats(df), track_counts(cache))
-    (ROOT / "web/public/extra_stats.json").write_text(json.dumps(out, separators=(",", ":")))
+    out_path = ROOT / "web/public/extra_stats.json"
+    old = json.loads(out_path.read_text()) if out_path.exists() else {}
+    for aid, stats in out.items():  # no iTunes cache entry (e.g. fresh checkout): keep the known track count
+        if "tracks" not in stats and "tracks" in old.get(aid, {}):
+            stats["tracks"] = old[aid]["tracks"]
+    out_path.write_text(json.dumps(out, separators=(",", ":")))
     print(f"wrote {len(out)} albums ({len(albums) - len(out)} not matched)")
 
 
