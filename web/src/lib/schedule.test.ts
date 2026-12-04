@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ALBUMS } from "../test/fixtures";
-import { EPOCH, albumForDate, fullDate, dayNumber, daysBetween, today } from "./schedule";
+import { EPOCH, albumForDate, dateVariants, fullDate, dayNumber, daysBetween, today } from "./schedule";
 
 describe("schedule", () => {
   afterEach(() => window.history.replaceState(null, "", "/"));
@@ -34,5 +34,11 @@ describe("schedule", () => {
     expect(fullDate("2026-12-04")).toBe("Friday, December 4th");
     expect(fullDate("2026-12-11")).toBe("Friday, December 11th");
     expect(fullDate("2026-12-22")).toBe("Tuesday, December 22nd");
+  });
+
+  it("offers shorter date variants for tight spaces", () => {
+    expect(dateVariants("2027-09-29")).toEqual(["Wednesday, September 29th", "Wednesday, Sept 29th", "Wed, Sept 29th"]);
+    expect(dateVariants("2026-12-04")[2]).toBe("Fri, Dec 4th");
+    expect(dateVariants("2027-05-13")[1]).toBe("Thursday, May 13th");
   });
 });

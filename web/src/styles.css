@@ -2125,8 +2125,8 @@ header.topbar {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* Full dates ("Wednesday, September 29th") are long: keep the menu button on the same line by
-   scaling the date with the viewport on phones, and never wrapping the top bar */
+/* Full dates ("Wednesday, September 29th") are long: never wrap the top bar. FitDate switches to a shorter
+   format when the date doesn't fit; the ellipsis is only a last resort */
 header.topbar {
   flex-wrap: nowrap !important;
   gap: 10px;
@@ -2138,13 +2138,20 @@ header.topbar {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-@media (max-width: 640px) {
-  .topbar .date {
-    font-size: min(1.7rem, 5.3vw) !important;
-  }
+/* FitDate: the date takes all the space beside the menu button; hidden copies of each format are measured */
+.topbar .date {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
 }
-@media (max-width: 640px) and (max-height: 720px) {
-  .topbar .date {
-    font-size: min(1.45rem, 5.2vw) !important;
-  }
+.date-measure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: max-content;
 }

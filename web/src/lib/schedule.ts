@@ -35,15 +35,21 @@ export function formatDate(date: string): string {
   });
 }
 
-/** "Wednesday, December 2nd" */
-export function fullDate(date: string): string {
+const MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"];
+
+/** Longest to shortest: "Wednesday, September 29th", "Wednesday, Sept 29th", "Wed, Sept 29th". */
+export function dateVariants(date: string): string[] {
   const d = new Date(`${date}T00:00:00`);
   const n = d.getDate();
-  const sfx = n % 100 >= 11 && n % 100 <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
+  const day = n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th"));
   const wd = d.toLocaleDateString("en-US", { weekday: "long" });
   const mo = d.toLocaleDateString("en-US", { month: "long" });
-  return `${wd}, ${mo} ${n}${sfx}`;
+  const abbr = MONTH_ABBR[d.getMonth()];
+  return [`${wd}, ${mo} ${day}`, `${wd}, ${abbr} ${day}`, `${wd.slice(0, 3)}, ${abbr} ${day}`];
 }
+
+/** "Wednesday, December 2nd" */
+export const fullDate = (date: string) => dateVariants(date)[0];
 
 export function shortDate(date: string): string {
   return new Date(`${date}T00:00:00`).toLocaleDateString(undefined, {
