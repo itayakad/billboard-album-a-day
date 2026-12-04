@@ -69,7 +69,6 @@ export function Catalog({
       ) : (
         <ul className="catalog-list">
           {hits.slice(0, shown).map((a) => {
-            const d = mine.get(a.id);
             return (
               <li key={a.id}>
                 <button className="catalog-row" onClick={() => onOpen(a.id)}>
@@ -86,7 +85,6 @@ export function Catalog({
                   </span>
                   <span className="catalog-side">
                     <span className="catalog-rank">#{a.rank}</span>
-                    {d && <span className="catalog-found">Discovered</span>}
                   </span>
                 </button>
               </li>

@@ -17,8 +17,9 @@ describe("Catalog", () => {
     );
     expect(titles(container)).toEqual(["Loose", "Tragic Kingdom", "Tattoo You"]);
     expect(screen.getByText("3 albums · 2 discovered")).toBeInTheDocument();
-    expect(screen.getAllByText("Discovered")).toHaveLength(2); // seen and rated albums alike
-    expect(container.querySelector(".heat-chip")).toBeNull(); // no temperatures in the list
+    expect(screen.queryByText("Discovered")).toBeNull(); // rows show only the rank
+    expect(container.querySelector(".heat-chip")).toBeNull();
+    expect(container.querySelector(".catalog-side")).toHaveTextContent(/^#10$/);
   });
 
   it("opens an album's page", () => {
