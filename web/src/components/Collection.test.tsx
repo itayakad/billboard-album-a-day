@@ -84,7 +84,7 @@ describe("Collection", () => {
 
   it("has a second hero panel with the temperature curve, and dots to switch", () => {
     setup();
-    expect(screen.getByRole("region", { name: "Your temperatures" })).toHaveTextContent("2 rated");
+    expect(screen.getByRole("region", { name: "Your temperatures" })).toHaveTextContent("Average Rating:");
     const dots = screen.getAllByRole("tab");
     expect(dots.map((d) => d.getAttribute("aria-label"))).toEqual(["Mount Rushmore", "Temperatures"]);
     expect(dots[0]).toHaveAttribute("aria-selected", "true");
