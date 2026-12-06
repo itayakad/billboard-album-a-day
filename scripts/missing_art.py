@@ -66,12 +66,15 @@ def track_count(wikitext: str) -> int | None:
     return n or None
 
 
-def wikipedia_info(title: str, performer: str, year: str | None = None) -> dict:
+def wikipedia_info(title: str, performer: str, year: str | None = None, album_id: str | None = None) -> dict:
     """{artwork, genre, tracks} from the album's Wikipedia article (only what it has).
 
     Album covers are non-free files, which the pageimages API leaves out, so read the infobox's
-    `cover =` field and look the file up."""
-    _, url = blurbs.wikipedia_context(title, performer, year)
+    `cover =` field and look the file up. A page pinned in wiki_overrides.json (by `album_id`) wins."""
+    pinned = blurbs.wiki_overrides().get(album_id) if album_id else None
+    url = "https://en.wikipedia.org/wiki/" + pinned.replace(" ", "_") if pinned else None
+    if not url:
+        _, url = blurbs.wikipedia_context(title, performer, year)
     if not url:
         return {}
     page = urllib.parse.unquote(url.rsplit("/wiki/", 1)[1]).replace("_", " ")
@@ -118,7 +121,7 @@ def fill(albums: list, path=None) -> int:
             continue
         found = {k: v for k, v in deezer_info(a["title"], a["performer"]).items() if v and need[k]}
         if any(need[k] and k not in found for k in need):
-            wiki = wikipedia_info(a["title"], a["performer"], a.get("releaseYear"))
+            wiki = wikipedia_info(a["title"], a["performer"], a.get("releaseYear"), a.get("id"))
             found |= {k: v for k, v in wiki.items() if v and need[k] and k not in found}
         missing = [k for k in need if need[k] and k not in found]
         print(f"  {a['title']} — {a['performer']}: {found or 'nothing'}{f' (still no {missing})' if missing else ''}")

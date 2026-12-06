@@ -12,6 +12,7 @@ Everything the app reads is one file, `web/public/collection.json`, produced by 
 | `top_songs.py` | `topSong` (+ hand-picked `top_song_overrides.json`) | you, after rebuilding the list |
 | `album_colors.py` | `colors` | you, after rebuilding the list or `missing_art.py` |
 | `blurbs.py` | `blurb`, `blurbSource`, `blurbModel` (+ hand-picked pages in `wiki_overrides.json`) | you, after rebuilding the list |
+| `corrections.py` | fixed `title`, `performer`, `releaseYear` from hand-kept `corrections.json` (also applied by every build) | you, after editing `corrections.json` |
 | `validate_data.py` | nothing (exit 1 on problems) | CI, before every deploy |
 
 **Layout.** `collection.json` is a list of albums in schedule order, one per line (so a data change is a
@@ -67,6 +68,14 @@ Be careful: this file is live data.
   `extra_stats.py` keeps known track counts when the iTunes cache is missing.
 - Then fill the new albums with the scripts in the table above (`validate_data.py` lists anything still
   missing).
+
+## `corrections.py`: fixing titles, artists and years
+
+Chart titles and credits have quirks ("Dr. Dre -- 2001", "Bjork", "(Soundtrack)" suffixes), and
+`releaseYear` is the Billboard debut year, which is a reissue year for albums that charted again later.
+`corrections.json` (`id -> {title, performer, releaseYear, was}`) overrides them; `build_app_data.py`
+applies it on every build, so a rebuild keeps the fixes. Ids don't change: they stay based on the chart
+title. Add an entry there rather than editing `collection.json`.
 
 ## `extra_stats.py`
 

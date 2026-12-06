@@ -37,7 +37,7 @@ def _fake_wiki(url):
 
 def test_fill_from_deezer_only_what_is_missing(tmp_path, monkeypatch):
     monkeypatch.setattr(ma.top_songs, "get", _fake_get)
-    monkeypatch.setattr(ma, "wikipedia_info", lambda t, p, y=None: {})
+    monkeypatch.setattr(ma, "wikipedia_info", lambda t, p, y=None, i=None: {})
     path = tmp_path / "collection.json"
     albums = [
         {"id": "t1", "title": "Thriller", "performer": "Michael Jackson", "artwork": None, "genre": None},
@@ -92,3 +92,12 @@ def test_infobox_genre_and_track_count():
 def test_wikipedia_info_empty_without_article(monkeypatch):
     monkeypatch.setattr(ma.blurbs, "wikipedia_context", lambda t, p, y=None: ("", None))
     assert ma.wikipedia_info("X", "Y") == {}
+
+
+def test_wikipedia_info_uses_a_pinned_page(monkeypatch):
+    monkeypatch.setattr(ma.blurbs, "wiki_overrides", lambda: {"tcb": "TCB (TV program)"})
+    monkeypatch.setattr(ma.blurbs, "wikipedia_context", lambda *a: (_ for _ in ()).throw(AssertionError("searched")))
+    pages = []
+    monkeypatch.setattr(ma.blurbs, "http_json", lambda url: pages.append(url) or _fake_wiki(url))
+    assert ma.wikipedia_info("TCB", "Diana Ross", "1968", "tcb")["genre"] == "Country"
+    assert "TCB+%28TV+program%29" in pages[0]

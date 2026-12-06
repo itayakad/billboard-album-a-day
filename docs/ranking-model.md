@@ -77,6 +77,15 @@ signal or step; minor: changed parameter or list; patch: data fix), with a line 
 
 ## Changelog
 
+- **2.2.0** (2026-12-06): a review of all 1,000 albums for non-original releases. Added to `exclusions.csv`:
+  hits compilations (Hot Rocks 1964-1971, Golden Bisquits, Endless Summer, The Beatles 1962-1966 and 1967-1970,
+  Hey Jude, Living in the Past, The Highlights, The Legend of Johnny Cash), soundtracks built mostly from
+  existing songs (The Graduate, Forrest Gump, Easy Rider, American Graffiti, Guardians of the Galaxy: Awesome
+  Mix Vol. 1, Coyote Ugly, Miami Vice, Cocktail, City of Angels, Pretty Woman, Armageddon), various-artist
+  live sets (Woodstock, The Concert for Bangla Desh), comedy records (Revenge, Los Cochinos, Big Bambu) and a
+  2010 reissue duplicating Are You Experienced. 22 days change to the next-ranked albums
+  (`build_app_data.py --keep-slots`); every other day keeps its album.
+
 - **2.1.0** (2026-12-04): Jane Fonda's Workout Record added to `exclusions.csv` (a various-artists
   workout compilation, not on streaming). Anita Baker's Giving You the Best That I Got enters the top 1,000
   and takes its day (Nov 23, 2027); every other day keeps its album (`build_app_data.py --keep-slots`).

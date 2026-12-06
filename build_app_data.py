@@ -21,6 +21,7 @@ import pandas as pd
 from rank_albums import normalize
 
 sys.path.insert(0, str(Path(__file__).parent / "scripts"))
+import corrections  # noqa: E402
 from album_data import render  # noqa: E402
 
 ROOT = Path(__file__).parent
@@ -168,6 +169,7 @@ def main():
     # Pinned days keep their album (and stay in the list even if they fell out of the new top N).
     albums = [a | {"rank": int(rank_by_id.get(a["id"], a["rank"]))} for a in pinned] + albums
 
+    corrections.apply(albums, corrections.load())  # hand-fixed titles, artists and years
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render(albums))
