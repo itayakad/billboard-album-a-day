@@ -23,6 +23,7 @@ src/
   types.ts              Album, DayEntry, AppState, PROVIDERS (link builders)
   styles.css            all styles (see "CSS" below)
   components/
+    SnippetGame.tsx     Today, before the reveal: play a clip, guess the album (1→16s), skip or give up
     AlbumDetail.tsx     cover (links to the chosen provider) + title + heat slider + InfoPanels
     InfoPanels.tsx      swipeable carousel: 6-stat grid ↔ AI blurb with "Learn More"
     HeatSlider.tsx      cold→hot rating slider (emoji thumb); also exports HeatChip
@@ -35,6 +36,8 @@ src/
     ProviderPicker.tsx  first-run choice: Spotify or Apple Music
     ProviderLogo.tsx    SVG logos for the cover badge
   lib/
+    game.ts             snippet game rules: clip lengths, guesses, win/lose, when to show it
+    preview.ts          clip URL for an album (stored iTunes URL, or fresh from Deezer via JSONP)
     schedule.ts         EPOCH, today(), albumForDate(), date formatting
     storage.ts          localStorage load/save/migrate, export/import
     heat.ts             heat tiers, emoji, colors, gradient

@@ -21,6 +21,21 @@ export interface Album {
   blurbSource?: string | null;
   /** Never an album of the day (no audio preview); still listed in All Albums. scripts/daily_exclusions.py */
   excluded?: boolean;
+  /** 30-second clip for the snippet game (scripts/previews.py). Deezer clips are fetched fresh by id. */
+  preview?: AlbumPreview;
+}
+
+export interface AlbumPreview {
+  source: "itunes" | "deezer";
+  track: string;
+  url?: string;
+  deezerId?: string;
+}
+
+/** The snippet game for one day. `guesses`: album ids, null for a skipped clip. */
+export interface GameState {
+  guesses: (string | null)[];
+  result?: "won" | "lost" | "skipped";
 }
 
 export interface AlbumStats {
@@ -36,6 +51,7 @@ export interface DayEntry {
   albumId: string;
   heat?: number; // 0 (ice cold) - 100 (scorching)
   review?: string;
+  game?: GameState;
 }
 
 export type Provider = "spotify" | "apple";

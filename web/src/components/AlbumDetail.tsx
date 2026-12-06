@@ -8,10 +8,12 @@ interface Props {
   /** The user's rating of this album, if any. */
   entry?: { heat?: number; review?: string };
   provider?: Provider;
+  /** Snippet game result for this day ("3/6", "X/6", "skipped"), if played. */
+  score?: string | null;
   onRate: (heat: number, review: string) => void;
 }
 
-export function AlbumDetail({ album, entry, provider, onRate }: Props) {
+export function AlbumDetail({ album, entry, provider, score, onRate }: Props) {
   return (
     <article className="album">
       <a
@@ -36,6 +38,7 @@ export function AlbumDetail({ album, entry, provider, onRate }: Props) {
         <h2>{album.title}</h2>
         <p className="artist">
           {album.performer}, {album.releaseYear}
+          {score && score !== "skipped" && <span className="game-score"> · 🎧 {score}</span>}
         </p>
         <div className="rate">
           <HeatSlider value={entry?.heat} onChange={(h) => onRate(h, entry?.review ?? "")} />

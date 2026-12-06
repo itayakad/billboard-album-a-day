@@ -197,4 +197,39 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: "Back to collection" }));
     expect(screen.getByRole("heading", { name: "Your Albums" })).toBeInTheDocument();
   });
+
+  it("hides the day's album behind the snippet game until it's guessed, then shows the score", async () => {
+    routes["collection.json"] = COLLECTION.map((a) =>
+      a.id === "a2" ? { ...a, preview: { source: "itunes", track: "Promiscuous", url: "https://clip" } } : a,
+    );
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    expect(await screen.findByText("Name today's album")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Loose" })).toBeNull();
+    expect(document.querySelector(".backdrop.tinted")).toBeNull(); // no color hint while hidden
+    fireEvent.change(screen.getByLabelText("Guess the album"), { target: { value: "tragic" } });
+    fireEvent.click(screen.getByRole("option", { name: /Tragic Kingdom/ }));
+    expect(screen.getByText("✗ Tragic Kingdom — No Doubt")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Guess the album"), { target: { value: "loose" } });
+    fireEvent.click(screen.getByRole("option", { name: /Loose/ }));
+    expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
+    expect(screen.getByText(/2\/6/)).toBeInTheDocument();
+    expect(document.querySelector(".backdrop.tinted")).not.toBeNull();
+    await waitFor(() =>
+      expect(JSON.parse(localStorage.getItem(KEY)!).days["2026-12-03"].game).toEqual({
+        guesses: ["a3", "a2"],
+        result: "won",
+      }),
+    );
+  });
+
+  it("skips the game with Just show me the album", async () => {
+    routes["collection.json"] = COLLECTION.map((a) =>
+      a.id === "a2" ? { ...a, preview: { source: "itunes", track: "t", url: "https://clip" } } : a,
+    );
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: "Just show me the album" }));
+    expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
+  });
 });

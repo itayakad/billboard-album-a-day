@@ -3408,3 +3408,182 @@ header.topbar {
   border-color: var(--theme-line);
   color: #fff;
 }
+
+/* Snippet game (SnippetGame.tsx): shown on Today before the album is revealed. Must not scroll. */
+.game {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px calc(12px + var(--sab, 0px));
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.game-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.game-play {
+  flex: none;
+  width: min(42vw, 180px, calc(var(--app-h, 100dvh) * 0.24));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: radial-gradient(circle at 30% 30%, #2a2d33, var(--panel));
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.game-play.playing {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 6px rgba(245, 179, 1, 0.15);
+}
+.game-play-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+.game-play-len {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.game-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--danger);
+  text-align: center;
+}
+.game-bar {
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.game-bar-unlocked {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #3a3e46;
+}
+.game-bar-pos {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--accent);
+}
+.game-bar-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--bg);
+}
+.game-guesses {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.game-guesses li {
+  flex: 1 1 0;
+  min-height: 22px;
+  max-height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.game-guesses li.miss {
+  color: var(--danger);
+}
+.game-guesses li.skip {
+  color: var(--muted);
+}
+.game-input {
+  position: relative;
+  flex: none;
+  width: 100%;
+}
+.game-input input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 16px; /* 16px+ stops iOS zooming in on focus */
+}
+.game-hits {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  z-index: 5;
+}
+.game-hits button {
+  width: 100%;
+  text-align: left;
+  padding: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.game-hits button:hover,
+.game-hits button:focus {
+  background: #2a2d33;
+}
+.game-hits span {
+  color: var(--muted);
+}
+.game-actions {
+  flex: none;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.game-skip {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+.game-giveup {
+  font-size: 0.9rem;
+}
+.game-score {
+  color: var(--muted);
+}

@@ -50,6 +50,18 @@ def check_album(i: int, a) -> list[str]:
         errors.append(f"{at}: spotifyUrl is not a Spotify album link")
     if "excluded" in a and a["excluded"] is not True:
         errors.append(f"{at}: excluded must be true when present")
+    p = a.get("preview")
+    if p is not None:
+        ok_itunes = (
+            p.get("source") == "itunes" and str(p.get("url", "")).startswith("https://")
+            if isinstance(p, dict)
+            else False
+        )
+        ok_deezer = isinstance(p, dict) and p.get("source") == "deezer" and str(p.get("deezerId", "")).isdigit()
+        if not (isinstance(p, dict) and (ok_itunes or ok_deezer) and isinstance(p.get("track"), str)):
+            errors.append(f"{at}: preview must be an iTunes clip (https url) or a Deezer track id, with a track name")
+    elif not a.get("excluded"):
+        errors.append(f"{at}: no preview clip (needed for the game); add one or list it in daily_excluded.json")
     if "topSong" in a and not (isinstance(a["topSong"], str) and a["topSong"].strip()):
         errors.append(f"{at}: topSong must be a non-empty string")
     c = a.get("colors")

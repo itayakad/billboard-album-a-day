@@ -13,6 +13,9 @@ import { Collection } from "./components/Collection";
 import { Catalog } from "./components/Catalog";
 import { SKY_TOP, albumDay, rated as ratedAlbums } from "./lib/collection";
 import { loadAlbums } from "./lib/data";
+import { SnippetGame } from "./components/SnippetGame";
+import { giveUp, needsGame, newGame, play, score } from "./lib/game";
+import type { GameState } from "./types";
 
 type Tab = "today" | "collection" | "catalog" | "settings";
 type MenuTab = Exclude<Tab, "catalog">;
@@ -106,7 +109,11 @@ export default function App() {
     : albums
       ? (state.days[todayDate]?.albumId ?? albumForDate(albums, todayDate).id)
       : undefined;
-  const colors = shownAlbumId ? byId.get(shownAlbumId)?.colors : undefined;
+  const shownAlbum = shownAlbumId ? byId.get(shownAlbumId) : undefined;
+  // While the snippet game hides the day's album, don't tint with its cover colors (that would be a hint).
+  const gameUp =
+    tab === "today" && !viewingCatalogAlbum && !!shownAlbum && needsGame(shownAlbum, state.days[todayDate]);
+  const colors = gameUp ? undefined : shownAlbum?.colors;
   const albumView = tab === "today" || viewingCatalogAlbum;
   // Status bar / Dynamic Island color: the glow's top color on an album view, else the plain background.
   // On Collection, All Albums and Settings, the chosen backdrop's sky fills the page (and themes menus and buttons),
@@ -143,7 +150,17 @@ export default function App() {
   }
 
   const rate = (d: string, albumId: string, heat: number, review: string) =>
-    setState((s) => ({ ...s, days: { ...s.days, [d]: { albumId, heat, review: review || undefined } } }));
+    setState((s) => ({
+      ...s,
+      days: { ...s.days, [d]: { ...s.days[d], albumId, heat, review: review || undefined } },
+    }));
+
+  const setGame = (d: string, albumId: string, f: (g: GameState) => GameState) =>
+    setState((s) => {
+      const e = s.days[d] ?? { albumId };
+      return { ...s, days: { ...s.days, [d]: { ...e, game: f(e.game ?? newGame()) } } };
+    });
+  const showGame = needsGame(album, dayEntry);
 
   // Rating an album that wasn't one of the user's days (from All Albums).
   const rateAlbum = (albumId: string, heat: number, review: string) =>
@@ -261,12 +278,25 @@ export default function App() {
         <main className={viewingCatalogAlbum ? "tab-today tab-catalog-album" : `tab-${tab}`} ref={mainRef}>
           {tab === "today" && (
             <div className="today">
-              <AlbumDetail
-                album={album}
-                entry={entry}
-                provider={state.provider}
-                onRate={(s, r) => rate(shownDate, album.id, s, r)}
-              />
+              {showGame ? (
+                <SnippetGame
+                  key={shownDate}
+                  album={album}
+                  albums={albums}
+                  byId={byId}
+                  game={dayEntry?.game ?? newGame()}
+                  onGuess={(g) => setGame(shownDate, album.id, (cur) => play(cur, g, album.id))}
+                  onGiveUp={() => setGame(shownDate, album.id, giveUp)}
+                />
+              ) : (
+                <AlbumDetail
+                  album={album}
+                  entry={entry}
+                  score={score(dayEntry?.game)}
+                  provider={state.provider}
+                  onRate={(s, r) => rate(shownDate, album.id, s, r)}
+                />
+              )}
             </div>
           )}
           {tab === "collection" && (

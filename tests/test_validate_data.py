@@ -27,6 +27,7 @@ def _album(i, **over):
         "stats": {"weeks_at_1": 0, "weeks_top10": 2, "first": "1990-01-01", "last": "1991-01-01", "tracks": 10},
         "blurb": BLURB,
         "blurbSource": "https://en.wikipedia.org/wiki/X",
+        "preview": {"source": "itunes", "url": "https://audio-ssl.itunes.apple.com/x.m4a", "track": "Song"},
     }
     return {k: v for k, v in {**a, **over}.items() if v is not None}
 
@@ -120,3 +121,11 @@ def test_not_on_spotify_albums_need_no_link(tmp_path):
 def test_excluded_flag_must_be_true():
     assert vd.check_album(0, _album(1, excluded=True)) == []
     assert "excluded must be true" in "\n".join(vd.check_album(0, _album(1, excluded=False)))
+
+
+def test_daily_albums_need_a_valid_preview():
+    assert "no preview clip" in "\n".join(vd.check_album(0, _album(1, preview=None)))
+    assert vd.check_album(0, _album(1, preview=None, excluded=True)) == []
+    assert vd.check_album(0, _album(1, preview={"source": "deezer", "deezerId": "12", "track": "S"})) == []
+    bad = vd.check_album(0, _album(1, preview={"source": "deezer", "deezerId": "x", "track": "S"}))
+    assert "preview must be" in "\n".join(bad)

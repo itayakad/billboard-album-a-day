@@ -1,0 +1,152 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Album, GameState } from "../types";
+import { CLIP_SECONDS, MAX_TRIES, clipLength } from "../lib/game";
+import { previewUrl } from "../lib/preview";
+import { searchCatalog } from "../lib/collection";
+
+interface Props {
+  album: Album;
+  /** Every album, for the guess search. */
+  albums: Album[];
+  game: GameState;
+  byId: Map<string, Album>;
+  /** An album id, or null to skip to a longer clip. */
+  onGuess: (albumId: string | null) => void;
+  onGiveUp: () => void;
+}
+
+const TOTAL = CLIP_SECONDS[CLIP_SECONDS.length - 1];
+
+/** Heardle-style: play a clip of the day's album, guess it; each miss or skip unlocks more of the clip. */
+export function SnippetGame({ album, albums, game, byId, onGuess, onGiveUp }: Props) {
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const raf = useRef(0);
+  const [pos, setPos] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [error, setError] = useState(false);
+  const [query, setQuery] = useState("");
+  const len = clipLength(game);
+  const tried = new Set(game.guesses);
+  const hits = useMemo(
+    () =>
+      query.trim()
+        ? searchCatalog(albums, query)
+            .filter((a) => !tried.has(a.id))
+            .slice(0, 5)
+        : [],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [albums, query, game.guesses],
+  );
+
+  const stop = () => {
+    cancelAnimationFrame(raf.current);
+    audio.current?.pause();
+    setPlaying(false);
+  };
+  // Stop the clip when leaving the game.
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(raf.current);
+      audio.current?.pause();
+    },
+    [],
+  );
+
+  const toggle = async () => {
+    if (playing) return stop();
+    setError(false);
+    try {
+      if (!audio.current) {
+        const url = await previewUrl(album);
+        if (!url) throw new Error("no clip");
+        audio.current = new Audio(url);
+      }
+      const a = audio.current;
+      a.currentTime = 0;
+      await a.play();
+      setPlaying(true);
+      const tick = () => {
+        setPos(a.currentTime);
+        if (a.currentTime >= len || a.ended) return stop();
+        raf.current = requestAnimationFrame(tick);
+      };
+      raf.current = requestAnimationFrame(tick);
+    } catch {
+      setError(true);
+      setPlaying(false);
+    }
+  };
+
+  const guess = (id: string | null) => {
+    stop();
+    setQuery("");
+    setPos(0);
+    onGuess(id);
+  };
+
+  return (
+    <section className="game" aria-label="Guess today's album">
+      <p className="game-title">Name today's album</p>
+      <button
+        className={`game-play${playing ? " playing" : ""}`}
+        onClick={toggle}
+        aria-label={playing ? "Stop clip" : `Play ${len} second clip`}
+      >
+        <span className="game-play-icon" aria-hidden="true">
+          {playing ? "■" : "▶"}
+        </span>
+        <span className="game-play-len">{len}s</span>
+      </button>
+      {error && <p className="game-error">Couldn't play the clip. Try again, or just show the album.</p>}
+      <div className="game-bar" aria-hidden="true">
+        <div className="game-bar-unlocked" style={{ width: `${(len / TOTAL) * 100}%` }} />
+        <div className="game-bar-pos" style={{ width: `${(Math.min(pos, len) / TOTAL) * 100}%` }} />
+        {CLIP_SECONDS.slice(0, -1).map((s) => (
+          <span key={s} className="game-bar-tick" style={{ left: `${(s / TOTAL) * 100}%` }} />
+        ))}
+      </div>
+      <ol className="game-guesses">
+        {Array.from({ length: MAX_TRIES }, (_, i) => {
+          const g = game.guesses[i];
+          const a = g ? byId.get(g) : undefined;
+          return (
+            <li key={i} className={i < game.guesses.length ? (g === null ? "skip" : "miss") : ""}>
+              {i < game.guesses.length ? (a ? `✗ ${a.title} — ${a.performer}` : "Skipped") : ""}
+            </li>
+          );
+        })}
+      </ol>
+      <div className="game-input">
+        {hits.length > 0 && (
+          <ul className="game-hits" role="listbox">
+            {hits.map((a) => (
+              <li key={a.id}>
+                <button role="option" aria-selected="false" onClick={() => guess(a.id)}>
+                  <b>{a.title}</b> <span>{a.performer}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <input
+          type="search"
+          placeholder="Search for the album…"
+          aria-label="Guess the album"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && hits[0] && guess(hits[0].id)}
+        />
+      </div>
+      <div className="game-actions">
+        <button className="game-skip" onClick={() => guess(null)}>
+          {game.guesses.length < MAX_TRIES - 1
+            ? `Skip (+${CLIP_SECONDS[game.guesses.length + 1] - len}s)`
+            : "Skip (last try)"}
+        </button>
+        <button className="game-giveup link" onClick={onGiveUp}>
+          Just show me the album
+        </button>
+      </div>
+    </section>
+  );
+}
