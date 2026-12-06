@@ -5,14 +5,14 @@
   "tracks": 10
  },
  "079d282083": {
-  "runtime": null,
-  "note": "Chicago At Carnegie Hall — Chicago (iTunes has an expanded edition; length not verified)",
-  "tracks": null
+  "runtime": 10113,
+  "tracks": 26,
+  "note": "Chicago At Carnegie Hall — Chicago: 26 tracks, 2:48:33 (standard edition; https://en.wikipedia.org/wiki/Chicago_at_Carnegie_Hall)"
  },
  "44ac1709ff": {
-  "runtime": null,
-  "note": "Hannah Montana — Soundtrack (iTunes has an expanded edition; length not verified)",
-  "tracks": null
+  "runtime": 2546,
+  "tracks": 13,
+  "note": "Hannah Montana — Soundtrack: 13 tracks, 42:26 (standard edition; https://en.wikipedia.org/wiki/Hannah_Montana_(soundtrack))"
  },
  "36cb386368": {
   "runtime": 4333,
@@ -20,9 +20,9 @@
   "tracks": 15
  },
  "8447d44b41": {
-  "runtime": null,
-  "note": "Up! — Shania Twain (iTunes has an expanded edition; length not verified)",
-  "tracks": null
+  "runtime": 8763,
+  "tracks": 38,
+  "note": "Up! — Shania Twain: 38 tracks, 2:26:03 (standard edition; https://en.wikipedia.org/wiki/Up!_(album) (US 2-disc: red 73:08 + green 72:55))"
  },
  "81d38a38aa": {
   "runtime": 3580,
@@ -30,9 +30,9 @@
   "tracks": 20
  },
  "3b9974045b": {
-  "runtime": null,
-  "note": "Hannah Montana: The Movie — Soundtrack (iTunes has an expanded edition; length not verified)",
-  "tracks": null
+  "runtime": 3681,
+  "tracks": 18,
+  "note": "Hannah Montana: The Movie — Soundtrack: 18 tracks, 61:21 (standard edition; https://en.wikipedia.org/wiki/Hannah_Montana:_The_Movie_(soundtrack))"
  },
  "bf90015a40": {
   "runtime": 4640,
@@ -40,18 +40,98 @@
   "tracks": 20
  },
  "f456a0ef70": {
-  "runtime": null,
-  "note": "Wheels Of Fire — Cream (iTunes has an expanded edition; length not verified)",
-  "tracks": null
+  "runtime": 4816,
+  "tracks": 13,
+  "note": "Wheels Of Fire — Cream: 13 tracks, 80:16 (standard edition; https://en.wikipedia.org/wiki/Wheels_of_Fire)"
  },
  "ea4781b2ee": {
-  "runtime": null,
-  "note": "Live And More — Donna Summer (iTunes has an expanded edition; length not verified)",
-  "tracks": null
+  "runtime": 4655,
+  "tracks": 17,
+  "note": "Live And More — Donna Summer: 17 tracks, 77:35 (standard edition; https://en.wikipedia.org/wiki/Live_and_More)"
  },
  "fad71bfc7e": {
   "runtime": 3230,
   "note": "Appetite For Destruction — Guns N' Roses",
   "tracks": 12
+ },
+ "cbeb319015": {
+  "runtime": 2530,
+  "tracks": 6,
+  "note": "One Nation Under A Groove — Funkadelic: 6 tracks, 42:10 (standard edition; https://en.wikipedia.org/wiki/One_Nation_Under_a_Groove)"
+ },
+ "ee98a26b9a": {
+  "runtime": 2185,
+  "tracks": 9,
+  "note": "Footloose — Soundtrack: 9 tracks, 36:25 (standard edition; https://en.wikipedia.org/wiki/Footloose_(1984_soundtrack))"
+ },
+ "2c54c75a47": {
+  "runtime": 2730,
+  "tracks": 12,
+  "note": "Twilight — Soundtrack: 12 tracks, 45:30 (standard edition; https://en.wikipedia.org/wiki/Twilight_(soundtrack))"
+ },
+ "155f4e79bc": {
+  "runtime": 3916,
+  "tracks": 14,
+  "note": "Space Jam — Soundtrack: 14 tracks, 65:16 (standard edition; https://en.wikipedia.org/wiki/Space_Jam_(soundtrack))"
+ },
+ "e21026556b": {
+  "runtime": 1822,
+  "tracks": 11,
+  "note": "Love Story — Soundtrack: 11 tracks, 30:22 (standard edition; https://www.allmusic.com/album/mw0000320721)"
+ },
+ "a3d6183a06": {
+  "runtime": 2460,
+  "tracks": 18,
+  "note": "TCB — Diana Ross & The Supremes With The Temptations: 18 tracks, 41:00 (standard edition; https://en.wikipedia.org/wiki/TCB_(TV_program))"
+ },
+ "dd68827712": {
+  "runtime": 2774,
+  "tracks": 12,
+  "note": "÷ — Ed Sheeran: 12 tracks, 46:14 (standard edition; https://en.wikipedia.org/wiki/÷_(album))"
+ },
+ "2b096c7101": {
+  "runtime": 3696,
+  "tracks": 14,
+  "note": "Mama Said Knock You Out — LL Cool J: 14 tracks, 61:36 (standard edition; https://en.wikipedia.org/wiki/Mama_Said_Knock_You_Out)"
+ },
+ "651634ad53": {
+  "runtime": 2212,
+  "tracks": 10,
+  "note": "Flashdance — Soundtrack: 10 tracks, 36:52 (standard edition; https://en.wikipedia.org/wiki/Flashdance_(soundtrack))"
+ },
+ "07d09005c8": {
+  "runtime": 2270,
+  "tracks": 12,
+  "note": "KPop Demon Hunters — Soundtrack: 12 tracks, 37:50 (standard edition; https://en.wikipedia.org/wiki/KPop_Demon_Hunters_(soundtrack))"
+ },
+ "467859260e": {
+  "runtime": 2800,
+  "tracks": 12,
+  "note": "The Lion King — Soundtrack: 12 tracks, 46:40 (standard edition; https://en.wikipedia.org/wiki/The_Lion_King_(1994_soundtrack))"
+ },
+ "3a20b98baf": {
+  "runtime": 3233,
+  "tracks": 12,
+  "note": "Dangerous Minds — Soundtrack: 12 tracks, 53:53 (standard edition; https://en.wikipedia.org/wiki/Dangerous_Minds_(soundtrack))"
+ },
+ "019de7f140": {
+  "runtime": 4197,
+  "tracks": 18,
+  "note": "Mamma Mia! — Soundtrack: 18 tracks, 69:57 (standard edition; https://en.wikipedia.org/wiki/Mamma_Mia!_The_Movie_Soundtrack)"
+ },
+ "37fb77e2b0": {
+  "runtime": 2362,
+  "tracks": 11,
+  "note": "Ropin' The Wind — Garth Brooks: 11 tracks, 39:22 (standard edition; https://en.wikipedia.org/wiki/Ropin%27_the_Wind)"
+ },
+ "7220fe9985": {
+  "runtime": 2072,
+  "tracks": 10,
+  "note": "No Fences — Garth Brooks: 10 tracks, 34:32 (standard edition; https://en.wikipedia.org/wiki/No_Fences)"
+ },
+ "b97381f9ca": {
+  "runtime": 2219,
+  "tracks": 10,
+  "note": "The Chase — Garth Brooks: 10 tracks, 36:59 (standard edition; https://en.wikipedia.org/wiki/The_Chase_(Garth_Brooks_album))"
  }
 }
