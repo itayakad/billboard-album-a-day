@@ -16,6 +16,7 @@ import { loadAlbums } from "./lib/data";
 import { SnippetGame } from "./components/SnippetGame";
 import { giveUp, needsGame, newGame, play, score } from "./lib/game";
 import type { GameState } from "./types";
+import { historyIds, pickShuffle } from "./lib/shuffle";
 
 type Tab = "today" | "collection" | "catalog" | "settings";
 type MenuTab = Exclude<Tab, "catalog">;
@@ -107,7 +108,9 @@ export default function App() {
   const shownAlbumId = viewingCatalogAlbum
     ? catalogAlbum
     : albums
-      ? (state.days[todayDate]?.albumId ?? albumForDate(albums, todayDate).id)
+      ? (state.days[todayDate]?.shuffle?.shownId ??
+        state.days[todayDate]?.albumId ??
+        albumForDate(albums, todayDate).id)
       : undefined;
   const shownAlbum = shownAlbumId ? byId.get(shownAlbumId) : undefined;
   // While the snippet game hides the day's album, don't tint with its cover colors (that would be a hint).
@@ -161,6 +164,28 @@ export default function App() {
       return { ...s, days: { ...s.days, [d]: { ...e, game: f(e.game ?? newGame()) } } };
     });
   const showGame = needsGame(album, dayEntry);
+  // A shuffled album shown instead of the album of the day (after the game), until Restore.
+  const shuffled = dayEntry?.shuffle ? byId.get(dayEntry.shuffle.shownId) : undefined;
+  const canShuffle = tab === "today" && !showGame;
+  const shuffle = () =>
+    setState((s) => {
+      const e = s.days[shownDate] ?? { albumId: album.id };
+      const seen = e.shuffle?.seen ?? [];
+      const next = pickShuffle(albums, album, new Set([...historyIds(s), ...seen]));
+      if (!next) return s;
+      return {
+        ...s,
+        days: { ...s.days, [shownDate]: { ...e, shuffle: { shownId: next.id, seen: [...seen, next.id] } } },
+      };
+    });
+  const restore = () =>
+    setState((s) => {
+      const e = s.days[shownDate];
+      if (!e?.shuffle) return s;
+      const rest = { ...e };
+      delete rest.shuffle;
+      return { ...s, days: { ...s.days, [shownDate]: rest } };
+    });
 
   // Rating an album that wasn't one of the user's days (from All Albums).
   const rateAlbum = (albumId: string, heat: number, review: string) =>
@@ -290,11 +315,14 @@ export default function App() {
                 />
               ) : (
                 <AlbumDetail
-                  album={album}
-                  entry={entry}
-                  score={score(dayEntry?.game)}
+                  key={shuffled?.id ?? album.id}
+                  album={shuffled ?? album}
+                  entry={shuffled ? state.albumRatings?.[shuffled.id] : entry}
+                  score={shuffled ? null : score(dayEntry?.game)}
                   provider={state.provider}
-                  onRate={(s, r) => rate(shownDate, album.id, s, r)}
+                  onRate={(s, r) => (shuffled ? rateAlbum(shuffled.id, s, r) : rate(shownDate, album.id, s, r))}
+                  onShuffle={canShuffle ? shuffle : undefined}
+                  onRestore={shuffled ? restore : undefined}
                 />
               )}
             </div>

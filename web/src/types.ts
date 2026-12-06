@@ -52,6 +52,8 @@ export interface DayEntry {
   heat?: number; // 0 (ice cold) - 100 (scorching)
   review?: string;
   game?: GameState;
+  /** Today shows a shuffled album instead of the album of the day (until Restore). `seen`: ids shuffled to. */
+  shuffle?: { shownId: string; seen: string[] };
 }
 
 export type Provider = "spotify" | "apple";

@@ -232,4 +232,37 @@ describe("App", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Just show me the album" }));
     expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
   });
+
+  it("shuffles Today to a different genre after the game, rates it on the side, and restores", async () => {
+    routes["collection.json"] = COLLECTION.map((a) => ({ ...a, genre: a.id === "a2" ? "Pop" : "Rock" }));
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    fireEvent.click(screen.getByRole("button", { name: "Shuffle to a different genre" }));
+    // Pop -> Rock is 3 steps: a1 or a3 (a1 isn't in history; a3 isn't either)
+    const shown = await screen.findByRole("heading", { name: /Tattoo You|Tragic Kingdom/ });
+    const id = shown.textContent === "Tattoo You" ? "a1" : "a3";
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "70" } });
+    await waitFor(() => {
+      const s = JSON.parse(localStorage.getItem(KEY)!);
+      expect(s.albumRatings[id].heat).toBe(70);
+      expect(s.days["2026-12-03"]).toMatchObject({ albumId: "a2", shuffle: { shownId: id, seen: [id] } });
+      expect(s.days["2026-12-03"].heat).toBeUndefined();
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Restore the album of the day" }));
+    expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Restore the album of the day" })).toBeNull();
+  });
+
+  it("doesn't offer Shuffle until the game is done", async () => {
+    routes["collection.json"] = COLLECTION.map((a) =>
+      a.id === "a2" ? { ...a, preview: { source: "itunes", track: "t", url: "https://clip" } } : a,
+    );
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    await screen.findByText("Name today's album");
+    expect(screen.queryByRole("button", { name: "Shuffle to a different genre" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Just show me the album" }));
+    expect(await screen.findByRole("button", { name: "Shuffle to a different genre" })).toBeInTheDocument();
+  });
 });

@@ -3587,3 +3587,23 @@ header.topbar {
 .game-score {
   color: var(--muted);
 }
+
+/* Shuffle (right) and Restore (left) beside the album title on Today (AlbumDetail.tsx). The side slots
+   keep the same width whether or not Restore shows, so the title stays centered. */
+.title-row {
+  display: grid;
+  /* the title takes only the width it needs, so the buttons hug its sides; the equal side columns keep it centered */
+  grid-template-columns: minmax(32px, 1fr) minmax(0, max-content) minmax(32px, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.title-row .title-side {
+  height: 32px;
+  display: flex;
+}
+.title-row .title-side:first-child {
+  justify-content: flex-end;
+}
+.title-row .title-text {
+  min-width: 0;
+}
