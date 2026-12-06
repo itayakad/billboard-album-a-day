@@ -141,3 +141,8 @@ def test_chart_run_shape():
 def test_runtime_is_seconds():
     assert vd.check_album(0, _album(1, runtime=2700)) == []
     assert "runtime must be" in "\n".join(vd.check_album(0, _album(1, runtime=5)))
+
+
+def test_track_count_may_be_deliberately_unknown():
+    stats = {"weeks_at_1": 0, "weeks_top10": 2, "first": "1990-01-01", "last": "1991-01-01", "tracks": None}
+    assert vd.check_album(0, _album(1, stats=stats)) == []

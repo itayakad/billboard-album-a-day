@@ -1,46 +1,57 @@
 {
  "2257d49724": {
   "runtime": 2400,
-  "note": "Yeezus — Kanye West"
+  "note": "Yeezus — Kanye West",
+  "tracks": 10
  },
  "079d282083": {
   "runtime": null,
-  "note": "Chicago At Carnegie Hall — Chicago (iTunes has an expanded edition; length not verified)"
+  "note": "Chicago At Carnegie Hall — Chicago (iTunes has an expanded edition; length not verified)",
+  "tracks": null
  },
  "44ac1709ff": {
   "runtime": null,
-  "note": "Hannah Montana — Soundtrack (iTunes has an expanded edition; length not verified)"
+  "note": "Hannah Montana — Soundtrack (iTunes has an expanded edition; length not verified)",
+  "tracks": null
  },
  "36cb386368": {
   "runtime": 4333,
-  "note": "Titanic — Soundtrack"
+  "note": "Titanic — Soundtrack",
+  "tracks": 15
  },
  "8447d44b41": {
   "runtime": null,
-  "note": "Up! — Shania Twain (iTunes has an expanded edition; length not verified)"
+  "note": "Up! — Shania Twain (iTunes has an expanded edition; length not verified)",
+  "tracks": null
  },
  "81d38a38aa": {
   "runtime": 3580,
-  "note": "The Slim Shady LP — Eminem"
+  "note": "The Slim Shady LP — Eminem",
+  "tracks": 20
  },
  "3b9974045b": {
   "runtime": null,
-  "note": "Hannah Montana: The Movie — Soundtrack (iTunes has an expanded edition; length not verified)"
+  "note": "Hannah Montana: The Movie — Soundtrack (iTunes has an expanded edition; length not verified)",
+  "tracks": null
  },
  "bf90015a40": {
   "runtime": 4640,
-  "note": "The Eminem Show — Eminem"
+  "note": "The Eminem Show — Eminem",
+  "tracks": 20
  },
  "f456a0ef70": {
   "runtime": null,
-  "note": "Wheels Of Fire — Cream (iTunes has an expanded edition; length not verified)"
+  "note": "Wheels Of Fire — Cream (iTunes has an expanded edition; length not verified)",
+  "tracks": null
  },
  "ea4781b2ee": {
   "runtime": null,
-  "note": "Live And More — Donna Summer (iTunes has an expanded edition; length not verified)"
+  "note": "Live And More — Donna Summer (iTunes has an expanded edition; length not verified)",
+  "tracks": null
  },
  "fad71bfc7e": {
   "runtime": 3230,
-  "note": "Appetite For Destruction — Guns N' Roses"
+  "note": "Appetite For Destruction — Guns N' Roses",
+  "tracks": 12
  }
 }

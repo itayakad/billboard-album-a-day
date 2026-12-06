@@ -53,7 +53,7 @@ export interface AlbumStats {
   weeks_top10: number;
   first: string;
   last: string;
-  tracks?: number;
+  tracks?: number | null;
 }
 
 /** One entry per calendar day the user opened the app. */

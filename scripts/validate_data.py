@@ -87,8 +87,8 @@ def check_album(i: int, a) -> list[str]:
                 errors.append(f"{at}: stats.first/last must be YYYY-MM-DD")
             elif s["first"] > s["last"]:
                 errors.append(f"{at}: stats.first is after stats.last")
-            if "tracks" in s and not (isinstance(s["tracks"], int) and s["tracks"] > 0):
-                errors.append(f"{at}: stats.tracks must be a positive integer")
+            if s.get("tracks") is not None and not (isinstance(s["tracks"], int) and s["tracks"] > 0):
+                errors.append(f"{at}: stats.tracks must be a positive integer (or null: unknown, shown as –)")
     errors += check_blurb(at, a)
     return errors
 
@@ -136,7 +136,8 @@ def check_complete(albums: list, no_spotify: set = frozenset()) -> list[str]:
     needs = {
         "a cover (artwork)": lambda a: a.get("artwork"),
         "a genre": lambda a: a.get("genre"),
-        "a track count (stats.tracks)": lambda a: (a.get("stats") or {}).get("tracks"),
+        # null = deliberately unknown (runtime.py couldn't find the real edition), shown as "–"
+        "a track count (stats.tracks)": lambda a: "tracks" in (a.get("stats") or {}),
         "a Spotify album link (spotifyUrl)": lambda a: a.get("spotifyUrl") or a.get("id") in no_spotify,
         "a top song (topSong)": lambda a: a.get("topSong"),
         "colors": lambda a: a.get("colors"),
