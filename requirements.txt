@@ -1,5 +1,5 @@
 # Data scripts (rank_albums.py, build_app_data.py, scripts/)
-pandas>=3.1.1
+pandas>=3.1.2
 numpy>=2.5.5
 scipy>=1.18.1
 
