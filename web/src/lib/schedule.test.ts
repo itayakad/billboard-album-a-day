@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ALBUMS } from "../test/fixtures";
-import { EPOCH, albumForDate, dateVariants, fullDate, dayNumber, daysBetween, today } from "./schedule";
+import { EPOCH, albumForDate, dailyAlbums, dateVariants, fullDate, dayNumber, daysBetween, today } from "./schedule";
 
 describe("schedule", () => {
   afterEach(() => window.history.replaceState(null, "", "/"));
@@ -16,6 +16,19 @@ describe("schedule", () => {
     expect(albumForDate(ALBUMS, "2026-12-03").id).toBe("a2");
     expect(albumForDate(ALBUMS, "2026-12-05").id).toBe("a1"); // wraps
     expect(albumForDate(ALBUMS, "2026-12-01").id).toBe("a3"); // before epoch
+  });
+
+  it("skips excluded albums in the schedule", () => {
+    const list = ALBUMS.map((a) => (a.id === "a2" ? { ...a, excluded: true } : a));
+    expect(dailyAlbums(list).map((a) => a.id)).toEqual(["a1", "a3"]);
+    expect(albumForDate(list, EPOCH).id).toBe("a1");
+    expect(albumForDate(list, "2026-12-03").id).toBe("a3"); // a2 skipped, later days shift
+    expect(albumForDate(list, "2026-12-04").id).toBe("a1"); // cycle is 2 long
+  });
+
+  it("falls back to every album if all are excluded", () => {
+    const list = ALBUMS.map((a) => ({ ...a, excluded: true }));
+    expect(albumForDate(list, EPOCH).id).toBe("a1");
   });
 
   it("uses local date, with a ?date= override", () => {

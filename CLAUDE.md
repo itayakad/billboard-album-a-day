@@ -72,7 +72,8 @@ Python scripts run from the repo root and read keys from `.env` (gitignored; nev
 
 ## Rules that are easy to break
 
-- **Schedule is live data.** The day's album is `albums[(days since EPOCH "2026-12-02") mod 1000]`.
+- **Schedule is live data.** The day's album is `daily[(days since EPOCH "2026-12-02") mod daily.length]`, where `daily` is
+  `collection.json` minus albums flagged `excluded` (`scripts/daily_excluded.json`, applied by `scripts/daily_exclusions.py`).
   Don't change `EPOCH`, reorder `web/public/collection.json`, or rebuild the list without the user agreeing
   to change everyone's schedule. Don't hand-edit `collection.json` (the one data file); change it with the
   scripts, which save through `album_data.update()` / `set_fields()` (locked, so scripts can run at once).

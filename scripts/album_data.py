@@ -10,6 +10,7 @@ Who writes which fields:
   top_songs.py        topSong
   album_colors.py     colors [primary, secondary]
   blurbs.py           blurb, blurbSource, blurbModel
+  daily_exclusions.py excluded (true: never an album of the day; see scripts/daily_excluded.json)
 
 Scripts save through update(), which locks the file, re-reads it and applies only that script's change, so
 two scripts running at once (a slow blurb run and a Spotify backfill, say) never overwrite each other.

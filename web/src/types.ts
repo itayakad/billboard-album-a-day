@@ -19,6 +19,8 @@ export interface Album {
   stats?: AlbumStats;
   blurb?: string;
   blurbSource?: string | null;
+  /** Never an album of the day (no audio preview); still listed in All Albums. scripts/daily_exclusions.py */
+  excluded?: boolean;
 }
 
 export interface AlbumStats {

@@ -10,6 +10,7 @@ Everything the app reads is one file, `web/public/collection.json`, produced by 
 | `missing_art.py` | `artwork`, `genre`, `stats.tracks` for albums iTunes didn't match | you, after rebuilding the list |
 | `spotify_ids.py` | `spotifyUrl` | you, after rebuilding the list |
 | `top_songs.py` | `topSong` (+ hand-picked `top_song_overrides.json`) | you, after rebuilding the list |
+| `daily_exclusions.py` | `excluded` (from hand-kept `daily_excluded.json`: albums never shown as album of the day, e.g. no audio preview; they stay in All Albums) | you, after editing `daily_excluded.json` |
 | `album_colors.py` | `colors` | you, after rebuilding the list or `missing_art.py` |
 | `blurbs.py` | `blurb`, `blurbSource`, `blurbModel` (+ hand-picked pages in `wiki_overrides.json`) | you, after rebuilding the list |
 | `corrections.py` | fixed `title`, `performer`, `releaseYear` from hand-kept `corrections.json` (also applied by every build) | you, after editing `corrections.json` |
@@ -38,7 +39,7 @@ using `normalize()` from `rank_albums.py`. The id is stable and doesn't reveal t
 
 Takes the top 1,000 of `rankings.csv`, looks each up on the iTunes Search API (artwork, Apple Music link,
 genre), then shuffles with a fixed seed (`--seed 20261203`). **The order of `collection.json` is the daily
-schedule.** The app shows `albums[days since 2026-12-02 mod 1000]`.
+schedule.** The app shows `daily[days since 2026-12-02 mod daily.length]`, where `daily` skips albums flagged `excluded`.
 
 - iTunes allows ~20 calls a minute, so a cold run takes ~50 minutes. Responses are cached in
   `.itunes_cache.json` (gitignored), so re-runs are fast.

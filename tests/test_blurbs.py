@@ -304,3 +304,10 @@ def test_is_album_article_accepts_a_page_named_after_the_album():
     assert db._is_album_article(lead, "÷", "Ed Sheeran", "÷ (album)")
     lead = "Led Zeppelin's untitled fourth studio album, commonly known as Led Zeppelin IV, is by the English band."
     assert db._is_album_article(lead, "Led Zeppelin IV", "Led Zeppelin", "Led Zeppelin IV")
+
+
+def test_album_for_skips_excluded_like_the_app():
+    albums = [{"id": "a"}, {"id": "b", "excluded": True}, {"id": "c"}]
+    assert db.album_for(db.EPOCH, albums)["id"] == "a"
+    assert db.album_for(db.EPOCH + dt.timedelta(days=1), albums)["id"] == "c"
+    assert db.album_for(db.EPOCH + dt.timedelta(days=2), albums)["id"] == "a"

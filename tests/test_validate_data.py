@@ -115,3 +115,8 @@ def test_not_on_spotify_albums_need_no_link(tmp_path):
     listed.write_text(json.dumps({"id1": "T1 — P", "zz": "Gone"}))
     assert vd.validate(path) == ["not_on_spotify.json: unknown album id zz"]
     assert any("Spotify album link" in e for e in vd.validate(path, tmp_path / "none.json"))
+
+
+def test_excluded_flag_must_be_true():
+    assert vd.check_album(0, _album(1, excluded=True)) == []
+    assert "excluded must be true" in "\n".join(vd.check_album(0, _album(1, excluded=False)))

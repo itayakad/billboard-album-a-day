@@ -48,6 +48,8 @@ def check_album(i: int, a) -> list[str]:
         errors.append(f"{at}: artwork must be an https URL or null")
     if "spotifyUrl" in a and not str(a["spotifyUrl"]).startswith("https://open.spotify.com/album/"):
         errors.append(f"{at}: spotifyUrl is not a Spotify album link")
+    if "excluded" in a and a["excluded"] is not True:
+        errors.append(f"{at}: excluded must be true when present")
     if "topSong" in a and not (isinstance(a["topSong"], str) and a["topSong"].strip()):
         errors.append(f"{at}: topSong must be a non-empty string")
     c = a.get("colors")

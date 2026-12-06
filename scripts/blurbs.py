@@ -143,7 +143,9 @@ def http_json(url: str, data: dict | None = None, headers: dict | None = None) -
 
 
 def album_for(date: dt.date, albums: list) -> dict:
-    return albums[(date - EPOCH).days % len(albums)]
+    """The day's album, as the app picks it: albums flagged `excluded` are skipped (web/src/lib/schedule.ts)."""
+    daily = [a for a in albums if not a.get("excluded")] or albums
+    return daily[(date - EPOCH).days % len(daily)]
 
 
 def _norm(s: str) -> str:
