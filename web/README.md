@@ -38,6 +38,7 @@ src/
   lib/
     game.ts             snippet game rules: clip lengths, guesses, win/lose, when to show it
     preview.ts          clip URL for an album (stored iTunes URL, or fresh from Deezer via JSONP)
+    share.ts            streak + Wordle-style share text for the game result (share sheet / clipboard)
     shuffle.ts          genre spectrum + pickShuffle(): Today's Shuffle shows an album in a far-off genre
     schedule.ts         EPOCH, today(), albumForDate(), date formatting
     storage.ts          localStorage load/save/migrate, export/import

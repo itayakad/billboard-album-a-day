@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { PROVIDERS, type Album, type Provider } from "../types";
 import { HeatSlider } from "./HeatSlider";
 import { InfoPanels } from "./InfoPanels";
@@ -8,12 +9,14 @@ interface Props {
   /** The user's rating of this album, if any. */
   entry?: { heat?: number; review?: string };
   provider?: Provider;
-  /** Snippet game result for this day ("3/6", "X/6", "skipped"), if played. */
-  score?: string | null;
   onRate: (heat: number, review: string) => void;
+  /** Share the day's game result (button right of Shuffle). */
+  onShare?: () => Promise<"shared" | "copied" | "failed">;
+  /** Days in a row played, shown left of the artist line on Today (0: hidden). */
+  streak?: number;
   /** Today: show an album in a different genre (button right of the title). */
   onShuffle?: () => void;
-  /** Today, when shuffled: back to the album of the day (button left of the title). */
+  /** Today, when shuffled: back to the album of the day (takes the Share button's place). */
   onRestore?: () => void;
 }
 
@@ -29,7 +32,7 @@ const ICON = {
   "aria-hidden": true,
 };
 
-export function AlbumDetail({ album, entry, provider, score, onRate, onShuffle, onRestore }: Props) {
+export function AlbumDetail({ album, entry, provider, streak, onRate, onShare, onShuffle, onRestore }: Props) {
   return (
     <article className="album">
       <a
@@ -51,24 +54,27 @@ export function AlbumDetail({ album, entry, provider, score, onRate, onShuffle, 
         </span>
       </a>
       <div className="info">
+        <h2 className="one-line" title={album.title}>
+          {album.title}
+        </h2>
         <div className={onShuffle ? "title-row" : undefined}>
           {onShuffle && (
             <span className="title-side">
-              {onRestore && (
-                <button className="icon-btn round-btn" aria-label="Restore the album of the day" onClick={onRestore}>
-                  <svg {...ICON}>
-                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                    <path d="M3 3v5h5" />
-                  </svg>
-                </button>
+              {!!streak && (
+                <span
+                  className="streak-chip"
+                  role="img"
+                  aria-label={`${streak}-day streak`}
+                  title={`${streak}-day streak`}
+                >
+                  🔥{streak}
+                </span>
               )}
             </span>
           )}
           <div className="title-text">
-            <h2>{album.title}</h2>
             <p className="artist">
               {album.performer}, {album.releaseYear}
-              {score && score !== "skipped" && <span className="game-score"> · 🎧 {score}</span>}
             </p>
           </div>
           {onShuffle && (
@@ -78,6 +84,16 @@ export function AlbumDetail({ album, entry, provider, score, onRate, onShuffle, 
                   <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
                 </svg>
               </button>
+              {onRestore ? (
+                <button className="icon-btn round-btn" aria-label="Restore the album of the day" onClick={onRestore}>
+                  <svg {...ICON}>
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                </button>
+              ) : (
+                onShare && <ShareButton onShare={onShare} />
+              )}
             </span>
           )}
         </div>
@@ -87,5 +103,31 @@ export function AlbumDetail({ album, entry, provider, score, onRate, onShuffle, 
         <InfoPanels album={album} />
       </div>
     </article>
+  );
+}
+
+/** Round share button (iOS share icon); shows a check for a moment when the result went to the clipboard. */
+function ShareButton({ onShare }: { onShare: () => Promise<"shared" | "copied" | "failed"> }) {
+  const [done, setDone] = useState<"copied" | "failed" | null>(null);
+  const click = async () => {
+    const r = await onShare();
+    if (r === "shared") return;
+    setDone(r);
+    setTimeout(() => setDone(null), 2000);
+  };
+  const label = done === "copied" ? "Copied!" : done === "failed" ? "Couldn't share" : "Share your result";
+  return (
+    <button className="icon-btn round-btn" aria-label={label} title={label} onClick={click}>
+      <svg {...ICON}>
+        {done === "copied" ? (
+          <path d="M5 12l5 5L20 7" />
+        ) : (
+          <>
+            <path d="M12 3v12M7 8l5-5 5 5" />
+            <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+          </>
+        )}
+      </svg>
+    </button>
   );
 }

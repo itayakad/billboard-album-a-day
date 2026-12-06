@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { COLLECTION, routes } from "./test/fixtures";
 
@@ -206,6 +206,7 @@ describe("App", () => {
     render(<App />);
     expect(await screen.findByText("Name today's album")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Loose" })).toBeNull();
+    expect(screen.queryByText("Loose")).toBeNull(); // not in the menu either
     expect(document.querySelector(".backdrop.tinted")).toBeNull(); // no color hint while hidden
     fireEvent.change(screen.getByLabelText("Guess the album"), { target: { value: "tragic" } });
     fireEvent.click(screen.getByRole("option", { name: /Tragic Kingdom/ }));
@@ -213,7 +214,13 @@ describe("App", () => {
     fireEvent.change(screen.getByLabelText("Guess the album"), { target: { value: "loose" } });
     fireEvent.click(screen.getByRole("option", { name: /Loose/ }));
     expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
-    expect(screen.getByText(/2\/6/)).toBeInTheDocument();
+    expect(screen.queryByText(/2\/6/)).toBeNull(); // score isn't shown, only shared
+    expect(screen.getByRole("img", { name: "1-day streak" })).toBeInTheDocument();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    fireEvent.click(screen.getByRole("button", { name: "Share your result" }));
+    expect(await screen.findByRole("button", { name: "Copied!" })).toBeInTheDocument();
+    expect(writeText.mock.calls[0][0]).toMatch(/^Album a Day #2 🎧 2\/6\n🟥🟩\nhttps:/);
     expect(document.querySelector(".backdrop.tinted")).not.toBeNull();
     await waitFor(() =>
       expect(JSON.parse(localStorage.getItem(KEY)!).days["2026-12-03"].game).toEqual({

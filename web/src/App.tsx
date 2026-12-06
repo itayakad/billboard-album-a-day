@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Album, AppState } from "./types";
-import { albumForDate, today } from "./lib/schedule";
+import { albumForDate, dayNumber, today } from "./lib/schedule";
 import { FitDate } from "./components/FitDate";
 import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
@@ -14,9 +14,10 @@ import { Catalog } from "./components/Catalog";
 import { SKY_TOP, albumDay, rated as ratedAlbums } from "./lib/collection";
 import { loadAlbums } from "./lib/data";
 import { SnippetGame } from "./components/SnippetGame";
-import { giveUp, needsGame, newGame, play, score } from "./lib/game";
+import { giveUp, needsGame, newGame, play } from "./lib/game";
 import type { GameState } from "./types";
 import { historyIds, pickShuffle } from "./lib/shuffle";
+import { share, shareText, streak } from "./lib/share";
 
 type Tab = "today" | "collection" | "catalog" | "settings";
 type MenuTab = Exclude<Tab, "catalog">;
@@ -207,10 +208,16 @@ export default function App() {
   };
 
   const todayAlbum = albumForDate(albums, date);
+  const todayHidden = needsGame(byId.get(state.days[date]?.albumId ?? "") ?? todayAlbum, state.days[date]);
+  const streakDays = streak(state.days, date);
   const found = ratedAlbums(state, byId, date).length;
   const menuSub = (t: MenuTab) =>
     t === "today"
-      ? todayAlbum.title
+      ? todayHidden // don't give away the game's answer in the menu
+        ? streakDays > 0
+          ? `Play today's game · ${streakDays}-day streak`
+          : "Play today's game"
+        : todayAlbum.title
       : t === "collection"
         ? `${found} ${found === 1 ? "album" : "albums"}`
         : state.provider === "apple"
@@ -318,9 +325,14 @@ export default function App() {
                   key={shuffled?.id ?? album.id}
                   album={shuffled ?? album}
                   entry={shuffled ? state.albumRatings?.[shuffled.id] : entry}
-                  score={shuffled ? null : score(dayEntry?.game)}
                   provider={state.provider}
                   onRate={(s, r) => (shuffled ? rateAlbum(shuffled.id, s, r) : rate(shownDate, album.id, s, r))}
+                  onShare={
+                    !shuffled && dayEntry?.game
+                      ? () => share(shareText(dayNumber(shownDate), dayEntry.game!, album.id))
+                      : undefined
+                  }
+                  streak={streakDays}
                   onShuffle={canShuffle ? shuffle : undefined}
                   onRestore={shuffled ? restore : undefined}
                 />
