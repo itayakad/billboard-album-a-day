@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Write web/public/extra_stats.json: weeks at #1 and weeks in the top 10 for every album in albums.json.
-
-Kept separate from albums.json so it can be rebuilt independently. Keyed by album id
-(same hash as build_app_data.py: sha1 of normalized "title|performer").
+"""Set each album's stats in collection.json: weeks at #1, weeks in the top 10, first and last chart
+week, and track count. Albums are matched by id (same hash as build_app_data.py: sha1 of normalized
+"title|performer").
 """
 
 import hashlib
@@ -15,6 +14,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from rank_albums import MISSING_WEEK, normalize  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "scripts"))
+import album_data  # noqa: E402
 
 CSV = ROOT / "billboard-200-1967-2026.csv"
 
@@ -61,7 +63,8 @@ def build(albums: list, stats: pd.DataFrame, tracks_by_url: dict) -> dict:
             "first": r["first"].strftime("%Y-%m-%d"),
             "last": r["last"].strftime("%Y-%m-%d"),
         }
-        t = tracks_by_url.get((a.get("appleUrl") or "").split("?")[0])
+        # iTunes track count, else the one already known (missing_art.py's, for albums iTunes didn't match)
+        t = tracks_by_url.get((a.get("appleUrl") or "").split("?")[0]) or (a.get("stats") or {}).get("tracks")
         if t:
             out[a["id"]]["tracks"] = int(t)
     return out
@@ -71,14 +74,9 @@ def main():
     df = pd.read_csv(CSV, usecols=["chart_week", "current_week", "title", "performer"])
     cache_path = ROOT / ".itunes_cache.json"
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
-    albums = json.loads((ROOT / "web/public/albums.json").read_text())
+    albums = album_data.load()
     out = build(albums, chart_stats(df), track_counts(cache))
-    out_path = ROOT / "web/public/extra_stats.json"
-    old = json.loads(out_path.read_text()) if out_path.exists() else {}
-    for aid, stats in out.items():  # no iTunes cache entry (e.g. fresh checkout): keep the known track count
-        if "tracks" not in stats and "tracks" in old.get(aid, {}):
-            stats["tracks"] = old[aid]["tracks"]
-    out_path.write_text(json.dumps(out, separators=(",", ":")))
+    album_data.set_fields({aid: {"stats": stats} for aid, stats in out.items()})
     print(f"wrote {len(out)} albums ({len(albums) - len(out)} not matched)")
 
 

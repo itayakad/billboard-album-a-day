@@ -1,12 +1,13 @@
 # CLAUDE.md
 
 Album a Day: a Wordle-style daily album recommender built on a Billboard 200 ranking model.
-Static React app on GitHub Pages, fed by Python data scripts and a daily GitHub Action.
+Static React app on GitHub Pages, fed by Python data scripts. All album data (blurbs included) is
+generated up front for every album; there is no daily job.
 
 Read first, depending on the task:
 - [`README.md`](README.md): overview, data flow, secrets, deploys
 - [`web/README.md`](web/README.md): app structure, state shape, layout rules, CSS conventions
-- [`scripts/README.md`](scripts/README.md): data scripts, the daily job, rebuilding albums.json
+- [`scripts/README.md`](scripts/README.md): data scripts, rebuilding the album list
 - [`docs/ranking-model.md`](docs/ranking-model.md): how albums are scored and filtered
 
 ## Working with the user
@@ -16,7 +17,7 @@ Read first, depending on the task:
 - When asked to commit, list **every** change in the commit message body, not just a one-line summary.
 - Only commit files you changed. Other agents may be working in the repo at the same time; leave their
   uncommitted files alone.
-- The daily bot commits to `main` every day: `git pull --rebase --autostash` before pushing.
+- `git pull --rebase --autostash` before pushing (other agents may have pushed).
 - End commit messages with the `Co-Authored-By` trailer.
 
 ## Tests: required for every change
@@ -64,7 +65,7 @@ python3 scripts/validate_data.py  # check web/public data files
 cd web && npm run build    # type-check (tests included) + build
 python3 -m pytest -q       # Python tests, from the repo root
 pip install -r requirements.txt   # Python deps (pandas, numpy, scipy, pillow, pytest, ruff)
-python3 scripts/daily_blurb.py --date YYYY-MM-DD --dry-run   # inspect the blurb prompt
+python3 scripts/blurbs.py --date YYYY-MM-DD --dry-run   # inspect the blurb prompt for a day's album
 ```
 
 Python scripts run from the repo root and read keys from `.env` (gitignored; never print or commit it).
@@ -72,9 +73,9 @@ Python scripts run from the repo root and read keys from `.env` (gitignored; nev
 ## Rules that are easy to break
 
 - **Schedule is live data.** The day's album is `albums[(days since EPOCH "2026-12-02") mod 1000]`.
-  Don't change `EPOCH`, reorder `web/public/albums.json`, or rebuild it without the user agreeing to change
-  everyone's schedule. Don't hand-edit `albums.json`, `extra_stats.json`, `top_songs.json`, `colors.json` or `blurbs/`;
-  regenerate them with their scripts.
+  Don't change `EPOCH`, reorder `web/public/collection.json`, or rebuild the list without the user agreeing
+  to change everyone's schedule. Don't hand-edit `collection.json` (the one data file); change it with the
+  scripts, which save through `album_data.update()` / `set_fields()` (locked, so scripts can run at once).
 - **User data is only in localStorage** (`albumADay.v2`). Keep `AppState` backward compatible; add
   optional fields, and migrate in `lib/storage.ts` if the shape must change.
 - **Heat is stored 0–100.** °F/°C are display-only (`lib/units.ts`).
@@ -85,5 +86,5 @@ Python scripts run from the repo root and read keys from `.env` (gitignored; nev
 - iOS Home Screen: keep the opaque status bar (`black`, not `black-translucent`, in `web/index.html`);
   translucent triggers an iOS 26+ bug that cuts off the bottom. Use `var(--app-h, 100dvh)`, not `100dvh`.
 - Album ids are `sha1(normalize(title)|normalize(performer))[:10]`; key new per-album data on them.
-- Blurb prompt changes: test with `--date … --out-dir <scratch dir>` before touching real blurb files.
+- Blurb prompt changes: test with `--id … --force --no-save` (prints, saves nothing) before regenerating real blurbs.
   Blurbs must stay short enough to fit the panel on an iPhone SE (about 55 words).

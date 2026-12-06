@@ -4,8 +4,7 @@ import { albumForDate, today } from "./lib/schedule";
 import { FitDate } from "./components/FitDate";
 import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
-import { useBlurb } from "./lib/blurb";
-import { tint, useAlbumColors } from "./lib/colors";
+import { tint } from "./lib/colors";
 import { useStatusTint } from "./lib/statusTint";
 import { UnitContext, defaultUnit } from "./lib/units";
 import { ProviderPicker } from "./components/ProviderPicker";
@@ -13,7 +12,7 @@ import { Settings } from "./components/Settings";
 import { Collection } from "./components/Collection";
 import { Catalog } from "./components/Catalog";
 import { SKY_TOP, albumDay, rated as ratedAlbums } from "./lib/collection";
-import { dataUrl } from "./lib/data";
+import { loadAlbums } from "./lib/data";
 
 type Tab = "today" | "collection" | "catalog" | "settings";
 type MenuTab = Exclude<Tab, "catalog">;
@@ -74,8 +73,7 @@ export default function App() {
   const listScroll = useRef(0);
 
   useEffect(() => {
-    fetch(dataUrl("albums.json"))
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    loadAlbums()
       .then(setAlbums)
       .catch((e) => setError(String(e.message ?? e)));
   }, []);
@@ -102,14 +100,13 @@ export default function App() {
   const viewingCatalogAlbum = (tab === "catalog" || tab === "collection") && catalogAlbum !== null;
   // The day a catalogue album was the user's album of the day (its rating and blurb live there), if any.
   const catalogDay = viewingCatalogAlbum ? albumDay(state, catalogAlbum, date) : null;
-  const blurbDate = viewingCatalogAlbum ? (catalogDay ?? "") : (openDate ?? date);
-  const blurbAlbumId = viewingCatalogAlbum
+  const todayDate = openDate ?? date;
+  const shownAlbumId = viewingCatalogAlbum
     ? catalogAlbum
     : albums
-      ? (state.days[blurbDate]?.albumId ?? albumForDate(albums, blurbDate).id)
+      ? (state.days[todayDate]?.albumId ?? albumForDate(albums, todayDate).id)
       : undefined;
-  const blurb = useBlurb(blurbDate, blurbAlbumId);
-  const colors = useAlbumColors(blurbAlbumId);
+  const colors = shownAlbumId ? byId.get(shownAlbumId)?.colors : undefined;
   const albumView = tab === "today" || viewingCatalogAlbum;
   // Status bar / Dynamic Island color: the glow's top color on an album view, else the plain background.
   // On Collection, All Albums and Settings, the chosen backdrop's sky fills the page (and themes menus and buttons),
@@ -268,8 +265,6 @@ export default function App() {
                 album={album}
                 entry={entry}
                 provider={state.provider}
-                blurb={blurb?.blurb}
-                source={blurb?.source}
                 onRate={(s, r) => rate(shownDate, album.id, s, r)}
               />
             </div>
@@ -298,13 +293,6 @@ export default function App() {
                 album={catalogViewed}
                 entry={catalogDay ? state.days[catalogDay] : state.albumRatings?.[catalogViewed.id]}
                 provider={state.provider}
-                blurb={blurb?.blurb}
-                source={blurb?.source}
-                blurbPlaceholder={
-                  catalogDay
-                    ? "There's no write-up for this album yet."
-                    : "The write-up for this album arrives the day it's your album of the day."
-                }
                 onRate={(h, r) =>
                   catalogDay ? rate(catalogDay, catalogViewed.id, h, r) : rateAlbum(catalogViewed.id, h, r)
                 }

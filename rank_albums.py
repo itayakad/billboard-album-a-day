@@ -12,7 +12,7 @@ import pandas as pd
 from scipy.stats import norm
 
 # Bump on any change that can reorder rankings.csv, and add a line to docs/ranking-model.md#changelog.
-MODEL_VERSION = "2.0.0"
+MODEL_VERSION = "2.1.0"
 TOP100_ONLY_FROM = pd.Timestamp("2026-09-26")  # scraper broke: only top 100 listed
 MISSING_WEEK = pd.Timestamp("1976-07-03")
 N = 200

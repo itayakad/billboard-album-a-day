@@ -1,23 +1,3 @@
-import { useEffect, useState } from "react";
-import { dataUrl } from "./data";
-
-/** colors.json: album id -> [primary, secondary] hex colors taken from the cover. */
-export type ColorsFile = Record<string, [string, string]>;
-
-let cache: Promise<ColorsFile> | null = null;
-const loadColors = () =>
-  (cache ??= fetch(dataUrl("colors.json"))
-    .then((r) => (r.ok ? r.json() : {}))
-    .catch(() => ({})));
-
-export function useAlbumColors(albumId?: string): [string, string] | undefined {
-  const [colors, setColors] = useState<ColorsFile>({});
-  useEffect(() => {
-    loadColors().then(setColors);
-  }, []);
-  return albumId ? colors[albumId] : undefined;
-}
-
 function hexToHsl(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
   const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => v / 255);

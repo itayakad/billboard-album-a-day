@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Check the app's data files before they're committed or deployed. Exits 1 and lists problems if any.
+"""Check web/public/collection.json before it's committed or deployed. Exits 1 and lists problems if any.
 
-Checks web/public/albums.json, extra_stats.json, top_songs.json and blurbs/*.json: valid JSON, expected
-fields and types, ids that match albums.json, and blurbs short enough to fit the panel.
+Checks it's a valid list of albums with the expected fields and types, unique ids and ranks, blurbs short
+enough to fit the panel (and not cut off), and that every album is complete (cover, genre, track count,
+Spotify link, top song, colors and blurb), since nothing fills gaps later.
 
     python3 scripts/validate_data.py
 """
@@ -13,9 +14,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PUBLIC = ROOT / "web/public"
-MAX_BLURB_WORDS = 60  # keep in sync with daily_blurb.MAX_WORDS
-ALBUM_FIELDS = {
+COLLECTION = ROOT / "web/public/collection.json"
+NOT_ON_SPOTIFY = ROOT / "scripts/not_on_spotify.json"
+MAX_BLURB_WORDS = 60  # keep in sync with blurbs.MAX_WORDS
+MIN_BLURB_WORDS = 25  # keep in sync with blurbs.usable
+REQUIRED = {
     "id": str,
     "rank": int,
     "title": str,
@@ -30,119 +33,120 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 HEX_RE = re.compile(r"^#[0-9a-f]{6}$", re.I)
 
 
-def check_albums(albums) -> list[str]:
-    errors = []
-    if not isinstance(albums, list) or not albums:
-        return ["albums.json: must be a non-empty list"]
-    ids = [a.get("id") for a in albums]
-    if len(set(ids)) != len(ids):
-        errors.append("albums.json: duplicate ids")
-    ranks = [a.get("rank") for a in albums]
-    if len(set(ranks)) != len(ranks):
-        errors.append("albums.json: duplicate ranks")
-    for i, a in enumerate(albums):
-        for field, kind in ALBUM_FIELDS.items():
-            if not isinstance(a.get(field), kind):
-                errors.append(f"albums.json[{i}]: '{field}' missing or not {kind.__name__}")
-        if a.get("artwork") is not None and not str(a["artwork"]).startswith("https://"):
-            errors.append(f"albums.json[{i}]: artwork must be an https URL or null")
-        if "spotifyUrl" in a and not str(a["spotifyUrl"]).startswith("https://open.spotify.com/"):
-            errors.append(f"albums.json[{i}]: spotifyUrl is not a Spotify link")
+def check_album(i: int, a) -> list[str]:
+    """Types and formats of one album's fields (whichever it has)."""
+    at = f"collection.json[{i}]"
+    if not isinstance(a, dict):
+        return [f"{at}: must be an object"]
+    errors = [
+        f"{at}: '{field}' missing or not {kind.__name__}"
+        for field, kind in REQUIRED.items()
+        if not isinstance(a.get(field), kind)
+    ]
+    at = f"{at} {a.get('id')}"
+    if a.get("artwork") is not None and not str(a["artwork"]).startswith("https://"):
+        errors.append(f"{at}: artwork must be an https URL or null")
+    if "spotifyUrl" in a and not str(a["spotifyUrl"]).startswith("https://open.spotify.com/album/"):
+        errors.append(f"{at}: spotifyUrl is not a Spotify album link")
+    if "topSong" in a and not (isinstance(a["topSong"], str) and a["topSong"].strip()):
+        errors.append(f"{at}: topSong must be a non-empty string")
+    c = a.get("colors")
+    if c is not None and not (isinstance(c, list) and len(c) == 2 and all(HEX_RE.match(str(x)) for x in c)):
+        errors.append(f"{at}: colors must be two #rrggbb colors")
+    s = a.get("stats")
+    if s is not None:
+        if not isinstance(s, dict):
+            errors.append(f"{at}: stats must be an object")
+        else:
+            if not all(DATE_RE.match(str(s.get(k, ""))) for k in ("first", "last")):
+                errors.append(f"{at}: stats.first/last must be YYYY-MM-DD")
+            elif s["first"] > s["last"]:
+                errors.append(f"{at}: stats.first is after stats.last")
+            if "tracks" in s and not (isinstance(s["tracks"], int) and s["tracks"] > 0):
+                errors.append(f"{at}: stats.tracks must be a positive integer")
+    errors += check_blurb(at, a)
     return errors
 
 
-def check_extra_stats(extra, ids: set) -> list[str]:
-    if not isinstance(extra, dict):
-        return ["extra_stats.json: must be an object"]
-    errors = []
-    for k, v in extra.items():
-        if k not in ids:
-            errors.append(f"extra_stats.json: unknown album id {k}")
-            continue
-        if not (DATE_RE.match(str(v.get("first", ""))) and DATE_RE.match(str(v.get("last", "")))):
-            errors.append(f"extra_stats.json[{k}]: first/last must be YYYY-MM-DD")
-        elif v["first"] > v["last"]:
-            errors.append(f"extra_stats.json[{k}]: first is after last")
-        if "tracks" in v and (not isinstance(v["tracks"], int) or v["tracks"] < 1):
-            errors.append(f"extra_stats.json[{k}]: tracks must be a positive integer")
-    return errors
-
-
-def check_top_songs(songs, ids: set) -> list[str]:
-    if not isinstance(songs, dict):
-        return ["top_songs.json: must be an object"]
-    errors = []
-    for k, v in songs.items():
-        if k not in ids:
-            errors.append(f"top_songs.json: unknown album id {k}")
-        if not isinstance(v, str) or not v.strip():
-            errors.append(f"top_songs.json[{k}]: song must be a non-empty string")
-    return errors
-
-
-def check_colors(colors, ids: set) -> list[str]:
-    if not isinstance(colors, dict):
-        return ["colors.json: must be an object"]
-    errors = []
-    for k, v in colors.items():
-        if k not in ids:
-            errors.append(f"colors.json: unknown album id {k}")
-        if not (isinstance(v, list) and len(v) == 2 and all(isinstance(c, str) and HEX_RE.match(c) for c in v)):
-            errors.append(f"colors.json[{k}]: must be two #rrggbb colors")
-    return errors
-
-
-def check_blurb(name: str, b, ids: set) -> list[str]:
-    errors = []
-    if not isinstance(b, dict):
-        return [f"blurbs/{name}: must be an object"]
-    if b.get("date") != name.removesuffix(".json"):
-        errors.append(f"blurbs/{name}: date field doesn't match the file name")
-    if b.get("albumId") not in ids:
-        errors.append(f"blurbs/{name}: unknown albumId")
-    text = b.get("blurb")
+def check_blurb(at: str, a: dict) -> list[str]:
+    if "blurb" not in a:
+        return []
+    text = a["blurb"]
     if not isinstance(text, str) or not text.strip():
-        errors.append(f"blurbs/{name}: blurb is empty")
-    else:
-        if len(text.split()) > MAX_BLURB_WORDS:
-            errors.append(f"blurbs/{name}: blurb is {len(text.split())} words (max {MAX_BLURB_WORDS})")
-        if re.search(r"[*#`]", text):
-            errors.append(f"blurbs/{name}: blurb contains markdown")
-    if b.get("source") is not None and not str(b["source"]).startswith("https://en.wikipedia.org/"):
-        errors.append(f"blurbs/{name}: source must be a Wikipedia URL or null")
+        return [f"{at}: blurb is empty"]
+    errors = []
+    n = len(text.split())
+    if n > MAX_BLURB_WORDS:
+        errors.append(f"{at}: blurb is {n} words (max {MAX_BLURB_WORDS})")
+    if n < MIN_BLURB_WORDS or not re.search(r"[.!?][\"')”]?$", text):
+        errors.append(f"{at}: blurb looks cut off (under {MIN_BLURB_WORDS} words or no final period)")
+    if re.search(r"(?i)\b(draft \d|word count|target:|tightening)\b", text):
+        errors.append(f"{at}: blurb contains the model's drafting notes")
+    if re.search(r"[*#`]", text):
+        errors.append(f"{at}: blurb contains markdown")
+    src = a.get("blurbSource")
+    if src is not None and not str(src).startswith("https://en.wikipedia.org/"):
+        errors.append(f"{at}: blurbSource must be a Wikipedia URL or null")
     return errors
 
 
-def _load(path: Path, public: Path, errors: list):
+def check_list(albums) -> list[str]:
+    if not isinstance(albums, list) or not albums:
+        return ["collection.json: must be a non-empty list"]
+    errors = []
+    ids = [a.get("id") for a in albums if isinstance(a, dict)]
+    if len(ids) != len(set(ids)):
+        errors.append("collection.json: duplicate ids")
+    ranks = [a.get("rank") for a in albums if isinstance(a, dict)]
+    if len(ranks) != len(set(ranks)):
+        errors.append("collection.json: duplicate ranks")
+    for i, a in enumerate(albums):
+        errors += check_album(i, a)
+    return errors
+
+
+def check_complete(albums: list, no_spotify: set = frozenset()) -> list[str]:
+    """Every album needs all its data up front: list what's missing, one line per kind.
+    Albums in scripts/not_on_spotify.json (`no_spotify`) don't need a Spotify link."""
+    needs = {
+        "a cover (artwork)": lambda a: a.get("artwork"),
+        "a genre": lambda a: a.get("genre"),
+        "a track count (stats.tracks)": lambda a: (a.get("stats") or {}).get("tracks"),
+        "a Spotify album link (spotifyUrl)": lambda a: a.get("spotifyUrl") or a.get("id") in no_spotify,
+        "a top song (topSong)": lambda a: a.get("topSong"),
+        "colors": lambda a: a.get("colors"),
+        "a blurb": lambda a: a.get("blurb"),
+    }
+    errors = []
+    for what, has in needs.items():
+        missing = [a for a in albums if isinstance(a, dict) and not has(a)]
+        if missing:
+            sample = ", ".join(f"{a.get('id')} {a.get('title')}" for a in missing[:5])
+            errors.append(f"{len(missing)} album(s) missing {what}: {sample}{' …' if len(missing) > 5 else ''}")
+    return errors
+
+
+def check_not_on_spotify(no_spotify: set, ids: set) -> list[str]:
+    return [f"not_on_spotify.json: unknown album id {k}" for k in sorted(no_spotify - ids)]
+
+
+def validate(collection: Path = COLLECTION, not_on_spotify: Path | None = None) -> list[str]:
+    # The hand-kept list lives in scripts/; a test's own collection uses a copy next to it (or none).
+    if not_on_spotify is None:
+        not_on_spotify = NOT_ON_SPOTIFY if collection == COLLECTION else collection.with_name("not_on_spotify.json")
     try:
-        return json.loads(path.read_text())
+        albums = json.loads(collection.read_text())
     except FileNotFoundError:
-        errors.append(f"{path.relative_to(public)}: missing")
+        return ["collection.json: missing"]
     except json.JSONDecodeError as e:
-        errors.append(f"{path.relative_to(public)}: invalid JSON ({e})")
-    return None
-
-
-def validate(public: Path = PUBLIC) -> list[str]:
-    errors: list[str] = []
-    albums = _load(public / "albums.json", public, errors)
-    if albums is None:
+        return [f"collection.json: invalid JSON ({e})"]
+    errors = check_list(albums)
+    if not isinstance(albums, list):
         return errors
-    errors += check_albums(albums)
-    ids = {a.get("id") for a in albums if isinstance(a, dict)}
-    extra = _load(public / "extra_stats.json", public, errors)
-    if extra is not None:
-        errors += check_extra_stats(extra, ids)
-    songs = _load(public / "top_songs.json", public, errors)
-    if songs is not None:
-        errors += check_top_songs(songs, ids)
-    colors = _load(public / "colors.json", public, errors)
-    if colors is not None:
-        errors += check_colors(colors, ids)
-    for f in sorted((public / "blurbs").glob("*.json")):
-        b = _load(f, public, errors)
-        if b is not None:
-            errors += check_blurb(f.name, b, ids)
+    albums = [a for a in albums if isinstance(a, dict)]
+    no_spotify = set(json.loads(not_on_spotify.read_text())) if not_on_spotify.exists() else set()
+    errors += check_not_on_spotify(no_spotify, {a.get("id") for a in albums})
+    errors += check_complete(albums, no_spotify)
     return errors
 
 

@@ -1,28 +1,27 @@
 #!/usr/bin/env python3
-"""Write web/public/colors.json: two representative colors per album cover, for the page background.
+"""Set each album's colors in collection.json: two representative cover colors, for the page background.
 
-Entry: album id -> ["#rrggbb", "#rrggbb"] (primary, secondary). The app darkens and blends them, so
+["#rrggbb", "#rrggbb"] (primary, secondary). The app darkens and blends them, so
 these are the cover's own colors, picked to be characteristic rather than just the most common pixel.
 
     python3 scripts/album_colors.py            # every album with artwork that has no colors yet
     python3 scripts/album_colors.py --force    # recompute all
-
-The daily job calls resolve() for the next few days' albums.
 """
 
 import argparse
 import colorsys
 import io
-import json
+import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import album_data  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-ALBUMS = ROOT / "web/public/albums.json"
-OUT = ROOT / "web/public/colors.json"
 
 
 def hex_color(rgb) -> str:
@@ -79,41 +78,22 @@ def colors_for(album: dict) -> list[str] | None:
         return None
 
 
-def resolve(albums: list, indices, force: bool = False, workers: int = 8) -> int:
-    """Add colors for albums[i] (each i) missing from colors.json. Returns how many were added."""
-    out = json.loads(OUT.read_text()) if OUT.exists() else {}
-    todo = [albums[i] for i in indices if albums[i].get("artwork") and (force or albums[i]["id"] not in out)]
+def resolve(albums: list, indices, force: bool = False, workers: int = 8, path=None) -> int:
+    """Add colors for albums[i] (each i) that have a cover but no colors yet. Returns how many were added."""
+    todo = [albums[i] for i in indices if albums[i].get("artwork") and (force or not albums[i].get("colors"))]
     with ThreadPoolExecutor(workers) as pool:
         results = list(pool.map(colors_for, todo))
-    added = 0
-    for a, c in zip(todo, results, strict=True):
-        if c:
-            out[a["id"]] = c
-            added += 1
-    if added:
-        OUT.write_text(json.dumps(out, separators=(",", ":")))
-    return added
-
-
-def prune(albums: list) -> int:
-    """Drop colors for albums no longer in albums.json (after a rebuild). Returns how many were dropped."""
-    out = json.loads(OUT.read_text()) if OUT.exists() else {}
-    ids = {a["id"] for a in albums}
-    kept = {k: v for k, v in out.items() if k in ids}
-    if len(kept) != len(out):
-        OUT.write_text(json.dumps(kept, separators=(",", ":")))
-    return len(out) - len(kept)
+    found = {a["id"]: {"colors": c} for a, c in zip(todo, results, strict=True) if c}
+    if found:
+        album_data.set_fields(found, path)
+    return len(found)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="recompute colors that already exist")
-    ap.add_argument("--prune", action="store_true", help="only drop colors for albums no longer listed (no network)")
     args = ap.parse_args()
-    albums = json.loads(ALBUMS.read_text())
-    if args.prune:
-        print(f"pruned {prune(albums)} colors for albums no longer in albums.json")
-        return
+    albums = album_data.load()
     n = resolve(albums, range(len(albums)), force=args.force)
     print(f"added colors for {n} albums")
 

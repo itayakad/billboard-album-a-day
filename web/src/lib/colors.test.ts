@@ -1,6 +1,5 @@
-import { renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { tint, useAlbumColors } from "./colors";
+import { tint } from "./colors";
 
 const lightness = (hsl: string) => Number(hsl.match(/(\d+)%\)$/)![1]);
 
@@ -20,12 +19,5 @@ describe("tint", () => {
   it("respects a custom max lightness and rejects bad input", () => {
     expect(lightness(tint("#ffffff", 0.26))).toBe(26);
     expect(tint("red")).toBe("#111214");
-  });
-});
-
-describe("useAlbumColors", () => {
-  it("returns the album's colors once loaded", async () => {
-    const { result } = renderHook(() => useAlbumColors("a1"));
-    await waitFor(() => expect(result.current).toEqual(["#e21b38", "#300f15"]));
   });
 });

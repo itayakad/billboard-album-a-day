@@ -2667,11 +2667,6 @@ header.topbar {
   max-width: 600px;
   margin: 0 auto;
 }
-/* Album opened from All Albums: placeholder text where the blurb would be */
-.blurb-placeholder .blurb {
-  color: var(--muted);
-  font-style: italic;
-}
 /* All Albums rows are buttons now (they open the album page) */
 .catalog-row {
   width: 100%;

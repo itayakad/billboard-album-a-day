@@ -1,31 +1,42 @@
 # Data scripts
 
-Everything the app reads lives in `web/public/` and is produced by these scripts (plus
+Everything the app reads is one file, `web/public/collection.json`, produced by these scripts (plus
 `build_app_data.py` at the repo root). Run them from the repo root. They read `.env` for keys where needed.
 
-| Script | Writes | Run by |
+| Script | Sets (in each album of `collection.json`) | Run by |
 |---|---|---|
-| `../build_app_data.py` | `web/public/albums.json` | you, rarely (see warning below) |
-| `extra_stats.py` | `web/public/extra_stats.json` | you, after rebuilding `albums.json` |
-| `top_songs.py` | `web/public/top_songs.json` | daily job (a few days ahead) or you (full backfill) |
-| `spotify_ids.py` | `spotifyUrl` fields in `albums.json` | daily job (a few days ahead) or you (full backfill) |
-| `album_colors.py` | `web/public/colors.json` | daily job (a few days ahead) or you (full backfill) |
-| `daily_blurb.py` | `web/public/blurbs/YYYY-MM-DD.json` | daily job |
-| `validate_data.py` | nothing (exit 1 on problems) | CI and the daily job, before committing data |
+| `../build_app_data.py` | the album list and order; `id`, `rank`, `title`, `performer`, chart fields, `artwork`, `appleUrl`, `genre`, `spotifySearchUrl` | you, rarely (see warning below) |
+| `extra_stats.py` | `stats` (weeks at #1, weeks in the top 10, first/last chart week, track count) | you, after rebuilding the list |
+| `missing_art.py` | `artwork`, `genre`, `stats.tracks` for albums iTunes didn't match | you, after rebuilding the list |
+| `spotify_ids.py` | `spotifyUrl` | you, after rebuilding the list |
+| `top_songs.py` | `topSong` (+ hand-picked `top_song_overrides.json`) | you, after rebuilding the list |
+| `album_colors.py` | `colors` | you, after rebuilding the list or `missing_art.py` |
+| `blurbs.py` | `blurb`, `blurbSource`, `blurbModel` (+ hand-picked pages in `wiki_overrides.json`) | you, after rebuilding the list |
+| `validate_data.py` | nothing (exit 1 on problems) | CI, before every deploy |
+
+**Layout.** `collection.json` is a list of albums in schedule order, one per line (so a data change is a
+one-line diff). Each script owns its own fields and saves through `album_data.update()` /
+`album_data.set_fields()`, which lock the file, re-read it and change only those fields, so two scripts
+running at once (a long blurb run and a Spotify backfill, say) never overwrite each other. Scripts load
+albums with `album_data.load()`. `scripts/not_on_spotify.json` (hand-kept, `id -> "Title — Artist"`) lists
+albums that aren't on Spotify; they keep the search link.
+
+Nothing is generated on a schedule: every album has all its data (cover, Spotify link, top song, colors,
+blurb) before it's ever shown, so any album can be opened from All Albums complete. Each script only
+fills what's missing, so after a rebuild run them in the order above, then `validate_data.py`.
 
 Tests for each script are in `tests/test_<script>.py` (run `python3 -m pytest -q` from the repo
 root). They mock every network call and write only to temp dirs.
 
 ## Album ids
 
-Every file keys albums by `id` = first 10 hex chars of `sha1(normalize(title) + "|" + normalize(performer))`,
-using `normalize()` from `rank_albums.py`. The id is stable and doesn't reveal the rank. Any new
-per-album data file should key on it too.
+Albums are keyed by `id` = first 10 hex chars of `sha1(normalize(title) + "|" + normalize(performer))`,
+using `normalize()` from `rank_albums.py`. The id is stable and doesn't reveal the rank. New per-album data goes on the album in `collection.json`.
 
 ## `build_app_data.py`: the album list
 
 Takes the top 1,000 of `rankings.csv`, looks each up on the iTunes Search API (artwork, Apple Music link,
-genre), then shuffles with a fixed seed (`--seed 20261203`). **The order of `albums.json` is the daily
+genre), then shuffles with a fixed seed (`--seed 20261203`). **The order of `collection.json` is the daily
 schedule.** The app shows `albums[days since 2026-12-02 mod 1000]`.
 
 - iTunes allows ~20 calls a minute, so a cold run takes ~50 minutes. Responses are cached in
@@ -34,7 +45,7 @@ schedule.** The app shows `albums[days since 2026-12-02 mod 1000]`.
   the 1,000 currently have no art.
 - `--no-itunes` skips lookups; `--limit N` for quick tests.
 
-### Rebuilding `albums.json`
+### Rebuilding the album list
 
 Be careful: this file is live data.
 
@@ -42,18 +53,20 @@ Be careful: this file is live data.
   the shuffle change, so **every future day's album changes** and users' history entries for past days
   may point at albums no longer in the list. (History stores the album id, so past days still resolve if
   the album is still in the top 1,000.)
-- It drops the `spotifyUrl` fields added by `spotify_ids.py`. Backfill afterwards with
-  `python3 scripts/spotify_ids.py`, or merge the old fields in.
-- Re-run `extra_stats.py` afterwards. `top_songs.json` and blurbs are keyed by id/date and survive.
-- Safer rebuild after a ranking change: pass the current file as `--previous` and pin the days already
-  served or blurbed with `--pin-days N` (N = days since 2026-12-02 + days with a blurb file ahead).
-  Pinned days keep their album; albums already in the old file reuse its artwork, links and `spotifyUrl`
-  (only new albums hit iTunes). Copy the old file first, since `--out` overwrites it:
-  `cp web/public/albums.json /tmp/old.json && python3 build_app_data.py --previous /tmp/old.json --pin-days 3`.
+- Always pass a copy of the current file as `--previous`: albums already in it keep every field the
+  scripts added (Spotify link, stats, top song, colors, blurb); albums that left take theirs with them.
+- **Smallest change (use this for a few albums in or out, e.g. a new manual exclusion):**
+  `cp web/public/collection.json /tmp/old.json && python3 build_app_data.py --previous /tmp/old.json --keep-slots`.
+  Every album still in the top 1,000 keeps its exact day; each album that left is replaced in its slot by
+  the best-ranked newcomer, so only those days change.
+- Safer rebuild after a bigger ranking change: pass the current file as `--previous` and pin the days already
+  served with `--pin-days N` (N = days since 2026-12-02, plus one so tomorrow doesn't change under anyone).
+  Pinned days keep their album; albums already in the old file keep all their data (only new albums hit
+  iTunes). Copy the old file first, since `--out` overwrites it:
+  `cp web/public/collection.json /tmp/old.json && python3 build_app_data.py --previous /tmp/old.json --pin-days 3`.
   `extra_stats.py` keeps known track counts when the iTunes cache is missing.
-- Then drop data for albums that left the list (validation fails otherwise):
-  `python3 scripts/top_songs.py --prune && python3 scripts/album_colors.py --prune`. The daily job fills in
-  top songs, colors and Spotify links for new albums a few days ahead.
+- Then fill the new albums with the scripts in the table above (`validate_data.py` lists anything still
+  missing).
 
 ## `extra_stats.py`
 
@@ -67,10 +80,15 @@ Most popular track per album, by Deezer's track `rank` (Deezer's public API need
 longer returns track popularity to new apps). It reflects today's streaming, so older albums sometimes get
 a deep cut instead of the era's hit.
 
-- `resolve(albums, indices)` fills only albums missing from `top_songs.json`. The daily job calls it for
-  today plus 3 days.
-- `python3 scripts/top_songs.py` backfills everything (slow, ~1 hour), caching raw results in
-  `.deezer_cache.json` (gitignored).
+- Matching: Deezer album with the same artist and title (accents folded, so "Bjork" finds "Björk").
+  Failing that (soundtracks credited to "Soundtrack", renamed acts like the Dixie Chicks), any Deezer album
+  with the title whose artist matches the iTunes album's artist **and** whose tracks mostly match the
+  iTunes tracklist; that keeps out cover, piano and tribute albums that reuse the track names.
+- `top_song_overrides.json` (`id -> {"album", "song"}`) is hand-picked for albums that still can't be
+  matched reliably (mostly soundtracks and albums not on streaming, like Garth Brooks). It always wins.
+  Add an entry here rather than editing `collection.json`.
+- `python3 scripts/top_songs.py` fills every album missing a song (misses are retried each run), caching
+  raw results in `.deezer_cache.json` (gitignored).
 
 ## `album_colors.py`
 
@@ -80,59 +98,64 @@ colorful they are (near-black and near-white rank low), so a red cover with a wh
 red. The secondary is the next color that differs clearly from the primary. The app darkens them
 (`tint()` in `web/src/lib/colors.ts`), so these stay as the cover's real colors.
 
-- `resolve(albums, indices)` fills albums with artwork that have no colors yet. The daily job calls
-  it for today plus 3 days.
-- `python3 scripts/album_colors.py` backfills everything (~1 minute, 8 parallel downloads);
+- `python3 scripts/album_colors.py` fills albums with artwork that have no colors yet everything (~1 minute, 8 parallel downloads);
   `--force` recomputes all. Needs Pillow.
 
 ## `spotify_ids.py`
 
 Replaces the Spotify search link with the real album URL (`spotifyUrl`) using the client-credentials flow
-(`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`). Daily job: today plus 3 days. Run directly to backfill all.
+(`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`). `python3 scripts/spotify_ids.py` fills every album
+without one, saving every 25. Spotify bans heavy use for hours at a time: when it asks to wait more than
+2 minutes the script saves and stops, so just run it again later.
 
-## `daily_blurb.py`: the AI blurb
+Albums with no Spotify release at all (Garth Brooks, for one) are listed by hand in
+`scripts/not_on_spotify.json` (`id -> "Title — Artist"`): the script skips them, they keep the Spotify
+search link, and `validate_data.py` doesn't count them as missing. Only add an album after checking
+Spotify by hand, since a miss can also be a matching problem.
 
-One Gemini request per day, grounded in Wikipedia.
+## `missing_art.py`
 
-1. Finds the album's own Wikipedia article (not the artist's): tries `Title (Artist album)`,
-   `Title (album)`, `Title`, then search hits whose title contains the album name, and checks that the
-   lead says it's an album. Also pulls the artist's article for context.
+For albums with `artwork: null` (iTunes found no match): the Deezer cover (1000×1000) and genre, or
+failing that the cover from the infobox of the album's Wikipedia article (album covers are non-free
+files, so it reads the infobox's `cover =` field rather than the pageimages API). The app's
+`artwork.replace("600x600", …)` resizing leaves these URLs alone, which is fine.
+
+## `blurbs.py`: the AI blurb
+
+One Gemini request per album, grounded in Wikipedia, saved as the album's `blurb`.
+
+1. Finds the album's own Wikipedia article (not the artist's or a disambiguation page): tries
+   `Title (Artist album)`, `Title (album)`, `Title`, then search hits whose title contains the album name,
+   and checks that the lead says it's an album. An article whose lead mentions the release year wins
+   (so "Romeo & Juliet (1969)" gets the Nino Rota soundtrack, not the 1996 one). Also pulls the artist's
+   article for context.
 2. Prompts Gemini for exactly three sentences, 40–55 words: where the album sits in the artist's story,
    what it did to their sound, then "Listen for…" naming one song. No filler adjectives, chart talk, or
    invented facts; tone should match the album's mood.
 3. `clean()` strips markdown and enforces a 60-word cap by dropping middle sentences, always keeping the
    closing "Listen for" sentence.
-4. Writes `{date, albumId, title, performer, blurb, source (Wikipedia URL), model, generatedAt}`.
+4. Saves `blurb`, `blurbSource` (the Wikipedia URL) and `blurbModel` on the album. `--no-save` only prints
+   the result (use it to try prompt changes). `wiki_overrides.json` (`id -> Wikipedia page`) pins the
+   article for albums the search can't find or gets wrong.
 
 Models are tried in order: `GEMINI_MODEL` env, `gemini-3.5-flash-lite`, `gemini-flash-lite-latest`,
 `gemini-flash-latest`, `gemini-3.5-flash`. Flash-lite comes first because the bigger models often return
 503 "high demand".
 
 ```sh
-python3 scripts/daily_blurb.py                       # today + tomorrow (UTC), skip existing
-python3 scripts/daily_blurb.py --date 2026-12-25     # a specific day (repeatable)
-python3 scripts/daily_blurb.py --date 2026-12-25 --force   # regenerate
-python3 scripts/daily_blurb.py --date 2026-12-25 --dry-run # print the prompt, no API call
+python3 scripts/blurbs.py                         # every album without a blurb, in schedule order from today
+python3 scripts/blurbs.py --limit 20              # only the next 20 missing
+python3 scripts/blurbs.py --id c4dbf95ad3 --force # regenerate one album (repeatable)
+python3 scripts/blurbs.py --id c4dbf95ad3 --force --no-save   # try a prompt change: print, don't save
+python3 scripts/blurbs.py --date 2026-12-25 --dry-run   # that day's album: print the prompt, no API call
 ```
 
-Without `--date`, it also runs the Spotify, top-song and cover-color lookups for the next few days. Neither can fail
-the run.
+A failed album is reported and skipped; run it again to pick up whatever is still missing.
 
 ## `validate_data.py`
 
 Checks every data file the app loads: valid JSON, required album fields and types, unique ids and
 ranks, https artwork, real Spotify links, stats and songs keyed by known album ids, sane chart dates,
-and blurbs whose date matches the file name, whose album id exists, that have no markdown, a Wikipedia
-source, and at most 60 words (`MAX_WORDS` in `daily_blurb.py`). Add a check here when you add a new
-data file or field.
-
-## The daily job (`.github/workflows/daily-blurb.yml`)
-
-Runs at 06:00 UTC (before any time zone reaches the new date) and on manual dispatch. It runs the
-Python tests, then `daily_blurb.py`, then `validate_data.py`, and only then commits `blurbs/`, `albums.json`,
-`top_songs.json` and `colors.json` as "album-a-day bot", then
-starts the Pages deploy explicitly (pushes made with `GITHUB_TOKEN` don't trigger other workflows).
-
-If any step fails, it opens a "Daily blurb job failed" issue (or comments on the open one).
-
-To redo a bad blurb: GitHub → Actions → "Daily album blurb" → Run workflow → enter the date.
+and blurbs named after an existing album id, with no markdown, a Wikipedia source, and at most 60 words
+(`MAX_WORDS` in `blurbs.py`). It also fails if **any** album is missing a cover, Spotify link, top song,
+colors or blurb, listing a few of each. Add a check here when you add a new data file or field.

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import App from "./App";
+import { COLLECTION, routes } from "./test/fixtures";
 
 const KEY = "albumADay.v2";
 
@@ -125,6 +126,9 @@ describe("App", () => {
   });
 
   it("opens and rates any album from All Albums, and goes back to the list with the search kept", async () => {
+    routes["collection.json"] = COLLECTION.map((a) =>
+      a.id === "a3" ? { ...a, blurb: "Gwen Stefani's breakup record." } : a,
+    );
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
@@ -134,7 +138,8 @@ describe("App", () => {
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "tragic" } });
     fireEvent.click(screen.getByRole("button", { name: /Tragic Kingdom/ }));
     expect(screen.getByRole("heading", { name: "Tragic Kingdom" })).toBeInTheDocument();
-    expect(screen.getByText(/write-up for this album arrives/)).toBeInTheDocument();
+    // never this user's album of the day, but its blurb is there already
+    expect(await screen.findByText("Gwen Stefani's breakup record.")).toBeInTheDocument();
     // any album can be rated, even if it was never this user's album of the day
     fireEvent.change(screen.getByRole("slider"), { target: { value: "82" } });
     const saved = JSON.parse(localStorage.getItem(KEY)!);

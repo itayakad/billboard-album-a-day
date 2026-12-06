@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Build web/public/albums.json: top-N albums from rankings.csv, enriched with iTunes art and links."""
+"""Build web/public/collection.json: top-N albums from rankings.csv, enriched with iTunes art and links.
+
+With --previous (a copy of the current collection.json), albums already in it keep every field the data
+scripts added (Spotify link, stats, top song, colors, blurb); only rank and chart fields are refreshed.
+Without it, the result has chart and iTunes fields only: run the scripts in scripts/README.md after."""
 
 import argparse
 import hashlib
 import json
 import random
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -14,6 +19,9 @@ from pathlib import Path
 import pandas as pd
 
 from rank_albums import normalize
+
+sys.path.insert(0, str(Path(__file__).parent / "scripts"))
+from album_data import render  # noqa: E402
 
 ROOT = Path(__file__).parent
 CACHE = ROOT / ".itunes_cache.json"
@@ -55,10 +63,20 @@ def score(album_title: str, performer: str, res: dict) -> float:
     return 0.6 * t + 0.4 * a
 
 
+def keep_slots(prev: list, albums: list) -> list:
+    """Order `albums` (rank order) so every album already in `prev` keeps its day; an album that left the
+    list is replaced in its slot by the best-ranked newcomer. Leftover newcomers go at the end."""
+    by_id = {a["id"]: a for a in albums}
+    prev_ids = {a["id"] for a in prev}
+    newcomers = iter([a for a in albums if a["id"] not in prev_ids])
+    out = [by_id[p["id"]] if p["id"] in by_id else next(newcomers, None) for p in prev]
+    return [a for a in out if a is not None] + list(newcomers)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rankings", default=str(ROOT / "rankings.csv"))
-    ap.add_argument("--out", default=str(ROOT / "web/public/albums.json"))
+    ap.add_argument("--out", default=str(ROOT / "web/public/collection.json"))
     ap.add_argument("--top", type=int, default=1000)
     ap.add_argument("--limit", type=int, default=None, help="only enrich the first N (testing)")
     ap.add_argument("--delay", type=float, default=3.0, help="seconds between uncached iTunes calls")
@@ -67,7 +85,7 @@ def main():
     ap.add_argument(
         "--previous",
         default=None,
-        help="existing albums.json: reuse its iTunes/Spotify fields for albums already in it (no lookup)",
+        help="copy of the current collection.json: albums already in it keep all their fields (no lookup)",
     )
     ap.add_argument(
         "--pin-days",
@@ -75,7 +93,15 @@ def main():
         default=0,
         help="keep the first N entries of --previous at the front (days already served or blurbed)",
     )
+    ap.add_argument(
+        "--keep-slots",
+        action="store_true",
+        help="with --previous: every album still in the list keeps its day; only the days of albums that "
+        "left change (to newcomers, best rank first). Use this rather than --pin-days for small changes.",
+    )
     args = ap.parse_args()
+    if args.keep_slots and not args.previous:
+        ap.error("--keep-slots needs --previous")
 
     df = pd.read_csv(args.rankings).sort_values("rank")
     prev = json.loads(Path(args.previous).read_text()) if args.previous else []
@@ -135,14 +161,16 @@ def main():
         if i % 25 == 0:
             print(f"{i}/{len(df)} processed")
 
-    # Daily order: a fixed shuffle so the list position never hints at the ranking.
-    random.Random(args.seed).shuffle(albums)
+    if args.keep_slots:  # the schedule stays put except where an album left
+        albums = keep_slots(prev, albums)
+    else:  # daily order: a fixed shuffle so the list position never hints at the ranking
+        random.Random(args.seed).shuffle(albums)
     # Pinned days keep their album (and stay in the list even if they fell out of the new top N).
     albums = [a | {"rank": int(rank_by_id.get(a["id"], a["rank"]))} for a in pinned] + albums
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(albums, indent=1))
+    out.write_text(render(albums))
     print(f"Wrote {len(albums)} albums to {out}; unmatched: {len(unmatched)}")
     for u in unmatched:
         print("  UNMATCHED", u)

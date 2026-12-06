@@ -1,10 +1,14 @@
 import json
 
-import daily_blurb
+import album_data
+import blurbs
 import validate_data as vd
+
+BLURB = " ".join(["word"] * 30) + ". Listen for it."
 
 
 def _album(i, **over):
+    """A complete album: passes every check."""
     a = {
         "id": f"id{i}",
         "rank": i,
@@ -15,93 +19,99 @@ def _album(i, **over):
         "appleUrl": "https://music.apple.com/x",
         "releaseYear": "1999",
         "spotifySearchUrl": "https://open.spotify.com/search/x",
-        "artwork": None,
+        "artwork": "https://is1.mzstatic.com/x/600x600bb.jpg",
+        "genre": "Rock",
+        "spotifyUrl": "https://open.spotify.com/album/x",
+        "topSong": "Song",
+        "colors": ["#aabbcc", "#000000"],
+        "stats": {"weeks_at_1": 0, "weeks_top10": 2, "first": "1990-01-01", "last": "1991-01-01", "tracks": 10},
+        "blurb": BLURB,
+        "blurbSource": "https://en.wikipedia.org/wiki/X",
     }
-    return {**a, **over}
+    return {k: v for k, v in {**a, **over}.items() if v is not None}
 
 
-def _write(tmp_path, albums, extra=None, songs=None, blurbs=None):
-    (tmp_path / "albums.json").write_text(json.dumps(albums))
-    (tmp_path / "extra_stats.json").write_text(json.dumps(extra or {}))
-    (tmp_path / "top_songs.json").write_text(json.dumps(songs or {}))
-    (tmp_path / "colors.json").write_text(json.dumps({}))
-    (tmp_path / "blurbs").mkdir()
-    for name, b in (blurbs or {}).items():
-        (tmp_path / "blurbs" / name).write_text(b if isinstance(b, str) else json.dumps(b))
-    return tmp_path
+def _write(tmp_path, albums):
+    path = tmp_path / "collection.json"
+    album_data.save(albums, path)
+    return path
 
 
-def test_word_limit_matches_daily_blurb():
-    assert vd.MAX_BLURB_WORDS == daily_blurb.MAX_WORDS
+def test_word_limit_matches_blurb_script():
+    assert vd.MAX_BLURB_WORDS == blurbs.MAX_WORDS
 
 
 def test_real_data_is_valid():
     assert vd.validate() == []
 
 
-def test_valid_set_passes(tmp_path):
-    pub = _write(
-        tmp_path,
-        [_album(1), _album(2, spotifyUrl="https://open.spotify.com/album/x")],
-        extra={"id1": {"first": "1990-01-01", "last": "1991-01-01", "tracks": 10}},
-        songs={"id1": "Song"},
-        blurbs={
-            "2026-12-02.json": {
-                "date": "2026-12-02",
-                "albumId": "id1",
-                "blurb": "Fine. Listen for it.",
-                "source": "https://en.wikipedia.org/wiki/X",
-            }
-        },
+def test_complete_albums_pass(tmp_path):
+    assert vd.validate(_write(tmp_path, [_album(1), _album(2)])) == []
+
+
+def test_catches_incomplete_albums(tmp_path):
+    bare = _album(
+        2,
+        artwork=None,
+        genre=None,
+        spotifyUrl=None,
+        topSong=None,
+        colors=None,
+        stats=None,
+        blurb=None,
+        blurbSource=None,
     )
-    assert vd.validate(pub) == []
+    errs = vd.validate(_write(tmp_path, [_album(1), bare]))
+    for what in ("a cover", "a genre", "a track count", "a Spotify album link", "a top song", "colors", "a blurb"):
+        assert any(e.startswith(f"1 album(s) missing {what}") for e in errs), what
+    assert all("id2 T2" in e for e in errs)
 
 
-def test_catches_album_problems():
-    errs = vd.check_albums([_album(1), _album(1, rank="2", artwork="http://x", spotifyUrl="https://evil")])
+def test_catches_list_and_field_problems():
+    errs = vd.check_list([_album(1), _album(1, rank="2", artwork="http://x", spotifyUrl="https://evil"), "x"])
     joined = "\n".join(errs)
     assert "duplicate ids" in joined
     assert "'rank' missing or not int" in joined
     assert "artwork must be an https URL" in joined
-    assert "spotifyUrl is not a Spotify link" in joined
-    assert vd.check_albums([]) == ["albums.json: must be a non-empty list"]
+    assert "spotifyUrl is not a Spotify album link" in joined
+    assert "collection.json[2]: must be an object" in joined
+    assert vd.check_list([]) == ["collection.json: must be a non-empty list"]
 
 
-def test_catches_stats_and_song_problems():
-    ids = {"id1"}
-    errs = vd.check_extra_stats({"nope": {}, "id1": {"first": "2000-01-01", "last": "1999-01-01", "tracks": 0}}, ids)
-    assert any("unknown album id nope" in e for e in errs)
-    assert any("first is after last" in e for e in errs)
-    assert any("tracks must be a positive integer" in e for e in errs)
-    errs = vd.check_top_songs({"id1": " ", "x": "Song"}, ids)
-    assert any("non-empty string" in e for e in errs) and any("unknown album id x" in e for e in errs)
+def test_catches_stats_song_and_color_problems():
+    bad_stats = {"first": "2000-01-01", "last": "1999-01-01", "tracks": 0}
+    joined = "\n".join(vd.check_album(0, _album(1, stats=bad_stats, topSong=" ", colors=["red", "#000000"])))
+    assert "stats.first is after stats.last" in joined
+    assert "stats.tracks must be a positive integer" in joined
+    assert "topSong must be a non-empty string" in joined
+    assert "colors must be two #rrggbb colors" in joined
+    assert "first/last must be YYYY-MM-DD" in "\n".join(vd.check_album(0, _album(1, stats={"first": "x"})))
 
 
-def test_catches_blurb_problems(tmp_path):
-    long = " ".join(["word"] * 61)
-    pub = _write(
-        tmp_path,
-        [_album(1)],
-        blurbs={
-            "2026-12-02.json": {"date": "2026-12-03", "albumId": "zzz", "blurb": long, "source": "https://x.com"},
-            "2026-12-04.json": {"date": "2026-12-04", "albumId": "id1", "blurb": "**bold**"},
-            "2026-12-05.json": "{broken",
-        },
-    )
-    joined = "\n".join(vd.validate(pub))
-    assert "date field doesn't match" in joined
-    assert "unknown albumId" in joined
-    assert "61 words" in joined
-    assert "Wikipedia URL" in joined
-    assert "contains markdown" in joined
-    assert "2026-12-05.json: invalid JSON" in joined
+def test_catches_blurb_problems():
+    def errs(**over):
+        return "\n".join(vd.check_album(0, _album(1, **over)))
+
+    assert "61 words" in errs(blurb=" ".join(["word"] * 60) + " end.")
+    assert "looks cut off" in errs(blurb="Too short.")
+    assert "looks cut off" in errs(blurb=BLURB[:-1] + " and")
+    assert "drafting notes" in errs(blurb=BLURB + " Tightening: Target: 40 words.")
+    assert "contains markdown" in errs(blurb="**" + BLURB)
+    assert "blurbSource must be a Wikipedia URL" in errs(blurbSource="https://x.com")
+    assert "blurb is empty" in errs(blurb=" ")
 
 
-def test_missing_albums_file(tmp_path):
-    assert vd.validate(tmp_path) == ["albums.json: missing"]
+def test_missing_or_broken_file(tmp_path):
+    assert vd.validate(tmp_path / "collection.json") == ["collection.json: missing"]
+    (tmp_path / "collection.json").write_text("[{broken")
+    assert vd.validate(tmp_path / "collection.json")[0].startswith("collection.json: invalid JSON")
 
 
-def test_catches_color_problems():
-    assert vd.check_colors({"id1": ["#aabbcc", "#000000"]}, {"id1"}) == []
-    errs = vd.check_colors({"id1": ["red", "#000000"], "x": ["#000000"]}, {"id1"})
-    assert any("two #rrggbb" in e for e in errs) and any("unknown album id x" in e for e in errs)
+def test_not_on_spotify_albums_need_no_link(tmp_path):
+    path = _write(tmp_path, [_album(1, spotifyUrl=None)])
+    listed = tmp_path / "not_on_spotify.json"
+    listed.write_text(json.dumps({"id1": "T1 — P"}))
+    assert vd.validate(path) == []  # a test's collection uses the list next to it
+    listed.write_text(json.dumps({"id1": "T1 — P", "zz": "Gone"}))
+    assert vd.validate(path) == ["not_on_spotify.json: unknown album id zz"]
+    assert any("Spotify album link" in e for e in vd.validate(path, tmp_path / "none.json"))

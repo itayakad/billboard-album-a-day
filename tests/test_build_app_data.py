@@ -74,3 +74,45 @@ def test_main_previous_and_pin_days_keep_served_days_and_reuse_links(tmp_path, m
     assert new[1]["rank"] == 2  # pinned album still gets its new rank
     c = next(a for a in new if a["title"] == "C")
     assert c["artwork"] == "c.jpg" and c["spotifyUrl"] == "s" and c["rank"] == 3  # reused, no lookup
+
+
+def test_keep_slots_replaces_only_albums_that_left():
+    prev = [{"id": i} for i in ["a", "gone", "c", "d"]]
+    albums = [{"id": i, "new": True} for i in ["d", "new1", "a", "c", "new2"]]  # rank order
+    out = bad.keep_slots(prev, albums)
+    assert [a["id"] for a in out] == ["a", "new1", "c", "d", "new2"]
+    assert all(a["new"] for a in out)  # the fresh records, not the old ones
+    assert [a["id"] for a in bad.keep_slots(prev, [{"id": "a"}, {"id": "c"}])] == ["a", "c"]  # list shrank
+
+
+def test_main_keep_slots_changes_only_the_vacated_day(tmp_path, monkeypatch):
+    pd.DataFrame(
+        {
+            "rank": [1, 2, 3],
+            "title": ["A", "B", "New"],
+            "performer": ["X", "Y", "Z"],
+            "debut_week": ["1999-05-01"] * 3,
+            "peak": [1, 2, 3],
+            "weeks_charted": [10, 9, 8],
+            "weeks_top100": [5, 4, 3],
+        }
+    ).to_csv(tmp_path / "r.csv", index=False)
+    aid = lambda t, p: bad.hashlib.sha1(f"{t}|{p}".encode()).hexdigest()[:10]  # noqa: E731
+    old = [
+        {"id": aid("b", "y"), "rank": 2, "title": "B", "performer": "Y", "artwork": "b.jpg"},
+        {"id": aid("gone", "w"), "rank": 3, "title": "Gone", "performer": "W", "artwork": "g.jpg"},
+        {"id": aid("a", "x"), "rank": 1, "title": "A", "performer": "X", "artwork": "a.jpg"},
+    ]
+    (tmp_path / "prev.json").write_text(json.dumps(old))
+    out = tmp_path / "albums.json"
+    argv = ["x", "--rankings", str(tmp_path / "r.csv"), "--out", str(out), "--no-itunes", "--top", "3"]
+    monkeypatch.setattr("sys.argv", [*argv, "--previous", str(tmp_path / "prev.json"), "--keep-slots"])
+    bad.main()
+    assert [a["title"] for a in json.loads(out.read_text())] == ["B", "New", "A"]
+    monkeypatch.setattr("sys.argv", [*argv, "--keep-slots"])
+    try:
+        bad.main()
+    except SystemExit as e:
+        assert e.code == 2
+    else:
+        raise AssertionError("--keep-slots without --previous should fail")

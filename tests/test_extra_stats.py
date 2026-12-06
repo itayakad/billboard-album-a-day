@@ -43,3 +43,15 @@ def test_track_counts_and_build():
     albums = [{"id": aid, "appleUrl": "https://music.apple.com/a/1?uo=4"}, {"id": "missing"}]
     out = es.build(albums, stats, tracks)
     assert out == {aid: {"weeks_at_1": 1, "weeks_top10": 1, "first": "1977-02-05", "last": "1977-02-05", "tracks": 11}}
+
+
+def test_build_keeps_the_known_track_count_when_itunes_has_none():
+    aid = es.album_id("No Fences", "Garth Brooks")
+    stats = es.chart_stats(
+        pd.DataFrame(
+            {"chart_week": ["1990-09-15"], "current_week": [3], "title": ["No Fences"], "performer": ["Garth Brooks"]}
+        )
+    )
+    album = {"id": aid, "appleUrl": "https://music.apple.com/us/search?term=x", "stats": {"tracks": 10}}
+    out = es.build([album], stats, {})
+    assert out[aid]["tracks"] == 10

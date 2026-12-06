@@ -72,11 +72,9 @@ jobs:
       - name: Page and data files load
         run: |
           curl -fsS "$SITE" | grep -q '<div id="root">'
-          n=$(curl -fsS "${SITE}albums.json" | jq length); echo "albums: $n"; [ "$n" -gt 0 ]
-          curl -fsS "${SITE}extra_stats.json" | jq -e 'type == "object"' > /dev/null
-          curl -fsS "${SITE}top_songs.json" | jq -e 'type == "object"' > /dev/null
-      - name: Today's blurb is live (warning only)
+          curl -fsS "${SITE}collection.json" -o /tmp/collection.json
+          n=$(jq length /tmp/collection.json); echo "albums: $n"; [ "$n" -gt 0 ]
+      - name: Today's album has its blurb (warning only)
         run: |
-          d=$(date -u +%F)
-          curl -fsS "${SITE}blurbs/$d.json" | jq -e .blurb > /dev/null \
-            || echo "::warning::No blurb live for $d yet"
+          python3 -c "import json, datetime as d; a = json.load(open('/tmp/collection.json')); x = a[(d.datetime.now(d.UTC).date() - d.date(2026, 12, 2)).days % len(a)]; print(x['id']); assert x.get('blurb')" \
+            || echo "::warning::No blurb live for today's album"

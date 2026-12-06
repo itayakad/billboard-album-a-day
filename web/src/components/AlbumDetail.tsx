@@ -8,14 +8,10 @@ interface Props {
   /** The user's rating of this album, if any. */
   entry?: { heat?: number; review?: string };
   provider?: Provider;
-  blurb?: string | null;
-  source?: string | null;
-  /** Second panel text when there's no blurb. */
-  blurbPlaceholder?: string;
   onRate: (heat: number, review: string) => void;
 }
 
-export function AlbumDetail({ album, entry, provider, blurb, source, blurbPlaceholder, onRate }: Props) {
+export function AlbumDetail({ album, entry, provider, onRate }: Props) {
   return (
     <article className="album">
       <a
@@ -44,7 +40,7 @@ export function AlbumDetail({ album, entry, provider, blurb, source, blurbPlaceh
         <div className="rate">
           <HeatSlider value={entry?.heat} onChange={(h) => onRate(h, entry?.review ?? "")} />
         </div>
-        <InfoPanels album={album} blurb={blurb} source={source} blurbPlaceholder={blurbPlaceholder} />
+        <InfoPanels album={album} />
       </div>
     </article>
   );

@@ -19,7 +19,7 @@ npm run build      # type-check + build to dist/
 ```
 src/
   main.tsx              entry: app height tracking, auto-update
-  App.tsx               top bar + menu, tab state, loads albums.json, routes to screens
+  App.tsx               top bar + menu, tab state, loads albums (loadAlbums), routes to screens
   types.ts              Album, DayEntry, AppState, PROVIDERS (link builders)
   styles.css            all styles (see "CSS" below)
   components/
@@ -39,14 +39,13 @@ src/
     storage.ts          localStorage load/save/migrate, export/import
     heat.ts             heat tiers, emoji, colors, gradient
     units.ts            °F/°C display of heat, default by locale, UnitContext
-    blurb.ts            useBlurb(): fetches blurbs/<date>.json
     viewport.ts         --app-h from the visible height; .standalone class for Home Screen mode
     statusTint.ts       status bar / Dynamic Island color
     autoUpdate.ts       reloads into a new deploy (compares version.json build ids)
     chart.ts            chartTime(): "Time on Chart" duration text
-    colors.ts           useAlbumColors() + tint(): the album-tinted background
+    colors.ts           tint(): cover color made safe behind white text
     collection.ts       rated/discovered albums, sorting, catalogue search, Rushmore slots, backdrop list
-    data.ts             dataUrl(): data file URLs versioned by build id
+    data.ts             dataUrl() (data file URLs versioned by build id), loadAlbums(): fetches collection.json
   test/
     setup.ts            jest-dom matchers, cleanup, fresh localStorage + fake fetch per test
     fixtures.ts         sample albums and the fake fetch (`routes`: URL substring → JSON)
@@ -57,7 +56,7 @@ Every `.ts`/`.tsx` with logic has a `*.test.ts(x)` next to it.
 ## Key concepts
 
 **Schedule.** `albumForDate(albums, date)` = `albums[(days since EPOCH) mod albums.length]`, with
-`EPOCH = "2026-12-02"`. `albums.json` is pre-shuffled, so everyone gets the same album on the same _local_
+`EPOCH = "2026-12-02"`. `collection.json` is pre-shuffled, so everyone gets the same album on the same _local_
 calendar date. Changing `EPOCH`, the file order or its length changes everyone's album.
 
 **User state** (`localStorage["albumADay.v2"]`):
@@ -78,25 +77,25 @@ Export/Import in Settings is the only backup.
 (🥶 ❄️ 😐 ☀️ 🔥 🌋) and colors come from `lib/heat.ts`. The slider thumb shows 🌡️ until first rated.
 
 **Stats panel.** Model Rank, Peak / Tracks, Time on Chart / Genre, Most Popular Song.
-Rank, peak and genre come from `albums.json`; tracks and chart span from `extra_stats.json`; the song from
-`top_songs.json`. Missing data shows "–".
+Albums come from `loadAlbums()` (`lib/data.ts`), which fetches `collection.json`: every album with all
+its data (written by the scripts in `scripts/`). Tracks and chart span are `album.stats`, the song is
+`album.topSong`. Missing data shows "–".
 
 **Collection.** "Your Albums" are the albums the user has rated, on their day (up to today) or from
 All Albums (`albumRatings`), one entry per album with its latest rating. The Mount Rushmore picks come only from those; an album can
 sit in one slot.
 "All Albums" lists the whole catalogue (including upcoming albums). Tapping one opens the same album view
-as Today (stats + blurb panel), and any album can be rated there. If it was one of the user's days, the
-rating goes on that day and its blurb is shown; otherwise the rating goes in `albumRatings` and the blurb
-panel shows a placeholder. When an
+as Today (stats + blurb panel), and any album can be rated there. Its blurb is always shown. If it was one
+of the user's days, the rating goes on that day; otherwise it goes in `albumRatings`. When an
 album rated from All Albums later comes up as the album of the day, Today shows that rating until it's
 re-rated.
-Missing stats (top song, tracks…) show "–" as usual until the daily job fills them in.
+Every album has all its data up front (see `scripts/README.md`), so nothing is filled in later.
 
-**Blurb.** `useBlurb(date, albumId)` fetches `blurbs/<date>.json` (no-cache) and ignores it if the
-album id doesn't match. No blurb means no second panel and no dots.
+**Blurb.** `album.blurb` (and `album.blurbSource` for Learn More), for Today or an album opened from Your
+Albums / All Albums. An album without one has no second panel and no dots.
 
 **Tinted background.** On Today, a fixed `.backdrop` layer behind the page shows a radial glow of the
-shown album's two cover colors (`colors.json`). `tint()` keeps the hue but clamps lightness to a dark
+shown album's two cover colors (`album.colors`). `tint()` keeps the hue but clamps lightness to a dark
 band so white text always reads; the colors are registered with `@property` so they fade smoothly
 when the album changes. Stat cards and the blurb panel turn translucent while tinted. Other tabs, and
 albums without artwork, fall back to the plain dark background.
@@ -136,9 +135,8 @@ comment saying what they're for.
 
 Vitest (configured in `vite.config.ts`, jsdom environment) with Testing Library. Tests live next to
 the code as `Name.test.ts(x)`. `fetch` is faked for every test from `test/fixtures.ts`: set
-`routes["blurbs/2026-12-02.json"] = {...}` to serve a file, and anything unlisted returns 404. Use
-`?date=` via `window.history.replaceState` to pin the day in `App` tests. Module-level caches in
-`InfoPanels.tsx` mean `extra_stats.json` and `top_songs.json` load once per test file.
+`routes["collection.json"] = ...` to serve a file (`COLLECTION` is the default), and anything unlisted
+returns 404. Use `?date=` via `window.history.replaceState` to pin the day in `App` tests.
 
 Tests can't check layout (no real CSS in jsdom), so also do the browser check below.
 

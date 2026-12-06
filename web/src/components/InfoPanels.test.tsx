@@ -1,13 +1,13 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { album } from "../test/fixtures";
+import { A1_EXTRAS, album } from "../test/fixtures";
 import { InfoPanels } from "./InfoPanels";
 
 const statOrder = (c: HTMLElement) => [...c.querySelectorAll(".stats dt")].map((d) => d.textContent);
 
 describe("InfoPanels", () => {
-  it("shows the six stats in order with loaded data", async () => {
-    const { container } = render(<InfoPanels album={album()} />);
+  it("shows the six stats in order", () => {
+    const { container } = render(<InfoPanels album={album(A1_EXTRAS)} />);
     expect(statOrder(container)).toEqual([
       "Model Rank",
       "Peak",
@@ -17,15 +17,15 @@ describe("InfoPanels", () => {
       "Most Popular Song",
     ]);
     expect(container.querySelector(".stat-genre dd")).toHaveTextContent("Rock");
-    expect(await screen.findByText("Start Me Up")).toBeInTheDocument();
+    expect(screen.getByText("Start Me Up")).toBeInTheDocument();
     expect(screen.getByText("40 yrs, 2 mo")).toBeInTheDocument();
     expect(screen.getByText("11")).toBeInTheDocument();
     expect(screen.getByText("#546")).toBeInTheDocument();
   });
 
-  it("shows dashes when extra data is missing for an album", async () => {
-    const { container } = render(<InfoPanels album={album({ id: "unknown", genre: null })} />);
-    await screen.findAllByText("–");
+  it("shows dashes when data is missing for an album", () => {
+    const { container } = render(<InfoPanels album={album({ genre: null })} />);
+    expect(screen.getAllByText("–")).toHaveLength(4); // tracks, time on chart, genre, song
     const song = container.querySelector(".stat-song dd")!;
     expect(song).toHaveTextContent("–");
     expect(container.querySelector(".stat-genre dd")).toHaveTextContent("–");
@@ -37,7 +37,9 @@ describe("InfoPanels", () => {
   });
 
   it("shows the blurb with a Learn More link to the source", () => {
-    render(<InfoPanels album={album()} blurb="A paragraph." source="https://en.wikipedia.org/wiki/Tattoo_You" />);
+    render(
+      <InfoPanels album={album({ blurb: "A paragraph.", blurbSource: "https://en.wikipedia.org/wiki/Tattoo_You" })} />,
+    );
     const panel = screen.getByLabelText("About this album");
     expect(within(panel).getByText("A paragraph.")).toBeInTheDocument();
     const link = within(panel).getByRole("link", { name: "Learn More" });
@@ -46,15 +48,15 @@ describe("InfoPanels", () => {
   });
 
   it("omits Learn More when the blurb has no source", () => {
-    render(<InfoPanels album={album()} blurb="A paragraph." />);
+    render(<InfoPanels album={album({ blurb: "A paragraph.", blurbSource: null })} />);
     expect(screen.queryByRole("link", { name: "Learn More" })).toBeNull();
   });
 
-  it("shows a placeholder panel when there is no blurb, but the real blurb when there is", async () => {
-    const { container, rerender } = render(<InfoPanels album={album()} blurbPlaceholder="Coming soon." />);
-    expect(container.querySelector(".blurb-placeholder")).toHaveTextContent("Coming soon.");
-    rerender(<InfoPanels album={album()} blurb="Real blurb." blurbPlaceholder="Coming soon." />);
-    expect(container.querySelector(".blurb-placeholder")).not.toBeInTheDocument();
+  it("shows only the stats panel for an album without a blurb, and both panels with one", () => {
+    const { rerender } = render(<InfoPanels album={album()} />);
+    expect(screen.queryAllByRole("tab")).toHaveLength(0);
+    rerender(<InfoPanels album={album({ blurb: "Real blurb." })} />);
     expect(screen.getByText("Real blurb.")).toBeInTheDocument();
+    expect(screen.getAllByRole("tab")).toHaveLength(2);
   });
 });

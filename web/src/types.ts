@@ -12,6 +12,21 @@ export interface Album {
   genre: string | null;
   spotifySearchUrl: string;
   spotifyUrl?: string;
+  /** Filled in by the data scripts (scripts/README.md); any of it may be missing. */
+  topSong?: string;
+  /** [primary, secondary] hex colors from the cover. */
+  colors?: [string, string];
+  stats?: AlbumStats;
+  blurb?: string;
+  blurbSource?: string | null;
+}
+
+export interface AlbumStats {
+  weeks_at_1: number;
+  weeks_top10: number;
+  first: string;
+  last: string;
+  tracks?: number;
 }
 
 /** One entry per calendar day the user opened the app. */

@@ -11,11 +11,9 @@ describe("AlbumDetail", () => {
     expect(onRate).toHaveBeenCalledWith(75, "ok");
   });
 
-  it("shows a placeholder blurb panel when there is no blurb", () => {
-    const { container } = render(
-      <AlbumDetail album={album()} provider="spotify" blurbPlaceholder="Write-up coming." onRate={() => {}} />,
-    );
-    expect(container.querySelector(".blurb-placeholder")).toHaveTextContent("Write-up coming.");
-    expect(screen.getAllByRole("tab")).toHaveLength(2); // stats + placeholder panel dots
+  it("shows the album's blurb panel", () => {
+    render(<AlbumDetail album={album({ blurb: "About it." })} provider="spotify" onRate={() => {}} />);
+    expect(screen.getByText("About it.")).toBeInTheDocument();
+    expect(screen.getAllByRole("tab")).toHaveLength(2); // stats + blurb panel dots
   });
 });

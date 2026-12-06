@@ -6,3 +6,5 @@ web/dist/
 .env
 .deezer_cache.json
 .pytest_cache/
+.wiki_cache.json
+web/public/collection.lock

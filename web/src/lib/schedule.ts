@@ -19,7 +19,7 @@ export function daysBetween(a: string, b: string): number {
 /** Day number shown to the user, like "Wordle 1,234". */
 export const dayNumber = (date: string) => daysBetween(EPOCH, date) + 1;
 
-/** albums.json is already in a fixed shuffled order; cycle through it one per day. */
+/** collection.json is already in a fixed shuffled order; cycle through it one per day. */
 export function albumForDate(albums: Album[], date: string): Album {
   const n = albums.length;
   const i = ((daysBetween(EPOCH, date) % n) + n) % n;
