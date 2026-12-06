@@ -12,7 +12,7 @@ interface Props {
   onRate: (heat: number, review: string) => void;
   /** Share the day's game result (button right of Shuffle). */
   onShare?: () => Promise<"shared" | "copied" | "failed">;
-  /** Days in a row played, shown left of the artist line on Today (0: hidden). */
+  /** Days in a row played, shown left of the artist line on Today (also when 0). */
   streak?: number;
   /** Today: show an album in a different genre (button right of the title). */
   onShuffle?: () => void;
@@ -60,7 +60,7 @@ export function AlbumDetail({ album, entry, provider, streak, onRate, onShare, o
         <div className={onShuffle ? "title-row" : undefined}>
           {onShuffle && (
             <span className="title-side">
-              {!!streak && (
+              {streak !== undefined && (
                 <span
                   className="streak-chip"
                   role="img"

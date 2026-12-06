@@ -271,5 +271,6 @@ describe("App", () => {
     expect(screen.queryByRole("button", { name: "Shuffle to a different genre" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Just show me the album" }));
     expect(await screen.findByRole("button", { name: "Shuffle to a different genre" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "0-day streak" })).toBeInTheDocument(); // skipped: shown at 0
   });
 });
