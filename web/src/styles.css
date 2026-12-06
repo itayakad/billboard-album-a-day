@@ -3689,3 +3689,84 @@ h2.one-line {
 .today .cover-link img.cover {
   box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.45);
 }
+
+/* Chart run panel (ChartRun.tsx), third info panel: same panel and tile type as the stats grid, line in
+   the heat gradient like the Collection temperature curve. */
+.chart-panel {
+  display: flex;
+  background: var(--panel);
+  border-radius: 10px;
+}
+.chart-run {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px 8px;
+  box-sizing: border-box;
+}
+.chart-run-head {
+  margin: 0;
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+.chart-run-head dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.chart-run-head dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+.chart-run-plot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 10px 4px 6px;
+}
+.chart-run-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.chart-run-line {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.chart-run-dot {
+  stroke-width: 5;
+}
+.chart-run-peak {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--panel);
+}
+.chart-run-dates {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* The chart run panel is see-through like the stats tiles and the blurb when the backdrop is tinted. */
+.app:has(.backdrop.tinted) .chart-panel {
+  background: rgba(20, 21, 24, 0.55) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.app:has(.backdrop.tinted) .chart-run-peak {
+  box-shadow: 0 0 0 3px rgba(20, 21, 24, 0.8);
+}

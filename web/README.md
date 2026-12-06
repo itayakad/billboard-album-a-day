@@ -47,7 +47,7 @@ src/
     viewport.ts         --app-h from the visible height; .standalone class for Home Screen mode
     statusTint.ts       status bar / Dynamic Island color
     autoUpdate.ts       reloads into a new deploy (compares version.json build ids)
-    chart.ts            chartTime(): "Time on Chart" duration text
+    runtime.ts          formatRuntime(): album length text for the Length stat ("1 hr 12 min")
     colors.ts           tint(): cover color made safe behind white text
     collection.ts       rated/discovered albums, sorting, catalogue search, Rushmore slots, backdrop list
     data.ts             dataUrl() (data file URLs versioned by build id), loadAlbums(): fetches collection.json
@@ -81,7 +81,7 @@ Export/Import in Settings is the only backup.
 15°F–115°F (`15 + heat`) or −10°C–50°C (`−10 + heat × 0.6`), whole degrees (`lib/units.ts`). Tiers
 (🥶 ❄️ 😐 ☀️ 🔥 🌋) and colors come from `lib/heat.ts`. The slider thumb shows 🌡️ until first rated.
 
-**Stats panel.** Model Rank, Peak / Tracks, Time on Chart / Genre, Most Popular Song.
+**Info panels** (swipe): About (blurb), then Stats (Model Rank, Peak / Tracks, Length / Genre, Most Popular Song), then Chart Run (ChartRun.tsx sparkline).
 Albums come from `loadAlbums()` (`lib/data.ts`), which fetches `collection.json`: every album with all
 its data (written by the scripts in `scripts/`). Tracks and chart span are `album.stats`, the song is
 `album.topSong`. Missing data shows "–".

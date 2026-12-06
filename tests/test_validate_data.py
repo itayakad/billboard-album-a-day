@@ -129,3 +129,15 @@ def test_daily_albums_need_a_valid_preview():
     assert vd.check_album(0, _album(1, preview={"source": "deezer", "deezerId": "12", "track": "S"})) == []
     bad = vd.check_album(0, _album(1, preview={"source": "deezer", "deezerId": "x", "track": "S"}))
     assert "preview must be" in "\n".join(bad)
+
+
+def test_chart_run_shape():
+    good = {"from": "2020-01-04", "to": "2020-02-01", "points": [3, None, 1]}
+    assert vd.check_album(0, _album(1, chart=good)) == []
+    bad = vd.check_album(0, _album(1, chart={"from": "2020-01-04", "to": "2020-02-01", "points": [0]}))
+    assert "chart must be" in "\n".join(bad)
+
+
+def test_runtime_is_seconds():
+    assert vd.check_album(0, _album(1, runtime=2700)) == []
+    assert "runtime must be" in "\n".join(vd.check_album(0, _album(1, runtime=5)))

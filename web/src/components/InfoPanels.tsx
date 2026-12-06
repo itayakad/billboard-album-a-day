@@ -1,16 +1,18 @@
 import { useRef, useState } from "react";
 
-import { chartTime } from "../lib/chart";
+import { formatRuntime } from "../lib/runtime";
+import { ChartRun } from "./ChartRun";
 import type { Album } from "../types";
 
 /**
- * Swipeable panels: chart stats, then the album's AI blurb (if it has one).
+ * Swipeable panels: the album's AI blurb (if it has one), chart stats, then its chart run (if it has one).
  */
 export function InfoPanels({ album }: { album: Album }) {
   const { blurb, blurbSource: source, topSong: song, stats: x } = album;
   const ref = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
-  const pages = blurb ? 2 : 1;
+  const labels = [blurb && "About", "Stats", album.chart && "Chart"].filter(Boolean) as string[];
+  const pages = labels.length;
 
   const GAP = 16; // keep in sync with .panels gap in styles.css
   const go = (i: number) => ref.current?.scrollTo({ left: i * (ref.current.clientWidth + GAP), behavior: "smooth" });
@@ -22,6 +24,16 @@ export function InfoPanels({ album }: { album: Album }) {
         ref={ref}
         onScroll={(e) => setPage(Math.round(e.currentTarget.scrollLeft / (e.currentTarget.clientWidth + GAP)))}
       >
+        {blurb && (
+          <section className="panel blurb-panel" aria-label="About this album">
+            <p className="blurb">{blurb}</p>
+            {source && (
+              <a className="learn-more" href={source} target="_blank" rel="noopener noreferrer">
+                Learn More
+              </a>
+            )}
+          </section>
+        )}
         <section className="panel" aria-label="Chart stats">
           <dl className="stats">
             <div>
@@ -37,8 +49,8 @@ export function InfoPanels({ album }: { album: Album }) {
               <dd>{x?.tracks ?? "–"}</dd>
             </div>
             <div>
-              <dt>Time on Chart</dt>
-              <dd>{x ? chartTime(x.first, x.last) : "–"}</dd>
+              <dt>Length</dt>
+              <dd>{album.runtime ? formatRuntime(album.runtime) : "–"}</dd>
             </div>
             <div className="stat-genre">
               <dt>Genre</dt>
@@ -50,20 +62,15 @@ export function InfoPanels({ album }: { album: Album }) {
             </div>
           </dl>
         </section>
-        {blurb && (
-          <section className="panel blurb-panel" aria-label="About this album">
-            <p className="blurb">{blurb}</p>
-            {source && (
-              <a className="learn-more" href={source} target="_blank" rel="noopener noreferrer">
-                Learn More
-              </a>
-            )}
+        {album.chart && (
+          <section className="panel chart-panel" aria-label="Chart run">
+            <ChartRun run={album.chart} />
           </section>
         )}
       </div>
       {pages > 1 && (
         <div className="dots" role="tablist">
-          {["Stats", "About"].map((label, i) => (
+          {labels.map((label, i) => (
             <button
               key={label}
               role="tab"

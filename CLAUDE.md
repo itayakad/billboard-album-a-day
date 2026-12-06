@@ -36,7 +36,7 @@ in the same change, and run both suites before saying the work is done.
 - Tests never touch the network or real data files: monkeypatch `http_json`/`get`/`search`/`token` in
   Python and use `tmp_path` for outputs; in the app, the fake `fetch` in `web/src/test/fixtures.ts`
   serves JSON by URL (edit `routes` per test) and `localStorage` is cleared before each test.
-- Prefer pulling logic into small pure functions (like `lib/chart.ts`, `extra_stats.chart_stats`) so
+- Prefer pulling logic into small pure functions (like `lib/runtime.ts`, `extra_stats.chart_stats`) so
   it can be tested without rendering or I/O.
 - Visual layout (no scrolling, panel sizes, iPhone fit) can't be covered by jsdom tests; still check it
   in a browser at the three sizes below.

@@ -8,24 +8,17 @@ const statOrder = (c: HTMLElement) => [...c.querySelectorAll(".stats dt")].map((
 describe("InfoPanels", () => {
   it("shows the six stats in order", () => {
     const { container } = render(<InfoPanels album={album(A1_EXTRAS)} />);
-    expect(statOrder(container)).toEqual([
-      "Model Rank",
-      "Peak",
-      "Tracks",
-      "Time on Chart",
-      "Genre",
-      "Most Popular Song",
-    ]);
+    expect(statOrder(container)).toEqual(["Model Rank", "Peak", "Tracks", "Length", "Genre", "Most Popular Song"]);
     expect(container.querySelector(".stat-genre dd")).toHaveTextContent("Rock");
     expect(screen.getByText("Start Me Up")).toBeInTheDocument();
-    expect(screen.getByText("40 yrs, 2 mo")).toBeInTheDocument();
+    expect(screen.getByText("43 min")).toBeInTheDocument();
     expect(screen.getByText("11")).toBeInTheDocument();
     expect(screen.getByText("#546")).toBeInTheDocument();
   });
 
   it("shows dashes when data is missing for an album", () => {
     const { container } = render(<InfoPanels album={album({ genre: null })} />);
-    expect(screen.getAllByText("–")).toHaveLength(4); // tracks, time on chart, genre, song
+    expect(screen.getAllByText("–")).toHaveLength(4); // tracks, length, genre, song
     const song = container.querySelector(".stat-song dd")!;
     expect(song).toHaveTextContent("–");
     expect(container.querySelector(".stat-genre dd")).toHaveTextContent("–");
@@ -58,5 +51,23 @@ describe("InfoPanels", () => {
     rerender(<InfoPanels album={album({ blurb: "Real blurb." })} />);
     expect(screen.getByText("Real blurb.")).toBeInTheDocument();
     expect(screen.getAllByRole("tab")).toHaveLength(2);
+  });
+
+  it("orders the panels About, Stats, Chart", () => {
+    const run = { from: "1981-09-12", to: "1983-01-08", points: [12, 1, null, 150] };
+    const { container } = render(<InfoPanels album={album({ blurb: "Real blurb.", chart: run })} />);
+    expect([...container.querySelectorAll(".panel")].map((p) => p.getAttribute("aria-label"))).toEqual([
+      "About this album",
+      "Chart stats",
+      "Chart run",
+    ]);
+    expect(screen.getAllByRole("tab").map((t) => t.getAttribute("aria-label"))).toEqual(["About", "Stats", "Chart"]);
+    expect(screen.getAllByRole("tab")[0]).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("adds the chart panel without a blurb too", () => {
+    const run = { from: "2020-01-04", to: "2020-01-04", points: [3] };
+    render(<InfoPanels album={album({ chart: run })} />);
+    expect(screen.getAllByRole("tab").map((t) => t.getAttribute("aria-label"))).toEqual(["Stats", "Chart"]);
   });
 });

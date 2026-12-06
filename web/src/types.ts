@@ -23,6 +23,16 @@ export interface Album {
   excluded?: boolean;
   /** 30-second clip for the snippet game (scripts/previews.py). Deezer clips are fetched fresh by id. */
   preview?: AlbumPreview;
+  /** Billboard 200 run for the chart panel (scripts/chart_history.py): best position per time slice. */
+  chart?: ChartRun;
+  /** Total length in seconds (scripts/runtime.py), the Length stat. */
+  runtime?: number | null;
+}
+
+export interface ChartRun {
+  from: string;
+  to: string;
+  points: (number | null)[];
 }
 
 export interface AlbumPreview {

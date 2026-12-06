@@ -10,6 +10,8 @@ Who writes which fields:
   top_songs.py        topSong
   album_colors.py     colors [primary, secondary]
   blurbs.py           blurb, blurbSource, blurbModel
+  runtime.py          runtime (seconds, the Length stat; fixes in runtime_overrides.json)
+  chart_history.py    chart {from, to, points} (Billboard run for the sparkline)
   previews.py         preview {source, track, url | deezerId} (snippet-game clip)
   daily_exclusions.py excluded (true: never an album of the day; see scripts/daily_excluded.json)
 

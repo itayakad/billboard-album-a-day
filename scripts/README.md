@@ -10,6 +10,8 @@ Everything the app reads is one file, `web/public/collection.json`, produced by 
 | `missing_art.py` | `artwork`, `genre`, `stats.tracks` for albums iTunes didn't match | you, after rebuilding the list |
 | `spotify_ids.py` | `spotifyUrl` | you, after rebuilding the list |
 | `top_songs.py` | `topSong` (+ hand-picked `top_song_overrides.json`) | you, after rebuilding the list |
+| `runtime.py` | `runtime`: total length in seconds for the Length stat (iTunes track lengths, checked against Deezer; hand fixes in `runtime_overrides.json`) | you, after rebuilding the list |
+| `chart_history.py` | `chart`: the album's Billboard 200 run (best position per slice, ≤80 points) for the chart panel | you, after rebuilding the list |
 | `previews.py` | `preview`: 30-second clip for the snippet game (iTunes URL, else a Deezer track id the app resolves at play time; hand fixes in `preview_overrides.json`) | you, after rebuilding the list |
 | `daily_exclusions.py` | `excluded` (from hand-kept `daily_excluded.json`: albums never shown as album of the day, e.g. no audio preview; they stay in All Albums) | you, after editing `daily_excluded.json` |
 | `album_colors.py` | `colors` | you, after rebuilding the list or `missing_art.py` |

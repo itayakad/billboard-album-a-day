@@ -27,6 +27,7 @@ export const ALBUMS: Album[] = [
 export const A1_EXTRAS: Partial<Album> = {
   spotifyUrl: "https://open.spotify.com/album/tattoo",
   topSong: "Start Me Up",
+  runtime: 2580,
   colors: ["#e21b38", "#300f15"],
   stats: { weeks_at_1: 9, weeks_top10: 22, first: "1981-09-12", last: "2021-11-13", tracks: 11 },
 };

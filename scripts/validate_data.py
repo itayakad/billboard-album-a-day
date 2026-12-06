@@ -50,6 +50,17 @@ def check_album(i: int, a) -> list[str]:
         errors.append(f"{at}: spotifyUrl is not a Spotify album link")
     if "excluded" in a and a["excluded"] is not True:
         errors.append(f"{at}: excluded must be true when present")
+    if "runtime" in a and not (isinstance(a["runtime"], int) and 60 <= a["runtime"] <= 6 * 3600):
+        errors.append(f"{at}: runtime must be seconds (1 min to 6 hrs)")
+    c = a.get("chart")
+    if c is not None and not (
+        isinstance(c, dict)
+        and isinstance(c.get("points"), list)
+        and c["points"]
+        and all(x is None or (isinstance(x, int) and 1 <= x <= 200) for x in c["points"])
+        and all(isinstance(c.get(k), str) and len(c[k]) == 10 for k in ("from", "to"))
+    ):
+        errors.append(f"{at}: chart must be {{from, to, points: [1-200 or null, ...]}}")
     p = a.get("preview")
     if p is not None:
         ok_itunes = (
