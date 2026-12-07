@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { best, pathOf, runs } from "./sparkline";
+import { best, nearest, pathOf, runs, weekStart } from "./sparkline";
 
 describe("sparkline", () => {
   it("maps rank 1 to the top and 200 to the bottom, across the width", () => {
@@ -20,5 +20,17 @@ describe("sparkline", () => {
   it("finds the first best position", () => {
     expect(best([9, 2, null, 2, 4])).toEqual({ rank: 2, index: 1 });
     expect(best([null])).toBeNull();
+  });
+
+  it("finds the point nearest a tap, skipping gaps", () => {
+    expect(nearest([5, 6, null, 8, 9], 0)).toBe(0);
+    expect(nearest([5, 6, null, 8, 9], 0.5)).toBe(1); // middle is a gap: the earlier neighbor
+    expect(nearest([5, 6, null, 8, 9], 1)).toBe(4);
+    expect(nearest([null], 0.5)).toBe(-1);
+  });
+
+  it("dates a chart week by its first day", () => {
+    expect(weekStart("1981-09-12", 0)).toBe("1981-09-06");
+    expect(weekStart("1981-09-12", 2)).toBe("1981-09-20");
   });
 });

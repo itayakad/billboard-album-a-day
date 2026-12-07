@@ -59,8 +59,13 @@ def check_album(i: int, a) -> list[str]:
         and c["points"]
         and all(x is None or (isinstance(x, int) and 1 <= x <= 200) for x in c["points"])
         and all(isinstance(c.get(k), str) and len(c[k]) == 10 for k in ("from", "to"))
+        and isinstance(c.get("weeks"), list)
+        and len(c["weeks"]) == len(c["points"])
+        and all((w is None) == (p is None) for w, p in zip(c["weeks"], c["points"], strict=True))
     ):
-        errors.append(f"{at}: chart must be {{from, to, points: [1-200 or null, ...]}}")
+        errors.append(
+            f"{at}: chart must be {{from, to, points: [1-200 or null, ...], weeks: same length, null where points are}}"
+        )
     p = a.get("preview")
     if p is not None:
         ok_itunes = (

@@ -132,9 +132,9 @@ def test_daily_albums_need_a_valid_preview():
 
 
 def test_chart_run_shape():
-    good = {"from": "2020-01-04", "to": "2020-02-01", "points": [3, None, 1]}
+    good = {"from": "2020-01-04", "to": "2020-02-01", "points": [3, None, 1], "weeks": [0, None, 4]}
     assert vd.check_album(0, _album(1, chart=good)) == []
-    bad = vd.check_album(0, _album(1, chart={"from": "2020-01-04", "to": "2020-02-01", "points": [0]}))
+    bad = vd.check_album(0, _album(1, chart={"from": "2020-01-04", "to": "2020-02-01", "points": [0], "weeks": [0]}))
     assert "chart must be" in "\n".join(bad)
 
 

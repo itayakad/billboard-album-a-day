@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import type { Album, BackdropId, GameState } from "../types";
 import { CLIP_SECONDS, MAX_TRIES, clipLength } from "../lib/game";
 import { previewUrl } from "../lib/preview";
+import { audioFor } from "../lib/player";
 import { searchCatalog } from "../lib/collection";
 
 interface Props {
@@ -27,6 +28,8 @@ const TOTAL = CLIP_SECONDS[CLIP_SECONDS.length - 1];
 export function SnippetGame({ album, albums, game, byId, onGuess, onGiveUp, day, theme = "sunset", vars }: Props) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const raf = useRef(0);
+  // Set when the last guess starts the full clip for the result sheet: leaving the game then doesn't stop it.
+  const finishing = useRef(false);
   const [pos, setPos] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
@@ -49,11 +52,11 @@ export function SnippetGame({ album, albums, game, byId, onGuess, onGiveUp, day,
     audio.current?.pause();
     setPlaying(false);
   };
-  // Stop the clip when leaving the game.
+  // Stop the clip when leaving the game (unless the game just ended and the result sheet is playing it).
   useEffect(
     () => () => {
       cancelAnimationFrame(raf.current);
-      audio.current?.pause();
+      if (!finishing.current) audio.current?.pause();
     },
     [],
   );
@@ -65,7 +68,7 @@ export function SnippetGame({ album, albums, game, byId, onGuess, onGiveUp, day,
       if (!audio.current) {
         const url = await previewUrl(album);
         if (!url) throw new Error("no clip");
-        audio.current = new Audio(url);
+        audio.current = audioFor(url);
       }
       const a = audio.current;
       a.currentTime = 0;
@@ -85,6 +88,17 @@ export function SnippetGame({ album, albums, game, byId, onGuess, onGiveUp, day,
 
   const guess = (id: string | null) => {
     stop();
+    // A right guess or the last try ends the game: start the whole clip now, inside the tap (iOS needs it),
+    // for the result sheet to play while it's open.
+    if (id === album.id || game.guesses.length + 1 >= MAX_TRIES) {
+      const url = audio.current?.src || album.preview?.url;
+      if (url) {
+        const a = (audio.current = audioFor(url));
+        a.currentTime = 0;
+        finishing.current = true;
+        a.play()?.catch(() => {});
+      }
+    }
     setQuery("");
     setPos(0);
     onGuess(id);

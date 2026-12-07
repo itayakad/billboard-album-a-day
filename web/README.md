@@ -24,6 +24,7 @@ src/
   styles.css            all styles (see "CSS" below)
   components/
     CalendarSheet.tsx   calendar (top-left button): every day since Dec 2, cover or heat per day, opens past days
+    ResultSheet.tsx     slides up when the game ends (won / out of tries): score, squares, Share, full clip playing
     SnippetGame.tsx     Today, before the reveal: play a clip, guess the album (1→16s), skip or give up
     AlbumDetail.tsx     cover (links to the chosen provider) + title + heat slider + InfoPanels
     InfoPanels.tsx      swipeable carousel: 6-stat grid ↔ AI blurb with "Learn More"
@@ -39,6 +40,7 @@ src/
   lib/
     calendar.ts         month grids, "Dec 6th" dates, which days open
     game.ts             snippet game rules: clip lengths, guesses, win/lose, when to show it
+    player.ts           the one shared audio element (the clip keeps playing into the result sheet)
     preview.ts          clip URL for an album (stored iTunes URL, or fresh from Deezer via JSONP)
     share.ts            streak + Wordle-style share text for the game result (share sheet / clipboard)
     shuffle.ts          genre spectrum + pickShuffle(): Today's Shuffle shows an album in a far-off genre

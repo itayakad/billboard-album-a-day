@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { COLLECTION, routes } from "./test/fixtures";
@@ -213,6 +213,11 @@ describe("App", () => {
     expect(screen.getByText("✗ Tragic Kingdom — No Doubt")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Guess the album"), { target: { value: "loose" } });
     fireEvent.click(screen.getByRole("option", { name: /Loose/ }));
+    // the result sheet slides up: score, squares, share
+    const sheet = await screen.findByRole("dialog", { name: "Got it in 2!" });
+    expect(within(sheet).getByRole("button", { name: "Share your result" })).toBeInTheDocument();
+    fireEvent.click(document.querySelector(".sheet-scrim")!); // tap outside to close
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
     expect(screen.queryByText(/2\/6/)).toBeNull(); // score isn't shown, only shared
     expect(screen.getByRole("img", { name: "1-day streak" })).toBeInTheDocument();
@@ -282,7 +287,7 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: "Calendar" }));
     fireEvent.click(screen.getByRole("button", { name: "2026-12-02, missed" }));
     expect((await screen.findAllByText("Wednesday, December 2nd")).length).toBeGreaterThan(0);
-    expect(screen.getByRole("button", { name: "Back to today" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Back to today" })).toBeNull(); // the calendar gets you back
     fireEvent.change(screen.getByRole("slider"), { target: { value: "60" } });
     await waitFor(() =>
       expect(JSON.parse(localStorage.getItem(KEY)!).days["2026-12-02"]).toMatchObject({ heat: 60, late: true }),

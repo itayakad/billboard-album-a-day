@@ -1,17 +1,26 @@
-import { useId } from "react";
+import { useId, useState, type PointerEvent } from "react";
 import { heatColor } from "../lib/heat";
-import { best, pathOf, runs } from "../lib/sparkline";
+import { MAX_RANK, best, nearest, pathOf, runs, weekStart } from "../lib/sparkline";
 import type { ChartRun as Run } from "../types";
 
 const monthYear = (d: string) =>
   new Date(`${d}T12:00:00Z`).toLocaleString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+
+const dayMonthYear = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
 const W = 300;
 const H = 100;
 
 /**
  * The album's Billboard 200 run, drawn like the Collection's temperature curve: a thick line in the heat
- * gradient (hot near #1, cold near #200) over a soft fill, labels in the stats tiles' style.
+ * gradient (hot near #1, cold near #200) over a soft fill, labels in the stats tiles' style. Tapping (or
+ * hovering, with a mouse) picks the nearest week: the header shows its rank and the week's first day.
  */
 export function ChartRun({ run }: { run: Run }) {
   const id = useId().replace(/:/g, "");
@@ -20,16 +29,38 @@ export function ChartRun({ run }: { run: Run }) {
   const topPt = top ? lines.flat().find((p) => p.rank === top.rank) : undefined;
   const from = run.from.slice(0, 4);
   const to = run.to.slice(0, 4);
+  const [sel, setSel] = useState(-1);
+  const pick = (e: PointerEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    setSel(nearest(run.points, Math.min(1, Math.max(0, (e.clientX - box.left) / box.width))));
+  };
+  const n = run.points.length;
+  const selRank = sel >= 0 ? run.points[sel] : null;
+  const selWeek = sel >= 0 ? run.weeks?.[sel] : null;
+  const selX = sel >= 0 ? (n === 1 ? 50 : (sel / (n - 1)) * 100) : 0;
+  const selY = selRank != null ? ((selRank - 1) / (MAX_RANK - 1)) * 100 : 0;
 
   return (
     <figure className="chart-run">
       <dl className="chart-run-head">
-        <div>
-          <dt>Chart Run</dt>
-          <dd>{from === to ? from : `${from}–${to}`}</dd>
-        </div>
+        {selRank != null ? (
+          <div className="chart-run-sel" aria-live="polite">
+            <dt>{selWeek != null ? `Week of ${dayMonthYear(weekStart(run.from, selWeek))}` : "Chart Run"}</dt>
+            <dd>#{selRank}</dd>
+          </div>
+        ) : (
+          <div>
+            <dt>Chart Run</dt>
+            <dd>{from === to ? from : `${from}–${to}`}</dd>
+          </div>
+        )}
       </dl>
-      <div className="chart-run-plot">
+      <div
+        className="chart-run-plot"
+        onPointerUp={pick}
+        onPointerMove={(e) => e.pointerType === "mouse" && pick(e)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setSel(-1)}
+      >
         <svg
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="none"
@@ -67,6 +98,12 @@ export function ChartRun({ run }: { run: Run }) {
             ),
           )}
         </svg>
+        {selRank != null && (
+          <>
+            <span className="chart-run-cursor" style={{ left: `${selX}%` }} aria-hidden="true" />
+            <span className="chart-run-sel-dot" style={{ left: `${selX}%`, top: `${selY}%` }} aria-hidden="true" />
+          </>
+        )}
         {topPt && (
           <span
             className="chart-run-peak"

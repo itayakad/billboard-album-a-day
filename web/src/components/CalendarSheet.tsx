@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { albumForDate } from "../lib/schedule";
+import { needsGame } from "../lib/game";
 import { monthGrid, monthTitle, months, openable } from "../lib/calendar";
 import type { Album, BackdropId, DayEntry } from "../types";
 import { Sheet } from "./Sheet";
@@ -21,7 +22,8 @@ interface Props {
   vars?: Record<string, string>;
 }
 
-/** Every day since the first, a month at a time: the album's cover if covers are on, else a blank square. */
+/** Every day since the first, a month at a time: the album's cover, or a blank square for a day whose game
+ * is still to play while covers are off. */
 export function CalendarSheet({
   albums,
   byId,
@@ -94,7 +96,10 @@ export function CalendarSheet({
             const album = (e && byId.get(e.albumId)) || albumForDate(albums, d);
             const heat = e?.heat;
             const state = heat !== undefined ? "rated" : e ? "seen" : "missed";
-            const cls = `cal-day ${covers ? state : "blank"}${d === today ? " is-today" : ""}${d === shown ? " is-shown" : ""}`;
+            // With covers off, only days whose game is still to play are hidden: a finished, rated or
+            // clip-less day has nothing left to spoil.
+            const showCover = covers || !needsGame(album, e);
+            const cls = `cal-day ${showCover ? state : "blank"}${d === today ? " is-today" : ""}${d === shown ? " is-shown" : ""}`;
             return (
               <button
                 key={d}
@@ -102,7 +107,7 @@ export function CalendarSheet({
                 aria-label={`${d}${heat !== undefined ? ", rated" : state === "missed" ? ", missed" : ""}`}
                 onClick={() => onPick(d)}
               >
-                {covers && album.artwork ? <img src={album.artwork} alt="" loading="lazy" /> : null}
+                {showCover && album.artwork ? <img src={album.artwork} alt="" loading="lazy" /> : null}
                 <span className="cal-n">{n}</span>
               </button>
             );

@@ -33,6 +33,8 @@ export interface ChartRun {
   from: string;
   to: string;
   points: (number | null)[];
+  /** Each point's chart week, in weeks after `from` (null where points is). */
+  weeks?: (number | null)[];
 }
 
 export interface AlbumPreview {

@@ -3,7 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import { ALBUMS, album } from "../test/fixtures";
 import { CalendarSheet } from "./CalendarSheet";
 
-const albums = ALBUMS.map((a) => album({ ...a, artwork: `https://art/${a.id}.jpg` }));
+const clip = { source: "itunes" as const, track: "t", url: "https://clip" };
+const albums = ALBUMS.map((a) => album({ ...a, artwork: `https://art/${a.id}.jpg`, preview: clip }));
 
 function setup(covers = false) {
   const onPick = vi.fn();
@@ -25,10 +26,12 @@ function setup(covers = false) {
 }
 
 describe("CalendarSheet", () => {
-  it("shows the month with past days as blank squares and the future locked", () => {
+  it("hides covers only of days whose game is still to play, and locks the future", () => {
     const { container } = setup();
     expect(screen.getByRole("heading", { name: "December 2026" })).toBeInTheDocument();
-    for (const name of ["2026-12-02, rated", "2026-12-03", "2026-12-04, missed"]) {
+    // the 2nd is rated: nothing to spoil, so its cover shows
+    expect(screen.getByRole("button", { name: "2026-12-02, rated" }).querySelector("img")).not.toBeNull();
+    for (const name of ["2026-12-03", "2026-12-04, missed"]) {
       const b = screen.getByRole("button", { name });
       expect(b).toHaveClass("blank");
       expect(b.style.background).toBe("");
@@ -36,7 +39,7 @@ describe("CalendarSheet", () => {
     expect(screen.queryByRole("button", { name: /2026-12-06/ })).toBeNull(); // the future is locked
     expect(screen.queryByRole("button", { name: /2026-12-01/ })).toBeNull(); // before the first day
     expect(container.querySelector(".cal-day.is-today")).toHaveTextContent("5");
-    expect(container.querySelectorAll(".cal-day img")).toHaveLength(0);
+    expect(container.querySelectorAll(".cal-day img")).toHaveLength(1);
     expect(screen.getByRole("button", { name: "Previous month" })).toBeDisabled();
   });
 

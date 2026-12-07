@@ -37,3 +37,21 @@ export function best(points: (number | null)[]): { rank: number; index: number }
   });
   return b;
 }
+
+/** The point closest to `fraction` (0-1) across the chart, skipping gaps; its index or -1. */
+export function nearest(points: (number | null)[], fraction: number): number {
+  const n = points.length;
+  const target = n === 1 ? 0 : fraction * (n - 1);
+  let bestI = -1;
+  points.forEach((r, i) => {
+    if (r != null && (bestI < 0 || Math.abs(i - target) < Math.abs(bestI - target))) bestI = i;
+  });
+  return bestI;
+}
+
+/** The first day of a point's chart week: Billboard dates a chart week by its last day (Saturday). */
+export function weekStart(from: string, weeksAfter: number): string {
+  const d = new Date(`${from}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + weeksAfter * 7 - 6);
+  return d.toISOString().slice(0, 10);
+}

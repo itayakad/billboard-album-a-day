@@ -78,4 +78,15 @@ describe("SnippetGame", () => {
     expect(await screen.findByRole("button", { name: "Stop clip" })).toBeInTheDocument();
     expect(play).toHaveBeenCalled();
   });
+
+  it("starts the whole clip on the guess that ends the game", async () => {
+    const { resetAudio, currentAudio } = await import("../lib/player");
+    resetAudio();
+    const { onGuess } = setup({ guesses: [] });
+    fireEvent.change(screen.getByLabelText("Guess the album"), { target: { value: "tattoo" } });
+    fireEvent.click(screen.getByRole("option", { name: /Tattoo You/ }));
+    expect(onGuess).toHaveBeenCalledWith(answer.id);
+    expect(currentAudio()?.src).toMatch(/^https:\/\/clip\/?$/);
+    resetAudio();
+  });
 });

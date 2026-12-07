@@ -2,12 +2,13 @@
 """Set each album's `chart` in collection.json: its Billboard 200 run for the sparkline on the album's third
 info panel (web/src/components/ChartRun.tsx).
 
-    {"from": "1981-09-12", "to": "1983-01-08", "points": [12, 1, 1, 3, ..., null, 150]}
+    {"from": "1981-09-12", "to": "1983-01-08", "points": [12, 1, 1, 3, ..., null, 150], "weeks": [0, 1, 2, ...]}
 
 Only weeks on the chart are plotted, so a 50-year career isn't mostly empty space: each stint on the chart
 (no gap longer than GAP_WEEKS) is a stretch of points, and a null between stints marks a re-entry. Runs
 longer than POINTS weeks are shrunk, every stint keeping its share; each point is the best (lowest)
-position in its slice of weeks.
+position in its slice of weeks, and `weeks` holds that week (in weeks after `from`; the chart dates the week
+by its Saturday) so the app can show it when the chart is tapped.
 
     python3 scripts/chart_history.py
 """
@@ -41,26 +42,29 @@ def weekly(df: pd.DataFrame) -> dict[str, pd.Series]:
     return {i: g.groupby("chart_week")["rank"].min().sort_index() for i, g in df.groupby("id")}
 
 
-def stints(ranks: pd.Series, gap: int = GAP_WEEKS) -> list[list[int]]:
-    """Split a weekly series into stretches on the chart, breaking where it was off for more than `gap` weeks."""
-    out: list[list[int]] = []
-    prev = None
+def stints(ranks: pd.Series, gap: int = GAP_WEEKS) -> list[list[tuple[int, int]]]:
+    """Split a weekly series into stretches on the chart, breaking where it was off for more than `gap` weeks.
+    Each entry is (weeks since the first chart week, rank)."""
+    out: list[list[tuple[int, int]]] = []
+    start, prev = ranks.index[0], None
     for week, rank in ranks.items():
         if prev is None or (week - prev).days // 7 > gap:
             out.append([])
-        out[-1].append(int(rank))
+        out[-1].append(((week - start).days // 7, int(rank)))
         prev = week
     return out
 
 
-def shrink(ranks: list[int], n: int) -> list[int]:
-    """`ranks` cut into `n` equal slices, best rank of each."""
-    if len(ranks) <= n:
-        return ranks
-    return [min(ranks[i * len(ranks) // n : max((i + 1) * len(ranks) // n, i * len(ranks) // n + 1)]) for i in range(n)]
+def shrink(weeks: list[tuple[int, int]], n: int) -> list[tuple[int, int]]:
+    """`weeks` cut into `n` equal slices, the best-ranked week of each."""
+    if len(weeks) <= n:
+        return weeks
+    m = len(weeks)
+    return [min(weeks[i * m // n : max((i + 1) * m // n, i * m // n + 1)], key=lambda w: w[1]) for i in range(n)]
 
 
 def run(ranks: pd.Series, points: int = POINTS) -> dict:
+    """{from, to, points: ranks (null between stints), weeks: each point's week, in weeks after `from`}."""
     parts = stints(ranks)
     total = sum(len(p) for p in parts)
     room = max(points - (len(parts) - 1), len(parts))  # the nulls between stints take points too
@@ -70,7 +74,12 @@ def run(ranks: pd.Series, points: int = POINTS) -> dict:
             out.append(None)
         out += shrink(p, max(1, round(len(p) * room / total)) if total > room else len(p))
     start, end = ranks.index[0], ranks.index[-1]
-    return {"from": start.strftime("%Y-%m-%d"), "to": end.strftime("%Y-%m-%d"), "points": out}
+    return {
+        "from": start.strftime("%Y-%m-%d"),
+        "to": end.strftime("%Y-%m-%d"),
+        "points": [w[1] if w else None for w in out],
+        "weeks": [w[0] if w else None for w in out],
+    }
 
 
 def main(csv: Path = CSV, path: Path | None = None):

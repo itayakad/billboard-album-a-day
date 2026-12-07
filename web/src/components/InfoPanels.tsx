@@ -26,12 +26,17 @@ export function InfoPanels({ album }: { album: Album }) {
       >
         {blurb && (
           <section className="panel blurb-panel" aria-label="About this album">
-            <p className="blurb">{blurb}</p>
-            {source && (
-              <a className="learn-more" href={source} target="_blank" rel="noopener noreferrer">
-                Learn More
-              </a>
-            )}
+            <p className="blurb">
+              {blurb}
+              {source && (
+                <>
+                  {" "}
+                  <a className="learn-more" href={source} target="_blank" rel="noopener noreferrer">
+                    Learn More
+                  </a>
+                </>
+              )}
+            </p>
           </section>
         )}
         <section className="panel" aria-label="Chart stats">

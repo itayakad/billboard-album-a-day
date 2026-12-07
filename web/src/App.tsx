@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import type { Album, AppState } from "./types";
 import { albumForDate, dayNumber, today } from "./lib/schedule";
 import { CalendarSheet } from "./components/CalendarSheet";
+import { ResultSheet } from "./components/ResultSheet";
 import { FitDate } from "./components/FitDate";
 import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
@@ -75,6 +76,8 @@ export default function App() {
   const [openDate, setOpenDate] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [calOpen, setCalOpen] = useState(false);
+  // The day whose snippet game just ended here (won or out of tries): its result sheet is open.
+  const [resultFor, setResultFor] = useState<string | null>(null);
   // An album opened from All Albums (the list stays mounted underneath so search and scroll survive).
   const [catalogAlbum, setCatalogAlbum] = useState<string | null>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -245,11 +248,6 @@ export default function App() {
         <div key={topColor} className="status-tint" aria-hidden="true" style={{ backgroundColor: topColor }} />
         <header className="topbar">
           <div className="topbar-title">
-            {tab === "today" && openDate && openDate !== date && (
-              <button className="link back" onClick={() => setOpenDate(null)} aria-label="Back to today">
-                ←
-              </button>
-            )}
             {viewingCatalogAlbum ? (
               <button
                 className="link back"
@@ -343,7 +341,11 @@ export default function App() {
                   albums={albums}
                   byId={byId}
                   game={dayEntry?.game ?? newGame()}
-                  onGuess={(g) => setGame(shownDate, album.id, (cur) => play(cur, g, album.id))}
+                  onGuess={(g) => {
+                    const next = play(dayEntry?.game ?? newGame(), g, album.id);
+                    if (next.result === "won" || next.result === "lost") setResultFor(shownDate);
+                    setGame(shownDate, album.id, (cur) => play(cur, g, album.id));
+                  }}
                   onGiveUp={() => setGame(shownDate, album.id, giveUp)}
                   day={shownDate !== date ? monthDay(shownDate) : undefined}
                   theme={state.backdrop}
@@ -411,6 +413,16 @@ export default function App() {
             />
           )}
         </main>
+        {resultFor === shownDate && dayEntry?.game?.result && (
+          <ResultSheet
+            album={album}
+            game={dayEntry.game}
+            onShare={() => share(shareText(dayNumber(shownDate), dayEntry.game!, album.id))}
+            onClose={() => setResultFor(null)}
+            theme={state.backdrop}
+            vars={albumTheme(album.colors)}
+          />
+        )}
         {calOpen && (
           <CalendarSheet
             albums={albums}
