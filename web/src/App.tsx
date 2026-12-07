@@ -305,6 +305,7 @@ export default function App() {
           </div>
           {tab === "today" && !viewingCatalogAlbum ? (
             <button
+              key="profile"
               className="menu-btn nav-btn"
               aria-label="Profile"
               onClick={() => {
@@ -316,6 +317,7 @@ export default function App() {
             </button>
           ) : (
             <button
+              key="today"
               className="menu-btn nav-btn"
               aria-label="Today"
               onClick={() => {

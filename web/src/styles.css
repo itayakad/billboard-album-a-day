@@ -4682,3 +4682,14 @@ body,
 .info .dots {
   padding-bottom: 0 !important;
 }
+
+/* Top-bar buttons: no focus ring after a tap (iOS drew a dark ring on the Today button after tapping
+   Profile, because the focus carried over). Keyboard focus still shows a ring. */
+.topbar button:focus:not(:focus-visible),
+.col-buttons button:focus:not(:focus-visible) {
+  outline: none;
+}
+.topbar button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}

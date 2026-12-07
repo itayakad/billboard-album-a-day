@@ -69,6 +69,18 @@ describe("App", () => {
     expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
   });
 
+  it("swaps in a new Today button rather than reusing the focused Profile button", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    const profile = screen.getByRole("button", { name: "Profile" });
+    profile.focus();
+    fireEvent.click(profile);
+    const today = screen.getByRole("button", { name: "Today" });
+    expect(today).not.toBe(profile);
+    expect(today).not.toHaveFocus(); // no focus ring carried over to the new screen
+  });
+
   it("draws no status-bar color strip (the page runs under the translucent status bar)", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     const { container } = render(<App />);
