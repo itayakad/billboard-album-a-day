@@ -4458,3 +4458,18 @@ body,
 .sheet-wrap {
   bottom: calc(0px - var(--vh-gap, 0px));
 }
+
+/* Collection/Settings sky fills the whole screen: no dark fade at the top (behind the clock) or at the
+   bottom. Each sky keeps its colors but starts and ends on its own tones instead of near-black. */
+.page-sky.sky-sunset {
+  background: linear-gradient(#4a1d17, #7a3220 18%, #c0522a 45%, #7a3220 75%, #4a1d17);
+}
+.page-sky.sky-night {
+  background: linear-gradient(#22205a, #3b2c74 40%, #2a2260 75%, #1d1840);
+}
+.page-sky.sky-retro {
+  background: linear-gradient(#2e0f45, #4c1559 40%, #3a1046 75%, #260b30);
+}
+.page-sky.sky-alpine {
+  background: linear-gradient(#3f6c9c, #a9c8e4 45%, #6f8ca8 75%, #4a6178);
+}
