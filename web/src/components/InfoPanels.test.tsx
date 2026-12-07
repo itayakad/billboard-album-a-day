@@ -24,6 +24,14 @@ describe("InfoPanels", () => {
     expect(container.querySelector(".stat-genre dd")).toHaveTextContent("–");
   });
 
+  it("keeps the full song title in a tooltip, since long ones are cut off with … like the album title", () => {
+    const long = "Miles Runs the Voodoo Down (feat. Wayne Shorter, Bennie Maupin, John McLaughlin)";
+    const { container } = render(<InfoPanels album={album({ topSong: long })} />);
+    const song = container.querySelector(".stat-song dd")!;
+    expect(song).toHaveTextContent(long);
+    expect(song).toHaveAttribute("title", long);
+  });
+
   it("has no blurb panel or dots without a blurb", () => {
     const { container } = render(<InfoPanels album={album()} />);
     expect(container.querySelector(".blurb-panel")).toBeNull();

@@ -30,7 +30,6 @@ export function InfoPanels({ album }: { album: Album }) {
               {blurb}
               {source && (
                 <>
-                  {" "}
                   <a className="learn-more" href={source} target="_blank" rel="noopener noreferrer">
                     Learn More
                   </a>
