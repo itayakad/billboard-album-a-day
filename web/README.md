@@ -35,7 +35,6 @@ src/
     Catalog.tsx         "All Albums": the full catalogue with search and sort
     Sheet.tsx           bottom sheet used by the Collection pickers
     Settings.tsx        provider, temperature unit, export/import, reset
-    ProviderPicker.tsx  first-run choice: Spotify or Apple Music
     ProviderLogo.tsx    SVG logos for the cover badge
   lib/
     calendar.ts         month grids, "Dec 6th" dates, which days open
@@ -52,7 +51,6 @@ src/
     heat.ts             heat tiers, emoji, colors, gradient
     units.ts            °F/°C display of heat, default by locale, UnitContext
     viewport.ts         --app-h from the visible height; .standalone class for Home Screen mode
-    statusTint.ts       status bar / Dynamic Island color
     autoUpdate.ts       reloads into a new deploy (compares version.json build ids)
     runtime.ts          formatRuntime(): album length text for the Length stat ("1 hr 12 min")
     colors.ts           tint(): cover color made safe behind white text
@@ -112,12 +110,8 @@ band so white text always reads; the colors are registered with `@property` so t
 when the album changes. Stat cards and the blurb panel turn translucent while tinted. Other tabs, and
 albums without artwork, fall back to the plain dark background.
 
-**Status bar color.** Since Safari 26, iOS colors the status bar / Dynamic Island area by sampling the
-page: a full-width `position: fixed` element at the top with a solid `background-color`, else the
-page background. The glow is a gradient, so `App` renders a thin `.status-tint` strip in the glow's
-top color, and `lib/statusTint.ts` mirrors that color onto `<html>` (not `<body>`, whose background
-would paint over the glow) and the `theme-color` meta. The glow is solid along its top edge so the
-strip blends in.
+**Status bar.** The Home Screen app uses a translucent status bar, so the page itself (glow, sky,
+menu scrim, sheets) draws behind the clock and Dynamic Island. There is no separate status-bar color.
 
 **Auto-update.** Each build writes `dist/version.json` with a build id that is also baked into the
 bundle. When the app opens or regains focus it fetches `version.json` (no-store); if the ids differ it
@@ -129,15 +123,12 @@ refreshes the cached page and reloads. This is what keeps iPhone Home Screen ins
   width is derived from the available height, and the stats/blurb box flexes to fill what's left.
 - The stats grid and the blurb panel are always exactly the same size, so swiping doesn't jump.
 - Phone layout is `max-width: 640px`, with an extra compact tier at `max-height: 720px` (iPhone SE).
-- **iOS Home Screen:** `index.html` uses an _opaque_ status bar (`apple-mobile-web-app-status-bar-style`
-  = `black`). With `black-translucent`, iOS 26+ reports a viewport shorter than the screen and stops
-  drawing at that edge (WebKit 301108 / 301994), which cut off the bottom. Don't switch back to
-  translucent in `index.html` until `preview.html` (same app, `black-translucent`, its own
-  `manifest-preview.webmanifest`; issue #23) has been checked on a real iPhone Home Screen. In that mode
-  `<html>` gets `.translucent`, the tint strip is hidden and `--app-h` uses the screen height in portrait.
-  Both pages link a web manifest and icons in `public/icons/`. `lib/viewport.ts` sets `--app-h` from the visible height; use `var(--app-h, 100dvh)`
-  rather than `100dvh`. iOS reads the status-bar setting when the app is added, so testing a change to it
-  means re-adding the app to the Home Screen.
+- **iOS Home Screen:** `index.html` links `manifest.webmanifest` (standalone) and icons in `public/icons/`,
+  and uses the translucent status bar (`apple-mobile-web-app-status-bar-style` = `black-translucent`):
+  the page draws under the clock, so top padding uses `env(safe-area-inset-top)`. iOS 26+ can report a
+  viewport shorter than the screen in that mode (WebKit 301108 / 301994); `lib/viewport.ts` sets `--app-h`,
+  using the screen height in portrait for the Home Screen app. Use `var(--app-h, 100dvh)` rather than
+  `100dvh`. iOS reads these settings when the app is added, so testing a change means re-adding it.
 
 ## CSS
 

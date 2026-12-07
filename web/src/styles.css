@@ -2077,7 +2077,7 @@ header.topbar {
   }
 }
 
-/* Home Screen app: the opaque status bar already sits above the page, so less top padding */
+/* Home Screen app: top padding below the (translucent) status bar; env(safe-area-inset-top) is its height */
 /* .standalone is set on <html> by lib/viewport.ts (display-mode alone doesn't match on iOS without a manifest) */
 @media (max-width: 640px) {
   .standalone header.topbar {
@@ -2085,19 +2085,6 @@ header.topbar {
   }
 }
 
-/* Solid strip at the very top that iOS samples to color the status bar (see lib/statusTint.ts).
-   Same color as the top of the glow, so it blends in. */
-.status-tint {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 12px;
-  pointer-events: none;
-  z-index: 5;
-  /* no transition: Safari re-samples the strip the moment theme-color changes, so a fade
-     left the bar stuck on the album color after leaving Today (e.g. on Collection) */
-}
 /* Home Screen app: 5px more room above the date (6px -> 11px) */
 @media (max-width: 640px) {
   .standalone header.topbar {
@@ -4454,11 +4441,4 @@ main:has(> .collection) {
   font-size: 14px;
   color: rgba(255, 255, 255, 0.65);
   text-align: center;
-}
-
-/* Translucent status bar (preview.html, issue #23): the page draws under the clock, so the tint strip
-   isn't needed. Top bar padding already includes env(safe-area-inset-top), which is now the real
-   status-bar height, so the date sits the same distance below the clock as before. */
-.translucent.standalone .status-tint {
-  display: none;
 }

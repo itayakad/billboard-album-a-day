@@ -5,6 +5,7 @@ Static React app on GitHub Pages, fed by Python data scripts. All album data (bl
 generated up front for every album; there is no daily job.
 
 Read first, depending on the task:
+
 - [`README.md`](README.md): overview, data flow, secrets, deploys
 - [`web/README.md`](web/README.md): app structure, state shape, layout rules, CSS conventions
 - [`scripts/README.md`](scripts/README.md): data scripts, rebuilding the album list
@@ -25,11 +26,11 @@ Read first, depending on the task:
 Every change ships with tests. When you add or change behavior, add or update the matching test file
 in the same change, and run both suites before saying the work is done.
 
-| Code | Test file | Runner |
-|---|---|---|
-| `rank_albums.py`, `build_app_data.py` | `tests/test_<module>.py` | pytest |
-| `scripts/<name>.py` | `tests/test_<name>.py` | pytest |
-| `web/src/<path>/<Name>.ts(x)` | `web/src/<path>/<Name>.test.ts(x)` (next to the file) | Vitest + Testing Library |
+| Code                                  | Test file                                             | Runner                   |
+| ------------------------------------- | ----------------------------------------------------- | ------------------------ |
+| `rank_albums.py`, `build_app_data.py` | `tests/test_<module>.py`                              | pytest                   |
+| `scripts/<name>.py`                   | `tests/test_<name>.py`                                | pytest                   |
+| `web/src/<path>/<Name>.ts(x)`         | `web/src/<path>/<Name>.test.ts(x)` (next to the file) | Vitest + Testing Library |
 
 - New script or module → new test file. New function or component → tests for it. Bug fix → a test
   that fails without the fix.
@@ -84,8 +85,9 @@ Python scripts run from the repo root and read keys from `.env` (gitignored; nev
   panel. After any layout change, check iPhone SE 375×667, iPhone 390×844 and desktop 1280×720.
 - **`styles.css`: later rules win.** Search for every rule on a selector before changing it, and append
   new overrides at the end with a comment.
-- iOS Home Screen: keep the opaque status bar (`black`, not `black-translucent`, in `web/index.html`);
-  translucent triggers an iOS 26+ bug that cuts off the bottom. Use `var(--app-h, 100dvh)`, not `100dvh`.
+- iOS Home Screen: translucent status bar plus a web manifest (`web/index.html`); the page draws under the
+  clock, so pad tops with `env(safe-area-inset-top)`, and don't add a status-bar color strip. Use
+  `var(--app-h, 100dvh)`, not `100dvh` (it works around an iOS 26 short-viewport bug).
 - Album ids are `sha1(normalize(title)|normalize(performer))[:10]`; key new per-album data on them.
 - Blurb prompt changes: test with `--id … --force --no-save` (prints, saves nothing) before regenerating real blurbs.
   Blurbs must stay short enough to fit the panel on an iPhone SE (about 55 words).

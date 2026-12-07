@@ -7,14 +7,6 @@ export const BACKDROPS: { id: BackdropId; label: string }[] = [
   { id: "alpine", label: "Alpine" },
 ];
 
-/** Top color of each backdrop's sky: the Collection page and status bar start from it. */
-export const SKY_TOP: Record<BackdropId, string> = {
-  sunset: "#141012",
-  night: "#0f1130",
-  retro: "#170a2c",
-  alpine: "#3f6c9c",
-};
-
 /** An album the user has discovered: the latest day it was shown, and their rating if any. */
 export interface Discovered {
   album: Album;

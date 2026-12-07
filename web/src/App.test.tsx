@@ -8,10 +8,11 @@ const KEY = "albumADay.v2";
 describe("App", () => {
   beforeEach(() => window.history.replaceState(null, "", "/?date=2026-12-03"));
 
-  it("asks for a music provider on first run", async () => {
+  it("skips the provider picker and uses Spotify by default", async () => {
     render(<App />);
-    fireEvent.click(await screen.findByRole("button", { name: "Apple Music" }));
-    expect(JSON.parse(localStorage.getItem(KEY)!).provider).toBe("apple");
+    expect(await screen.findByRole("button", { name: "Menu" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Apple Music" })).toBeNull();
+    expect(JSON.parse(localStorage.getItem(KEY)!).provider).toBeUndefined();
   });
 
   it("shows the day's album and records the visit", async () => {
@@ -49,26 +50,19 @@ describe("App", () => {
     const backdrop = container.querySelector(".backdrop") as HTMLElement;
     await waitFor(() => expect(backdrop).toHaveClass("tinted"));
     expect(backdrop.style.getPropertyValue("--c1")).toMatch(/^hsl\(/);
-    const strip = container.querySelector(".status-tint") as HTMLElement;
-    expect(strip.style.backgroundColor).not.toBe("rgb(17, 18, 20)"); // album color on Today
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     fireEvent.click(screen.getByRole("menuitem", { name: /Settings/ }));
     expect(backdrop).not.toHaveClass("tinted");
-    const plain = container.querySelector(".status-tint") as HTMLElement;
-    expect(plain).not.toBe(strip); // replaced, so iOS re-samples it
-    expect(plain.style.backgroundColor).toBe("rgb(20, 16, 18)"); // Settings: the backdrop sky's top color
+    expect(container.querySelector(".page-sky")).toHaveClass("sky-sunset"); // Settings: the backdrop sky
   });
 
-  it("uses the backdrop sky's top color for the status bar on Collection", async () => {
+  it("draws no status-bar color strip (the page runs under the translucent status bar)", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     const { container } = render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
-    const strip = () => container.querySelector(".status-tint") as HTMLElement;
-    await waitFor(() => expect(strip().style.backgroundColor).not.toBe("rgb(17, 18, 20)"));
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
-    expect(strip().style.backgroundColor).toBe("rgb(20, 16, 18)"); // default sunset sky
-    expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content).toBe("#141012");
+    expect(container.querySelector(".status-tint")).toBeNull();
   });
 
   it("themes Settings with the backdrop's sky, like Collection", async () => {
@@ -113,7 +107,7 @@ describe("App", () => {
     expect(saved.backdrop).toBe("night");
   });
 
-  it("fills the Collection page with the backdrop's sky and tints the status bar to match", async () => {
+  it("fills the Collection page with the backdrop's sky", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {}, backdrop: "night" }));
     const { container } = render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
@@ -122,7 +116,6 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
     expect(container.querySelector(".page-sky")).toHaveClass("sky-night");
     expect(container.querySelector(".topbar .date")).toBeNull(); // no "Collection" title
-    expect(container.querySelector(".status-tint")).toHaveStyle({ backgroundColor: "#0f1130" });
   });
 
   it("opens and rates any album from All Albums, and goes back to the list with the search kept", async () => {

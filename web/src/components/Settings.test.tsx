@@ -17,6 +17,14 @@ describe("Settings", () => {
     expect(onProvider).toHaveBeenCalledWith("apple");
   });
 
+  it("shows Spotify as selected when no provider was chosen", () => {
+    render(
+      <Settings state={{ version: 2, days: {} }} onProvider={noop} onUnit={noop} onImport={noop} onReset={noop} />,
+    );
+    expect(screen.getByRole("button", { name: "Spotify" })).toHaveClass("selected");
+    expect(screen.getByRole("button", { name: "Apple Music" })).not.toHaveClass("selected");
+  });
+
   it("asks before erasing ratings", () => {
     const onReset = vi.fn();
     render(<Settings state={state} onProvider={noop} onUnit={noop} onImport={noop} onReset={onReset} />);

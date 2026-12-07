@@ -27,7 +27,11 @@ export function Settings({ state, onProvider, onUnit, onImport, onReset, account
       <h3>Music provider</h3>
       <div className="row provider-row">
         {(Object.keys(PROVIDERS) as Provider[]).map((p) => (
-          <button key={p} className={state.provider === p ? "selected" : "secondary"} onClick={() => onProvider(p)}>
+          <button
+            key={p}
+            className={(state.provider ?? "spotify") === p ? "selected" : "secondary"}
+            onClick={() => onProvider(p)}
+          >
             {PROVIDERS[p].label}
           </button>
         ))}

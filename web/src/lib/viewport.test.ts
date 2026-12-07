@@ -25,19 +25,11 @@ describe("viewport", () => {
     stop();
   });
 
-  it("index.html keeps the opaque status bar; preview.html tries the translucent one", async () => {
+  it("index.html uses the translucent status bar with a manifest and icons", async () => {
     const html = (await import("../../index.html?raw")).default;
-    const preview = (await import("../../preview.html?raw")).default;
-    expect(html).toContain('name="apple-mobile-web-app-status-bar-style" content="black"');
-    expect(preview).toContain('name="apple-mobile-web-app-status-bar-style" content="black-translucent"');
-  });
-
-  it("links a manifest and icons for the Home Screen", async () => {
-    const html = (await import("../../index.html?raw")).default;
-    const preview = (await import("../../preview.html?raw")).default;
+    expect(html).toContain('name="apple-mobile-web-app-status-bar-style" content="black-translucent"');
     expect(html).toContain('rel="manifest" href="./manifest.webmanifest"');
-    expect(preview).toContain('rel="manifest" href="./manifest-preview.webmanifest"');
-    for (const page of [html, preview]) expect(page).toContain('rel="apple-touch-icon"');
+    expect(html).toContain('rel="apple-touch-icon"');
     const manifest = JSON.parse((await import("../../public/manifest.webmanifest?raw")).default);
     expect(manifest).toMatchObject({ display: "standalone", start_url: "./", scope: "./" });
     expect(manifest.icons.map((i: { sizes: string }) => i.sizes)).toEqual(["192x192", "512x512", "512x512"]);

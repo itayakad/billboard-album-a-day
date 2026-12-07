@@ -12,13 +12,11 @@ import { AuthScreen } from "./components/AuthScreen";
 const SYNC_ENABLED = import.meta.env.MODE !== "test";
 import { AlbumDetail } from "./components/AlbumDetail";
 import { albumTheme, tint } from "./lib/colors";
-import { useStatusTint } from "./lib/statusTint";
 import { UnitContext, defaultUnit } from "./lib/units";
-import { ProviderPicker } from "./components/ProviderPicker";
 import { Settings } from "./components/Settings";
 import { Collection } from "./components/Collection";
 import { Catalog } from "./components/Catalog";
-import { SKY_TOP, albumDay, rated as ratedAlbums } from "./lib/collection";
+import { albumDay, rated as ratedAlbums } from "./lib/collection";
 import { loadAlbums } from "./lib/data";
 import { SnippetGame } from "./components/SnippetGame";
 import { giveUp, needsGame, newGame, play } from "./lib/game";
@@ -165,15 +163,12 @@ export default function App() {
   // The background takes the album's colors during the snippet game too (the user chose this over hiding them).
   const colors = shownAlbum?.colors;
   const albumView = tab === "today" || viewingCatalogAlbum;
-  // Status bar / Dynamic Island color: the glow's top color on an album view, else the plain background.
-  // On Collection, All Albums and Settings, the chosen backdrop's sky fills the page (and themes menus and buttons),
-  // so the status bar takes its top color.
+  // On Collection, All Albums, Settings and Account, the chosen backdrop's sky fills the page (and themes
+  // menus and buttons). The page draws under the translucent status bar, so it colors that area too.
   const collectionSky =
     (tab === "collection" || tab === "catalog" || tab === "settings" || tab === "account") && !viewingCatalogAlbum
       ? (state.backdrop ?? "sunset")
       : null;
-  const topColor = albumView && colors ? tint(colors[0]) : collectionSky ? SKY_TOP[collectionSky] : "#111214";
-  useStatusTint(topColor);
 
   if (error)
     return (
@@ -195,9 +190,9 @@ export default function App() {
   const earlier = state.albumRatings?.[album.id];
   const entry = dayEntry?.heat === undefined && earlier ? { ...dayEntry, heat: earlier.heat } : dayEntry;
 
-  if (!state.provider) {
-    return <ProviderPicker onPick={(provider) => setState((s) => ({ ...s, provider }))} />;
-  }
+  // No first-run picker: Spotify unless chosen otherwise in Settings. Left unset in state so another
+  // device's saved choice still syncs in (sync merge only fills missing fields).
+  const provider = state.provider ?? "spotify";
 
   // A past day finished for the first time now (from the calendar) is late: it doesn't count toward the streak.
   const lateIf = (d: string, e?: DayEntry) => (d !== date && !played(e) ? { late: true } : {});
@@ -273,7 +268,7 @@ export default function App() {
         : todayAlbum.title
       : t === "collection"
         ? `${found} ${found === 1 ? "album" : "albums"}`
-        : state.provider === "apple"
+        : provider === "apple"
           ? "Apple Music"
           : "Spotify";
 
@@ -286,8 +281,6 @@ export default function App() {
           style={colors ? ({ "--c1": tint(colors[0]), "--c2": tint(colors[1], 0.26) } as CSSProperties) : undefined}
         />
         {collectionSky && <div className={`page-sky sky-${collectionSky}`} aria-hidden="true" />}
-        {/* keyed by color: a new element each change, so iOS re-samples it */}
-        <div key={topColor} className="status-tint" aria-hidden="true" style={{ backgroundColor: topColor }} />
         <header className="topbar">
           <div className="topbar-title">
             {viewingCatalogAlbum ? (
@@ -402,7 +395,7 @@ export default function App() {
                   key={shuffled?.id ?? album.id}
                   album={shuffled ?? album}
                   entry={shuffled ? state.albumRatings?.[shuffled.id] : entry}
-                  provider={state.provider}
+                  provider={provider}
                   onRate={(s, r) => (shuffled ? rateAlbum(shuffled.id, s, r) : rate(shownDate, album.id, s, r))}
                   onShare={
                     !shuffled && dayEntry?.game
@@ -439,7 +432,7 @@ export default function App() {
               <AlbumDetail
                 album={catalogViewed}
                 entry={catalogDay ? state.days[catalogDay] : state.albumRatings?.[catalogViewed.id]}
-                provider={state.provider}
+                provider={provider}
                 onRate={(h, r) =>
                   catalogDay ? rate(catalogDay, catalogViewed.id, h, r) : rateAlbum(catalogViewed.id, h, r)
                 }
