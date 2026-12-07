@@ -110,13 +110,23 @@ export default function App() {
   useEffect(() => {
     if (!SYNC_ENABLED) return;
     const snapshot = state; // the state loaded from localStorage
+    // Returning from a Google link that failed (see lib/account.ts): read the error, then tidy the URL.
+    const linkError = /error_code=/.test(window.location.href)
+      ? (new URL(window.location.href).searchParams.get("error_code") ??
+        new URLSearchParams(window.location.hash.slice(1)).get("error_code"))
+      : null;
     // loaded after the app is on screen: the Supabase library isn't in the first download
     void Promise.all([import("./lib/sync"), import("./lib/supabase")]).then(async ([{ Sync, merge }, { supabase }]) => {
       const s = new Sync(supabase());
       const merged = await s.start(snapshot);
       if (!merged) return;
       sync.current = s;
-      const { accountOf } = await import("./lib/account");
+      const { accountOf, signInExistingGoogle, withoutAuthError } = await import("./lib/account");
+      if (linkError) {
+        window.history.replaceState(null, "", withoutAuthError());
+        // that Google account already has an account: sign in to it (local data merges in after)
+        if (linkError === "identity_already_exists" && (await signInExistingGoogle(s.db)) === null) return;
+      }
       setAccount(accountOf(s.user));
       setDb(s.db);
       // add what other devices saved (local wins on overlap); anything changed meanwhile is pushed below
