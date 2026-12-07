@@ -7,7 +7,7 @@ import { HeatChip } from "./HeatSlider";
 import { Rushmore } from "./Rushmore";
 import { Sheet } from "./Sheet";
 import { HeatCurveChart } from "./HeatCurveChart";
-import { HeroEditButton } from "./HeroEditButton";
+import { NavIcon } from "./NavIcon";
 
 interface Props {
   state: AppState;
@@ -18,11 +18,13 @@ interface Props {
   onRushmore: (slots: (string | null)[]) => void;
   onBackdrop: (id: BackdropId) => void;
   onAllAlbums: () => void;
+  onSettings: () => void;
 }
 
-type Open = { kind: "backdrop" } | { kind: "goats"; slot: number } | null;
+/** The Customize sheet, on its Backdrop or Favorites (GOATs) tab; slot = the GOAT spot being filled. */
+type Open = { tab: "backdrop" | "favorites"; slot: number } | null;
 
-export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackdrop, onAllAlbums }: Props) {
+export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackdrop, onAllAlbums, onSettings }: Props) {
   const mine = useMemo(() => rated(state, byId, todayDate), [state, byId, todayDate]);
   // Start in the middle of Your Albums so there are covers on both sides.
   const [start] = useState(() => Math.floor(mine.length / 2));
@@ -53,17 +55,18 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
         onScroll={(e) => setHeroPage(Math.round(e.currentTarget.scrollLeft / (e.currentTarget.clientWidth + GAP)))}
       >
         <section className="hero-panel" aria-label="Mount Rushmore">
-          <h2 className="col-title hero-title">Your GOATs</h2>
-          <HeroEditButton label="Edit GOATs" onClick={() => setOpen({ kind: "goats", slot: firstEmpty })} />
+          {/* the title moved to the top bar; keep its space so the art lines up with the sky and the
+              Temperatures panel (which keeps its Avg Temp heading) */}
+          <div className="hero-title hero-title-spacer" aria-hidden="true" />
           <Rushmore
             backdrop={backdrop}
             land
             slots={slots}
             onSlot={(slot) => {
               const a = slots[slot];
-              // a filled cover opens its album page; an empty one opens the GOATs menu on that spot
+              // a filled cover opens its album page; an empty one opens Customize → Favorites on that spot
               if (a) onOpen(a.id);
-              else setOpen({ kind: "goats", slot });
+              else setOpen({ tab: "favorites", slot });
             }}
           />
         </section>
@@ -84,23 +87,6 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
         ))}
       </div>
 
-      <div className="col-head">
-        <h2 className="col-title">Your Albums</h2>
-        {list.length > 1 && (
-          <div className="col-actions">
-            <button
-              className="icon-btn round-btn"
-              aria-label="Shuffle"
-              onClick={() => flow.current?.scrollTo(Math.floor(Math.random() * list.length))}
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" strokeLinecap="round" />
-              </svg>
-            </button>
-          </div>
-        )}
-      </div>
-
       {list.length === 0 ? (
         <p className="muted col-empty">Albums you rate on the Today screen collect here.</p>
       ) : (
@@ -114,8 +100,10 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
           />
           {current && (
             <div className="col-caption">
-              <h3 className="col-album">{current.album.title}</h3>
-              <p className="col-meta">
+              <h3 className="col-album one-line" title={current.album.title}>
+                {current.album.title}
+              </h3>
+              <p className="col-meta one-line">
                 {current.album.performer} · {current.album.releaseYear}
               </p>
               {current.heat !== undefined && <HeatChip heat={current.heat} />}
@@ -125,99 +113,121 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
       )}
 
       <div className="col-buttons">
-        <button className="all-albums-btn" onClick={() => setOpen({ kind: "backdrop" })}>
+        <button className="all-albums-btn" onClick={() => setOpen({ tab: "backdrop", slot: firstEmpty })}>
           Customize
         </button>
         <button className="all-albums-btn" onClick={onAllAlbums}>
           All Albums
         </button>
+        <button className="all-albums-btn settings-btn" aria-label="Settings" onClick={onSettings}>
+          <NavIcon kind="settings" />
+        </button>
       </div>
 
-      {open?.kind === "backdrop" && (
-        <Sheet title="Choose a Backdrop" onClose={() => setOpen(null)}>
-          <div className="backdrop-grid">
-            {BACKDROPS.map((b) => (
+      {open && (
+        <Sheet
+          title="Customize"
+          subtitle={
+            open.tab === "favorites"
+              ? mine.length
+                ? "Tap a spot, then an album to put there."
+                : "Rate albums to add them to your GOATs."
+              : undefined
+          }
+          onClose={() => setOpen(null)}
+        >
+          <div className="seg customize-tabs" role="tablist">
+            {(["backdrop", "favorites"] as const).map((t) => (
               <button
-                key={b.id}
-                className={`backdrop-opt${b.id === backdrop ? " selected" : ""}`}
-                aria-pressed={b.id === backdrop}
-                onClick={() => {
-                  onBackdrop(b.id); // stays open, so backdrops can be compared
-                }}
+                key={t}
+                role="tab"
+                aria-selected={open.tab === t}
+                className={open.tab === t ? "seg-btn on" : "seg-btn"}
+                onClick={() => setOpen({ ...open, tab: t })}
               >
-                <Rushmore backdrop={b.id} slots={slots} />
-                <span>{b.label}</span>
+                {t === "backdrop" ? "Backdrop" : "Favorites"}
               </button>
             ))}
           </div>
-        </Sheet>
-      )}
-
-      {open?.kind === "goats" && (
-        <Sheet
-          title="Your GOATs"
-          subtitle={mine.length ? "Tap a spot, then an album to put there." : "Rate albums to add them to your GOATs."}
-          onClose={() => setOpen(null)}
-        >
-          <div className="pick-grid goat-row">
-            {slots.map((a, i) => (
-              <div key={i} className={`pick goat-slot${i === open.slot ? " selected" : ""}`}>
+          {open.tab === "backdrop" ? (
+            <div className="backdrop-grid">
+              {BACKDROPS.map((b) => (
                 <button
-                  className="goat-pick"
-                  aria-label={a ? `GOAT ${i + 1}: ${a.title}` : `GOAT ${i + 1}: empty`}
-                  aria-pressed={i === open.slot}
-                  onClick={() => setOpen({ kind: "goats", slot: i })}
-                >
-                  {a?.artwork ? (
-                    <img src={a.artwork.replace("600x600", "300x300")} alt="" />
-                  ) : (
-                    <span className="pick-text">{a ? a.title : "+"}</span>
-                  )}
-                  <span className="pick-title">{a ? a.title : "\u00a0"}</span>
-                </button>
-                {a && (
-                  <button
-                    className="goat-remove"
-                    aria-label={`Remove ${a.title} from GOATs`}
-                    onClick={() => onRushmore(setRushmoreSlot(state.rushmore, i, null))}
-                  >
-                    ×
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-          <hr className="sheet-divider" />
-          <div className="pick-grid goat-grid">
-            {mine.map(({ album: a }) => {
-              const placed = state.rushmore?.indexOf(a.id) ?? -1;
-              return (
-                <button
-                  key={a.id}
-                  className={`pick${placed >= 0 ? " placed" : ""}`}
+                  key={b.id}
+                  className={`backdrop-opt${b.id === backdrop ? " selected" : ""}`}
+                  aria-pressed={b.id === backdrop}
                   onClick={() => {
-                    const next = setRushmoreSlot(state.rushmore, open.slot, a.id);
-                    onRushmore(next);
-                    // move on to the next empty spot, if any, so several GOATs can be picked in a row
-                    const empty = next.indexOf(null);
-                    setOpen({ kind: "goats", slot: empty >= 0 ? empty : open.slot });
+                    onBackdrop(b.id); // stays open, so backdrops can be compared
                   }}
                 >
-                  {a.artwork ? (
-                    <img src={a.artwork.replace("600x600", "300x300")} alt="" loading="lazy" />
-                  ) : (
-                    <span className="pick-text">{a.title}</span>
-                  )}
-                  <span className="pick-title">{a.title}</span>
-                  {placed >= 0 && (
-                    <span className="pick-badge" aria-label="In your GOATs">
-                      ★
-                    </span>
-                  )}
+                  <Rushmore backdrop={b.id} slots={slots} />
+                  <span>{b.label}</span>
                 </button>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              <div className="pick-grid goat-row">
+                {slots.map((a, i) => (
+                  <div key={i} className={`pick goat-slot${i === open.slot ? " selected" : ""}`}>
+                    <button
+                      className="goat-pick"
+                      aria-label={a ? `GOAT ${i + 1}: ${a.title}` : `GOAT ${i + 1}: empty`}
+                      aria-pressed={i === open.slot}
+                      onClick={() => setOpen({ tab: "favorites", slot: i })}
+                    >
+                      {a?.artwork ? (
+                        <img src={a.artwork.replace("600x600", "300x300")} alt="" />
+                      ) : (
+                        <span className="pick-text">{a ? a.title : "+"}</span>
+                      )}
+                      <span className="pick-title">{a ? a.title : "\u00a0"}</span>
+                    </button>
+                    {a && (
+                      <button
+                        className="goat-remove"
+                        aria-label={`Remove ${a.title} from GOATs`}
+                        onClick={() => onRushmore(setRushmoreSlot(state.rushmore, i, null))}
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <hr className="sheet-divider" />
+              <div className="pick-grid goat-grid">
+                {mine.map(({ album: a }) => {
+                  const placed = state.rushmore?.indexOf(a.id) ?? -1;
+                  return (
+                    <button
+                      key={a.id}
+                      className={`pick${placed >= 0 ? " placed" : ""}`}
+                      onClick={() => {
+                        const next = setRushmoreSlot(state.rushmore, open.slot, a.id);
+                        onRushmore(next);
+                        // move on to the next empty spot, if any, so several GOATs can be picked in a row
+                        const empty = next.indexOf(null);
+                        setOpen({ tab: "favorites", slot: empty >= 0 ? empty : open.slot });
+                      }}
+                    >
+                      {a.artwork ? (
+                        <img src={a.artwork.replace("600x600", "300x300")} alt="" loading="lazy" />
+                      ) : (
+                        <span className="pick-text">{a.title}</span>
+                      )}
+                      <span className="pick-title">{a.title}</span>
+                      {placed >= 0 && (
+                        <span className="pick-badge" aria-label="In your GOATs">
+                          ★
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </Sheet>
       )}
     </div>

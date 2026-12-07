@@ -10,7 +10,7 @@ describe("App", () => {
 
   it("skips the provider picker and uses Spotify by default", async () => {
     render(<App />);
-    expect(await screen.findByRole("button", { name: "Menu" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Profile" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Apple Music" })).toBeNull();
     expect(JSON.parse(localStorage.getItem(KEY)!).provider).toBeUndefined();
   });
@@ -31,18 +31,6 @@ describe("App", () => {
     await waitFor(() => expect(JSON.parse(localStorage.getItem(KEY)!).days["2026-12-03"].heat).toBe(88));
   });
 
-  it("navigates with the top-right menu", async () => {
-    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
-    const { container } = render(<App />);
-    await screen.findByRole("heading", { name: "Loose" });
-    const menu = screen.getByRole("button", { name: "Menu" });
-    fireEvent.click(menu);
-    expect(container.querySelector(".menu")).toHaveClass("open");
-    fireEvent.click(screen.getByRole("menuitem", { name: /Settings/ }));
-    expect(container.querySelector(".topbar .date")).toHaveTextContent("Settings");
-    expect(container.querySelector(".menu")).not.toHaveClass("open");
-  });
-
   it("tints the background with the album's colors on Today, and the backdrop sky on Settings", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     const { container } = render(<App />);
@@ -50,18 +38,42 @@ describe("App", () => {
     const backdrop = container.querySelector(".backdrop") as HTMLElement;
     await waitFor(() => expect(backdrop).toHaveClass("tinted"));
     expect(backdrop.style.getPropertyValue("--c1")).toMatch(/^hsl\(/);
-    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /Settings/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
     expect(backdrop).not.toHaveClass("tinted");
     expect(container.querySelector(".page-sky")).toHaveClass("sky-sunset"); // Settings: the backdrop sky
+  });
+
+  it("shows the calendar button and Profile in the top bar on Collection", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    const { container } = render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
+    expect(container.querySelector(".topbar .date")).toHaveTextContent("Profile");
+    fireEvent.click(screen.getByRole("button", { name: "Calendar" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("has no menu: Profile from Today, Today from everywhere else, Settings via the Profile gear", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    const { container } = render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    expect(screen.queryByRole("button", { name: "Menu" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
+    expect(container.querySelector(".collection")).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    expect(container.querySelector(".settings")).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Back to profile" }));
+    expect(container.querySelector(".collection")).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Today" }));
+    expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
   });
 
   it("draws no status-bar color strip (the page runs under the translucent status bar)", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     const { container } = render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
-    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     expect(container.querySelector(".status-tint")).toBeNull();
     // iOS colors its fade under the status bar from the page background: the sky's top color
     expect(document.documentElement.style.backgroundColor).toBe("rgb(176, 74, 40)");
@@ -71,26 +83,25 @@ describe("App", () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {}, backdrop: "alpine" }));
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
-    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /Settings/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
     expect(document.querySelector(".page-sky")).toHaveClass("sky-alpine");
     expect(document.querySelector(".app")).toHaveClass("theme-alpine");
   });
 
-  it("opens Collection from the menu and goes to All Albums and back", async () => {
+  it("opens Profile and goes to All Albums and back", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
-    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
-    expect(screen.getByRole("heading", { name: "Your Albums" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
+    expect(document.querySelector(".collection")).not.toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /All Albums/ }));
     expect(screen.getByRole("searchbox", { name: "Search albums" })).toBeInTheDocument();
     expect(screen.getByText("All 3 Albums")).toBeInTheDocument(); // title counts the catalogue
     expect(document.querySelector(".page-sky")).toHaveClass("sky-sunset"); // themed like Collection
     expect(document.querySelector(".app")).toHaveClass("theme-sunset");
-    fireEvent.click(screen.getByRole("button", { name: "Back to collection" }));
-    expect(screen.getByRole("heading", { name: "Your Albums" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Back to profile" }));
+    expect(document.querySelector(".collection")).not.toBeNull();
   });
 
   it("saves the Mount Rushmore and backdrop", async () => {
@@ -98,8 +109,7 @@ describe("App", () => {
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
     fireEvent.change(screen.getByRole("slider"), { target: { value: "70" } }); // rate today's album first
-    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     fireEvent.click(screen.getByRole("button", { name: "Choose favorite 1" }));
     fireEvent.click(screen.getByText("Loose", { selector: ".pick-title" }));
     fireEvent.click(screen.getByRole("button", { name: "Customize" }));
@@ -114,10 +124,9 @@ describe("App", () => {
     const { container } = render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
     expect(container.querySelector(".page-sky")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     expect(container.querySelector(".page-sky")).toHaveClass("sky-night");
-    expect(container.querySelector(".topbar .date")).toBeNull(); // no "Collection" title
+    expect(container.querySelector(".topbar .date")).toHaveTextContent("Profile");
   });
 
   it("opens and rates any album from All Albums, and goes back to the list with the search kept", async () => {
@@ -127,8 +136,7 @@ describe("App", () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
-    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     fireEvent.click(screen.getByRole("button", { name: /All Albums/ }));
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "tragic" } });
     fireEvent.click(screen.getByRole("button", { name: /Tragic Kingdom/ }));
@@ -141,7 +149,7 @@ describe("App", () => {
     expect(saved.albumRatings.a3).toMatchObject({ heat: 82, date: "2026-12-03" });
     fireEvent.click(screen.getByRole("button", { name: "Back to all albums" }));
     expect(screen.getByRole("searchbox")).toHaveValue("tragic");
-    fireEvent.click(screen.getByRole("button", { name: "Back to collection" }));
+    fireEvent.click(screen.getByRole("button", { name: "Back to profile" }));
     expect(document.querySelector(".cf-card")).toHaveAttribute("aria-label", "Tragic Kingdom"); // now in Your Albums
   });
 
@@ -149,8 +157,7 @@ describe("App", () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
-    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     fireEvent.click(screen.getByRole("button", { name: /All Albums/ }));
     fireEvent.click(screen.getByRole("button", { name: /Loose/ }));
     fireEvent.change(screen.getByRole("slider"), { target: { value: "55" } });
@@ -184,13 +191,12 @@ describe("App", () => {
     );
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
-    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     fireEvent.click(document.querySelector(".cf-card")!);
     expect(screen.getByRole("heading", { name: "Tragic Kingdom" })).toBeInTheDocument();
     expect(screen.getByRole("slider")).toHaveValue("70");
-    fireEvent.click(screen.getByRole("button", { name: "Back to collection" }));
-    expect(screen.getByRole("heading", { name: "Your Albums" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Back to profile" }));
+    expect(document.querySelector(".collection")).not.toBeNull();
   });
 
   it("hides the day's album behind the snippet game until it's guessed, then shows the score", async () => {

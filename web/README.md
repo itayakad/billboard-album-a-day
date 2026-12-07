@@ -19,7 +19,7 @@ npm run build      # type-check + build to dist/
 ```
 src/
   main.tsx              entry: app height tracking, auto-update
-  App.tsx               top bar + menu, tab state, loads albums (loadAlbums), routes to screens
+  App.tsx               top bar (calendar, title, Profile/Today button; no menu), tab state, loads albums (loadAlbums), routes to screens
   types.ts              Album, DayEntry, AppState, PROVIDERS (link builders)
   styles.css            all styles (see "CSS" below)
   components/
@@ -29,7 +29,9 @@ src/
     AlbumDetail.tsx     cover (links to the chosen provider) + title + heat slider + InfoPanels
     InfoPanels.tsx      swipeable carousel: 6-stat grid ↔ AI blurb with "Learn More"
     HeatSlider.tsx      cold→hot rating slider (emoji thumb); also exports HeatChip
-    Collection.tsx      Mount Rushmore (4 favorites on a chosen backdrop) + "Your Albums" cover flow
+    Collection.tsx      Profile screen: Mount Rushmore (4 favorites on a chosen backdrop), rated-album cover flow,
+                        Customize sheet (Backdrop / Favorites tabs), All Albums and Settings buttons
+    NavIcon.tsx         top-bar and Settings icons (today, profile, gear)
     Rushmore.tsx        the four covers on the ridge; Backdrop.tsx draws the 4 SVG scenes
     CoverFlow.tsx       swipeable covers (tilt math in lib/coverflow.ts)
     Catalog.tsx         "All Albums": the full catalogue with search and sort
@@ -112,7 +114,7 @@ when the album changes. Stat cards and the blurb panel turn translucent while ti
 albums without artwork, fall back to the plain dark background.
 
 **Status bar.** The Home Screen app uses a translucent status bar, so the page itself (glow, sky,
-menu scrim, sheets) draws behind the clock and Dynamic Island. iOS 26 adds a soft fade under the
+sheets) draws behind the clock and Dynamic Island. iOS 26 adds a soft fade under the
 status bar colored from the page background, so `lib/pageColor.ts` sets `<html>`'s background and
 `theme-color` to the current screen's top color (album tint on Today, `SKY_TOP` on Collection/Settings).
 

@@ -4488,3 +4488,164 @@ body,
 .page-sky.sky-alpine {
   background: linear-gradient(#7fa6cc, #a9c8e4 40%, #7593b0 80%, #56708a);
 }
+
+/* Collection laid out like Today: calendar button + "Your GOATs" centered in the top bar (App.tsx), no
+   pencil button, "Your Albums" centered (shuffle stays at the right), and the empty-state text in white. */
+.collection .col-head {
+  position: relative;
+  justify-content: center;
+}
+.collection .col-head .col-title {
+  text-align: center;
+}
+.collection .col-head .col-actions {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.collection .col-empty,
+.app[class*="theme-"] .collection .col-empty {
+  color: #fff !important;
+  opacity: 1;
+}
+
+/* Customize sheet: Backdrop / Favorites tabs (a two-button segmented control) */
+.customize-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.customize-tabs .seg-btn {
+  padding: 10px 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.customize-tabs .seg-btn.on {
+  background: rgba(255, 255, 255, 0.92);
+  color: #141012;
+}
+
+/* Profile (Collection): no "Your Albums" heading; the album under the cover flow follows Today's title
+   rules: title and artist line each on one line, cut off with "…". */
+.col-caption .one-line {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Profile buttons: Customize, All Albums and a round Settings gear on one line at every width. */
+.col-buttons .all-albums-btn {
+  white-space: nowrap;
+}
+.col-buttons .settings-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  align-self: center;
+}
+
+/* Profile hero: the sun, moon, clouds and stars sit higher, in the open sky above the four GOAT covers,
+   so filled covers never hide them. Shifted (and the big suns shrunk) in SVG units, so it holds at
+   every screen size; the sky layer may draw above its box. */
+.collection .hero-sky,
+.collection .hero-sky .scene {
+  overflow: visible !important;
+}
+.collection .hero-sky .sky-art {
+  transform-box: view-box;
+  transform-origin: 50% 0;
+}
+.collection.theme-sunset .hero-sky .sky-art {
+  transform: translateY(-62px) scale(0.78);
+}
+.collection.theme-retro .hero-sky .sky-art {
+  transform: translateY(-60px) scale(0.7);
+}
+.collection.theme-night .hero-sky .sky-art {
+  transform: translateY(-28px);
+}
+.collection.theme-alpine .hero-sky .sky-art {
+  transform: translateY(-38px);
+}
+
+/* Four peaks, one behind each GOAT cover (Rushmore.tsx), rising just over it. Sized in container-query
+   units of the covers row, so they follow the covers at every width. Colors per backdrop. */
+.rushmore-covers {
+  container-type: inline-size;
+}
+.rm-peak {
+  position: absolute;
+  bottom: 6%;
+  width: 36cqw;
+  height: 36cqw;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+.rm-peak-0 {
+  left: calc(11.5% - 18cqw);
+  height: 31cqw;
+}
+.rm-peak-1 {
+  left: calc(37.2% - 18cqw);
+  height: 38cqw;
+}
+.rm-peak-2 {
+  left: calc(62.8% - 18cqw);
+  height: 35cqw;
+}
+.rm-peak-3 {
+  left: calc(88.5% - 18cqw);
+  height: 30cqw;
+}
+.rm-peak-lit {
+  fill: var(--peak-lit);
+}
+.rm-peak-shade {
+  fill: var(--peak-shade);
+}
+.rm-peak-snow {
+  fill: var(--peak-snow, transparent);
+}
+.rushmore-sunset {
+  --peak-lit: #a8653a;
+  --peak-shade: #6e3b25;
+}
+.rushmore-night {
+  --peak-lit: #4a3a9a;
+  --peak-shade: #2f2570;
+}
+.rushmore-alpine {
+  --peak-lit: #c9d9ea;
+  --peak-shade: #9fb6d0;
+  --peak-snow: #ffffff;
+}
+.rushmore-retro {
+  --peak-lit: #2a0b38;
+  --peak-shade: #2a0b38;
+}
+.rm-peak-edge {
+  fill: none;
+}
+.rushmore-retro .rm-peak-edge {
+  stroke: #ff4fa3;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}

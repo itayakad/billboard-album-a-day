@@ -8,6 +8,7 @@ import { emptyState, load, save } from "./lib/storage";
 import type { Sync } from "./lib/sync";
 import type { Account } from "./lib/account";
 import { AuthScreen } from "./components/AuthScreen";
+import { NavIcon } from "./components/NavIcon";
 import { usePageColor } from "./lib/pageColor";
 
 const SYNC_ENABLED = import.meta.env.MODE !== "test";
@@ -17,7 +18,7 @@ import { UnitContext, defaultUnit } from "./lib/units";
 import { Settings } from "./components/Settings";
 import { Collection } from "./components/Collection";
 import { Catalog } from "./components/Catalog";
-import { SKY_TOP, albumDay, rated as ratedAlbums } from "./lib/collection";
+import { SKY_TOP, albumDay } from "./lib/collection";
 import { loadAlbums } from "./lib/data";
 import { SnippetGame } from "./components/SnippetGame";
 import { giveUp, needsGame, newGame, play } from "./lib/game";
@@ -27,56 +28,41 @@ import { played, share, shareText, streak } from "./lib/share";
 import { monthDay } from "./lib/calendar";
 
 type Tab = "today" | "collection" | "catalog" | "settings" | "account";
-type MenuTab = Exclude<Tab, "catalog" | "account">;
-
-function MenuIcon({ tab }: { tab: MenuTab }) {
-  const p = {
-    width: 20,
-    height: 20,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 2,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
-  if (tab === "today")
-    return (
-      <svg {...p}>
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="2.5" />
-      </svg>
-    );
-  if (tab === "collection")
-    return (
-      <svg {...p}>
-        <path d="M3 20l5-9 4 6 3-4 6 7z" />
-        <rect x="6" y="3" width="5" height="5" rx="1" />
-        <rect x="13" y="4" width="5" height="5" rx="1" />
-      </svg>
-    );
-  return (
-    <svg {...p}>
-      <circle cx="12" cy="12" r="3" />
-      <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
-    </svg>
-  );
-}
 
 const TAB_LABEL: Record<Tab, string> = {
   today: "Today",
-  collection: "Collection",
+  collection: "Profile",
   catalog: "All Albums",
   settings: "Settings",
   account: "Account",
 };
-const MENU: MenuTab[] = ["today", "collection", "settings"];
 
 /** Google sign-in for AuthScreen; the account code loads only when used. */
 async function googleSignIn(db: Sync["db"] | null): Promise<string | null> {
   if (!db) return "Can't reach the server right now. Try again in a moment.";
   const { signInGoogle } = await import("./lib/account");
   return signInGoogle(db);
+}
+
+function CalendarButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button className="cal-btn" aria-label="Calendar" onClick={onClick}>
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M3 10h18M8 3v4M16 3v4" />
+      </svg>
+    </button>
+  );
 }
 
 export default function App() {
@@ -86,7 +72,6 @@ export default function App() {
   const [date, setDate] = useState(today);
   const [tab, setTab] = useState<Tab>("today");
   const [openDate, setOpenDate] = useState<string | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [calOpen, setCalOpen] = useState(false);
   // The day whose snippet game just ended here (won or out of tries): its result sheet is open.
   const [resultFor, setResultFor] = useState<string | null>(null);
@@ -268,22 +253,7 @@ export default function App() {
     requestAnimationFrame(() => listScroller()?.scrollTo?.({ top: listScroll.current }));
   };
 
-  const todayAlbum = albumForDate(albums, date);
-  const todayHidden = needsGame(byId.get(state.days[date]?.albumId ?? "") ?? todayAlbum, state.days[date]);
   const streakDays = streak(state.days, date);
-  const found = ratedAlbums(state, byId, date).length;
-  const menuSub = (t: MenuTab) =>
-    t === "today"
-      ? todayHidden // don't give away the game's answer in the menu
-        ? streakDays > 0
-          ? `Play today's game · ${streakDays}-day streak`
-          : "Play today's game"
-        : todayAlbum.title
-      : t === "collection"
-        ? `${found} ${found === 1 ? "album" : "albums"}`
-        : provider === "apple"
-          ? "Apple Music"
-          : "Spotify";
 
   return (
     <UnitContext.Provider value={state.unit ?? defaultUnit()}>
@@ -300,16 +270,16 @@ export default function App() {
               <button
                 className="link back"
                 onClick={() => closeCatalogAlbum()}
-                aria-label={tab === "catalog" ? "Back to all albums" : "Back to collection"}
+                aria-label={tab === "catalog" ? "Back to all albums" : "Back to profile"}
               >
                 ←
               </button>
             ) : (
-              (tab === "catalog" || tab === "account") && (
+              (tab === "catalog" || tab === "account" || tab === "settings") && (
                 <button
                   className="link back"
                   onClick={() => setTab(tab === "account" ? "settings" : "collection")}
-                  aria-label={tab === "account" ? "Back to settings" : "Back to collection"}
+                  aria-label={tab === "account" ? "Back to settings" : "Back to profile"}
                 >
                   ←
                 </button>
@@ -317,71 +287,46 @@ export default function App() {
             )}
             {tab === "today" ? (
               <>
-                <button className="cal-btn" aria-label="Calendar" onClick={() => setCalOpen(true)}>
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="5" width="18" height="16" rx="3" />
-                    <path d="M3 10h18M8 3v4M16 3v4" />
-                  </svg>
-                </button>
+                <CalendarButton onClick={() => setCalOpen(true)} />
                 <FitDate key={shownDate} date={shownDate} />
               </>
-            ) : tab === "collection" && !viewingCatalogAlbum ? null : (
+            ) : tab === "collection" && !viewingCatalogAlbum ? (
+              <>
+                <CalendarButton onClick={() => setCalOpen(true)} />
+                <span className="date" key={tab}>
+                  Profile
+                </span>
+              </>
+            ) : (
               <span className="date" key={tab}>
                 {tab === "catalog" ? `All ${albums.length} Albums` : TAB_LABEL[tab]}
               </span>
             )}
           </div>
-          <div className={`menu${menuOpen ? " open" : ""}`}>
+          {tab === "today" && !viewingCatalogAlbum ? (
             <button
-              className="menu-btn"
-              aria-label="Menu"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((o) => !o)}
+              className="menu-btn nav-btn"
+              aria-label="Profile"
+              onClick={() => {
+                setTab("collection");
+                setCatalogAlbum(null);
+              }}
             >
-              <span />
-              <span />
-              <span />
+              <NavIcon kind="profile" />
             </button>
-            <div className="menu-scrim" onClick={() => setMenuOpen(false)} />
-            <div className="menu-list" role="menu" aria-hidden={!menuOpen}>
-              {MENU.map((t, i) => {
-                const active = (tab === t || (t === "collection" && tab === "catalog")) && !(t === "today" && openDate);
-                return (
-                  <button
-                    key={t}
-                    role="menuitem"
-                    tabIndex={menuOpen ? 0 : -1}
-                    style={{ "--i": i } as CSSProperties}
-                    className={active ? "active" : ""}
-                    onClick={() => {
-                      setTab(t);
-                      setOpenDate(null);
-                      setCatalogAlbum(null);
-                      setMenuOpen(false);
-                    }}
-                  >
-                    <span className="menu-icon">
-                      <MenuIcon tab={t} />
-                    </span>
-                    <span className="menu-text">
-                      <span className="menu-label">{TAB_LABEL[t]}</span>
-                      <span className="menu-sub">{menuSub(t)}</span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          ) : (
+            <button
+              className="menu-btn nav-btn"
+              aria-label="Today"
+              onClick={() => {
+                setTab("today");
+                setOpenDate(null);
+                setCatalogAlbum(null);
+              }}
+            >
+              <NavIcon kind="today" />
+            </button>
+          )}
         </header>
         <main className={viewingCatalogAlbum ? "tab-today tab-catalog-album" : `tab-${tab}`} ref={mainRef}>
           {tab === "today" && (
@@ -432,6 +377,7 @@ export default function App() {
                 onRushmore={(rushmore) => setState((s) => ({ ...s, rushmore }))}
                 onBackdrop={(backdrop) => setState((s) => ({ ...s, backdrop }))}
                 onAllAlbums={() => setTab("catalog")}
+                onSettings={() => setTab("settings")}
               />
             </div>
           )}

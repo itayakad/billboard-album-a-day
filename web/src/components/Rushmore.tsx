@@ -23,6 +23,22 @@ export function Rushmore({
     <div className={`rushmore rushmore-${backdrop}`}>
       <BackdropBack id={backdrop} layer={land ? "land" : undefined} wide={land} />
       <div className="rushmore-covers">
+        {/* four peaks, one behind each cover, rising just over it (sized from the covers, so they line up
+            at every width) */}
+        {[0, 1, 2, 3].map((i) => (
+          <svg
+            key={`peak${i}`}
+            className={`rm-peak rm-peak-${i}`}
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path className="rm-peak-lit" d="M0 100L50 0L100 100Z" />
+            <path className="rm-peak-shade" d="M50 0L100 100H62Z" />
+            <path className="rm-peak-snow" d="M50 0L40 20L47 17L52 22L57 16L61 20Z" />
+            <path className="rm-peak-edge" d="M0 100L50 0L100 100" />
+          </svg>
+        ))}
         {[0, 1, 2, 3].map((i) => {
           const a = slots[i] ?? null;
           const src = a && art(a);
