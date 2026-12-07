@@ -22,6 +22,12 @@ describe("share", () => {
     expect(streak({ "2026-11-30": won, "2026-12-01": won }, "2026-12-01")).toBe(2); // across months
   });
 
+  it("doesn't count days caught up late", () => {
+    const late = { ...won, late: true };
+    expect(streak({ "2026-12-05": won, "2026-12-06": late }, "2026-12-06")).toBe(1); // today late: from yesterday
+    expect(streak({ "2026-12-04": won, "2026-12-05": late, "2026-12-06": won }, "2026-12-06")).toBe(1);
+  });
+
   it("builds Wordle-style text", () => {
     const g = { guesses: ["x", null, "a"], result: "won" as const };
     expect(squares(g, "a")).toBe("🟥⬜🟩");

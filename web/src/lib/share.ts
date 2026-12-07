@@ -13,11 +13,13 @@ function prevDay(date: string): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** Days in a row played, ending today (or yesterday, if today isn't played yet). */
+/** Days in a row played on the day itself, ending today (or yesterday, if today isn't played yet). Days
+ * caught up later from the calendar (`late`) don't count. */
 export function streak(days: Record<string, DayEntry>, today: string): number {
-  let d = played(days[today]) ? today : prevDay(today);
+  const onTime = (e?: DayEntry) => played(e) && !e?.late;
+  let d = onTime(days[today]) ? today : prevDay(today);
   let n = 0;
-  while (played(days[d])) {
+  while (onTime(days[d])) {
     n++;
     d = prevDay(d);
   }

@@ -23,6 +23,7 @@ src/
   types.ts              Album, DayEntry, AppState, PROVIDERS (link builders)
   styles.css            all styles (see "CSS" below)
   components/
+    CalendarSheet.tsx   calendar (top-left button): every day since Dec 2, cover or heat per day, opens past days
     SnippetGame.tsx     Today, before the reveal: play a clip, guess the album (1→16s), skip or give up
     AlbumDetail.tsx     cover (links to the chosen provider) + title + heat slider + InfoPanels
     InfoPanels.tsx      swipeable carousel: 6-stat grid ↔ AI blurb with "Learn More"
@@ -36,6 +37,7 @@ src/
     ProviderPicker.tsx  first-run choice: Spotify or Apple Music
     ProviderLogo.tsx    SVG logos for the cover badge
   lib/
+    calendar.ts         month grids, "Dec 6th" dates, which days open
     game.ts             snippet game rules: clip lengths, guesses, win/lose, when to show it
     preview.ts          clip URL for an album (stored iTunes URL, or fresh from Deezer via JSONP)
     share.ts            streak + Wordle-style share text for the game result (share sheet / clipboard)

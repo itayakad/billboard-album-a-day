@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Album, AppState } from "./types";
 import { albumForDate, dayNumber, today } from "./lib/schedule";
+import { CalendarSheet } from "./components/CalendarSheet";
 import { FitDate } from "./components/FitDate";
 import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
@@ -15,9 +16,10 @@ import { SKY_TOP, albumDay, rated as ratedAlbums } from "./lib/collection";
 import { loadAlbums } from "./lib/data";
 import { SnippetGame } from "./components/SnippetGame";
 import { giveUp, needsGame, newGame, play } from "./lib/game";
-import type { GameState } from "./types";
+import type { DayEntry, GameState } from "./types";
 import { historyIds, pickShuffle } from "./lib/shuffle";
-import { share, shareText, streak } from "./lib/share";
+import { played, share, shareText, streak } from "./lib/share";
+import { monthDay } from "./lib/calendar";
 
 type Tab = "today" | "collection" | "catalog" | "settings";
 type MenuTab = Exclude<Tab, "catalog">;
@@ -64,6 +66,9 @@ const TAB_LABEL: Record<Tab, string> = {
 };
 const MENU: MenuTab[] = ["today", "collection", "settings"];
 
+/** Status bar color over the snippet game: the top of its backdrop glow (styles.css .game::before). */
+const GAME_TOP: Record<string, string> = { sunset: "#3f1a15", night: "#33275f", retro: "#41134c", alpine: "#375d86" };
+
 export default function App() {
   const [albums, setAlbums] = useState<Album[] | null>(null);
   const [error, setError] = useState("");
@@ -72,6 +77,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("today");
   const [openDate, setOpenDate] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [calOpen, setCalOpen] = useState(false);
   // An album opened from All Albums (the list stays mounted underneath so search and scroll survive).
   const [catalogAlbum, setCatalogAlbum] = useState<string | null>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -126,7 +132,13 @@ export default function App() {
     (tab === "collection" || tab === "catalog" || tab === "settings") && !viewingCatalogAlbum
       ? (state.backdrop ?? "sunset")
       : null;
-  const topColor = albumView && colors ? tint(colors[0]) : collectionSky ? SKY_TOP[collectionSky] : "#111214";
+  const topColor = gameUp
+    ? GAME_TOP[state.backdrop ?? "sunset"]
+    : albumView && colors
+      ? tint(colors[0])
+      : collectionSky
+        ? SKY_TOP[collectionSky]
+        : "#111214";
   useStatusTint(topColor);
 
   if (error)
@@ -153,16 +165,23 @@ export default function App() {
     return <ProviderPicker onPick={(provider) => setState((s) => ({ ...s, provider }))} />;
   }
 
+  // A past day finished for the first time now (from the calendar) is late: it doesn't count toward the streak.
+  const lateIf = (d: string, e?: DayEntry) => (d !== date && !played(e) ? { late: true } : {});
   const rate = (d: string, albumId: string, heat: number, review: string) =>
     setState((s) => ({
       ...s,
-      days: { ...s.days, [d]: { ...s.days[d], albumId, heat, review: review || undefined } },
+      days: {
+        ...s.days,
+        [d]: { ...s.days[d], ...lateIf(d, s.days[d]), albumId, heat, review: review || undefined },
+      },
     }));
 
   const setGame = (d: string, albumId: string, f: (g: GameState) => GameState) =>
     setState((s) => {
       const e = s.days[d] ?? { albumId };
-      return { ...s, days: { ...s.days, [d]: { ...e, game: f(e.game ?? newGame()) } } };
+      const game = f(e.game ?? newGame());
+      const late = game.result && !e.game?.result ? lateIf(d, e) : {};
+      return { ...s, days: { ...s.days, [d]: { ...e, ...late, game } } };
     });
   const showGame = needsGame(album, dayEntry);
   // A shuffled album shown instead of the album of the day (after the game), until Restore.
@@ -258,7 +277,25 @@ export default function App() {
               )
             )}
             {tab === "today" ? (
-              <FitDate key={shownDate} date={shownDate} />
+              <>
+                <button className="cal-btn" aria-label="Calendar" onClick={() => setCalOpen(true)}>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="5" width="18" height="16" rx="3" />
+                    <path d="M3 10h18M8 3v4M16 3v4" />
+                  </svg>
+                </button>
+                <FitDate key={shownDate} date={shownDate} />
+              </>
             ) : tab === "collection" && !viewingCatalogAlbum ? null : (
               <span className="date" key={tab}>
                 {tab === "catalog" ? `All ${albums.length} Albums` : TAB_LABEL[tab]}
@@ -319,6 +356,8 @@ export default function App() {
                   game={dayEntry?.game ?? newGame()}
                   onGuess={(g) => setGame(shownDate, album.id, (cur) => play(cur, g, album.id))}
                   onGiveUp={() => setGame(shownDate, album.id, giveUp)}
+                  day={shownDate !== date ? monthDay(shownDate) : undefined}
+                  theme={state.backdrop}
                 />
               ) : (
                 <AlbumDetail
@@ -382,6 +421,24 @@ export default function App() {
             />
           )}
         </main>
+        {calOpen && (
+          <CalendarSheet
+            albums={albums}
+            byId={byId}
+            days={state.days}
+            today={date}
+            shown={shownDate}
+            covers={!!state.calendarCovers}
+            onCovers={(on) => setState((s) => ({ ...s, calendarCovers: on }))}
+            onPick={(d) => {
+              setOpenDate(d === date ? null : d);
+              setTab("today");
+              setCalOpen(false);
+            }}
+            onClose={() => setCalOpen(false)}
+            theme={state.backdrop}
+          />
+        )}
       </div>
     </UnitContext.Provider>
   );

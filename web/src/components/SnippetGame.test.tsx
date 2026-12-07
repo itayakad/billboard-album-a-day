@@ -22,6 +22,21 @@ describe("SnippetGame", () => {
     expect(screen.getByRole("button", { name: "Skip (+1s)" })).toBeInTheDocument();
   });
 
+  it("names a past day in the title", () => {
+    render(
+      <SnippetGame
+        album={answer}
+        albums={ALBUMS}
+        byId={byId}
+        game={{ guesses: [] }}
+        onGuess={vi.fn()}
+        onGiveUp={vi.fn()}
+        day="Dec 2nd"
+      />,
+    );
+    expect(screen.getByText("Name Dec 2nd's album")).toBeInTheDocument();
+  });
+
   it("searches the catalogue and guesses the picked album", () => {
     const { onGuess } = setup();
     fireEvent.change(screen.getByLabelText("Guess the album"), { target: { value: "nelly" } });

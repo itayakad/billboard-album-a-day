@@ -64,6 +64,8 @@ export interface DayEntry {
   game?: GameState;
   /** Today shows a shuffled album instead of the album of the day (until Restore). `seen`: ids shuffled to. */
   shuffle?: { shownId: string; seen: string[] };
+  /** Finished (game or rating) after its day, from the calendar: doesn't count toward the streak. */
+  late?: boolean;
 }
 
 export type Provider = "spotify" | "apple";
@@ -89,4 +91,6 @@ export interface AppState {
   rushmore?: (string | null)[];
   /** Collection screen: the scene behind the Mount Rushmore. */
   backdrop?: BackdropId;
+  /** Calendar: show album covers on days (off by default, so unplayed days aren't spoiled). */
+  calendarCovers?: boolean;
 }

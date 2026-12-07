@@ -273,4 +273,20 @@ describe("App", () => {
     expect(await screen.findByRole("button", { name: "Shuffle to a different genre" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "0-day streak" })).toBeInTheDocument(); // skipped: shown at 0
   });
+
+  it("opens a past day from the calendar and marks it late when finished there", async () => {
+    window.history.replaceState(null, "", "/?date=2026-12-04");
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    expect((await screen.findAllByText("Friday, December 4th")).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "Calendar" }));
+    fireEvent.click(screen.getByRole("button", { name: "2026-12-02, missed" }));
+    expect((await screen.findAllByText("Wednesday, December 2nd")).length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: "Back to today" })).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "60" } });
+    await waitFor(() =>
+      expect(JSON.parse(localStorage.getItem(KEY)!).days["2026-12-02"]).toMatchObject({ heat: 60, late: true }),
+    );
+    expect(screen.getByRole("img", { name: "0-day streak" })).toBeInTheDocument(); // late days don't count
+  });
 });

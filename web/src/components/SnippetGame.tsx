@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Album, GameState } from "../types";
+import type { Album, BackdropId, GameState } from "../types";
 import { CLIP_SECONDS, MAX_TRIES, clipLength } from "../lib/game";
 import { previewUrl } from "../lib/preview";
 import { searchCatalog } from "../lib/collection";
@@ -13,12 +13,16 @@ interface Props {
   /** An album id, or null to skip to a longer clip. */
   onGuess: (albumId: string | null) => void;
   onGiveUp: () => void;
+  /** For a past day opened from the calendar: "Dec 2nd" (titles the game "Name Dec 2nd's album"). */
+  day?: string;
+  /** The user's backdrop: the game takes its sky colors, like the Collection and the calendar. */
+  theme?: BackdropId;
 }
 
 const TOTAL = CLIP_SECONDS[CLIP_SECONDS.length - 1];
 
 /** Heardle-style: play a clip of the day's album, guess it; each miss or skip unlocks more of the clip. */
-export function SnippetGame({ album, albums, game, byId, onGuess, onGiveUp }: Props) {
+export function SnippetGame({ album, albums, game, byId, onGuess, onGiveUp, day, theme = "sunset" }: Props) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const raf = useRef(0);
   const [pos, setPos] = useState(0);
@@ -85,8 +89,8 @@ export function SnippetGame({ album, albums, game, byId, onGuess, onGiveUp }: Pr
   };
 
   return (
-    <section className="game" aria-label="Guess today's album">
-      <p className="game-title">Name today's album</p>
+    <section className={`game theme-${theme}`} aria-label="Guess today's album">
+      <p className="game-title">{day ? `Name ${day}'s album` : "Name today's album"}</p>
       <button
         className={`game-play${playing ? " playing" : ""}`}
         onClick={toggle}
