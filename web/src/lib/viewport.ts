@@ -25,7 +25,12 @@ export function isTranslucent(doc: Pick<Document, "querySelector"> = document): 
 
 export function trackAppHeight(root: HTMLElement = document.documentElement): () => void {
   const full = root.classList.contains("standalone") && root.classList.contains("translucent");
-  const update = () => root.style.setProperty("--app-h", `${visibleHeight(window, full)}px`);
+  const update = () => {
+    const h = visibleHeight(window, full);
+    root.style.setProperty("--app-h", `${h}px`);
+    // how far the screen goes past the (too short) viewport iOS reports; fixed layers extend by this much
+    root.style.setProperty("--vh-gap", `${Math.max(0, h - visibleHeight(window))}px`);
+  };
   const later = () => setTimeout(update, 300);
   update();
   addEventListener("resize", update);

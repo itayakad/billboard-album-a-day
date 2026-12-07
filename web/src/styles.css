@@ -4442,3 +4442,19 @@ main:has(> .collection) {
   color: rgba(255, 255, 255, 0.65);
   text-align: center;
 }
+
+/* iOS 26 Home Screen (translucent status bar): iOS reports a viewport shorter than the screen, so
+   anything sized to it (html/body, inset:0 fixed layers) stopped short and left a dark band at the
+   bottom. lib/viewport.ts sets --app-h to the screen height and --vh-gap to the missing amount
+   (0 everywhere else); stretch the page and the fixed layers by it. */
+html,
+body,
+#root {
+  height: var(--app-h, 100%);
+}
+.backdrop,
+.page-sky,
+.menu-scrim,
+.sheet-wrap {
+  bottom: calc(0px - var(--vh-gap, 0px));
+}

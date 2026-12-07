@@ -43,6 +43,21 @@ describe("viewport", () => {
     expect(isTranslucent(doc(null))).toBe(false);
   });
 
+  it("sets --vh-gap to how far the screen height goes past the reported viewport", () => {
+    const el = document.createElement("html");
+    el.classList.add("standalone", "translucent");
+    Object.defineProperty(window, "innerHeight", { value: 790, configurable: true });
+    Object.defineProperty(window, "screen", { value: { width: 402, height: 874 }, configurable: true });
+    const stop = trackAppHeight(el);
+    expect(el.style.getPropertyValue("--app-h")).toBe("874px");
+    expect(el.style.getPropertyValue("--vh-gap")).toBe("84px");
+    stop();
+    const tab = document.createElement("html");
+    const stop2 = trackAppHeight(tab);
+    expect(tab.style.getPropertyValue("--vh-gap")).toBe("0px"); // Safari tab: no stretching
+    stop2();
+  });
+
   it("detects Home Screen mode from navigator.standalone or display-mode", () => {
     const no = () => ({ matches: false });
     const yes = () => ({ matches: true });
