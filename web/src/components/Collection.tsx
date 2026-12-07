@@ -113,11 +113,11 @@ export function Collection({ state, byId, todayDate, onOpen, onRushmore, onBackd
       )}
 
       <div className="col-buttons">
-        <button className="all-albums-btn" onClick={() => setOpen({ tab: "backdrop", slot: firstEmpty })}>
-          Customize
-        </button>
         <button className="all-albums-btn" onClick={onAllAlbums}>
           All Albums
+        </button>
+        <button className="all-albums-btn" onClick={() => setOpen({ tab: "backdrop", slot: firstEmpty })}>
+          Customize
         </button>
         <button className="all-albums-btn settings-btn" aria-label="Settings" onClick={onSettings}>
           <NavIcon kind="settings" />

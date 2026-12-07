@@ -6,6 +6,7 @@ import {
   redirectTo,
   signInExistingGoogle,
   signInGoogle,
+  deleteAccount,
   signOut,
   withoutAuthError,
 } from "./account";
@@ -82,4 +83,20 @@ it("signOut signs out", async () => {
   const { auth, db } = fakeAuth();
   await signOut(db);
   expect(auth.signOut).toHaveBeenCalledOnce();
+});
+
+it("deleteAccount deletes the user's account, then signs out", async () => {
+  const { auth, db } = fakeAuth();
+  const rpc = vi.fn(async () => ({ data: null, error: null }));
+  Object.assign(db, { rpc });
+  expect(await deleteAccount(db)).toBeNull();
+  expect(rpc).toHaveBeenCalledWith("delete_my_account");
+  expect(auth.signOut).toHaveBeenCalledOnce();
+});
+
+it("deleteAccount reports a failure and stays signed in", async () => {
+  const { auth, db } = fakeAuth();
+  Object.assign(db, { rpc: vi.fn(async () => ({ data: null, error: { message: "nope" } })) });
+  expect(await deleteAccount(db)).toBe("nope");
+  expect(auth.signOut).not.toHaveBeenCalled();
 });

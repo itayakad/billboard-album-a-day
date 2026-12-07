@@ -67,3 +67,14 @@ export async function signInGoogle(db: SupabaseClient): Promise<string | null> {
 export async function signOut(db: SupabaseClient): Promise<void> {
   await db.auth.signOut();
 }
+
+/**
+ * Deletes the signed-in (or anonymous) account and everything stored with it: the delete_my_account()
+ * database function removes the user, and their profile, days and ratings rows go with it. Then signs out.
+ */
+export async function deleteAccount(db: SupabaseClient): Promise<string | null> {
+  const { error } = await db.rpc("delete_my_account");
+  if (error) return error.message;
+  await db.auth.signOut();
+  return null;
+}

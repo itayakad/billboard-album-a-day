@@ -62,8 +62,12 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     expect(container.querySelector(".collection")).not.toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Settings" }));
-    expect(container.querySelector(".settings")).not.toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Back to profile" }));
+    // Settings slides up over Profile, like Customize
+    const sheet = screen.getByRole("dialog", { name: "Settings" });
+    expect(sheet.querySelector(".settings")).not.toBeNull();
+    expect(container.querySelector(".topbar .date")).toHaveTextContent("Profile");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Settings" })).toBeNull();
     expect(container.querySelector(".collection")).not.toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Today" }));
     expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
@@ -79,6 +83,21 @@ describe("App", () => {
     const today = screen.getByRole("button", { name: "Today" });
     expect(today).not.toBe(profile);
     expect(today).not.toHaveFocus(); // no focus ring carried over to the new screen
+  });
+
+  it("Delete account erases this device's ratings (keeping the music provider)", async () => {
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({ version: 2, provider: "apple", days: { "2026-12-02": { albumId: "a1", heat: 80 } } }),
+    );
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete account" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    await waitFor(() => expect(JSON.parse(localStorage.getItem(KEY)!).days).toEqual({}));
+    expect(JSON.parse(localStorage.getItem(KEY)!).provider).toBe("apple");
   });
 
   it("draws no status-bar color strip (the page runs under the translucent status bar)", async () => {
@@ -112,7 +131,9 @@ describe("App", () => {
     expect(screen.getByText("All 3 Albums")).toBeInTheDocument(); // title counts the catalogue
     expect(document.querySelector(".page-sky")).toHaveClass("sky-sunset"); // themed like Collection
     expect(document.querySelector(".app")).toHaveClass("theme-sunset");
-    fireEvent.click(screen.getByRole("button", { name: "Back to profile" }));
+    expect(document.querySelector(".topbar .cal-btn")).not.toBeNull(); // calendar + centered title
+    expect(screen.queryByRole("button", { name: "Back to profile" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     expect(document.querySelector(".collection")).not.toBeNull();
   });
 
@@ -161,7 +182,7 @@ describe("App", () => {
     expect(saved.albumRatings.a3).toMatchObject({ heat: 82, date: "2026-12-03" });
     fireEvent.click(screen.getByRole("button", { name: "Back to all albums" }));
     expect(screen.getByRole("searchbox")).toHaveValue("tragic");
-    fireEvent.click(screen.getByRole("button", { name: "Back to profile" }));
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     expect(document.querySelector(".cf-card")).toHaveAttribute("aria-label", "Tragic Kingdom"); // now in Your Albums
   });
 

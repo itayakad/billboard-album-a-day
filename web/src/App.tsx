@@ -9,6 +9,7 @@ import type { Sync } from "./lib/sync";
 import type { Account } from "./lib/account";
 import { AuthScreen } from "./components/AuthScreen";
 import { NavIcon } from "./components/NavIcon";
+import { Sheet } from "./components/Sheet";
 import { usePageColor } from "./lib/pageColor";
 
 const SYNC_ENABLED = import.meta.env.MODE !== "test";
@@ -27,13 +28,12 @@ import { historyIds, pickShuffle } from "./lib/shuffle";
 import { played, share, shareText, streak } from "./lib/share";
 import { monthDay } from "./lib/calendar";
 
-type Tab = "today" | "collection" | "catalog" | "settings" | "account";
+type Tab = "today" | "collection" | "catalog" | "account";
 
 const TAB_LABEL: Record<Tab, string> = {
   today: "Today",
   collection: "Profile",
   catalog: "All Albums",
-  settings: "Settings",
   account: "Account",
 };
 
@@ -92,6 +92,7 @@ export default function App() {
   // changes in the background. Off in tests. The app never waits on it; localStorage stays the source.
   const sync = useRef<Sync | null>(null);
   const [account, setAccount] = useState<Account | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [db, setDb] = useState<Sync["db"] | null>(null);
   useEffect(() => {
     if (!SYNC_ENABLED) return;
@@ -162,7 +163,7 @@ export default function App() {
   // On Collection, All Albums, Settings and Account, the chosen backdrop's sky fills the page (and themes
   // menus and buttons). The page draws under the translucent status bar, so it colors that area too.
   const collectionSky =
-    (tab === "collection" || tab === "catalog" || tab === "settings" || tab === "account") && !viewingCatalogAlbum
+    (tab === "collection" || tab === "catalog" || tab === "account") && !viewingCatalogAlbum
       ? (state.backdrop ?? "sunset")
       : null;
   // the color at the top of this screen, for iOS's fade under the status bar (lib/pageColor.ts)
@@ -275,11 +276,14 @@ export default function App() {
                 ←
               </button>
             ) : (
-              (tab === "catalog" || tab === "account" || tab === "settings") && (
+              tab === "account" && (
                 <button
                   className="link back"
-                  onClick={() => setTab(tab === "account" ? "settings" : "collection")}
-                  aria-label={tab === "account" ? "Back to settings" : "Back to profile"}
+                  onClick={() => {
+                    setTab("collection");
+                    setSettingsOpen(true);
+                  }}
+                  aria-label="Back to settings"
                 >
                   ←
                 </button>
@@ -290,11 +294,12 @@ export default function App() {
                 <CalendarButton onClick={() => setCalOpen(true)} />
                 <FitDate key={shownDate} date={shownDate} />
               </>
-            ) : tab === "collection" && !viewingCatalogAlbum ? (
+            ) : (tab === "collection" || tab === "catalog") && !viewingCatalogAlbum ? (
+              // like Today: calendar on the left, title centered between the two buttons
               <>
                 <CalendarButton onClick={() => setCalOpen(true)} />
                 <span className="date" key={tab}>
-                  Profile
+                  {tab === "catalog" ? `All ${albums.length} Albums` : TAB_LABEL[tab]}
                 </span>
               </>
             ) : (
@@ -303,7 +308,8 @@ export default function App() {
               </span>
             )}
           </div>
-          {tab === "today" && !viewingCatalogAlbum ? (
+          {(tab === "today" || tab === "catalog") && !viewingCatalogAlbum ? (
+            // Today → Profile; All Albums and Settings (opened from Profile) → back to Profile
             <button
               key="profile"
               className="menu-btn nav-btn"
@@ -379,7 +385,7 @@ export default function App() {
                 onRushmore={(rushmore) => setState((s) => ({ ...s, rushmore }))}
                 onBackdrop={(backdrop) => setState((s) => ({ ...s, backdrop }))}
                 onAllAlbums={() => setTab("catalog")}
-                onSettings={() => setTab("settings")}
+                onSettings={() => setSettingsOpen(true)}
               />
             </div>
           )}
@@ -401,14 +407,18 @@ export default function App() {
             </div>
           )}
           {tab === "account" && <AuthScreen onGoogle={() => googleSignIn(db)} />}
-          {tab === "settings" && (
+        </main>
+        {settingsOpen && (
+          <Sheet title="Settings" onClose={() => setSettingsOpen(false)}>
             <Settings
               state={state}
               onProvider={(provider) => setState((s) => ({ ...s, provider }))}
               onUnit={(unit) => setState((s) => ({ ...s, unit }))}
-              onImport={(s) => setState((cur) => ({ ...s, provider: s.provider ?? cur.provider }))}
               account={account}
-              onOpenAccount={() => setTab("account")}
+              onOpenAccount={() => {
+                setSettingsOpen(false);
+                setTab("account");
+              }}
               onSignOut={async () => {
                 const db = sync.current?.db;
                 if (!db) return;
@@ -416,13 +426,22 @@ export default function App() {
                 await signOut(db);
                 window.location.reload();
               }}
-              onReset={() => {
-                setState((s) => ({ ...emptyState(), provider: s.provider }));
+              onDeleteAccount={async () => {
+                // delete the account (and its backed-up data) first, so the next sync can't restore it
+                const db = sync.current?.db;
+                if (db) {
+                  const { deleteAccount } = await import("./lib/account");
+                  await deleteAccount(db);
+                }
+                const fresh = { ...emptyState(), provider: state.provider };
+                save(fresh);
+                setState(fresh);
                 setOpenDate(null);
+                if (db) window.location.reload(); // start again with a new anonymous backup
               }}
             />
-          )}
-        </main>
+          </Sheet>
+        )}
         {resultFor === shownDate && dayEntry?.game?.result && (
           <ResultSheet
             album={album}

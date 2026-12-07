@@ -4702,3 +4702,91 @@ body,
 .topbar .back:hover {
   border-color: rgba(255, 255, 255, 0.1);
 }
+
+/* Settings as rows (Settings.tsx): label on the left, choices on the right; Account shows who's signed
+   in, then full-width Sign in/out and Delete account rows. */
+.settings-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.settings-rows h3 {
+  margin: 0 !important;
+  font-size: 1.05rem;
+}
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+}
+.set-choices {
+  display: flex;
+  gap: 8px;
+}
+.settings .set-choice {
+  width: 56px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 1rem;
+  opacity: 0.6;
+}
+.settings .set-choice.selected {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+.set-account {
+  margin-top: 8px;
+}
+.set-sub {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+  overflow-wrap: anywhere;
+}
+.settings .set-wide {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  font-weight: 600;
+}
+.settings .set-danger {
+  color: #ff8a80 !important;
+}
+.set-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.set-confirm .set-choices button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+/* Account row: "Signed in as …" on the same line as the Account label, right-aligned, cut off with "…" */
+.set-account .set-sub {
+  margin: 0;
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.set-account h3 {
+  flex: none;
+}
+
+/* Settings choice buttons: the selected one is shown by its outline only; text stays white
+   (button.selected turns text gold elsewhere, which made °F look different from °C). */
+.settings .set-choice,
+.settings .set-choice.selected,
+.app[class*="theme-"] .settings .set-choice.selected {
+  color: #fff !important;
+}

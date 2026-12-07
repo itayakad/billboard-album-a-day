@@ -55,10 +55,14 @@ describe("Collection", () => {
     expect(onOpen).toHaveBeenCalledWith("a1");
   });
 
-  it("opens Settings from the gear next to All Albums", () => {
-    const { onSettings } = setup();
+  it("orders the buttons All Albums, Customize, Settings gear", () => {
+    const { onSettings, container } = setup();
     const gear = screen.getByRole("button", { name: "Settings" });
-    expect(screen.getByRole("button", { name: /All Albums/ }).nextElementSibling).toBe(gear);
+    expect(
+      [...container.querySelectorAll(".col-buttons > button")].map(
+        (b) => b.textContent || b.getAttribute("aria-label"),
+      ),
+    ).toEqual(["All Albums", "Customize", "Settings"]);
     fireEvent.click(gear);
     expect(onSettings).toHaveBeenCalled();
   });
@@ -132,7 +136,7 @@ describe("Collection", () => {
     expect(container.querySelector(".collection")).toHaveClass("theme-sunset"); // menus and buttons follow it
     expect(screen.queryByRole("button", { name: "Change backdrop" })).toBeNull(); // no pencil on the graph
     const customize = screen.getByRole("button", { name: "Customize" });
-    expect(customize.nextElementSibling).toBe(screen.getByRole("button", { name: /All Albums/ }));
+    expect(customize.previousElementSibling).toBe(screen.getByRole("button", { name: /All Albums/ }));
     expect(screen.getByRole("button", { name: /All Albums/ })).toHaveTextContent(/^All Albums$/); // no chevron
     fireEvent.click(customize);
     const sheet = screen.getByRole("dialog", { name: "Customize" });

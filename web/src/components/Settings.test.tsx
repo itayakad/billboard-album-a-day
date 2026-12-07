@@ -1,78 +1,84 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Settings } from "./Settings";
+import type { Account } from "../lib/account";
 
 const state = { version: 2 as const, provider: "spotify" as const, unit: "F" as const, days: {} };
-const noop = () => {};
+
+function setup(over: { state?: typeof state | { version: 2; days: object }; account?: Account | null } = {}) {
+  const props = {
+    onProvider: vi.fn(),
+    onUnit: vi.fn(),
+    onOpenAccount: vi.fn(),
+    onSignOut: vi.fn(async () => {}),
+    onDeleteAccount: vi.fn(async () => {}),
+  };
+  const r = render(
+    <Settings state={(over.state ?? state) as typeof state} account={over.account ?? null} {...props} />,
+  );
+  return { ...props, ...r };
+}
 
 describe("Settings", () => {
-  it("switches provider and temperature unit", () => {
-    const onProvider = vi.fn(),
-      onUnit = vi.fn();
-    render(<Settings state={state} onProvider={onProvider} onUnit={onUnit} onImport={noop} onReset={noop} />);
-    expect(screen.getByRole("button", { name: "Fahrenheit (°F)" })).toHaveClass("selected");
-    fireEvent.click(screen.getByRole("button", { name: "Celsius (°C)" }));
+  it("puts each setting on one row: label left, choices right", () => {
+    const { container } = setup();
+    const rows = [...container.querySelectorAll(".set-row")];
+    expect(rows.map((r) => r.querySelector("h3")?.textContent)).toEqual(["Music Provider", "Temperature", "Account"]);
+    expect(rows[0].querySelectorAll(".set-choice")).toHaveLength(2);
+    expect(rows[1].querySelectorAll(".set-choice")).toHaveLength(2);
+  });
+
+  it("switches provider (logo buttons) and temperature unit (°F / °C)", () => {
+    const { onProvider, onUnit } = setup();
+    expect(screen.getByRole("button", { name: "Fahrenheit" })).toHaveTextContent("°F");
+    expect(screen.getByRole("button", { name: "Fahrenheit" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Celsius" }));
     expect(onUnit).toHaveBeenCalledWith("C");
     fireEvent.click(screen.getByRole("button", { name: "Apple Music" }));
     expect(onProvider).toHaveBeenCalledWith("apple");
   });
 
   it("shows Spotify as selected when no provider was chosen", () => {
-    render(
-      <Settings state={{ version: 2, days: {} }} onProvider={noop} onUnit={noop} onImport={noop} onReset={noop} />,
-    );
+    setup({ state: { version: 2, days: {} } });
     expect(screen.getByRole("button", { name: "Spotify" })).toHaveClass("selected");
     expect(screen.getByRole("button", { name: "Apple Music" })).not.toHaveClass("selected");
   });
 
-  it("asks before erasing ratings", () => {
-    const onReset = vi.fn();
-    render(<Settings state={state} onProvider={noop} onUnit={noop} onImport={noop} onReset={onReset} />);
-    fireEvent.click(screen.getByRole("button", { name: /Erase my ratings/ }));
-    expect(onReset).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "Yes, erase my ratings" }));
-    expect(onReset).toHaveBeenCalledOnce();
+  it("has no backup-file section", () => {
+    setup();
+    expect(screen.queryByText(/Backup/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Export" })).toBeNull();
   });
 
   it("waits for the backup before offering sign-in", () => {
-    render(<Settings state={state} onProvider={noop} onUnit={noop} onImport={noop} onReset={noop} account={null} />);
+    setup({ account: null });
     expect(screen.queryByRole("button", { name: "Sign in" })).toBeNull();
-    expect(screen.getByText(/Sign-in appears once/)).toBeInTheDocument();
+    expect(screen.getByText("Your ratings live in this browser.")).toBeInTheDocument();
   });
 
-  it("opens the account screen from an anonymous account", () => {
-    const onOpenAccount = vi.fn();
-    render(
-      <Settings
-        state={state}
-        onProvider={noop}
-        onUnit={noop}
-        onImport={noop}
-        onReset={noop}
-        account={{ anonymous: true, email: null }}
-        onOpenAccount={onOpenAccount}
-      />,
-    );
+  it("opens the sign-in screen from an anonymous account", () => {
+    const { onOpenAccount } = setup({ account: { anonymous: true, email: null } });
+    expect(screen.getByText("Not signed in")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
     expect(onOpenAccount).toHaveBeenCalledOnce();
   });
 
-  it("shows the signed-in email and signs out", async () => {
-    const onSignOut = vi.fn(async () => {});
-    render(
-      <Settings
-        state={state}
-        onProvider={noop}
-        onUnit={noop}
-        onImport={noop}
-        onReset={noop}
-        account={{ anonymous: false, email: "a@b.co" }}
-        onSignOut={onSignOut}
-      />,
-    );
-    expect(screen.getByText(/Signed in as a@b.co/)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Sign in" })).toBeNull();
+  it("shows who is signed in and signs out", async () => {
+    const { onSignOut } = setup({ account: { anonymous: false, email: "a@b.co" } });
+    const who = screen.getByText("a@b.co"); // just the email
+    expect(who.closest(".set-row")!.querySelector("h3")).toHaveTextContent("Account"); // same row
+    expect(who).toHaveAttribute("title", "a@b.co");
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
     await waitFor(() => expect(onSignOut).toHaveBeenCalledOnce());
+  });
+
+  it("asks before deleting the account", async () => {
+    const { onDeleteAccount } = setup({ account: { anonymous: false, email: "a@b.co" } });
+    fireEvent.click(screen.getByRole("button", { name: "Delete account" }));
+    expect(onDeleteAccount).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete account" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    await waitFor(() => expect(onDeleteAccount).toHaveBeenCalledOnce());
   });
 });
