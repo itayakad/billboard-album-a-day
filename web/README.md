@@ -132,7 +132,10 @@ refreshes the cached page and reloads. This is what keeps iPhone Home Screen ins
 - **iOS Home Screen:** `index.html` uses an _opaque_ status bar (`apple-mobile-web-app-status-bar-style`
   = `black`). With `black-translucent`, iOS 26+ reports a viewport shorter than the screen and stops
   drawing at that edge (WebKit 301108 / 301994), which cut off the bottom. Don't switch back to
-  translucent. `lib/viewport.ts` sets `--app-h` from the visible height; use `var(--app-h, 100dvh)`
+  translucent in `index.html` until `preview.html` (same app, `black-translucent`, its own
+  `manifest-preview.webmanifest`; issue #23) has been checked on a real iPhone Home Screen. In that mode
+  `<html>` gets `.translucent`, the tint strip is hidden and `--app-h` uses the screen height in portrait.
+  Both pages link a web manifest and icons in `public/icons/`. `lib/viewport.ts` sets `--app-h` from the visible height; use `var(--app-h, 100dvh)`
   rather than `100dvh`. iOS reads the status-bar setting when the app is added, so testing a change to it
   means re-adding the app to the Home Screen.
 
