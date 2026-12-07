@@ -1,5 +1,13 @@
 import type { Album, AppState, BackdropId } from "../types";
 
+/** Top color of each backdrop's sky (matches the .page-sky gradients in styles.css). */
+export const SKY_TOP: Record<BackdropId, string> = {
+  sunset: "#b04a28",
+  night: "#37296f",
+  retro: "#48144f",
+  alpine: "#7fa6cc",
+};
+
 export const BACKDROPS: { id: BackdropId; label: string }[] = [
   { id: "sunset", label: "Sunset Peaks" },
   { id: "night", label: "Night Sky" },

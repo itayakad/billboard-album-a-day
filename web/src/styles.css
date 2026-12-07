@@ -4473,3 +4473,18 @@ body,
 .page-sky.sky-alpine {
   background: linear-gradient(#3f6c9c, #a9c8e4 45%, #6f8ca8 75%, #4a6178);
 }
+
+/* No darker band at the top either: each sky starts at (almost) its main color and only darkens
+   gently toward the bottom. */
+.page-sky.sky-sunset {
+  background: linear-gradient(#b04a28, #c0522a 40%, #8a3a22 80%, #6a2a1a);
+}
+.page-sky.sky-night {
+  background: linear-gradient(#37296f, #3b2c74 40%, #2c2464 80%, #221c4c);
+}
+.page-sky.sky-retro {
+  background: linear-gradient(#48144f, #4c1559 40%, #3d1149 80%, #300d3a);
+}
+.page-sky.sky-alpine {
+  background: linear-gradient(#7fa6cc, #a9c8e4 40%, #7593b0 80%, #56708a);
+}

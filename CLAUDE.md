@@ -86,7 +86,9 @@ Python scripts run from the repo root and read keys from `.env` (gitignored; nev
 - **`styles.css`: later rules win.** Search for every rule on a selector before changing it, and append
   new overrides at the end with a comment.
 - iOS Home Screen: translucent status bar plus a web manifest (`web/index.html`); the page draws under the
-  clock, so pad tops with `env(safe-area-inset-top)`, and don't add a status-bar color strip. Use
+  clock, so pad tops with `env(safe-area-inset-top)`, and don't add a status-bar color strip. iOS 26 fades
+  the area under the clock using the page background color, so `lib/pageColor.ts` sets it to the color at
+  the top of the current screen (`SKY_TOP` must match the `.page-sky` gradients). Use
   `var(--app-h, 100dvh)`, not `100dvh` (it works around an iOS 26 short-viewport bug).
 - Album ids are `sha1(normalize(title)|normalize(performer))[:10]`; key new per-album data on them.
 - Blurb prompt changes: test with `--id … --force --no-save` (prints, saves nothing) before regenerating real blurbs.

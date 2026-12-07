@@ -63,6 +63,8 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     fireEvent.click(screen.getByRole("menuitem", { name: /Collection/ }));
     expect(container.querySelector(".status-tint")).toBeNull();
+    // iOS colors its fade under the status bar from the page background: the sky's top color
+    expect(document.documentElement.style.backgroundColor).toBe("rgb(176, 74, 40)");
   });
 
   it("themes Settings with the backdrop's sky, like Collection", async () => {

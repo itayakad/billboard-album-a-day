@@ -8,6 +8,7 @@ import { emptyState, load, save } from "./lib/storage";
 import type { Sync } from "./lib/sync";
 import type { Account } from "./lib/account";
 import { AuthScreen } from "./components/AuthScreen";
+import { usePageColor } from "./lib/pageColor";
 
 const SYNC_ENABLED = import.meta.env.MODE !== "test";
 import { AlbumDetail } from "./components/AlbumDetail";
@@ -16,7 +17,7 @@ import { UnitContext, defaultUnit } from "./lib/units";
 import { Settings } from "./components/Settings";
 import { Collection } from "./components/Collection";
 import { Catalog } from "./components/Catalog";
-import { albumDay, rated as ratedAlbums } from "./lib/collection";
+import { SKY_TOP, albumDay, rated as ratedAlbums } from "./lib/collection";
 import { loadAlbums } from "./lib/data";
 import { SnippetGame } from "./components/SnippetGame";
 import { giveUp, needsGame, newGame, play } from "./lib/game";
@@ -179,6 +180,8 @@ export default function App() {
     (tab === "collection" || tab === "catalog" || tab === "settings" || tab === "account") && !viewingCatalogAlbum
       ? (state.backdrop ?? "sunset")
       : null;
+  // the color at the top of this screen, for iOS's fade under the status bar (lib/pageColor.ts)
+  usePageColor(albumView && colors ? tint(colors[0]) : collectionSky ? SKY_TOP[collectionSky] : "#111214");
 
   if (error)
     return (

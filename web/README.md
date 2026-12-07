@@ -50,6 +50,7 @@ src/
                         loaded with dynamic import from App.tsx, off in tests. localStorage stays the source of truth
     heat.ts             heat tiers, emoji, colors, gradient
     units.ts            °F/°C display of heat, default by locale, UnitContext
+    pageColor.ts        <html> background + theme-color = the top color of the current screen (iOS 26 status-bar fade)
     viewport.ts         --app-h from the visible height; .standalone class for Home Screen mode
     autoUpdate.ts       reloads into a new deploy (compares version.json build ids)
     runtime.ts          formatRuntime(): album length text for the Length stat ("1 hr 12 min")
@@ -111,7 +112,9 @@ when the album changes. Stat cards and the blurb panel turn translucent while ti
 albums without artwork, fall back to the plain dark background.
 
 **Status bar.** The Home Screen app uses a translucent status bar, so the page itself (glow, sky,
-menu scrim, sheets) draws behind the clock and Dynamic Island. There is no separate status-bar color.
+menu scrim, sheets) draws behind the clock and Dynamic Island. iOS 26 adds a soft fade under the
+status bar colored from the page background, so `lib/pageColor.ts` sets `<html>`'s background and
+`theme-color` to the current screen's top color (album tint on Today, `SKY_TOP` on Collection/Settings).
 
 **Auto-update.** Each build writes `dist/version.json` with a build id that is also baked into the
 bundle. When the app opens or regains focus it fetches `version.json` (no-store); if the ids differ it
