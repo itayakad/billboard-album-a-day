@@ -4693,3 +4693,12 @@ body,
   outline: 2px solid rgba(255, 255, 255, 0.8);
   outline-offset: 2px;
 }
+
+/* The real cause of the dark ring: the global button:hover border (var(--muted)). iOS keeps :hover on
+   the last tapped spot, so the Today button that appears where Profile was tapped looked "hovered".
+   Top-bar buttons keep their normal border on hover. */
+.topbar .menu-btn:hover,
+.topbar .cal-btn:hover,
+.topbar .back:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+}
