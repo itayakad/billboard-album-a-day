@@ -7,8 +7,11 @@ import { FitDate } from "./components/FitDate";
 import { emptyState, load, save } from "./lib/storage";
 import type { Sync } from "./lib/sync";
 import type { Account } from "./lib/account";
+import { AuthScreen, type AuthActions } from "./components/AuthScreen";
 
 const SYNC_ENABLED = import.meta.env.MODE !== "test";
+// opened from a password-reset email: read before supabase-js consumes the URL hash
+const RECOVERY = /(^|[#&])type=recovery(&|$)/.test(window.location.hash);
 import { AlbumDetail } from "./components/AlbumDetail";
 import { albumTheme, tint } from "./lib/colors";
 import { useStatusTint } from "./lib/statusTint";
@@ -26,8 +29,8 @@ import { historyIds, pickShuffle } from "./lib/shuffle";
 import { played, share, shareText, streak } from "./lib/share";
 import { monthDay } from "./lib/calendar";
 
-type Tab = "today" | "collection" | "catalog" | "settings";
-type MenuTab = Exclude<Tab, "catalog">;
+type Tab = "today" | "collection" | "catalog" | "settings" | "account";
+type MenuTab = Exclude<Tab, "catalog" | "account">;
 
 function MenuIcon({ tab }: { tab: MenuTab }) {
   const p = {
@@ -68,8 +71,27 @@ const TAB_LABEL: Record<Tab, string> = {
   collection: "Collection",
   catalog: "All Albums",
   settings: "Settings",
+  account: "Account",
 };
 const MENU: MenuTab[] = ["today", "collection", "settings"];
+
+/** Account actions for AuthScreen; the account code and Supabase load only when used. */
+function authActions(db: Sync["db"] | null): AuthActions {
+  const offline = "Can't reach the server right now. Try again in a moment.";
+  const withDb =
+    <A extends unknown[], R>(f: (m: typeof import("./lib/account"), db: Sync["db"], ...a: A) => Promise<R>) =>
+    async (...a: A): Promise<R | string> => {
+      if (!db) return offline;
+      return f(await import("./lib/account"), db, ...a);
+    };
+  return {
+    google: withDb((m, db) => m.signInGoogle(db)),
+    signIn: withDb((m, db, e: string, p: string) => m.signIn(db, e, p)),
+    signUp: withDb((m, db, e: string, p: string) => m.signUp(db, e, p)),
+    forgot: withDb((m, db, e: string) => m.forgotPassword(db, e)) as AuthActions["forgot"],
+    reset: withDb((m, db, p: string) => m.setPassword(db, p)),
+  };
+}
 
 export default function App() {
   const [albums, setAlbums] = useState<Album[] | null>(null);
@@ -99,6 +121,7 @@ export default function App() {
   // changes in the background. Off in tests. The app never waits on it; localStorage stays the source.
   const sync = useRef<Sync | null>(null);
   const [account, setAccount] = useState<Account | null>(null);
+  const [db, setDb] = useState<Sync["db"] | null>(null);
   useEffect(() => {
     if (!SYNC_ENABLED) return;
     const snapshot = state; // the state loaded from localStorage
@@ -110,6 +133,8 @@ export default function App() {
       sync.current = s;
       const { accountOf } = await import("./lib/account");
       setAccount(accountOf(s.user));
+      setDb(s.db);
+      if (RECOVERY) setTab("account");
       // add what other devices saved (local wins on overlap); anything changed meanwhile is pushed below
       setState((cur) => (cur === snapshot ? merged : merge(cur, s.remote!)));
     });
@@ -158,7 +183,7 @@ export default function App() {
   // On Collection, All Albums and Settings, the chosen backdrop's sky fills the page (and themes menus and buttons),
   // so the status bar takes its top color.
   const collectionSky =
-    (tab === "collection" || tab === "catalog" || tab === "settings") && !viewingCatalogAlbum
+    (tab === "collection" || tab === "catalog" || tab === "settings" || tab === "account") && !viewingCatalogAlbum
       ? (state.backdrop ?? "sunset")
       : null;
   const topColor = albumView && colors ? tint(colors[0]) : collectionSky ? SKY_TOP[collectionSky] : "#111214";
@@ -288,8 +313,12 @@ export default function App() {
                 ←
               </button>
             ) : (
-              tab === "catalog" && (
-                <button className="link back" onClick={() => setTab("collection")} aria-label="Back to collection">
+              (tab === "catalog" || tab === "account") && (
+                <button
+                  className="link back"
+                  onClick={() => setTab(tab === "account" ? "settings" : "collection")}
+                  aria-label={tab === "account" ? "Back to settings" : "Back to collection"}
+                >
                   ←
                 </button>
               )
@@ -431,6 +460,16 @@ export default function App() {
               />
             </div>
           )}
+          {tab === "account" && (
+            <AuthScreen
+              initialMode={RECOVERY ? "reset" : "signin"}
+              actions={authActions(db)}
+              onDone={() => {
+                // a different account (or a newly linked one): reload so sync merges this device's data into it
+                window.location.replace(window.location.pathname + window.location.search);
+              }}
+            />
+          )}
           {tab === "settings" && (
             <Settings
               state={state}
@@ -438,18 +477,7 @@ export default function App() {
               onUnit={(unit) => setState((s) => ({ ...s, unit }))}
               onImport={(s) => setState((cur) => ({ ...s, provider: s.provider ?? cur.provider }))}
               account={account}
-              onGoogle={async () => {
-                const db = sync.current?.db;
-                if (!db) return "Can't reach the server right now.";
-                const { signInGoogle } = await import("./lib/account");
-                return signInGoogle(db);
-              }}
-              onEmail={async (email) => {
-                const db = sync.current?.db;
-                if (!db) return "Can't reach the server right now.";
-                const { signInEmail } = await import("./lib/account");
-                return signInEmail(db, email);
-              }}
+              onOpenAccount={() => setTab("account")}
               onSignOut={async () => {
                 const db = sync.current?.db;
                 if (!db) return;

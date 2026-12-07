@@ -12,34 +12,14 @@ interface Props {
   onReset: () => void;
   /** null until the backup has connected (or if it can't) */
   account?: Account | null;
-  /** Each returns an error/status message to show, or null when the page is leaving for Google. */
-  onGoogle?: () => Promise<string | null>;
-  onEmail?: (email: string) => Promise<string>;
+  /** opens the sign-in / create-account screen */
+  onOpenAccount?: () => void;
   onSignOut?: () => Promise<void>;
 }
 
-export function Settings({
-  state,
-  onProvider,
-  onUnit,
-  onImport,
-  onReset,
-  account,
-  onGoogle,
-  onEmail,
-  onSignOut,
-}: Props) {
+export function Settings({ state, onProvider, onUnit, onImport, onReset, account, onOpenAccount, onSignOut }: Props) {
   const [msg, setMsg] = useState("");
-  const [email, setEmail] = useState("");
-  const [authMsg, setAuthMsg] = useState("");
   const [busy, setBusy] = useState(false);
-  const run = async (f: () => Promise<string | null | void>) => {
-    setBusy(true);
-    setAuthMsg("");
-    const m = await f();
-    setAuthMsg(m ?? "");
-    setBusy(false);
-  };
   const [confirmReset, setConfirmReset] = useState(false);
 
   return (
@@ -73,42 +53,29 @@ export function Settings({
             Signed in{account.email ? ` as ${account.email}` : ""}. Your ratings sync across your devices.
           </p>
           <div className="row">
-            <button className="secondary" disabled={busy} onClick={() => onSignOut && void run(onSignOut)}>
+            <button
+              className="secondary"
+              disabled={busy}
+              onClick={() => {
+                if (!onSignOut) return;
+                setBusy(true);
+                void onSignOut().finally(() => setBusy(false));
+              }}
+            >
               Sign out
             </button>
           </div>
         </>
       ) : account ? (
         <>
-          <p className="muted small">Your ratings are backed up. Sign in to keep them on all your devices.</p>
+          <p className="muted small">Sign in to keep your ratings, streak and game results on all your devices.</p>
           <div className="row">
-            <button disabled={busy} onClick={() => onGoogle && void run(onGoogle)}>
-              Continue with Google
-            </button>
+            <button onClick={onOpenAccount}>Sign in or create account</button>
           </div>
-          <form
-            className="row account-email"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (onEmail) void run(() => onEmail(email));
-            }}
-          >
-            <input
-              type="email"
-              placeholder="you@example.com"
-              aria-label="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <button className="secondary" type="submit" disabled={busy || !email}>
-              Email me a link
-            </button>
-          </form>
         </>
       ) : (
         <p className="muted small">Your ratings live in this browser. Sign-in appears once the backup connects.</p>
       )}
-      {authMsg && <p className="muted small">{authMsg}</p>}
 
       <h3>Backup file</h3>
       <p className="muted small">Export your ratings to a file, or import one.</p>
