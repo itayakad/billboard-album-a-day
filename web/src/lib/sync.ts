@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient, User } from "@supabase/supabase-js";
 import type { AppState, DayEntry } from "../types";
 
 /**
@@ -116,9 +116,11 @@ export function changes(prev: AppState, next: AppState, uid: string) {
 
 export class Sync {
   private uid: string | null = null;
+  /** The signed-in user after start() (anonymous until they sign in with Google or email). */
+  user: User | null = null;
   private synced: AppState | null = null; // the last state the database is known to have
 
-  constructor(private db: SupabaseClient) {}
+  constructor(readonly db: SupabaseClient) {}
 
   /** What the database had at start(), to merge into whatever the app's state is by then. */
   remote: Parameters<typeof merge>[1] | null = null;
@@ -127,14 +129,16 @@ export class Sync {
   async start(local: AppState): Promise<AppState | null> {
     try {
       const { data } = await this.db.auth.getSession();
-      let uid = data.session?.user.id ?? null;
-      if (!uid) {
+      let user = data.session?.user ?? null;
+      if (!user) {
         const { data: signed, error } = await this.db.auth.signInAnonymously();
         if (error) throw error;
-        uid = signed.user?.id ?? null;
+        user = signed.user ?? null;
       }
+      const uid = user?.id ?? null;
       if (!uid) return null;
       this.uid = uid;
+      this.user = user;
       const [p, d, r] = await Promise.all([
         this.db.from("profiles").select().eq("id", uid).maybeSingle(),
         this.db.from("days").select().eq("user_id", uid),

@@ -6,6 +6,7 @@ import { ResultSheet } from "./components/ResultSheet";
 import { FitDate } from "./components/FitDate";
 import { emptyState, load, save } from "./lib/storage";
 import type { Sync } from "./lib/sync";
+import type { Account } from "./lib/account";
 
 const SYNC_ENABLED = import.meta.env.MODE !== "test";
 import { AlbumDetail } from "./components/AlbumDetail";
@@ -97,6 +98,7 @@ export default function App() {
   // Mirror the user's data to Supabase (lib/sync.ts): sign in anonymously, merge and upload once, then push
   // changes in the background. Off in tests. The app never waits on it; localStorage stays the source.
   const sync = useRef<Sync | null>(null);
+  const [account, setAccount] = useState<Account | null>(null);
   useEffect(() => {
     if (!SYNC_ENABLED) return;
     const snapshot = state; // the state loaded from localStorage
@@ -106,6 +108,8 @@ export default function App() {
       const merged = await s.start(snapshot);
       if (!merged) return;
       sync.current = s;
+      const { accountOf } = await import("./lib/account");
+      setAccount(accountOf(s.user));
       // add what other devices saved (local wins on overlap); anything changed meanwhile is pushed below
       setState((cur) => (cur === snapshot ? merged : merge(cur, s.remote!)));
     });
@@ -433,6 +437,26 @@ export default function App() {
               onProvider={(provider) => setState((s) => ({ ...s, provider }))}
               onUnit={(unit) => setState((s) => ({ ...s, unit }))}
               onImport={(s) => setState((cur) => ({ ...s, provider: s.provider ?? cur.provider }))}
+              account={account}
+              onGoogle={async () => {
+                const db = sync.current?.db;
+                if (!db) return "Can't reach the server right now.";
+                const { signInGoogle } = await import("./lib/account");
+                return signInGoogle(db);
+              }}
+              onEmail={async (email) => {
+                const db = sync.current?.db;
+                if (!db) return "Can't reach the server right now.";
+                const { signInEmail } = await import("./lib/account");
+                return signInEmail(db, email);
+              }}
+              onSignOut={async () => {
+                const db = sync.current?.db;
+                if (!db) return;
+                const { signOut } = await import("./lib/account");
+                await signOut(db);
+                window.location.reload();
+              }}
               onReset={() => {
                 setState((s) => ({ ...emptyState(), provider: s.provider }));
                 setOpenDate(null);

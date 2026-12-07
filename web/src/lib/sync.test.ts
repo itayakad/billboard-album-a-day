@@ -103,6 +103,7 @@ describe("sync", () => {
     const s = new Sync(db);
     const merged = await s.start(local);
     expect(auth.signInAnonymously).toHaveBeenCalled();
+    expect(s.user?.id).toBe("u-new");
     expect(merged?.days).toEqual(local.days);
     expect((upserts.days as { date: string }[]).map((d) => d.date).sort()).toEqual(["2026-12-02", "2026-12-03"]);
     expect(upserts.profiles).toHaveLength(1);
