@@ -70,7 +70,7 @@ export function Settings({ state, onProvider, onUnit, onImport, onReset, account
         <>
           <p className="muted small">Sign in to keep your ratings, streak and game results on all your devices.</p>
           <div className="row">
-            <button onClick={onOpenAccount}>Sign in or create account</button>
+            <button onClick={onOpenAccount}>Sign in</button>
           </div>
         </>
       ) : (

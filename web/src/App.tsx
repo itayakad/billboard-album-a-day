@@ -7,11 +7,9 @@ import { FitDate } from "./components/FitDate";
 import { emptyState, load, save } from "./lib/storage";
 import type { Sync } from "./lib/sync";
 import type { Account } from "./lib/account";
-import { AuthScreen, type AuthActions } from "./components/AuthScreen";
+import { AuthScreen } from "./components/AuthScreen";
 
 const SYNC_ENABLED = import.meta.env.MODE !== "test";
-// opened from a password-reset email: read before supabase-js consumes the URL hash
-const RECOVERY = /(^|[#&])type=recovery(&|$)/.test(window.location.hash);
 import { AlbumDetail } from "./components/AlbumDetail";
 import { albumTheme, tint } from "./lib/colors";
 import { useStatusTint } from "./lib/statusTint";
@@ -75,22 +73,11 @@ const TAB_LABEL: Record<Tab, string> = {
 };
 const MENU: MenuTab[] = ["today", "collection", "settings"];
 
-/** Account actions for AuthScreen; the account code and Supabase load only when used. */
-function authActions(db: Sync["db"] | null): AuthActions {
-  const offline = "Can't reach the server right now. Try again in a moment.";
-  const withDb =
-    <A extends unknown[], R>(f: (m: typeof import("./lib/account"), db: Sync["db"], ...a: A) => Promise<R>) =>
-    async (...a: A): Promise<R | string> => {
-      if (!db) return offline;
-      return f(await import("./lib/account"), db, ...a);
-    };
-  return {
-    google: withDb((m, db) => m.signInGoogle(db)),
-    signIn: withDb((m, db, e: string, p: string) => m.signIn(db, e, p)),
-    signUp: withDb((m, db, e: string, p: string) => m.signUp(db, e, p)),
-    forgot: withDb((m, db, e: string) => m.forgotPassword(db, e)) as AuthActions["forgot"],
-    reset: withDb((m, db, p: string) => m.setPassword(db, p)),
-  };
+/** Google sign-in for AuthScreen; the account code loads only when used. */
+async function googleSignIn(db: Sync["db"] | null): Promise<string | null> {
+  if (!db) return "Can't reach the server right now. Try again in a moment.";
+  const { signInGoogle } = await import("./lib/account");
+  return signInGoogle(db);
 }
 
 export default function App() {
@@ -134,7 +121,6 @@ export default function App() {
       const { accountOf } = await import("./lib/account");
       setAccount(accountOf(s.user));
       setDb(s.db);
-      if (RECOVERY) setTab("account");
       // add what other devices saved (local wins on overlap); anything changed meanwhile is pushed below
       setState((cur) => (cur === snapshot ? merged : merge(cur, s.remote!)));
     });
@@ -460,16 +446,7 @@ export default function App() {
               />
             </div>
           )}
-          {tab === "account" && (
-            <AuthScreen
-              initialMode={RECOVERY ? "reset" : "signin"}
-              actions={authActions(db)}
-              onDone={() => {
-                // a different account (or a newly linked one): reload so sync merges this device's data into it
-                window.location.replace(window.location.pathname + window.location.search);
-              }}
-            />
-          )}
+          {tab === "account" && <AuthScreen onGoogle={() => googleSignIn(db)} />}
           {tab === "settings" && (
             <Settings
               state={state}

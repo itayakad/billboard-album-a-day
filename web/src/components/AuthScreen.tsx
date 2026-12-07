@@ -1,34 +1,9 @@
 import { useState } from "react";
-import { MIN_PASSWORD, checkForm } from "../lib/account";
-
-export type AuthMode = "signin" | "signup" | "forgot" | "reset";
-
-/** Each action resolves to a message to show, or null on success (the app takes over from there). */
-export interface AuthActions {
-  google: () => Promise<string | null>;
-  signIn: (email: string, password: string) => Promise<string | null>;
-  signUp: (email: string, password: string) => Promise<string | null>;
-  forgot: (email: string) => Promise<string>;
-  reset: (password: string) => Promise<string | null>;
-}
 
 interface Props {
-  initialMode?: AuthMode;
-  actions: AuthActions;
-  /** sign-in/up/reset succeeded */
-  onDone: () => void;
+  /** resolves to an error to show, or null when the page is leaving for Google */
+  onGoogle: () => Promise<string | null>;
 }
-
-const COPY: Record<AuthMode, { title: string; sub: string; submit: string }> = {
-  signin: { title: "Welcome back", sub: "Sign in to get your ratings on this device.", submit: "Sign in" },
-  signup: {
-    title: "Create your account",
-    sub: "Keep your ratings, streak and game results on every device.",
-    submit: "Create account",
-  },
-  forgot: { title: "Reset your password", sub: "We'll email you a link to set a new one.", submit: "Send link" },
-  reset: { title: "Set a new password", sub: "Choose a password for your account.", submit: "Save password" },
-};
 
 function GoogleLogo() {
   return (
@@ -53,144 +28,34 @@ function GoogleLogo() {
   );
 }
 
-export function AuthScreen({ initialMode = "signin", actions, onDone }: Props) {
-  const [mode, setMode] = useState<AuthMode>(initialMode);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [show, setShow] = useState(false);
+export function AuthScreen({ onGoogle }: Props) {
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<{ text: string; error: boolean } | null>(null);
-  const copy = COPY[mode];
-  const needsEmail = mode !== "reset";
-  const needsPassword = mode !== "forgot";
-
-  const go = (m: AuthMode) => {
-    setMode(m);
-    setMsg(null);
-    setPassword("");
-  };
-
-  const submit = async () => {
-    const bad = mode === "reset" ? null : checkForm(email, needsPassword ? password : null);
-    if (bad) return setMsg({ text: bad, error: true });
-    setBusy(true);
-    setMsg(null);
-    let res: string | null;
-    if (mode === "signin") res = await actions.signIn(email, password);
-    else if (mode === "signup") res = await actions.signUp(email, password);
-    else if (mode === "reset") res = await actions.reset(password);
-    else {
-      setMsg({ text: await actions.forgot(email), error: false });
-      setBusy(false);
-      return;
-    }
-    setBusy(false);
-    if (res === null) return onDone();
-    // sign-up's "check your email" is good news, not an error
-    setMsg({ text: res, error: !/^Almost done/.test(res) });
-  };
+  const [error, setError] = useState<string | null>(null);
 
   const google = async () => {
     setBusy(true);
-    setMsg(null);
-    const res = await actions.google();
+    setError(null);
+    const res = await onGoogle();
     setBusy(false);
-    if (res) setMsg({ text: res, error: true });
+    if (res) setError(res);
   };
 
   return (
     <div className="auth">
-      <h2 className="auth-title">{copy.title}</h2>
-      <p className="auth-sub">{copy.sub}</p>
-
-      {(mode === "signin" || mode === "signup") && (
-        <>
-          <button type="button" className="auth-google" disabled={busy} onClick={() => void google()}>
-            <GoogleLogo />
-            Continue with Google
-          </button>
-          <div className="auth-or">
-            <span>or</span>
-          </div>
-        </>
-      )}
-
-      <form
-        className="auth-form"
-        noValidate
-        onSubmit={(e) => {
-          e.preventDefault();
-          void submit();
-        }}
-      >
-        {needsEmail && (
-          <input
-            type="email"
-            aria-label="Email"
-            placeholder="Email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        )}
-        {needsPassword && (
-          <div className="auth-pw">
-            <input
-              type={show ? "text" : "password"}
-              aria-label="Password"
-              placeholder={mode === "signin" ? "Password" : `Password (${MIN_PASSWORD}+ characters)`}
-              autoComplete={mode === "signin" ? "current-password" : "new-password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-            <button
-              type="button"
-              className="auth-show"
-              aria-label={show ? "Hide password" : "Show password"}
-              onClick={() => setShow((s) => !s)}
-            >
-              {show ? "Hide" : "Show"}
-            </button>
-          </div>
-        )}
-        {mode === "signin" && (
-          <button type="button" className="link auth-forgot" onClick={() => go("forgot")}>
-            Forgot password?
-          </button>
-        )}
-        {msg && (
-          <p className={`auth-msg${msg.error ? " error" : ""}`} role={msg.error ? "alert" : "status"}>
-            {msg.text}
-          </p>
-        )}
-        <button type="submit" className="auth-submit" disabled={busy}>
-          {busy ? "…" : copy.submit}
-        </button>
-      </form>
-
-      {mode !== "reset" && (
-        <p className="auth-switch">
-          {mode === "signup" ? (
-            <>
-              Already have an account?{" "}
-              <button type="button" className="link" onClick={() => go("signin")}>
-                Sign in
-              </button>
-            </>
-          ) : mode === "forgot" ? (
-            <button type="button" className="link" onClick={() => go("signin")}>
-              Back to sign in
-            </button>
-          ) : (
-            <>
-              Don't have an account?{" "}
-              <button type="button" className="link" onClick={() => go("signup")}>
-                Create one
-              </button>
-            </>
-          )}
+      <h2 className="auth-title">Sign in</h2>
+      <p className="auth-sub">Keep your ratings, streak and game results on every device.</p>
+      <button type="button" className="auth-google" disabled={busy} onClick={() => void google()}>
+        <GoogleLogo />
+        Continue with Google
+      </button>
+      {error && (
+        <p className="auth-msg error" role="alert">
+          {error}
         </p>
       )}
+      <p className="auth-note">
+        New here? Continuing with Google creates your account and keeps what you've rated so far.
+      </p>
     </div>
   );
 }

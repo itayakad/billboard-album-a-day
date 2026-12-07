@@ -4407,7 +4407,7 @@ main:has(> .collection) {
   color: rgba(255, 255, 255, 0.6);
 }
 
-/* Account screen (AuthScreen): sign in / create account / forgot / reset, on the Settings sky */
+/* Account screen (AuthScreen): Google sign-in on the Settings sky */
 .auth {
   max-width: 420px;
   margin: 8px auto 0;
@@ -4424,8 +4424,7 @@ main:has(> .collection) {
   margin: 0 0 8px;
   color: rgba(255, 255, 255, 0.78);
 }
-.auth-google,
-.auth-submit {
+.auth-google {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4433,99 +4432,26 @@ main:has(> .collection) {
   width: 100%;
   padding: 14px;
   border-radius: 999px;
+  border: 0;
+  background: #fff;
+  color: #1f1f1f;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
-.auth-google {
-  background: #fff;
-  color: #1f1f1f;
-  border: 0;
-}
-.auth-submit {
-  margin-top: 4px;
-  background: var(--accent);
-  color: #1a1206;
-  border: 0;
-}
-.auth-google:disabled,
-.auth-submit:disabled {
+.auth-google:disabled {
   opacity: 0.6;
-}
-.auth-or {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 14px;
-}
-.auth-or::before,
-.auth-or::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.25);
-}
-.auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.auth-form input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 14px 16px;
-  border-radius: 14px;
-  border: 1px solid var(--theme-line, var(--line));
-  background: color-mix(in srgb, var(--theme-1, #222) 75%, transparent);
-  color: #fff;
-  font: inherit;
-  font-size: 16px;
-}
-.auth-form input::placeholder {
-  color: rgba(255, 255, 255, 0.6);
-}
-.auth-pw {
-  position: relative;
-}
-.auth-pw input {
-  padding-right: 64px;
-}
-.auth-show {
-  position: absolute;
-  right: 6px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: 0;
-  color: rgba(255, 255, 255, 0.75);
-  font: inherit;
-  font-size: 14px;
-  padding: 8px 10px;
-  cursor: pointer;
-}
-.auth .link {
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--accent);
-  font: inherit;
-  cursor: pointer;
-}
-.auth-forgot {
-  align-self: flex-end;
-  font-size: 14px !important;
 }
 .auth-msg {
   margin: 0;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.9);
 }
 .auth-msg.error {
   color: #ff8a80;
 }
-.auth-switch {
-  margin: 8px 0 0;
+.auth-note {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
   text-align: center;
-  color: rgba(255, 255, 255, 0.78);
 }

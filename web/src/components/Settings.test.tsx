@@ -28,7 +28,7 @@ describe("Settings", () => {
 
   it("waits for the backup before offering sign-in", () => {
     render(<Settings state={state} onProvider={noop} onUnit={noop} onImport={noop} onReset={noop} account={null} />);
-    expect(screen.queryByRole("button", { name: "Sign in or create account" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Sign in" })).toBeNull();
     expect(screen.getByText(/Sign-in appears once/)).toBeInTheDocument();
   });
 
@@ -45,7 +45,7 @@ describe("Settings", () => {
         onOpenAccount={onOpenAccount}
       />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Sign in or create account" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
     expect(onOpenAccount).toHaveBeenCalledOnce();
   });
 
@@ -63,7 +63,7 @@ describe("Settings", () => {
       />,
     );
     expect(screen.getByText(/Signed in as a@b.co/)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Sign in or create account" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Sign in" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
     await waitFor(() => expect(onSignOut).toHaveBeenCalledOnce());
   });
