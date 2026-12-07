@@ -16,6 +16,8 @@ const versionFile = (): Plugin => ({
 export default defineConfig({
   plugins: [react(), versionFile()],
   base: "./",
+  // preview.html: the same app with a translucent status bar, to test on the Home Screen (issue #23)
+  build: { rollupOptions: { input: { main: "index.html", preview: "preview.html" } } },
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],

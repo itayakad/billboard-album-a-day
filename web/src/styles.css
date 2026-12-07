@@ -4455,3 +4455,10 @@ main:has(> .collection) {
   color: rgba(255, 255, 255, 0.65);
   text-align: center;
 }
+
+/* Translucent status bar (preview.html, issue #23): the page draws under the clock, so the tint strip
+   isn't needed. Top bar padding already includes env(safe-area-inset-top), which is now the real
+   status-bar height, so the date sits the same distance below the clock as before. */
+.translucent.standalone .status-tint {
+  display: none;
+}
