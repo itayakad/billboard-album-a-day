@@ -5,7 +5,7 @@ import { CalendarSheet } from "./components/CalendarSheet";
 import { FitDate } from "./components/FitDate";
 import { emptyState, load, save } from "./lib/storage";
 import { AlbumDetail } from "./components/AlbumDetail";
-import { tint } from "./lib/colors";
+import { albumTheme, tint } from "./lib/colors";
 import { useStatusTint } from "./lib/statusTint";
 import { UnitContext, defaultUnit } from "./lib/units";
 import { ProviderPicker } from "./components/ProviderPicker";
@@ -66,9 +66,6 @@ const TAB_LABEL: Record<Tab, string> = {
 };
 const MENU: MenuTab[] = ["today", "collection", "settings"];
 
-/** Status bar color over the snippet game: the top of its backdrop glow (styles.css .game::before). */
-const GAME_TOP: Record<string, string> = { sunset: "#3f1a15", night: "#33275f", retro: "#41134c", alpine: "#375d86" };
-
 export default function App() {
   const [albums, setAlbums] = useState<Album[] | null>(null);
   const [error, setError] = useState("");
@@ -120,10 +117,8 @@ export default function App() {
         albumForDate(albums, todayDate).id)
       : undefined;
   const shownAlbum = shownAlbumId ? byId.get(shownAlbumId) : undefined;
-  // While the snippet game hides the day's album, don't tint with its cover colors (that would be a hint).
-  const gameUp =
-    tab === "today" && !viewingCatalogAlbum && !!shownAlbum && needsGame(shownAlbum, state.days[todayDate]);
-  const colors = gameUp ? undefined : shownAlbum?.colors;
+  // The background takes the album's colors during the snippet game too (the user chose this over hiding them).
+  const colors = shownAlbum?.colors;
   const albumView = tab === "today" || viewingCatalogAlbum;
   // Status bar / Dynamic Island color: the glow's top color on an album view, else the plain background.
   // On Collection, All Albums and Settings, the chosen backdrop's sky fills the page (and themes menus and buttons),
@@ -132,13 +127,7 @@ export default function App() {
     (tab === "collection" || tab === "catalog" || tab === "settings") && !viewingCatalogAlbum
       ? (state.backdrop ?? "sunset")
       : null;
-  const topColor = gameUp
-    ? GAME_TOP[state.backdrop ?? "sunset"]
-    : albumView && colors
-      ? tint(colors[0])
-      : collectionSky
-        ? SKY_TOP[collectionSky]
-        : "#111214";
+  const topColor = albumView && colors ? tint(colors[0]) : collectionSky ? SKY_TOP[collectionSky] : "#111214";
   useStatusTint(topColor);
 
   if (error)
@@ -358,6 +347,7 @@ export default function App() {
                   onGiveUp={() => setGame(shownDate, album.id, giveUp)}
                   day={shownDate !== date ? monthDay(shownDate) : undefined}
                   theme={state.backdrop}
+                  vars={albumTheme(album.colors)}
                 />
               ) : (
                 <AlbumDetail
@@ -437,6 +427,7 @@ export default function App() {
             }}
             onClose={() => setCalOpen(false)}
             theme={state.backdrop}
+            vars={albumTheme(colors)}
           />
         )}
       </div>

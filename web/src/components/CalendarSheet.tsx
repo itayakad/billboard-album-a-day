@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { albumForDate } from "../lib/schedule";
 import { monthGrid, monthTitle, months, openable } from "../lib/calendar";
 import type { Album, BackdropId, DayEntry } from "../types";
@@ -17,6 +17,8 @@ interface Props {
   onClose: () => void;
   /** The user's backdrop: the sheet takes its sky colors, like the Collection's sheets. */
   theme?: BackdropId;
+  /** The shown album's colors as theme variables (lib/colors albumTheme), over the backdrop's. */
+  vars?: Record<string, string>;
 }
 
 /** Every day since the first, a month at a time: the album's cover if covers are on, else a blank square. */
@@ -31,6 +33,7 @@ export function CalendarSheet({
   onPick,
   onClose,
   theme = "sunset",
+  vars,
 }: Props) {
   const all = months(today);
   const [i, setI] = useState(Math.max(0, all.indexOf(shown.slice(0, 7))));
@@ -41,6 +44,7 @@ export function CalendarSheet({
       title="Calendar"
       onClose={onClose}
       className={`cal-sheet theme-${theme}`}
+      style={vars as CSSProperties}
       action={
         <label className="cal-toggle">
           <span>Show covers</span>

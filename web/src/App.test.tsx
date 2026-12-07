@@ -207,7 +207,7 @@ describe("App", () => {
     expect(await screen.findByText("Name today's album")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Loose" })).toBeNull();
     expect(screen.queryByText("Loose")).toBeNull(); // not in the menu either
-    expect(document.querySelector(".backdrop.tinted")).toBeNull(); // no color hint while hidden
+    expect(document.querySelector(".backdrop.tinted")).not.toBeNull(); // the album's colors show during the game
     fireEvent.change(screen.getByLabelText("Guess the album"), { target: { value: "tragic" } });
     fireEvent.click(screen.getByRole("option", { name: /Tragic Kingdom/ }));
     expect(screen.getByText("✗ Tragic Kingdom — No Doubt")).toBeInTheDocument();

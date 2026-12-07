@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, type CSSProperties, type ReactNode } from "react";
 
 /** Bottom sheet with a scrim; closes on scrim tap or Escape. */
 export function Sheet({
@@ -7,8 +7,11 @@ export function Sheet({
   onClose,
   action,
   className,
+  style,
   children,
 }: {
+  /** Inline style on the wrapper (e.g. theme variables). */
+  style?: CSSProperties;
   /** Extra class on the sheet's wrapper (e.g. a theme). */
   className?: string;
   title: string;
@@ -26,6 +29,7 @@ export function Sheet({
   return (
     <div
       className={className ? `sheet-wrap ${className}` : "sheet-wrap"}
+      style={style}
       role="dialog"
       aria-modal="true"
       aria-label={title}

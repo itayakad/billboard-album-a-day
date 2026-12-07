@@ -22,3 +22,18 @@ export function tint(hex: string, maxLight = 0.32, minLight = 0.12): string {
   const sat = Math.min(s * 0.85, 0.7);
   return `hsl(${Math.round(h)} ${Math.round(sat * 100)}% ${Math.round(light * 100)}%)`;
 }
+
+/**
+ * The album's colors as the theme variables the calendar and the snippet game use (--theme-1 top of the
+ * gradient, --theme-2 bottom, --theme-line outlines), so they match the album's background glow. Undefined
+ * without colors (they fall back to the backdrop's theme).
+ */
+export function albumTheme(colors?: string[] | null): Record<string, string> | undefined {
+  if (!colors?.length || !/^#[0-9a-f]{6}$/i.test(colors[0])) return undefined;
+  const [h, s] = hexToHsl(colors[0]);
+  return {
+    "--theme-1": tint(colors[0]),
+    "--theme-2": tint(colors[1] ?? colors[0], 0.16, 0.08),
+    "--theme-line": `hsl(${Math.round(h)} ${Math.round(Math.min(s, 0.6) * 100)}% 70% / 0.35)`,
+  };
+}

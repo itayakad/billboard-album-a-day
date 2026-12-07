@@ -4073,8 +4073,8 @@ h2.one-line {
   box-shadow: 0 0 14px rgba(255, 255, 255, 0.3);
 }
 
-/* Snippet game themed by the user's backdrop, like the Collection and the calendar (SnippetGame `theme`).
-   The glow is the backdrop's color, never the hidden album's, so it gives nothing away. */
+/* Snippet game themed like the album screen: the album's colors (SnippetGame `vars`), else the user's
+   backdrop (`theme`). */
 .game.theme-sunset {
   --theme-1: #4a1d17;
   --theme-2: #1f1012;
@@ -4095,16 +4095,7 @@ h2.one-line {
   --theme-2: #1c2f45;
   --theme-line: rgba(169, 200, 228, 0.4);
 }
-.game::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--theme-1) 85%, transparent), transparent 70%),
-    linear-gradient(transparent 55%, color-mix(in srgb, var(--theme-2) 60%, transparent));
-}
+/* the album's glow (.backdrop.tinted) shows behind the game, like on the album screen */
 .game .game-title {
   font-size: 1.3rem;
   font-weight: 800;

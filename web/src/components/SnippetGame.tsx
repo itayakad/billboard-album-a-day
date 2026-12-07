@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Album, BackdropId, GameState } from "../types";
 import { CLIP_SECONDS, MAX_TRIES, clipLength } from "../lib/game";
 import { previewUrl } from "../lib/preview";
@@ -17,12 +17,14 @@ interface Props {
   day?: string;
   /** The user's backdrop: the game takes its sky colors, like the Collection and the calendar. */
   theme?: BackdropId;
+  /** The album's colors as theme variables (lib/colors albumTheme), over the backdrop's. */
+  vars?: Record<string, string>;
 }
 
 const TOTAL = CLIP_SECONDS[CLIP_SECONDS.length - 1];
 
 /** Heardle-style: play a clip of the day's album, guess it; each miss or skip unlocks more of the clip. */
-export function SnippetGame({ album, albums, game, byId, onGuess, onGiveUp, day, theme = "sunset" }: Props) {
+export function SnippetGame({ album, albums, game, byId, onGuess, onGiveUp, day, theme = "sunset", vars }: Props) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const raf = useRef(0);
   const [pos, setPos] = useState(0);
@@ -89,7 +91,7 @@ export function SnippetGame({ album, albums, game, byId, onGuess, onGiveUp, day,
   };
 
   return (
-    <section className={`game theme-${theme}`} aria-label="Guess today's album">
+    <section className={`game theme-${theme}`} style={vars as CSSProperties} aria-label="Guess today's album">
       <p className="game-title">{day ? `Name ${day}'s album` : "Name today's album"}</p>
       <button
         className={`game-play${playing ? " playing" : ""}`}
