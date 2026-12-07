@@ -5,6 +5,9 @@ import { CalendarSheet } from "./components/CalendarSheet";
 import { ResultSheet } from "./components/ResultSheet";
 import { FitDate } from "./components/FitDate";
 import { emptyState, load, save } from "./lib/storage";
+import type { Sync } from "./lib/sync";
+
+const SYNC_ENABLED = import.meta.env.MODE !== "test";
 import { AlbumDetail } from "./components/AlbumDetail";
 import { albumTheme, tint } from "./lib/colors";
 import { useStatusTint } from "./lib/statusTint";
@@ -90,6 +93,30 @@ export default function App() {
   }, []);
 
   useEffect(() => save(state), [state]);
+
+  // Mirror the user's data to Supabase (lib/sync.ts): sign in anonymously, merge and upload once, then push
+  // changes in the background. Off in tests. The app never waits on it; localStorage stays the source.
+  const sync = useRef<Sync | null>(null);
+  useEffect(() => {
+    if (!SYNC_ENABLED) return;
+    const snapshot = state; // the state loaded from localStorage
+    // loaded after the app is on screen: the Supabase library isn't in the first download
+    void Promise.all([import("./lib/sync"), import("./lib/supabase")]).then(async ([{ Sync, merge }, { supabase }]) => {
+      const s = new Sync(supabase());
+      const merged = await s.start(snapshot);
+      if (!merged) return;
+      sync.current = s;
+      // add what other devices saved (local wins on overlap); anything changed meanwhile is pushed below
+      setState((cur) => (cur === snapshot ? merged : merge(cur, s.remote!)));
+    });
+    // once, on launch
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!sync.current) return;
+    const t = setTimeout(() => void sync.current?.push(state), 800);
+    return () => clearTimeout(t);
+  }, [state]);
 
   // Roll over at local midnight if the tab stays open.
   useEffect(() => {

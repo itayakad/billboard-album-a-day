@@ -46,6 +46,9 @@ src/
     shuffle.ts          genre spectrum + pickShuffle(): Today's Shuffle shows an album in a far-off genre
     schedule.ts         EPOCH, today(), albumForDate(), date formatting
     storage.ts          localStorage load/save/migrate, export/import
+    supabase.ts         Supabase URL + publishable key, lazy client (session in localStorage "albumADay.auth")
+    sync.ts             backup to Supabase: anonymous sign-in, merge (local wins), debounced delta upserts;
+                        loaded with dynamic import from App.tsx, off in tests. localStorage stays the source of truth
     heat.ts             heat tiers, emoji, colors, gradient
     units.ts            °F/°C display of heat, default by locale, UnitContext
     viewport.ts         --app-h from the visible height; .standalone class for Home Screen mode
