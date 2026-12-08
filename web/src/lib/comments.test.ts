@@ -4,7 +4,6 @@ import {
   deleteComment,
   loadComments,
   postComment,
-  reportComment,
   setReaction,
   timeAgo,
   toggleReaction,
@@ -62,12 +61,10 @@ describe("comments api", () => {
     expect(calls).toContainEqual(["eq", "emoji", "🔥"]);
   });
 
-  it("deletes through delete_comment and treats a repeat report as done", async () => {
+  it("deletes through delete_comment", async () => {
     const { db, calls } = fakeDb();
     await deleteComment(db, "c1");
     expect(calls).toContainEqual(["rpc", "delete_comment", { p_id: "c1" }]);
-    await expect(reportComment(fakeDb({ error: { code: "23505" } }).db, "c1")).resolves.toBeUndefined();
-    await expect(reportComment(fakeDb({ error: { code: "42501" } }).db, "c1")).rejects.toBeTruthy();
   });
 });
 

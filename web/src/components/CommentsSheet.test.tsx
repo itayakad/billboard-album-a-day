@@ -1,14 +1,13 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Comment } from "../lib/comments";
-import { CommentsSheet, HOLD_MS } from "./CommentsSheet";
+import { CommentsSheet } from "./CommentsSheet";
 
 const api = vi.hoisted(() => ({
   loadComments: vi.fn(),
   postComment: vi.fn(),
   setReaction: vi.fn(),
   deleteComment: vi.fn(),
-  reportComment: vi.fn(),
 }));
 vi.mock("../lib/comments", async (orig) => ({ ...(await orig<typeof import("../lib/comments")>()), ...api }));
 
@@ -33,19 +32,10 @@ function setup(list: Comment[]) {
   return { onChange };
 }
 
-/** Long-press a comment's bubble to open its actions. */
-function hold(name: RegExp) {
-  vi.useFakeTimers();
-  fireEvent.pointerDown(screen.getByRole("button", { name }));
-  act(() => vi.advanceTimersByTime(HOLD_MS));
-  vi.useRealTimers();
-}
-
 describe("CommentsSheet", () => {
   beforeEach(() => {
     for (const f of Object.values(api)) f.mockReset();
-    for (const f of [api.postComment, api.setReaction, api.deleteComment, api.reportComment])
-      f.mockResolvedValue(undefined);
+    for (const f of [api.postComment, api.setReaction, api.deleteComment]) f.mockResolvedValue(undefined);
   });
 
   it("shows the empty state", async () => {
@@ -81,11 +71,19 @@ describe("CommentsSheet", () => {
     expect(api.loadComments).toHaveBeenCalledTimes(2);
   });
 
-  it("holds a comment to reply to it", async () => {
+  it("puts the time, React and Reply on the name row", async () => {
     setup([comment()]);
     await screen.findByText("this album slaps");
-    hold(/Comment by itay/);
-    fireEvent.click(screen.getByRole("menuitem", { name: "Reply" }));
+    const head = screen.getByText("itay").parentElement!;
+    expect(head).toHaveTextContent("now");
+    expect(head.querySelector("[aria-label=React]")).toBeTruthy();
+    expect(head.querySelector("[aria-label=Reply]")).toBeTruthy();
+  });
+
+  it("replies from the Reply button", async () => {
+    setup([comment()]);
+    await screen.findByText("this album slaps");
+    fireEvent.click(screen.getByRole("button", { name: "Reply" }));
     expect(screen.getByText(/Replying to/)).toHaveTextContent("Replying to itay");
     fireEvent.change(screen.getByRole("textbox", { name: "Comment" }), { target: { value: "same" } });
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Comment" }), { key: "Enter" });
@@ -95,25 +93,24 @@ describe("CommentsSheet", () => {
   it("reacts from the picker, and toggles from the counts", async () => {
     setup([comment({ reactions: [{ emoji: "😂", count: 2, mine: false }] })]);
     await screen.findByText("this album slaps");
-    hold(/Comment by itay/);
+    fireEvent.click(screen.getByRole("button", { name: "React" }));
     fireEvent.click(screen.getByRole("menuitem", { name: "React 🔥" }));
+    expect(screen.queryByRole("menu", { name: "Reactions" })).toBeNull();
     expect(screen.getByRole("button", { name: "🔥 1" })).toHaveAttribute("aria-pressed", "true");
     await waitFor(() => expect(api.setReaction).toHaveBeenCalledWith(db, "c1", "🔥", true));
     fireEvent.click(screen.getByRole("button", { name: "😂 2" }));
     await waitFor(() => expect(api.setReaction).toHaveBeenCalledWith(db, "c1", "😂", true));
   });
 
-  it("offers Delete on my comments and Report on others'", async () => {
+  it("has Delete instead of Reply on my comments, and asks before deleting", async () => {
     setup([comment({ mine: true }), comment({ id: "c2", handle: "dana", body: "meh" })]);
     await screen.findByText("meh");
-    hold(/Comment by itay/);
-    expect(screen.queryByRole("menuitem", { name: "Report" })).toBeNull();
-    fireEvent.click(screen.getByRole("menuitem", { name: "Delete" }));
+    expect(screen.getAllByRole("button", { name: "Reply" })).toHaveLength(1); // only on dana's
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    expect(api.deleteComment).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("menuitem", { name: "Delete comment" }));
     await waitFor(() => expect(api.deleteComment).toHaveBeenCalledWith(db, "c1"));
-    hold(/Comment by dana/);
-    fireEvent.click(screen.getByRole("menuitem", { name: "Report" }));
-    await waitFor(() => expect(api.reportComment).toHaveBeenCalledWith(db, "c2"));
-    expect(screen.getByText("Reported. Thanks.")).toBeInTheDocument();
+    expect(screen.queryByText(/Report/)).toBeNull();
   });
 
   it("survives scrollIntoView returning a Promise (newer browsers)", async () => {

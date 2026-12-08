@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
  * Per-album comments, Sleeper-style: one flat thread per album (shared by every day it shows up), replies
- * quote the comment they answer, emoji reactions, delete your own, report others'. The database side is
+ * quote the comment they answer, emoji reactions, delete your own. The database side is
  * supabase/migrations/20261208150000_comments.sql; reads go through album_comments(), which adds each author's
  * handle (email before the @ when signed in, else "listener-1234") and their heat for the album.
  */
@@ -66,12 +66,6 @@ export async function setReaction(db: SupabaseClient, commentId: string, emoji: 
 export async function deleteComment(db: SupabaseClient, id: string): Promise<void> {
   const { error } = await db.rpc("delete_comment", { p_id: id });
   if (error) throw error;
-}
-
-export async function reportComment(db: SupabaseClient, id: string): Promise<void> {
-  const { error } = await db.from("comment_reports").insert({ comment_id: id });
-  // reporting twice is fine
-  if (error && error.code !== "23505") throw error;
 }
 
 /** Toggle my reaction on a comment's counts (for showing it before the server answers). */

@@ -6,7 +6,6 @@ import {
   MAX_COMMENT,
   postComment,
   REACTIONS,
-  reportComment,
   setReaction,
   timeAgo,
   toggleReaction,
@@ -17,9 +16,6 @@ import { heatColor } from "../lib/heat";
 import { formatTemp, useUnit } from "../lib/units";
 import type { BackdropId } from "../types";
 import { Sheet } from "./Sheet";
-
-/** How long to hold a comment to open its actions (reactions, reply, delete/report), like Sleeper. */
-export const HOLD_MS = 450;
 
 interface Props {
   db: SupabaseClient | null;
@@ -37,11 +33,11 @@ export function CommentsSheet({ db, albumId, title, onClose, onChange, theme = "
   const unit = useUnit();
   const [comments, setComments] = useState<Comment[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [open, setOpen] = useState<string | null>(null); // comment whose actions are showing
+  // the comment showing its emoji picker ("react"), or, held, its Delete button ("delete", mine only)
+  const [open, setOpen] = useState<{ id: string; kind: "react" | "delete" } | null>(null);
   const [replyTo, setReplyTo] = useState<Comment | null>(null);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
-  const [reported, setReported] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
 
@@ -117,9 +113,8 @@ export function CommentsSheet({ db, albumId, title, onClose, onChange, theme = "
                 key={c.id}
                 c={c}
                 unit={unit}
-                open={open === c.id}
-                reported={reported === c.id}
-                onHold={() => !c.deleted && setOpen(open === c.id ? null : c.id)}
+                open={open?.id === c.id ? open.kind : null}
+                onToggle={(kind) => setOpen(open?.id === c.id && open.kind === kind ? null : { id: c.id, kind })}
                 onReact={(e) => react(c, e)}
                 onReply={() => {
                   setReplyTo(c);
@@ -129,11 +124,6 @@ export function CommentsSheet({ db, albumId, title, onClose, onChange, theme = "
                 onDelete={() => {
                   setOpen(null);
                   if (db) void act(() => deleteComment(db, c.id));
-                }}
-                onReport={() => {
-                  setOpen(null);
-                  setReported(c.id);
-                  if (db) void act(() => reportComment(db, c.id));
                 }}
               />
             ))}
@@ -185,34 +175,76 @@ export function CommentsSheet({ db, albumId, title, onClose, onChange, theme = "
   );
 }
 
+const SMILE = (
+  <svg
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="9" />
+    <path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01" />
+  </svg>
+);
+const TRASH = (
+  <svg
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+  </svg>
+);
+const REPLY = (
+  <svg
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M9 14 4 9l5-5" />
+    <path d="M4 9h10a6 6 0 0 1 6 6v4" />
+  </svg>
+);
+
+/**
+ * One comment: name, heat and time, with React and Reply (Delete on your own) buttons at the right of that
+ * row; the bubble (quoting the comment it replies to); reaction counts. Delete asks once more before it goes.
+ */
 function CommentRow({
   c,
   unit,
   open,
-  reported,
-  onHold,
+  onToggle,
   onReact,
   onReply,
   onDelete,
-  onReport,
 }: {
   c: Comment;
   unit: ReturnType<typeof useUnit>;
-  open: boolean;
-  reported: boolean;
-  onHold: () => void;
+  open: "react" | "delete" | null;
+  onToggle: (kind: "react" | "delete") => void;
   onReact: (e: Reaction) => void;
   onReply: () => void;
   onDelete: () => void;
-  onReport: () => void;
 }) {
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const cancel = () => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
-  };
   return (
-    <li className={`comment${c.mine ? " mine" : ""}${open ? " open" : ""}`}>
+    <li className={`comment${c.mine ? " mine" : ""}${open === "delete" ? " open" : ""}`}>
       <div className="comment-head">
         <span className="comment-handle">{c.handle}</span>
         {c.heat !== null && (
@@ -223,26 +255,34 @@ function CommentRow({
         <time className="comment-time" dateTime={c.createdAt}>
           {timeAgo(c.createdAt)}
         </time>
+        {!c.deleted && (
+          <span className="comment-tools">
+            <button
+              className={open === "react" ? "comment-tool on" : "comment-tool"}
+              aria-label="React"
+              aria-expanded={open === "react"}
+              onClick={() => onToggle("react")}
+            >
+              {SMILE}
+            </button>
+            {c.mine ? (
+              <button
+                className={open === "delete" ? "comment-tool on" : "comment-tool"}
+                aria-label="Delete"
+                aria-expanded={open === "delete"}
+                onClick={() => onToggle("delete")}
+              >
+                {TRASH}
+              </button>
+            ) : (
+              <button className="comment-tool" aria-label="Reply" onClick={onReply}>
+                {REPLY}
+              </button>
+            )}
+          </span>
+        )}
       </div>
-      <div
-        className="comment-bubble"
-        role="button"
-        tabIndex={0}
-        aria-label={`Comment by ${c.handle}. Hold for actions`}
-        onPointerDown={() => {
-          cancel();
-          timer.current = setTimeout(onHold, HOLD_MS);
-        }}
-        onPointerUp={cancel}
-        onPointerLeave={cancel}
-        onPointerCancel={cancel}
-        onContextMenu={(e) => {
-          e.preventDefault();
-          cancel();
-          onHold();
-        }}
-        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onHold())}
-      >
+      <div className="comment-bubble">
         {c.replyTo && (
           <div className="comment-quote">
             <b>{c.replyTo.handle}</b>
@@ -266,30 +306,20 @@ function CommentRow({
           ))}
         </div>
       )}
-      {reported && <p className="comment-note">Reported. Thanks.</p>}
-      {open && (
-        <div className="comment-actions" role="menu">
-          <div className="reaction-picker">
-            {REACTIONS.map((e) => (
-              <button key={e} role="menuitem" aria-label={`React ${e}`} onClick={() => onReact(e)}>
-                {e}
-              </button>
-            ))}
-          </div>
-          <div className="comment-action-row">
-            <button role="menuitem" onClick={onReply}>
-              Reply
+      {open === "react" && (
+        <div className="comment-actions reaction-picker" role="menu" aria-label="Reactions">
+          {REACTIONS.map((e) => (
+            <button key={e} role="menuitem" aria-label={`React ${e}`} onClick={() => onReact(e)}>
+              {e}
             </button>
-            {c.mine ? (
-              <button role="menuitem" className="danger" onClick={onDelete}>
-                Delete
-              </button>
-            ) : (
-              <button role="menuitem" onClick={onReport}>
-                Report
-              </button>
-            )}
-          </div>
+          ))}
+        </div>
+      )}
+      {open === "delete" && (
+        <div className="comment-actions comment-action-row" role="menu">
+          <button role="menuitem" className="danger" onClick={onDelete}>
+            Delete comment
+          </button>
         </div>
       )}
     </li>
