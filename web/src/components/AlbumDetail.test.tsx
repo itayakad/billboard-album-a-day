@@ -17,7 +17,7 @@ describe("AlbumDetail", () => {
     expect(screen.getAllByRole("tab")).toHaveLength(2); // stats + blurb panel dots
   });
 
-  it("has Clear rating left of a disabled Comments button, and clears the rating", () => {
+  it("has Clear rating left of Comments (disabled without a server), and clears the rating", () => {
     const onClear = vi.fn();
     render(
       <AlbumDetail
@@ -30,8 +30,8 @@ describe("AlbumDetail", () => {
       />,
     );
     const btn = screen.getByRole("button", { name: "Clear rating" });
-    expect(btn.nextElementSibling).toBe(screen.getByRole("button", { name: "Comments (coming soon)" }));
-    expect(screen.getByRole("button", { name: "Comments (coming soon)" })).toBeDisabled();
+    expect(btn.nextElementSibling).toBe(screen.getByRole("button", { name: "Comments" }));
+    expect(screen.getByRole("button", { name: "Comments" })).toBeDisabled();
     expect(screen.queryByRole("img", { name: /streak/ })).toBeNull();
     fireEvent.click(btn);
     expect(onClear).toHaveBeenCalled();
@@ -49,5 +49,23 @@ describe("AlbumDetail", () => {
       />,
     );
     expect(screen.getByRole("button", { name: "Clear rating" })).toBeDisabled();
+  });
+
+  it("opens comments and shows the count", () => {
+    const onComments = vi.fn();
+    render(
+      <AlbumDetail
+        album={album()}
+        provider="spotify"
+        onRate={() => {}}
+        onShuffle={() => {}}
+        onComments={onComments}
+        commentCount={7}
+      />,
+    );
+    const btn = screen.getByRole("button", { name: "Comments (7)" });
+    expect(btn).toHaveTextContent("7");
+    fireEvent.click(btn);
+    expect(onComments).toHaveBeenCalled();
   });
 });

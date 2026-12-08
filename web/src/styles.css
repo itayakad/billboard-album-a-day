@@ -4912,3 +4912,245 @@ main > * {
 .sheet-title-row .streak-chip {
   flex: none;
 }
+
+/* Comments (components/CommentsSheet.tsx): themed like the calendar sheet (it also has .cal-sheet). The sheet
+   is a fixed-height column: the feed scrolls, the composer stays at the bottom. Sleeper-style bubbles, mine
+   tinted with the accent; hold a bubble for the reaction picker and Reply / Delete / Report. */
+.comments-sheet .sheet {
+  height: 86%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.comments-sheet .sheet-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 8px;
+}
+.comments-sheet .sheet-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 0;
+}
+.comments {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 -4px;
+  padding: 4px;
+}
+.comments-empty {
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  margin: 40px 0;
+}
+.comment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.comment-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.8rem;
+  margin: 0 0 4px 4px;
+}
+.comment-handle {
+  font-weight: 700;
+}
+.comment-heat {
+  font-weight: 700;
+}
+.comment-time {
+  color: rgba(255, 255, 255, 0.5);
+  margin-left: auto;
+  margin-right: 4px;
+}
+.comment-bubble {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--theme-line);
+  border-radius: 16px;
+  padding: 9px 12px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.comment.mine .comment-bubble {
+  background: color-mix(in srgb, var(--accent) 26%, rgba(0, 0, 0, 0.3));
+}
+.comment.open .comment-bubble {
+  transform: scale(1.02);
+}
+.comment-body {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.comment-body.deleted {
+  color: rgba(255, 255, 255, 0.45);
+  font-style: italic;
+}
+.comment-quote {
+  border-left: 3px solid var(--accent);
+  padding: 2px 0 2px 8px;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  flex-direction: column;
+}
+.comment-quote span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.comment-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0 4px;
+}
+.reaction {
+  border: 1px solid var(--theme-line);
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.85rem;
+}
+.reaction.mine {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.comment-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: hw-rise 0.15s ease-out both;
+}
+.reaction-picker {
+  display: flex;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--theme-line);
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+.reaction-picker button {
+  background: none;
+  border: 0;
+  font-size: 1.5rem;
+  padding: 2px 4px;
+  line-height: 1;
+}
+.comment-action-row {
+  display: flex;
+  gap: 8px;
+}
+.comment-action-row button {
+  flex: 1;
+  border: 1px solid var(--theme-line);
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  border-radius: 12px;
+  padding: 9px;
+  font-weight: 600;
+}
+.comment-action-row .danger {
+  color: #ff7a7a;
+}
+.comment-note,
+.comments-error {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 4px 0 0 4px;
+}
+.comment-compose {
+  flex: none;
+  border-top: 1px solid var(--theme-line);
+  margin: 8px -18px 0;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+}
+.compose-reply {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0 4px 8px;
+}
+.compose-reply button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font-size: 0.9rem;
+}
+.compose-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.compose-row textarea {
+  flex: 1;
+  resize: none;
+  max-height: 120px;
+  font: inherit;
+  font-size: 16px; /* 16px keeps iOS from zooming in on focus */
+  color: #fff;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--theme-line);
+  border-radius: 18px;
+  padding: 8px 14px;
+  field-sizing: content;
+}
+.compose-send {
+  border: 0;
+  border-radius: 18px;
+  padding: 9px 16px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+}
+.compose-send:disabled {
+  opacity: 0.4;
+}
+/* Count on the Comments button (AlbumDetail.tsx). */
+.icon-btn.round-btn.comments-btn {
+  position: relative;
+}
+.comment-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+/* Phone button rules make the reaction counts tall circles; keep them small pills. */
+.comment-reactions .reaction {
+  min-height: 0;
+  min-width: 0;
+  height: auto;
+  width: auto;
+  line-height: 1.4;
+}

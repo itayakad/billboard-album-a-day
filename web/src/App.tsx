@@ -2,6 +2,7 @@ import { isSplashShowing, markReady, onReady, SPLASH_BG } from "./lib/splash";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import type { Album, AppState } from "./types";
 import { albumForDate, dayNumber, today } from "./lib/schedule";
+import { CommentsSheet } from "./components/CommentsSheet";
 import { CalendarSheet } from "./components/CalendarSheet";
 import { ResultSheet } from "./components/ResultSheet";
 import { FitDate } from "./components/FitDate";
@@ -76,6 +77,9 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("today");
   const [openDate, setOpenDate] = useState<string | null>(null);
   const [calOpen, setCalOpen] = useState(false);
+  // Comments (lib/comments.ts): the album whose thread is open, and comment counts for the Comments button
+  const [commentsFor, setCommentsFor] = useState<string | null>(null);
+  const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
   // The day whose snippet game just ended here (won or out of tries): its result sheet is open.
   const [resultFor, setResultFor] = useState<string | null>(null);
   // An album opened from All Albums (the list stays mounted underneath so search and scroll survive).
@@ -193,6 +197,17 @@ export default function App() {
     mainRef,
     `${tab}|${shownAlbumId ?? ""}|${todayDate}|${JSON.stringify(state.days[todayDate]?.game ?? null)}`,
   );
+
+  const countComments = (id: string | undefined) => {
+    if (!db || !id) return;
+    void import("./lib/comments")
+      .then(({ commentCount }) => commentCount(db, id))
+      .then((n) => setCommentCounts((c) => ({ ...c, [id]: n })))
+      .catch(() => {});
+  };
+  useEffect(() => {
+    countComments(shownAlbumId);
+  }, [db, shownAlbumId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error)
     return (
@@ -409,6 +424,8 @@ export default function App() {
                   onShuffle={canShuffle ? shuffle : undefined}
                   onRestore={shuffled ? restore : undefined}
                   onClear={() => (shuffled ? clearRating(null, shuffled.id) : clearRating(shownDate, album.id))}
+                  onComments={db ? () => setCommentsFor((shuffled ?? album).id) : undefined}
+                  commentCount={commentCounts[(shuffled ?? album).id]}
                 />
               )}
             </div>
@@ -488,6 +505,20 @@ export default function App() {
             onClose={() => setResultFor(null)}
             theme={state.backdrop}
             vars={albumTheme(album.colors)}
+          />
+        )}
+        {commentsFor && (
+          <CommentsSheet
+            db={db}
+            albumId={commentsFor}
+            title={(() => {
+              const a = byId.get(commentsFor);
+              return a ? `${a.title} · ${a.performer}` : "";
+            })()}
+            onClose={() => setCommentsFor(null)}
+            onChange={() => countComments(commentsFor)}
+            theme={state.backdrop}
+            vars={albumTheme(colors)}
           />
         )}
         {calOpen && (

@@ -16,6 +16,10 @@ interface Props {
   onShuffle?: () => void;
   /** Today, when shuffled: back to the album of the day (takes the Share button's place). */
   onRestore?: () => void;
+  /** Today: open the album's comment thread (disabled while the server isn't reachable). */
+  onComments?: () => void;
+  /** Comments on this album, shown as a badge on the button. */
+  commentCount?: number;
   /** Today: clear the rating (button left of Comments; disabled when there's no rating). */
   onClear?: () => void;
 }
@@ -32,7 +36,18 @@ const ICON = {
   "aria-hidden": true,
 };
 
-export function AlbumDetail({ album, entry, provider, onRate, onShare, onShuffle, onRestore, onClear }: Props) {
+export function AlbumDetail({
+  album,
+  entry,
+  provider,
+  onRate,
+  onShare,
+  onShuffle,
+  onRestore,
+  onClear,
+  onComments,
+  commentCount,
+}: Props) {
   return (
     <article className="album">
       <a
@@ -75,13 +90,15 @@ export function AlbumDetail({ album, entry, provider, onRate, onShare, onShuffle
               )}
               <button
                 className="icon-btn round-btn comments-btn"
-                aria-label="Comments (coming soon)"
-                title="Comments (coming soon)"
-                disabled
+                aria-label={commentCount ? `Comments (${commentCount})` : "Comments"}
+                title="Comments"
+                disabled={!onComments}
+                onClick={onComments}
               >
                 <svg {...ICON}>
                   <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
                 </svg>
+                {!!commentCount && <span className="comment-badge">{commentCount > 99 ? "99+" : commentCount}</span>}
               </button>
             </span>
           )}
