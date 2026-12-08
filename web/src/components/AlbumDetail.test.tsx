@@ -37,6 +37,29 @@ describe("AlbumDetail", () => {
     expect(onClear).toHaveBeenCalled();
   });
 
+  it("shows Clear rating and Comments without Shuffle for an album opened from a list", () => {
+    const onComments = vi.fn();
+    render(
+      <AlbumDetail
+        album={album()}
+        provider="spotify"
+        entry={{ heat: 40 }}
+        onRate={() => {}}
+        onClear={() => {}}
+        onComments={onComments}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Clear rating" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Comments" }));
+    expect(onComments).toHaveBeenCalled();
+    expect(screen.queryByRole("button", { name: /Shuffle/ })).toBeNull();
+    expect(document.querySelectorAll(".title-side")).toHaveLength(2); // title stays centered
+    // Clear rating on the left, Comments on the right
+    const [left, right] = document.querySelectorAll(".title-side");
+    expect(left).toContainElement(screen.getByRole("button", { name: "Clear rating" }));
+    expect(right).toContainElement(screen.getByRole("button", { name: "Comments" }));
+  });
+
   it("disables Clear rating when there's no rating", () => {
     render(
       <AlbumDetail

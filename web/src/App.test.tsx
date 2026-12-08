@@ -207,6 +207,10 @@ describe("App", () => {
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "tragic" } });
     fireEvent.click(screen.getByRole("button", { name: /Tragic Kingdom/ }));
     expect(screen.getByRole("heading", { name: "Tragic Kingdom" })).toBeInTheDocument();
+    // the header shows its rank, with the calendar button like the other screens
+    expect(document.querySelector(".topbar .rank-title")).toHaveTextContent("No. 99 of 3");
+    expect(screen.queryByRole("button", { name: "Calendar" })).toBeNull(); // back button in its place
+    expect(screen.getByRole("button", { name: "Clear rating" })).toBeInTheDocument(); // Today's buttons too
     // never this user's album of the day, but its blurb is there already
     expect(await screen.findByText("Gwen Stefani's breakup record.")).toBeInTheDocument();
     // any album can be rated, even if it was never this user's album of the day
@@ -214,7 +218,7 @@ describe("App", () => {
     const saved = JSON.parse(localStorage.getItem(KEY)!);
     expect(saved.albumRatings.a3).toMatchObject({ heat: 82, date: "2026-12-03" });
     fireEvent.click(screen.getByRole("button", { name: "Back to all albums" }));
-    expect(screen.getByRole("searchbox")).toHaveValue("tragic");
+    expect(screen.getByRole("searchbox")).toHaveValue("tragic"); // the list kept its search
     fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     expect(document.querySelector(".cf-card")).toHaveAttribute("aria-label", "Tragic Kingdom"); // now in Your Albums
   });

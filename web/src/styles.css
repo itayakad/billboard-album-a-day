@@ -5284,3 +5284,12 @@ main > * {
 .comments-sheet .sheet-grab + .sheet-body {
   margin-top: 10px;
 }
+
+/* An album opened from All Albums: "No. 214 of 1000", digits steady while swiping */
+.topbar .rank-title {
+  font-variant-numeric: tabular-nums;
+}
+.topbar .rank-of {
+  font-weight: 500;
+  opacity: 0.55;
+}

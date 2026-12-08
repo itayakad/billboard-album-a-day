@@ -48,6 +48,22 @@ export function AlbumDetail({
   onComments,
   commentCount,
 }: Props) {
+  // Today and an album opened from a list both get the button row (clear and comments; shuffle only on Today)
+  const actions = !!(onShuffle || onClear);
+  const comments = (
+    <button
+      className="icon-btn round-btn comments-btn"
+      aria-label={commentCount ? `Comments (${commentCount})` : "Comments"}
+      title="Comments"
+      disabled={!onComments}
+      onClick={onComments}
+    >
+      <svg {...ICON}>
+        <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
+      </svg>
+      {!!commentCount && <span className="comment-badge">{commentCount > 99 ? "99+" : commentCount}</span>}
+    </button>
+  );
   return (
     <article className="album">
       <a
@@ -72,8 +88,8 @@ export function AlbumDetail({
         <h2 className="one-line" title={album.title}>
           {album.title}
         </h2>
-        <div className={onShuffle ? "title-row" : undefined}>
-          {onShuffle && (
+        <div className={actions ? "title-row" : undefined}>
+          {actions && (
             <span className="title-side">
               {onClear && (
                 <button
@@ -88,18 +104,7 @@ export function AlbumDetail({
                   </svg>
                 </button>
               )}
-              <button
-                className="icon-btn round-btn comments-btn"
-                aria-label={commentCount ? `Comments (${commentCount})` : "Comments"}
-                title="Comments"
-                disabled={!onComments}
-                onClick={onComments}
-              >
-                <svg {...ICON}>
-                  <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
-                </svg>
-                {!!commentCount && <span className="comment-badge">{commentCount > 99 ? "99+" : commentCount}</span>}
-              </button>
+              {onShuffle && comments}
             </span>
           )}
           <div className="title-text">
@@ -107,13 +112,17 @@ export function AlbumDetail({
               {album.performer}, {album.releaseYear}
             </p>
           </div>
-          {onShuffle && (
+          {actions && (
+            // Today: shuffle and share; an album opened from a list: comments (opposite Clear rating)
             <span className="title-side">
-              <button className="icon-btn round-btn" aria-label="Shuffle to a different genre" onClick={onShuffle}>
-                <svg {...ICON}>
-                  <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
-                </svg>
-              </button>
+              {!onShuffle && comments}
+              {onShuffle && (
+                <button className="icon-btn round-btn" aria-label="Shuffle to a different genre" onClick={onShuffle}>
+                  <svg {...ICON}>
+                    <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                  </svg>
+                </button>
+              )}
               {onRestore ? (
                 <button className="icon-btn round-btn" aria-label="Restore the album of the day" onClick={onRestore}>
                   <svg {...ICON}>

@@ -316,12 +316,8 @@ export default function App() {
         {collectionSky && <div className={`page-sky sky-${collectionSky}`} aria-hidden="true" />}
         <header className="topbar">
           <div className="topbar-title">
-            {viewingCatalogAlbum ? (
-              <button
-                className="link back"
-                onClick={() => closeCatalogAlbum()}
-                aria-label={tab === "catalog" ? "Back to all albums" : "Back to profile"}
-              >
+            {viewingCatalogAlbum && tab === "collection" ? (
+              <button className="link back" onClick={() => closeCatalogAlbum()} aria-label="Back to profile">
                 ←
               </button>
             ) : (
@@ -343,6 +339,28 @@ export default function App() {
                 <CalendarButton onClick={() => setCalOpen(true)} />
                 <FitDate key={shownDate} date={shownDate} />
               </>
+            ) : tab === "catalog" && viewingCatalogAlbum ? (
+              // an album opened from All Albums: back to the list on the left, its rank centered
+              <>
+                <button className="cal-btn" aria-label="Back to all albums" onClick={() => closeCatalogAlbum()}>
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <span className="date rank-title" key={catalogAlbum}>
+                  No. {shownAlbum?.rank} <span className="rank-of">of {albums.length}</span>
+                </span>
+              </>
             ) : (tab === "collection" || tab === "catalog") && !viewingCatalogAlbum ? (
               // like Today: calendar on the left, title centered between the two buttons
               <>
@@ -357,7 +375,7 @@ export default function App() {
               </span>
             )}
           </div>
-          {(tab === "today" || tab === "catalog") && !viewingCatalogAlbum ? (
+          {tab === "today" || tab === "catalog" ? (
             // Today → Profile; All Albums and Settings (opened from Profile) → back to Profile
             <button
               key="profile"
@@ -458,6 +476,10 @@ export default function App() {
                 onRate={(h, r) =>
                   catalogDay ? rate(catalogDay, catalogViewed.id, h, r) : rateAlbum(catalogViewed.id, h, r)
                 }
+                // same buttons as Today (shuffle and share are only for the day's album)
+                onClear={() => clearRating(catalogDay, catalogViewed.id)}
+                onComments={db ? () => setCommentsFor(catalogViewed.id) : undefined}
+                commentCount={commentCounts[catalogViewed.id]}
               />
             </div>
           )}
