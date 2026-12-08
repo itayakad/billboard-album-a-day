@@ -34,7 +34,8 @@ export interface Comment {
 export async function loadComments(db: SupabaseClient, albumId: string): Promise<Comment[]> {
   const { data, error } = await db.rpc("album_comments", { p_album: albumId });
   if (error) throw error;
-  return (data ?? []) as Comment[];
+  // deleted comments leave the thread; replies to them still quote them as "Deleted comment"
+  return ((data ?? []) as Comment[]).filter((c) => !c.deleted);
 }
 
 export async function commentCount(db: SupabaseClient, albumId: string): Promise<number> {
@@ -76,6 +77,15 @@ export function toggleReaction(list: ReactionCount[], emoji: Reaction): Reaction
   return cur.count <= 1
     ? list.filter((r) => r !== cur)
     : list.map((r) => (r === cur ? { ...r, count: r.count - 1, mine: false } : r));
+}
+
+export type CommentSort = "hot" | "recent";
+
+/** "recent": newest first. "hot": most reactions first (newest first among ties). */
+export function sortComments(list: Comment[], by: CommentSort): Comment[] {
+  const time = (c: Comment) => new Date(c.createdAt).getTime();
+  const total = (c: Comment) => c.reactions.reduce((n, r) => n + r.count, 0);
+  return [...list].sort((a, b) => (by === "hot" ? total(b) - total(a) : 0) || time(b) - time(a));
 }
 
 /** "now", "5m", "3h", "2d", then "Dec 3" (and the year once it's not this year). */

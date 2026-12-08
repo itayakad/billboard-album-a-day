@@ -5,8 +5,10 @@ import {
   loadComments,
   postComment,
   setReaction,
+  sortComments,
   timeAgo,
   toggleReaction,
+  type Comment,
   type ReactionCount,
 } from "./comments";
 
@@ -36,6 +38,16 @@ describe("comments api", () => {
     expect(calls).toContainEqual(["rpc", "album_comments", { p_album: "a1" }]);
     const counted = fakeDb({ data: 4 });
     expect(await commentCount(counted.db, "a1")).toBe(4);
+  });
+
+  it("leaves deleted comments out of the thread", async () => {
+    const { db } = fakeDb({
+      data: [
+        { id: "c1", deleted: true },
+        { id: "c2", deleted: false },
+      ],
+    });
+    expect(await loadComments(db, "a1")).toEqual([{ id: "c2", deleted: false }]);
   });
 
   it("throws database errors", async () => {
@@ -96,5 +108,26 @@ describe("timeAgo", () => {
   it("shows a date after a week, with the year when it differs", () => {
     expect(timeAgo("2026-11-20T15:00:00Z", now)).toBe("Nov 20");
     expect(timeAgo("2025-11-20T15:00:00Z", now)).toBe("Nov 20, 2025");
+  });
+});
+
+describe("sortComments", () => {
+  const c = (id: string, minute: number, reactions: number[]): Comment => ({
+    id,
+    body: id,
+    deleted: false,
+    createdAt: `2026-12-08T15:${String(minute).padStart(2, "0")}:00Z`,
+    handle: "x",
+    heat: null,
+    mine: false,
+    replyTo: null,
+    reactions: reactions.map((n, i) => ({ emoji: (["👍", "🔥"] as const)[i], count: n, mine: false })),
+  });
+  const list = [c("old-hot", 1, [3, 2]), c("new", 9, []), c("mid", 5, [1]), c("mid-tie", 6, [1])];
+  it("puts the newest first", () => {
+    expect(sortComments(list, "recent").map((x) => x.id)).toEqual(["new", "mid-tie", "mid", "old-hot"]);
+  });
+  it("puts the most reactions first, newest first among ties", () => {
+    expect(sortComments(list, "hot").map((x) => x.id)).toEqual(["old-hot", "mid-tie", "mid", "new"]);
   });
 });

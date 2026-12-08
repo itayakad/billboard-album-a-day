@@ -511,10 +511,6 @@ export default function App() {
           <CommentsSheet
             db={db}
             albumId={commentsFor}
-            title={(() => {
-              const a = byId.get(commentsFor);
-              return a ? `${a.title} · ${a.performer}` : "";
-            })()}
             onClose={() => setCommentsFor(null)}
             onChange={() => countComments(commentsFor)}
             theme={state.backdrop}

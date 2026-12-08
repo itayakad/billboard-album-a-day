@@ -28,7 +28,7 @@ const comment = (over: Partial<Comment> = {}): Comment => ({
 function setup(list: Comment[]) {
   api.loadComments.mockResolvedValue(list);
   const onChange = vi.fn();
-  render(<CommentsSheet db={db} albumId="a1" title="Loose · Nelly Furtado" onClose={() => {}} onChange={onChange} />);
+  render(<CommentsSheet db={db} albumId="a1" onClose={() => {}} onChange={onChange} />);
   return { onChange };
 }
 
@@ -113,16 +113,32 @@ describe("CommentsSheet", () => {
     expect(screen.queryByText(/Report/)).toBeNull();
   });
 
-  it("survives scrollIntoView returning a Promise (newer browsers)", async () => {
-    const orig = Element.prototype.scrollIntoView;
-    Element.prototype.scrollIntoView = (() => Promise.resolve()) as never;
-    setup([comment()]);
-    expect(await screen.findByText("this album slaps")).toBeInTheDocument();
-    Element.prototype.scrollIntoView = orig;
+  it("sorts by most recent by default, or by most reactions", async () => {
+    setup([
+      comment({
+        id: "c1",
+        body: "older, loved",
+        createdAt: "2026-12-08T10:00:00Z",
+        reactions: [{ emoji: "🔥", count: 4, mine: false }],
+      }),
+      comment({ id: "c2", body: "newer", createdAt: "2026-12-08T11:00:00Z" }),
+    ]);
+    await screen.findByText("newer");
+    const order = () => [...document.querySelectorAll(".comment-body")].map((e) => e.textContent);
+    expect(screen.getByRole("button", { name: "Most recent" })).toHaveAttribute("aria-pressed", "true");
+    expect(order()).toEqual(["newer", "older, loved"]);
+    fireEvent.click(screen.getByRole("button", { name: "Most reactions" }));
+    expect(order()).toEqual(["older, loved", "newer"]);
+  });
+
+  it("doesn't repeat the album's title and artist", async () => {
+    setup([]);
+    await screen.findByText(/No comments yet/);
+    expect(document.querySelector(".sheet-sub")).toBeNull();
   });
 
   it("says so when offline", () => {
-    render(<CommentsSheet db={null} albumId="a1" title="x" onClose={() => {}} />);
+    render(<CommentsSheet db={null} albumId="a1" onClose={() => {}} />);
     expect(screen.getByText(/Can't reach the server/)).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Comment" })).toBeDisabled();
   });

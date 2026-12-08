@@ -7,9 +7,11 @@ import {
   postComment,
   REACTIONS,
   setReaction,
+  sortComments,
   timeAgo,
   toggleReaction,
   type Comment,
+  type CommentSort,
   type Reaction,
 } from "../lib/comments";
 import { heatColor } from "../lib/heat";
@@ -20,7 +22,6 @@ import { Sheet } from "./Sheet";
 interface Props {
   db: SupabaseClient | null;
   albumId: string;
-  title: string;
   onClose: () => void;
   /** Called after the thread changes, so the Comments button's count can refresh. */
   onChange?: () => void;
@@ -28,8 +29,11 @@ interface Props {
   vars?: Record<string, string>;
 }
 
-/** The album's comment thread: one flat feed, oldest first, with a composer at the bottom. */
-export function CommentsSheet({ db, albumId, title, onClose, onChange, theme = "sunset", vars }: Props) {
+/**
+ * The album's comment thread: one flat feed with a composer at the bottom, sorted by the toggle beside the
+ * title: 🔥 most reactions, or 🕒 most recent (the default).
+ */
+export function CommentsSheet({ db, albumId, onClose, onChange, theme = "sunset", vars }: Props) {
   const unit = useUnit();
   const [comments, setComments] = useState<Comment[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +42,7 @@ export function CommentsSheet({ db, albumId, title, onClose, onChange, theme = "
   const [replyTo, setReplyTo] = useState<Comment | null>(null);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
-  const end = useRef<HTMLDivElement>(null);
+  const feed = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
 
   const refresh = useCallback(async () => {
@@ -56,11 +60,13 @@ export function CommentsSheet({ db, albumId, title, onClose, onChange, theme = "
     void refresh();
   }, [refresh]);
 
+  const [sort, setSort] = useState<CommentSort>("recent");
+  const shown = comments && sortComments(comments, sort);
   const count = comments?.length ?? 0;
-  // braces: newer browsers return a Promise from scrollIntoView, which React would take as a cleanup
+  // back to the top (where new comments land) when the order changes or a comment is added
   useEffect(() => {
-    void end.current?.scrollIntoView?.({ block: "end" });
-  }, [count]);
+    if (feed.current) feed.current.scrollTop = 0;
+  }, [sort, count]);
 
   const act = async (fn: () => Promise<void>) => {
     try {
@@ -94,21 +100,30 @@ export function CommentsSheet({ db, albumId, title, onClose, onChange, theme = "
   return (
     <Sheet
       title="Comments"
-      subtitle={title}
+      action={
+        <div className="comment-sort" role="group" aria-label="Sort comments">
+          <button aria-label="Most reactions" aria-pressed={sort === "hot"} onClick={() => setSort("hot")}>
+            {FLAME}
+          </button>
+          <button aria-label="Most recent" aria-pressed={sort === "recent"} onClick={() => setSort("recent")}>
+            {CLOCK}
+          </button>
+        </div>
+      }
       onClose={onClose}
       className={`cal-sheet comments-sheet theme-${theme}`}
       style={vars as CSSProperties}
     >
-      <div className="comments">
+      <div className="comments" ref={feed}>
         {!db ? (
           <p className="comments-empty">Can't reach the server right now.</p>
         ) : comments === null ? (
           <p className="comments-empty">{error ?? "Loading…"}</p>
-        ) : comments.length === 0 ? (
+        ) : !shown || shown.length === 0 ? (
           <p className="comments-empty">No comments yet. Start the conversation.</p>
         ) : (
           <ol className="comment-list">
-            {comments.map((c) => (
+            {shown.map((c) => (
               <CommentRow
                 key={c.id}
                 c={c}
@@ -129,7 +144,6 @@ export function CommentsSheet({ db, albumId, title, onClose, onChange, theme = "
             ))}
           </ol>
         )}
-        <div ref={end} />
       </div>
       {error && comments !== null && <p className="comments-error">{error}</p>}
       <form
@@ -175,6 +189,36 @@ export function CommentsSheet({ db, albumId, title, onClose, onChange, theme = "
   );
 }
 
+const FLAME = (
+  <svg
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.2 2.2-5.3 3.7-7.3.4 2 1.4 3.2 2.6 3.7.1-3 1.4-5.6 3.4-7.2.2 2.9 1.4 4.4 2.5 6 .9 1.4 1.8 2.9 1.8 4.8 0 3.6-2.6 6.2-6.5 6.2Z" />
+  </svg>
+);
+const CLOCK = (
+  <svg
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </svg>
+);
 const SMILE = (
   <svg
     width="17"
