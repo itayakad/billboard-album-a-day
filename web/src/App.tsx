@@ -316,23 +316,17 @@ export default function App() {
         {collectionSky && <div className={`page-sky sky-${collectionSky}`} aria-hidden="true" />}
         <header className="topbar">
           <div className="topbar-title">
-            {viewingCatalogAlbum && tab === "collection" ? (
-              <button className="link back" onClick={() => closeCatalogAlbum()} aria-label="Back to profile">
+            {tab === "account" && (
+              <button
+                className="link back"
+                onClick={() => {
+                  setTab("collection");
+                  setSettingsOpen(true);
+                }}
+                aria-label="Back to settings"
+              >
                 ←
               </button>
-            ) : (
-              tab === "account" && (
-                <button
-                  className="link back"
-                  onClick={() => {
-                    setTab("collection");
-                    setSettingsOpen(true);
-                  }}
-                  aria-label="Back to settings"
-                >
-                  ←
-                </button>
-              )
             )}
             {tab === "today" ? (
               <>
@@ -361,30 +355,33 @@ export default function App() {
                   No. {shownAlbum?.rank} <span className="rank-of">of {albums.length}</span>
                 </span>
               </>
-            ) : (tab === "collection" || tab === "catalog") && !viewingCatalogAlbum ? (
-              // like Today: calendar on the left, title centered between the two buttons
+            ) : tab === "collection" || tab === "catalog" ? (
+              // like Today (an album opened from Your Albums too): calendar on the left, title centered between the two buttons
               <>
                 <CalendarButton onClick={() => setCalOpen(true)} />
                 <span className="date" key={tab}>
-                  {tab === "catalog" ? `All ${albums.length} Albums` : TAB_LABEL[tab]}
+                  {tab === "catalog"
+                    ? `All ${albums.length} Albums`
+                    : viewingCatalogAlbum
+                      ? "Your Albums"
+                      : TAB_LABEL[tab]}
                 </span>
               </>
             ) : (
               <span className="date" key={tab}>
-                {tab === "catalog" ? `All ${albums.length} Albums` : TAB_LABEL[tab]}
+                {TAB_LABEL[tab]}
               </span>
             )}
           </div>
-          {tab === "today" || tab === "catalog" ? (
-            // Today → Profile; All Albums and Settings (opened from Profile) → back to Profile
+          {tab === "today" || tab === "catalog" || viewingCatalogAlbum ? (
+            // Today → Profile; All Albums and an album opened from Profile → back to Profile
             <button
               key="profile"
               className="menu-btn nav-btn"
               aria-label="Profile"
-              onClick={() => {
-                setTab("collection");
-                setCatalogAlbum(null);
-              }}
+              onClick={() =>
+                tab === "collection" ? closeCatalogAlbum() : (setTab("collection"), setCatalogAlbum(null))
+              }
             >
               <NavIcon kind="profile" />
             </button>

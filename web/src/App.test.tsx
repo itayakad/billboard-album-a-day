@@ -265,7 +265,10 @@ describe("App", () => {
     fireEvent.click(document.querySelector(".cf-card")!);
     expect(screen.getByRole("heading", { name: "Tragic Kingdom" })).toBeInTheDocument();
     expect(screen.getByRole("slider")).toHaveValue("70");
-    fireEvent.click(screen.getByRole("button", { name: "Back to profile" }));
+    // header like the other screens: calendar, "Your Albums", Profile (back to the profile page)
+    expect(screen.getByRole("button", { name: "Calendar" })).toBeInTheDocument();
+    expect(document.querySelector(".topbar .date")).toHaveTextContent("Your Albums");
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     expect(document.querySelector(".collection")).not.toBeNull();
   });
 
