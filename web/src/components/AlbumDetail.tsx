@@ -12,12 +12,12 @@ interface Props {
   onRate: (heat: number, review: string) => void;
   /** Share the day's game result (button right of Shuffle). */
   onShare?: () => Promise<"shared" | "copied" | "failed">;
-  /** Days in a row played, shown left of the artist line on Today (also when 0). */
-  streak?: number;
   /** Today: show an album in a different genre (button right of the title). */
   onShuffle?: () => void;
   /** Today, when shuffled: back to the album of the day (takes the Share button's place). */
   onRestore?: () => void;
+  /** Today: clear the rating (button left of Comments; disabled when there's no rating). */
+  onClear?: () => void;
 }
 
 const ICON = {
@@ -32,7 +32,7 @@ const ICON = {
   "aria-hidden": true,
 };
 
-export function AlbumDetail({ album, entry, provider, streak, onRate, onShare, onShuffle, onRestore }: Props) {
+export function AlbumDetail({ album, entry, provider, onRate, onShare, onShuffle, onRestore, onClear }: Props) {
   return (
     <article className="album">
       <a
@@ -60,16 +60,29 @@ export function AlbumDetail({ album, entry, provider, streak, onRate, onShare, o
         <div className={onShuffle ? "title-row" : undefined}>
           {onShuffle && (
             <span className="title-side">
-              {streak !== undefined && (
-                <span
-                  className="streak-chip"
-                  role="img"
-                  aria-label={`${streak}-day streak`}
-                  title={`${streak}-day streak`}
+              {onClear && (
+                <button
+                  className="icon-btn round-btn clear-rating"
+                  aria-label="Clear rating"
+                  title="Clear rating"
+                  disabled={entry?.heat === undefined}
+                  onClick={onClear}
                 >
-                  🔥{streak}
-                </span>
+                  <svg {...ICON}>
+                    <path d="M18 6 6 18M6 6l12 12" />
+                  </svg>
+                </button>
               )}
+              <button
+                className="icon-btn round-btn comments-btn"
+                aria-label="Comments (coming soon)"
+                title="Comments (coming soon)"
+                disabled
+              >
+                <svg {...ICON}>
+                  <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
+                </svg>
+              </button>
             </span>
           )}
           <div className="title-text">

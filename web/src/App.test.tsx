@@ -32,6 +32,28 @@ describe("App", () => {
     await waitFor(() => expect(JSON.parse(localStorage.getItem(KEY)!).days["2026-12-03"].heat).toBe(88));
   });
 
+  it("clears a rating, from the day and from All Albums", async () => {
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({
+        version: 2,
+        provider: "spotify",
+        days: {},
+        albumRatings: { a2: { heat: 30, date: "2026-11-01" } },
+      }),
+    );
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "88" } });
+    fireEvent.click(screen.getByRole("button", { name: "Clear rating" }));
+    await waitFor(() => {
+      const saved = JSON.parse(localStorage.getItem(KEY)!);
+      expect(saved.days["2026-12-03"].heat).toBeUndefined();
+      expect(saved.albumRatings.a2).toBeUndefined();
+    });
+    expect(screen.getByRole("button", { name: "Clear rating" })).toBeDisabled();
+  });
+
   it("tints the background with the album's colors on Today, and the backdrop sky on Settings", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     const { container } = render(<App />);
@@ -265,7 +287,11 @@ describe("App", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
     expect(screen.queryByText(/2\/6/)).toBeNull(); // score isn't shown, only shared
-    expect(screen.getByRole("img", { name: "1-day streak" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Calendar" }));
+    expect(
+      within(screen.getByRole("dialog", { name: "Calendar" })).getByRole("img", { name: "1-day streak" }),
+    ).toBeInTheDocument();
+    fireEvent.click(document.querySelector(".sheet-scrim")!);
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
     fireEvent.click(screen.getByRole("button", { name: "Share your result" }));
@@ -321,6 +347,7 @@ describe("App", () => {
     expect(screen.queryByRole("button", { name: "Shuffle to a different genre" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Just show me the album" }));
     expect(await screen.findByRole("button", { name: "Shuffle to a different genre" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Calendar" }));
     expect(screen.getByRole("img", { name: "0-day streak" })).toBeInTheDocument(); // skipped: shown at 0
   });
 
@@ -337,6 +364,7 @@ describe("App", () => {
     await waitFor(() =>
       expect(JSON.parse(localStorage.getItem(KEY)!).days["2026-12-02"]).toMatchObject({ heat: 60, late: true }),
     );
+    fireEvent.click(screen.getByRole("button", { name: "Calendar" }));
     expect(screen.getByRole("img", { name: "0-day streak" })).toBeInTheDocument(); // late days don't count
   });
 });

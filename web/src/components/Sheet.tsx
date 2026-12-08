@@ -6,6 +6,7 @@ export function Sheet({
   subtitle,
   onClose,
   action,
+  titleExtra,
   className,
   style,
   children,
@@ -17,10 +18,20 @@ export function Sheet({
   title: string;
   /** Shown at the right end of the title row (e.g. a toggle). */
   action?: ReactNode;
+  /** Shown right after the title (e.g. the streak on the calendar). */
+  titleExtra?: ReactNode;
   subtitle?: string;
   onClose: () => void;
   children: ReactNode;
 }) {
+  const heading = titleExtra ? (
+    <div className="sheet-title-row">
+      <h2 className="sheet-title">{title}</h2>
+      {titleExtra}
+    </div>
+  ) : (
+    <h2 className="sheet-title">{title}</h2>
+  );
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -39,11 +50,11 @@ export function Sheet({
         <div className="sheet-handle" aria-hidden="true" />
         {action ? (
           <div className="sheet-head">
-            <h2 className="sheet-title">{title}</h2>
+            {heading}
             {action}
           </div>
         ) : (
-          <h2 className="sheet-title">{title}</h2>
+          heading
         )}
         {subtitle && <p className="sheet-sub">{subtitle}</p>}
         <div className="sheet-body">{children}</div>

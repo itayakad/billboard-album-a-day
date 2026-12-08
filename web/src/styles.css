@@ -4891,3 +4891,24 @@ main > * {
     animation: none;
   }
 }
+
+/* Clear rating (AlbumDetail.tsx, left of the streak): the round button, dimmed when there's no rating. */
+.icon-btn.round-btn.clear-rating:disabled,
+.icon-btn.round-btn.comments-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Streak in the calendar sheet, right of the "Calendar" title (was left of the artist line on Today). */
+.sheet-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sheet-title-row .sheet-title {
+  margin-bottom: 0;
+}
+.sheet-title-row .streak-chip {
+  flex: none;
+}

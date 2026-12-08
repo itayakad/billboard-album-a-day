@@ -12,6 +12,8 @@ interface Props {
   today: string;
   /** Day currently shown on Today (ringed). */
   shown: string;
+  /** Days in a row played, shown right of the "Calendar" title (also when 0). */
+  streak?: number;
   covers: boolean;
   onCovers: (on: boolean) => void;
   onPick: (date: string) => void;
@@ -30,6 +32,7 @@ export function CalendarSheet({
   days,
   today,
   shown,
+  streak,
   covers,
   onCovers,
   onPick,
@@ -47,6 +50,13 @@ export function CalendarSheet({
       onClose={onClose}
       className={`cal-sheet theme-${theme}`}
       style={vars as CSSProperties}
+      titleExtra={
+        streak !== undefined && (
+          <span className="streak-chip" role="img" aria-label={`${streak}-day streak`} title={`${streak}-day streak`}>
+            🔥{streak}
+          </span>
+        )
+      }
       action={
         <label className="cal-toggle">
           <span>Show covers</span>

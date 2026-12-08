@@ -6,7 +6,7 @@ import { CalendarSheet } from "./CalendarSheet";
 const clip = { source: "itunes" as const, track: "t", url: "https://clip" };
 const albums = ALBUMS.map((a) => album({ ...a, artwork: `https://art/${a.id}.jpg`, preview: clip }));
 
-function setup(covers = false) {
+function setup(covers = false, streak?: number) {
   const onPick = vi.fn();
   const onCovers = vi.fn();
   const { container } = render(
@@ -16,6 +16,7 @@ function setup(covers = false) {
       days={{ "2026-12-02": { albumId: "a1", heat: 90 }, "2026-12-03": { albumId: "a2" } }}
       today="2026-12-05"
       shown="2026-12-05"
+      streak={streak}
       covers={covers}
       onCovers={onCovers}
       onPick={onPick}
@@ -26,6 +27,12 @@ function setup(covers = false) {
 }
 
 describe("CalendarSheet", () => {
+  it("shows the streak right after the Calendar title", () => {
+    setup(false, 4);
+    const chip = screen.getByRole("img", { name: "4-day streak" });
+    expect(chip.previousElementSibling).toHaveTextContent("Calendar");
+  });
+
   it("hides covers only of days whose game is still to play, and locks the future", () => {
     const { container } = setup();
     expect(screen.getByRole("heading", { name: "December 2026" })).toBeInTheDocument();

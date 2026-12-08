@@ -35,6 +35,14 @@ describe("viewport", () => {
     expect(manifest.icons.map((i: { sizes: string }) => i.sizes)).toEqual(["192x192", "512x512", "512x512"]);
   });
 
+  it("is named Heatwave on the Home Screen", async () => {
+    const html = (await import("../../index.html?raw")).default;
+    expect(html).toContain('name="apple-mobile-web-app-title" content="Heatwave"');
+    expect(html).toContain("<title>Heatwave</title>");
+    const manifest = JSON.parse((await import("../../public/manifest.webmanifest?raw")).default);
+    expect(manifest).toMatchObject({ name: "Heatwave", short_name: "Heatwave" });
+  });
+
   it("reads the status bar style", () => {
     const doc = (content: string | null) =>
       ({ querySelector: () => (content ? { getAttribute: () => content } : null) }) as never;

@@ -96,6 +96,16 @@ describe("sync", () => {
     expect(c.ratings).toEqual([]);
     expect(c.profile).toBeNull();
     expect(changes(local, { ...local, backdrop: "retro" }, "u").profile?.backdrop).toBe("retro");
+    expect(c.removedRatings).toEqual([]);
+  });
+
+  it("lists album ratings that were cleared", () => {
+    const prev: AppState = {
+      ...local,
+      albumRatings: { a1: { heat: 5, date: "2026-12-01" }, a2: { heat: 9, date: "2026-12-01" } },
+    };
+    const next: AppState = { ...prev, albumRatings: { a2: { heat: 9, date: "2026-12-01" } } };
+    expect(changes(prev, next, "u").removedRatings).toEqual(["a1"]);
   });
 
   it("signs in anonymously, uploads local data once, then pushes only changes", async () => {

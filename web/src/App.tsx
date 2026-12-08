@@ -261,6 +261,20 @@ export default function App() {
       ...s,
       albumRatings: { ...s.albumRatings, [albumId]: { heat, review: review || undefined, date } },
     }));
+  // Clearing a rating: drop the day's heat (review kept) and any rating from All Albums for that album,
+  // since Today shows that one when the day has none.
+  const clearRating = (d: string | null, albumId: string) =>
+    setState((s) => {
+      const days = { ...s.days };
+      if (d && days[d]?.heat !== undefined) {
+        const e = { ...days[d] };
+        delete e.heat;
+        days[d] = e;
+      }
+      const albumRatings = { ...s.albumRatings };
+      delete albumRatings[albumId];
+      return { ...s, days, albumRatings };
+    });
   const catalogViewed = catalogAlbum ? byId.get(catalogAlbum) : undefined;
   // The scrolling element of the list screen: All Albums scrolls its own list (under a fixed search row),
   // Collection scrolls the whole main area.
@@ -392,9 +406,9 @@ export default function App() {
                       ? () => share(shareText(dayNumber(shownDate), dayEntry.game!, album.id))
                       : undefined
                   }
-                  streak={streakDays}
                   onShuffle={canShuffle ? shuffle : undefined}
                   onRestore={shuffled ? restore : undefined}
+                  onClear={() => (shuffled ? clearRating(null, shuffled.id) : clearRating(shownDate, album.id))}
                 />
               )}
             </div>
@@ -483,6 +497,7 @@ export default function App() {
             days={state.days}
             today={date}
             shown={shownDate}
+            streak={streakDays}
             covers={!!state.calendarCovers}
             onCovers={(on) => setState((s) => ({ ...s, calendarCovers: on }))}
             onPick={(d) => {

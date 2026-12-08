@@ -15,4 +15,14 @@ describe("Sheet", () => {
     fireEvent.keyDown(window, { key: "Escape" });
     expect(onClose).toHaveBeenCalledTimes(2);
   });
+
+  it("puts titleExtra right after the title", () => {
+    render(
+      <Sheet title="Pick" titleExtra={<span>extra</span>} action={<button>act</button>} onClose={() => {}}>
+        <p>body</p>
+      </Sheet>,
+    );
+    expect(screen.getByRole("heading", { name: "Pick" }).nextElementSibling).toHaveTextContent("extra");
+    expect(screen.getByRole("button", { name: "act" })).toBeInTheDocument();
+  });
 });

@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "Album a Day",
-  "short_name": "Album a Day",
+  "name": "Heatwave",
+  "short_name": "Heatwave",
   "description": "One Billboard 200 album a day. Rate it, guess it, build your collection.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#111214",
+  "background_color": "#02031a",
   "theme_color": "#111214",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },

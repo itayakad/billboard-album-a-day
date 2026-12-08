@@ -108,10 +108,12 @@ export function changes(prev: AppState, next: AppState, uid: string) {
   const ratings = ratingRows(next, uid).filter(
     (r) => JSON.stringify(prev.albumRatings?.[r.album_id]) !== JSON.stringify(next.albumRatings?.[r.album_id]),
   );
+  // ratings cleared since (deleted from the database; days keep their row with heat set to null)
+  const removedRatings = Object.keys(prev.albumRatings ?? {}).filter((id) => !next.albumRatings?.[id]);
   const a = profileRow(prev, uid);
   const b = profileRow(next, uid);
   const profile = JSON.stringify(a) !== JSON.stringify(b) ? b : null;
-  return { profile, days, ratings };
+  return { profile, days, ratings, removedRatings };
 }
 
 export class Sync {
@@ -174,6 +176,8 @@ export class Sync {
     if (profile) ops.push(this.db.from("profiles").upsert(profile));
     if (c.days.length) ops.push(this.db.from("days").upsert(c.days));
     if (c.ratings.length) ops.push(this.db.from("album_ratings").upsert(c.ratings));
+    if (c.removedRatings.length)
+      ops.push(this.db.from("album_ratings").delete().eq("user_id", uid).in("album_id", c.removedRatings));
     const results = await Promise.all(ops);
     const err = results.find((r) => r.error)?.error;
     if (err) throw err;
