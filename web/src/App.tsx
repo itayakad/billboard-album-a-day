@@ -1,3 +1,4 @@
+import { markReady } from "./lib/splash";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Album, AppState } from "./types";
 import { albumForDate, dayNumber, today } from "./lib/schedule";
@@ -143,6 +144,11 @@ export default function App() {
     setState((s) => (s.days[date] ? s : { ...s, days: { ...s.days, [date]: { albumId } } }));
   }, [albums, date]);
 
+  // Let the launch splash (components/Splash.tsx) fade once there's something to show.
+  useEffect(() => {
+    if (albums || error) markReady();
+  }, [albums, error]);
+
   const byId = useMemo(() => new Map((albums ?? []).map((a) => [a.id, a])), [albums]);
   // An album opened from Your Albums (Collection) or All Albums, shown over that screen.
   const viewingCatalogAlbum = (tab === "catalog" || tab === "collection") && catalogAlbum !== null;
@@ -175,12 +181,7 @@ export default function App() {
         <p>Couldn't load today's album ({error}).</p>
       </main>
     );
-  if (!albums)
-    return (
-      <main className="center">
-        <p className="muted">Loading…</p>
-      </main>
-    );
+  if (!albums) return <main className="center"></main>;
 
   const shownDate = openDate ?? date;
   const dayEntry = state.days[shownDate];
