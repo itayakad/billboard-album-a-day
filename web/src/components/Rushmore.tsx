@@ -33,10 +33,12 @@ export function Rushmore({
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <path className="rm-peak-lit" d="M0 100L50 0L100 100Z" />
-            <path className="rm-peak-shade" d="M50 0L100 100H62Z" />
+            {/* the slopes carry on below the box (overflow), down behind the near ridge, so the peak
+                doesn't end in a flat line above the hills */}
+            <path className="rm-peak-lit" d="M-15 130L50 0L115 130Z" />
+            <path className="rm-peak-shade" d="M50 0L115 130H65.6Z" />
             <path className="rm-peak-snow" d="M50 0L40 20L47 17L52 22L57 16L61 20Z" />
-            <path className="rm-peak-edge" d="M0 100L50 0L100 100" />
+            <path className="rm-peak-edge" d="M-15 130L50 0L115 130" />
           </svg>
         ))}
         {[0, 1, 2, 3].map((i) => {

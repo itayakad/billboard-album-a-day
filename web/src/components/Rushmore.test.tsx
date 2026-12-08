@@ -25,3 +25,12 @@ describe("Rushmore", () => {
     expect(covers.querySelector(".rm-peak-3")).toHaveAttribute("aria-hidden", "true");
   });
 });
+
+describe("Rushmore peaks", () => {
+  it("carry their slopes below the covers so they reach down behind the near ridge", () => {
+    const { container } = render(<Rushmore backdrop="sunset" slots={[null, null, null, null]} />);
+    const lit = container.querySelector(".rm-peak-0 .rm-peak-lit")!.getAttribute("d")!;
+    const ys = [...lit.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => Number(m[2]));
+    expect(Math.max(...ys)).toBeGreaterThan(100);
+  });
+});

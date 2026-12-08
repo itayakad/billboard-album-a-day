@@ -5154,3 +5154,59 @@ main > * {
   width: auto;
   line-height: 1.4;
 }
+
+/* Sheets: .sheet-wrap is stretched down by --vh-gap (above) so its background reaches the screen edge on the
+   iOS 26 Home Screen, but on some phones that pushes the bottom of the sheet offscreen (the last Customize
+   row, the comments composer). Pad the content back up by the same amount; the background still fills. */
+.sheet {
+  padding-bottom: calc(22px + env(safe-area-inset-bottom) + var(--vh-gap, 0px));
+}
+.comments-sheet .sheet {
+  padding-bottom: 0;
+}
+.comment-compose {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom) + var(--vh-gap, 0px));
+}
+
+/* Draggable sheets (Sheet.tsx, lib/sheetDrag.ts): the handle, title and subtitle are the grab area.
+   Dragging follows the finger (no transition); expanded fills nearly the whole screen; closing slides out. */
+.sheet-grab {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sheet-grab .sheet-handle {
+  margin-top: -4px;
+  padding: 4px 0; /* a bigger target, same look */
+  background-clip: content-box;
+  height: 13px;
+  box-sizing: border-box;
+}
+/* the title used to sit right before the body; keep that gap now it's inside .sheet-grab */
+.sheet-grab:not(:has(.sheet-sub)) + .sheet-body {
+  margin-top: 16px;
+}
+.sheet {
+  transition:
+    transform 0.2s ease,
+    height 0.25s ease,
+    max-height 0.25s ease;
+}
+.sheet.dragging {
+  transition: none;
+  cursor: grabbing;
+}
+.sheet.expanded,
+.comments-sheet .sheet.expanded {
+  height: calc(100% - max(16px, env(safe-area-inset-top)) - var(--vh-gap, 0px));
+  max-height: none;
+}
+.sheet.closing {
+  transform: translateY(110%);
+  transition: transform 0.2s ease-in;
+}
+.sheet-scrim.closing {
+  opacity: 0;
+  transition: opacity 0.2s ease-in;
+}
