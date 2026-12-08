@@ -17,7 +17,7 @@ describe("AlbumDetail", () => {
     expect(screen.getAllByRole("tab")).toHaveLength(2); // stats + blurb panel dots
   });
 
-  it("has Clear rating left of Comments (disabled without a server), and clears the rating", () => {
+  it("orders the buttons share, clear | artist | comments, shuffle (comments disabled without a server)", () => {
     const onClear = vi.fn();
     render(
       <AlbumDetail
@@ -27,10 +27,12 @@ describe("AlbumDetail", () => {
         onRate={() => {}}
         onShuffle={() => {}}
         onClear={onClear}
+        onShare={async () => "copied" as const}
       />,
     );
     const btn = screen.getByRole("button", { name: "Clear rating" });
-    expect(btn.nextElementSibling).toBe(screen.getByRole("button", { name: "Comments" }));
+    const order = [...document.querySelectorAll(".title-row button")].map((b) => b.getAttribute("aria-label"));
+    expect(order).toEqual(["Share your result", "Clear rating", "Comments", "Shuffle to a different genre"]);
     expect(screen.getByRole("button", { name: "Comments" })).toBeDisabled();
     expect(screen.queryByRole("img", { name: /streak/ })).toBeNull();
     fireEvent.click(btn);
@@ -58,6 +60,21 @@ describe("AlbumDetail", () => {
     const [left, right] = document.querySelectorAll(".title-side");
     expect(left).toContainElement(screen.getByRole("button", { name: "Clear rating" }));
     expect(right).toContainElement(screen.getByRole("button", { name: "Comments" }));
+  });
+
+  it("puts Restore where Shuffle was, and hides Share, once shuffled", () => {
+    render(
+      <AlbumDetail
+        album={album()}
+        provider="spotify"
+        onRate={() => {}}
+        onRestore={() => {}}
+        onClear={() => {}}
+        onShare={async () => "copied" as const}
+      />,
+    );
+    const order = [...document.querySelectorAll(".title-row button")].map((b) => b.getAttribute("aria-label"));
+    expect(order).toEqual(["Clear rating", "Comments", "Restore the album of the day"]);
   });
 
   it("disables Clear rating when there's no rating", () => {

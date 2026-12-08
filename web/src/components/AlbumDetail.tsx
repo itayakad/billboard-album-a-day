@@ -49,7 +49,7 @@ export function AlbumDetail({
   commentCount,
 }: Props) {
   // Today and an album opened from a list both get the button row (clear and comments; shuffle only on Today)
-  const actions = !!(onShuffle || onClear);
+  const actions = !!(onShuffle || onRestore || onClear);
   const comments = (
     <button
       className="icon-btn round-btn comments-btn"
@@ -90,7 +90,9 @@ export function AlbumDetail({
         </h2>
         <div className={actions ? "title-row" : undefined}>
           {actions && (
+            // left to right: share, clear rating | artist | comments, shuffle (restore once shuffled)
             <span className="title-side">
+              {!onRestore && onShare && <ShareButton onShare={onShare} />}
               {onClear && (
                 <button
                   className="icon-btn round-btn clear-rating"
@@ -104,7 +106,6 @@ export function AlbumDetail({
                   </svg>
                 </button>
               )}
-              {onShuffle && comments}
             </span>
           )}
           <div className="title-text">
@@ -113,16 +114,8 @@ export function AlbumDetail({
             </p>
           </div>
           {actions && (
-            // Today: shuffle and share; an album opened from a list: comments (opposite Clear rating)
             <span className="title-side">
-              {!onShuffle && comments}
-              {onShuffle && (
-                <button className="icon-btn round-btn" aria-label="Shuffle to a different genre" onClick={onShuffle}>
-                  <svg {...ICON}>
-                    <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
-                  </svg>
-                </button>
-              )}
+              {comments}
               {onRestore ? (
                 <button className="icon-btn round-btn" aria-label="Restore the album of the day" onClick={onRestore}>
                   <svg {...ICON}>
@@ -131,7 +124,13 @@ export function AlbumDetail({
                   </svg>
                 </button>
               ) : (
-                onShare && <ShareButton onShare={onShare} />
+                onShuffle && (
+                  <button className="icon-btn round-btn" aria-label="Shuffle to a different genre" onClick={onShuffle}>
+                    <svg {...ICON}>
+                      <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                    </svg>
+                  </button>
+                )
               )}
             </span>
           )}
