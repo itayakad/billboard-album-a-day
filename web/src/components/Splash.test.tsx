@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { markReady, resetReady, SPLASH_FADE_MS, SPLASH_MIN_MS, wavePath } from "../lib/splash";
+import { isSplashShowing, markReady, resetReady, SPLASH_FADE_MS, SPLASH_MIN_MS, wavePath } from "../lib/splash";
 import Splash from "./Splash";
 
 describe("wavePath", () => {
@@ -47,6 +47,7 @@ describe("Splash", () => {
     render(<Splash ready />);
     act(() => vi.advanceTimersByTime(SPLASH_MIN_MS));
     expect(screen.getByRole("status")).toHaveClass("leaving");
+    expect(isSplashShowing()).toBe(false);
     act(() => vi.advanceTimersByTime(SPLASH_FADE_MS));
     expect(screen.queryByRole("status")).toBeNull();
   });

@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore, useState } from "react";
-import { isReady, onReady, SPLASH_FADE_MS, SPLASH_MIN_MS, wavePath } from "../lib/splash";
+import { isReady, onReady, splashLeaving, SPLASH_FADE_MS, SPLASH_MIN_MS, wavePath } from "../lib/splash";
 
 /** The Heatwave logo mark: the wave stroked in the cold-to-hot heat gradient. */
 export function HeatwaveMark({ className }: { className?: string }) {
@@ -48,6 +48,7 @@ export default function Splash({ ready: readyProp }: { ready?: boolean }) {
     if (!ready || !minDone || phase !== "show") return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPhase("leaving");
+    splashLeaving();
   }, [ready, minDone, phase]);
 
   useEffect(() => {
@@ -61,6 +62,15 @@ export default function Splash({ ready: readyProp }: { ready?: boolean }) {
     <div className={`splash${phase === "leaving" ? " leaving" : ""}`} role="status" aria-label="Loading Heatwave">
       <HeatwaveMark className="splash-mark" />
       <div className="splash-name">Heatwave</div>
+    </div>
+  );
+}
+
+/** The simpler loader between screens: just the wave, pulsing, centered over the page. */
+export function PageLoader() {
+  return (
+    <div className="page-loader" role="status" aria-label="Loading">
+      <HeatwaveMark className="page-loader-mark" />
     </div>
   );
 }

@@ -1,5 +1,5 @@
-import { markReady } from "./lib/splash";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { isSplashShowing, markReady, onReady, SPLASH_BG } from "./lib/splash";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import type { Album, AppState } from "./types";
 import { albumForDate, dayNumber, today } from "./lib/schedule";
 import { CalendarSheet } from "./components/CalendarSheet";
@@ -12,6 +12,8 @@ import { AuthScreen } from "./components/AuthScreen";
 import { NavIcon } from "./components/NavIcon";
 import { Sheet } from "./components/Sheet";
 import { usePageColor } from "./lib/pageColor";
+import { usePageLoad } from "./lib/pageLoad";
+import { PageLoader } from "./components/Splash";
 
 const SYNC_ENABLED = import.meta.env.MODE !== "test";
 import { AlbumDetail } from "./components/AlbumDetail";
@@ -173,7 +175,24 @@ export default function App() {
       ? (state.backdrop ?? "sunset")
       : null;
   // the color at the top of this screen, for iOS's fade under the status bar (lib/pageColor.ts)
-  usePageColor(albumView && colors ? tint(colors[0]) : collectionSky ? SKY_TOP[collectionSky] : "#111214");
+  // while the launch splash covers the screen, the area under the clock takes its color
+  const splashShowing = useSyncExternalStore(onReady, isSplashShowing);
+  usePageColor(
+    splashShowing
+      ? SPLASH_BG
+      : albumView && colors
+        ? tint(colors[0])
+        : collectionSky
+          ? SKY_TOP[collectionSky]
+          : "#111214",
+  );
+
+  // Each screen waits for its covers so they don't pop in after the rest (lib/pageLoad.ts).
+  // The game's state is in the key so revealing the album (same day, same album) waits for its cover too.
+  const page = usePageLoad(
+    mainRef,
+    `${tab}|${shownAlbumId ?? ""}|${todayDate}|${JSON.stringify(state.days[todayDate]?.game ?? null)}`,
+  );
 
   if (error)
     return (
@@ -337,7 +356,11 @@ export default function App() {
             </button>
           )}
         </header>
-        <main className={viewingCatalogAlbum ? "tab-today tab-catalog-album" : `tab-${tab}`} ref={mainRef}>
+        {page.spinner && <PageLoader />}
+        <main
+          className={`${viewingCatalogAlbum ? "tab-today tab-catalog-album" : `tab-${tab}`}${page.hidden ? " page-loading" : ""}`}
+          ref={mainRef}
+        >
           {tab === "today" && (
             <div className="today">
               {showGame ? (

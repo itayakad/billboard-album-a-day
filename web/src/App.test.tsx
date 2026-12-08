@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
+import { resetReady, splashLeaving } from "./lib/splash";
 import { COLLECTION, routes } from "./test/fixtures";
 
 const KEY = "albumADay.v2";
@@ -108,6 +109,16 @@ describe("App", () => {
     expect(container.querySelector(".status-tint")).toBeNull();
     // iOS colors its fade under the status bar from the page background: the sky's top color
     expect(document.documentElement.style.backgroundColor).toBe("rgb(176, 74, 40)");
+  });
+
+  it("colors the area under the status bar with the splash while it shows", async () => {
+    resetReady();
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    expect(document.documentElement.style.backgroundColor).toBe("rgb(2, 3, 26)");
+    act(() => splashLeaving());
+    expect(document.documentElement.style.backgroundColor).not.toBe("rgb(2, 3, 26)");
   });
 
   it("themes Settings with the backdrop's sky, like Collection", async () => {

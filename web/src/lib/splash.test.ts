@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { isReady, markReady, onReady, resetReady } from "./splash";
+import { isSplashShowing, splashLeaving, isReady, markReady, onReady, resetReady } from "./splash";
 
 describe("splash ready signal", () => {
   beforeEach(() => resetReady());
@@ -20,5 +20,14 @@ describe("splash ready signal", () => {
     markReady();
     expect(a).toHaveBeenCalledTimes(1);
     expect(b).not.toHaveBeenCalled();
+  });
+
+  it("reports the splash as showing until it starts leaving, and notifies", () => {
+    const l = vi.fn();
+    onReady(l);
+    expect(isSplashShowing()).toBe(true);
+    splashLeaving();
+    expect(isSplashShowing()).toBe(false);
+    expect(l).toHaveBeenCalledTimes(1);
   });
 });

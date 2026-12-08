@@ -4803,7 +4803,7 @@ body,
   justify-content: center;
   gap: 18px;
   height: var(--app-h, 100dvh);
-  background: #02031a;
+  background: #02031a; /* SPLASH_BG in lib/splash.ts */
   transition: opacity 0.4s ease;
 }
 .splash.leaving {
@@ -4856,5 +4856,38 @@ body,
     stroke-dashoffset: 0;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Page loader (lib/pageLoad.ts, PageLoader in components/Splash.tsx): while a screen's covers load its
+   content stays hidden, then fades in all at once; after 150ms the small wave pulses in the middle. */
+main.page-loading > * {
+  opacity: 0;
+}
+main > * {
+  transition: opacity 0.2s ease;
+}
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: hw-rise 0.25s ease-out both;
+}
+.page-loader-mark {
+  width: 96px;
+  overflow: visible;
+}
+.page-loader-mark .hw-wave {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: hw-pulse 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-loader-mark .hw-wave {
+    animation: none;
   }
 }

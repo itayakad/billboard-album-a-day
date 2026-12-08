@@ -17,9 +17,26 @@ export function onReady(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
+/** Whether the splash still covers the screen (until it starts fading). */
+let showing = true;
+
+export function isSplashShowing(): boolean {
+  return showing;
+}
+
+export function splashLeaving(): void {
+  if (!showing) return;
+  showing = false;
+  listeners.forEach((l) => l());
+}
+
+/** The splash background; also the page color under the iOS status bar while it shows (lib/pageColor.ts). */
+export const SPLASH_BG = "#02031a";
+
 /** For tests only. */
 export function resetReady(): void {
   ready = false;
+  showing = true;
   listeners.clear();
 }
 
