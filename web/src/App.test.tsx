@@ -301,7 +301,7 @@ describe("App", () => {
     fireEvent.click(document.querySelector(".sheet-scrim")!);
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
-    fireEvent.click(screen.getByRole("button", { name: "Share your result" }));
+    fireEvent.click(screen.getByRole("button", { name: "Share" }));
     expect(await screen.findByRole("button", { name: "Copied!" })).toBeInTheDocument();
     expect(writeText.mock.calls[0][0]).toMatch(/^Album a Day #2 🎧 2\/6\n🟥🟩\nhttps:/);
     expect(document.querySelector(".backdrop.tinted")).not.toBeNull();

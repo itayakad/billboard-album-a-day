@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SITE_URL, played, share, shareText, squares, streak } from "./share";
+import { SITE_URL, albumShareText, albumUrl, linkedAlbum, played, share, shareText, squares, streak } from "./share";
 
 const won = { albumId: "a", game: { guesses: ["x", "a"], result: "won" as const } };
 
@@ -49,5 +49,18 @@ describe("share", () => {
 
     vi.stubGlobal("navigator", { share: undefined, clipboard: { writeText: vi.fn().mockRejectedValue(new Error()) } });
     expect(await share("hi")).toBe("failed");
+  });
+});
+
+describe("album links", () => {
+  it("shares an unplayed album with a link to its page", () => {
+    expect(albumShareText("a b")).toBe(`Check out this album!\n${SITE_URL}?album=a%20b`);
+  });
+  it("links today's album to the home page so it doesn't spoil the game", () => {
+    expect(albumShareText("t", "t")).toBe(`Check out this album!\n${SITE_URL}`);
+  });
+  it("reads the album back from the link", () => {
+    expect(linkedAlbum(albumUrl("a b"))).toBe("a b");
+    expect(linkedAlbum(SITE_URL)).toBeNull();
   });
 });

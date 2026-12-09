@@ -29,7 +29,7 @@ import { SnippetGame } from "./components/SnippetGame";
 import { giveUp, needsGame, newGame, play } from "./lib/game";
 import type { DayEntry, GameState } from "./types";
 import { historyIds, pickShuffle } from "./lib/shuffle";
-import { played, share, shareText, streak } from "./lib/share";
+import { albumShareText, linkedAlbum, played, share, shareText, streak } from "./lib/share";
 import { monthDay } from "./lib/calendar";
 
 type Tab = "today" | "collection" | "catalog" | "account";
@@ -74,7 +74,8 @@ export default function App() {
   const [error, setError] = useState("");
   const [state, setState] = useState<AppState>(load);
   const [date, setDate] = useState(today);
-  const [tab, setTab] = useState<Tab>("today");
+  // a shared album link (?album=<id>) opens that album's page from All albums
+  const [tab, setTab] = useState<Tab>(() => (linkedAlbum() ? "catalog" : "today"));
   const [openDate, setOpenDate] = useState<string | null>(null);
   const [calOpen, setCalOpen] = useState(false);
   // Comments (lib/comments.ts): the album whose thread is open, and comment counts for the Comments button
@@ -83,7 +84,14 @@ export default function App() {
   // The day whose snippet game just ended here (won or out of tries): its result sheet is open.
   const [resultFor, setResultFor] = useState<string | null>(null);
   // An album opened from All Albums (the list stays mounted underneath so search and scroll survive).
-  const [catalogAlbum, setCatalogAlbum] = useState<string | null>(null);
+  const [catalogAlbum, setCatalogAlbum] = useState<string | null>(() => linkedAlbum());
+  // drop ?album= once it's been opened, so a reload lands on Today
+  useEffect(() => {
+    if (!linkedAlbum()) return;
+    const u = new URL(window.location.href);
+    u.searchParams.delete("album");
+    window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+  }, []);
   const mainRef = useRef<HTMLElement>(null);
   const listScroll = useRef(0);
 
@@ -157,7 +165,9 @@ export default function App() {
 
   const byId = useMemo(() => new Map((albums ?? []).map((a) => [a.id, a])), [albums]);
   // An album opened from Your Albums (Collection) or All Albums, shown over that screen.
-  const viewingCatalogAlbum = (tab === "catalog" || tab === "collection") && catalogAlbum !== null;
+  // (a shared link to an album we don't have shows the list rather than a blank page)
+  const viewingCatalogAlbum =
+    (tab === "catalog" || tab === "collection") && catalogAlbum !== null && (!albums || byId.has(catalogAlbum));
   // The day a catalogue album was the user's album of the day (its rating and blurb live there), if any.
   const catalogDay = viewingCatalogAlbum ? albumDay(state, catalogAlbum, date) : null;
   const todayDate = openDate ?? date;
@@ -220,6 +230,7 @@ export default function App() {
   const shownDate = openDate ?? date;
   const dayEntry = state.days[shownDate];
   const album = (dayEntry && byId.get(dayEntry.albumId)) || albumForDate(albums, shownDate);
+  const todayAlbumId = (state.days[date] && byId.get(state.days[date].albumId)?.id) || albumForDate(albums, date).id;
   // An album rated earlier from All Albums shows that rating until it's rated on its day.
   const earlier = state.albumRatings?.[album.id];
   const entry = dayEntry?.heat === undefined && earlier ? { ...dayEntry, heat: earlier.heat } : dayEntry;
@@ -431,10 +442,12 @@ export default function App() {
                   entry={shuffled ? state.albumRatings?.[shuffled.id] : entry}
                   provider={provider}
                   onRate={(s, r) => (shuffled ? rateAlbum(shuffled.id, s, r) : rate(shownDate, album.id, s, r))}
-                  onShare={
-                    !shuffled && dayEntry?.game
-                      ? () => share(shareText(dayNumber(shownDate), dayEntry.game!, album.id))
-                      : undefined
+                  onShare={() =>
+                    share(
+                      !shuffled && dayEntry?.game
+                        ? shareText(dayNumber(shownDate), dayEntry.game, album.id)
+                        : albumShareText((shuffled ?? album).id, todayAlbumId),
+                    )
                   }
                   onShuffle={canShuffle ? shuffle : undefined}
                   onRestore={shuffled ? restore : undefined}
@@ -473,7 +486,8 @@ export default function App() {
                 onRate={(h, r) =>
                   catalogDay ? rate(catalogDay, catalogViewed.id, h, r) : rateAlbum(catalogViewed.id, h, r)
                 }
-                // same buttons as Today (shuffle and share are only for the day's album)
+                // same buttons as Today (shuffle is only for the day's album)
+                onShare={() => share(albumShareText(catalogViewed.id, todayAlbumId))}
                 onClear={() => clearRating(catalogDay, catalogViewed.id)}
                 onComments={db ? () => setCommentsFor(catalogViewed.id) : undefined}
                 commentCount={commentCounts[catalogViewed.id]}

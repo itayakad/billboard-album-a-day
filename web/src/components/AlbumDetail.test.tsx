@@ -32,7 +32,7 @@ describe("AlbumDetail", () => {
     );
     const btn = screen.getByRole("button", { name: "Clear rating" });
     const order = [...document.querySelectorAll(".title-row button")].map((b) => b.getAttribute("aria-label"));
-    expect(order).toEqual(["Share your result", "Clear rating", "Comments", "Shuffle to a different genre"]);
+    expect(order).toEqual(["Share", "Clear rating", "Comments", "Shuffle to a different genre"]);
     expect(screen.getByRole("button", { name: "Comments" })).toBeDisabled();
     expect(screen.queryByRole("img", { name: /streak/ })).toBeNull();
     fireEvent.click(btn);
@@ -62,7 +62,7 @@ describe("AlbumDetail", () => {
     expect(right).toContainElement(screen.getByRole("button", { name: "Comments" }));
   });
 
-  it("puts Restore where Shuffle was, and hides Share, once shuffled", () => {
+  it("puts Restore where Shuffle was, keeping Share, once shuffled", () => {
     render(
       <AlbumDetail
         album={album()}
@@ -74,7 +74,7 @@ describe("AlbumDetail", () => {
       />,
     );
     const order = [...document.querySelectorAll(".title-row button")].map((b) => b.getAttribute("aria-label"));
-    expect(order).toEqual(["Clear rating", "Comments", "Restore the album of the day"]);
+    expect(order).toEqual(["Share", "Clear rating", "Comments", "Restore the album of the day"]);
   });
 
   it("disables Clear rating when there's no rating", () => {

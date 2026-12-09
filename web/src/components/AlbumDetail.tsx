@@ -92,7 +92,7 @@ export function AlbumDetail({
           {actions && (
             // left to right: share, clear rating | artist | comments, shuffle (restore once shuffled)
             <span className="title-side">
-              {!onRestore && onShare && <ShareButton onShare={onShare} />}
+              {onShare && <ShareButton onShare={onShare} />}
               {onClear && (
                 <button
                   className="icon-btn round-btn clear-rating"
@@ -153,7 +153,7 @@ function ShareButton({ onShare }: { onShare: () => Promise<"shared" | "copied" |
     setDone(r);
     setTimeout(() => setDone(null), 2000);
   };
-  const label = done === "copied" ? "Copied!" : done === "failed" ? "Couldn't share" : "Share your result";
+  const label = done === "copied" ? "Copied!" : done === "failed" ? "Couldn't share" : "Share";
   return (
     <button className="icon-btn round-btn" aria-label={label} title={label} onClick={click}>
       <svg {...ICON}>

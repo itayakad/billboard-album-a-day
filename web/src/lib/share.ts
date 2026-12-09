@@ -36,6 +36,17 @@ export function shareText(dayNumber: number, g: GameState, answerId: string): st
   return [`Album a Day #${dayNumber} 🎧 ${score}`, squares(g, answerId), SITE_URL].join("\n");
 }
 
+/** Link that opens an album's page in the app. */
+export const albumUrl = (id: string) => `${SITE_URL}?album=${encodeURIComponent(id)}`;
+
+/** Sharing an album whose game hasn't been played: just the album, linked to its page. Today's album links
+ * to the home page instead, so the link doesn't give away today's game. */
+export const albumShareText = (id: string, todayId?: string) =>
+  ["Check out this album!", id === todayId ? SITE_URL : albumUrl(id)].join("\n");
+
+/** The album a shared link points at (`?album=<id>`), or null. */
+export const linkedAlbum = (href: string = window.location.href) => new URL(href).searchParams.get("album");
+
 /** The share sheet where there is one (phones), else the clipboard. Returns what happened. */
 export async function share(text: string): Promise<"shared" | "copied" | "failed"> {
   try {
