@@ -1,6 +1,10 @@
 import { isSplashShowing, markReady, onReady, SPLASH_BG } from "./lib/splash";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import type { Album, AppState } from "./types";
+import type { Album, AppState, Media, Movie, MovieTitle } from "./types";
+import { SceneGame } from "./components/SceneGame";
+import { MovieDetail } from "./components/MovieDetail";
+import { MovieResultSheet } from "./components/MovieResultSheet";
+import { SCENES, loadMovieTitles, loadMovies, movieForDate, movieShareText } from "./lib/movies";
 import { albumForDate, dayNumber, today } from "./lib/schedule";
 import { CommentsSheet } from "./components/CommentsSheet";
 import { CalendarSheet } from "./components/CalendarSheet";
@@ -29,7 +33,7 @@ import { SnippetGame } from "./components/SnippetGame";
 import { giveUp, needsGame, newGame, play } from "./lib/game";
 import type { DayEntry, GameState } from "./types";
 import { historyIds, pickShuffle } from "./lib/shuffle";
-import { albumShareText, linkedAlbum, played, share, shareText, streak } from "./lib/share";
+import { SITE_URL, albumShareText, linkedAlbum, moviePlayed, played, share, shareText, streak } from "./lib/share";
 import { monthDay } from "./lib/calendar";
 
 type Tab = "today" | "collection" | "catalog" | "account";
@@ -76,6 +80,8 @@ export default function App() {
   const [date, setDate] = useState(today);
   // a shared album link (?album=<id>) opens that album's page from All albums
   const [tab, setTab] = useState<Tab>(() => (linkedAlbum() ? "catalog" : "today"));
+  // Profile: albums or movies (the top-left switch); stays put while an album is opened and closed
+  const [media, setMedia] = useState<Media>("albums");
   const [openDate, setOpenDate] = useState<string | null>(null);
   const [calOpen, setCalOpen] = useState(false);
   // Comments (lib/comments.ts): the album whose thread is open, and comment counts for the Comments button
@@ -83,6 +89,8 @@ export default function App() {
   const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
   // The day whose snippet game just ended here (won or out of tries): its result sheet is open.
   const [resultFor, setResultFor] = useState<string | null>(null);
+  // The weekend day whose scene game just ended here: its result sheet is open.
+  const [movieResultFor, setMovieResultFor] = useState<string | null>(null);
   // An album opened from All Albums (the list stays mounted underneath so search and scroll survive).
   const [catalogAlbum, setCatalogAlbum] = useState<string | null>(() => linkedAlbum());
   // drop ?album= once it's been opened, so a reload lands on Today
@@ -99,6 +107,19 @@ export default function App() {
     loadAlbums()
       .then(setAlbums)
       .catch((e) => setError(String(e.message ?? e)));
+  }, []);
+
+  // Movies (the weekend pick) and every catalogue title (the scene game's guess search). Optional: without
+  // them weekends show the album, as before.
+  const [movies, setMovies] = useState<Movie[]>([]);
+  const [movieTitles, setMovieTitles] = useState<MovieTitle[]>([]);
+  useEffect(() => {
+    loadMovies()
+      .then(setMovies)
+      .catch(() => {});
+    loadMovieTitles()
+      .then(setMovieTitles)
+      .catch(() => {});
   }, []);
 
   useEffect(() => save(state), [state]);
@@ -205,7 +226,7 @@ export default function App() {
   // The game's state is in the key so revealing the album (same day, same album) waits for its cover too.
   const page = usePageLoad(
     mainRef,
-    `${tab}|${shownAlbumId ?? ""}|${todayDate}|${JSON.stringify(state.days[todayDate]?.game ?? null)}`,
+    `${tab}|${shownAlbumId ?? ""}|${todayDate}|${JSON.stringify(state.days[todayDate]?.game ?? null)}|${JSON.stringify(state.movieDays?.[todayDate]?.game ?? null)}`,
   );
 
   const countComments = (id: string | undefined) => {
@@ -314,7 +335,31 @@ export default function App() {
     requestAnimationFrame(() => listScroller()?.scrollTo?.({ top: listScroll.current }));
   };
 
-  const streakDays = streak(state.days, date);
+  const streakDays = streak(state.days, date, state.movieDays, state.movieRatings);
+
+  // Weekends: the day's movie (and its scene game) replaces the album on Today.
+  const movie = tab === "today" ? movieForDate(movies, shownDate) : null;
+  const movieDay = movie ? state.movieDays?.[shownDate] : undefined;
+  const movieRating = movie ? state.movieRatings?.[movie.id] : undefined;
+  const showSceneGame = !!movie?.stills?.length && movieRating === undefined && !movieDay?.game?.result;
+  const setMovieGame = (d: string, movieId: string, f: (g: GameState) => GameState) =>
+    setState((s) => {
+      const e = s.movieDays?.[d] ?? { movieId };
+      // a past weekend finished for the first time now (from the calendar) is late, as for albums
+      const late = d !== date && !moviePlayed(e, d, s.movieRatings) ? { late: true } : {};
+      return { ...s, movieDays: { ...s.movieDays, [d]: { ...e, ...late, game: f(e.game ?? newGame()) } } };
+    });
+  const rateMovie = (movieId: string, heat: number, review: string) =>
+    setState((s) => ({
+      ...s,
+      movieRatings: { ...s.movieRatings, [movieId]: { heat, review: review || undefined, date: shownDate } },
+    }));
+  const clearMovieRating = (movieId: string) =>
+    setState((s) => {
+      const movieRatings = { ...s.movieRatings };
+      delete movieRatings[movieId];
+      return { ...s, movieRatings };
+    });
 
   return (
     <UnitContext.Provider value={state.unit ?? defaultUnit()}>
@@ -367,9 +412,22 @@ export default function App() {
                 </span>
               </>
             ) : tab === "collection" || tab === "catalog" ? (
-              // like Today (an album opened from Your Albums too): calendar on the left, title centered between the two buttons
+              // like Today (an album opened from Your Albums too): calendar on the left, title centered between the
+              // two buttons. On Profile itself the left button switches between albums and movies instead.
               <>
-                <CalendarButton onClick={() => setCalOpen(true)} />
+                {tab === "collection" && !viewingCatalogAlbum ? (
+                  <button
+                    className="cal-btn media-btn"
+                    aria-label={
+                      media === "albums" ? "Showing albums: switch to movies" : "Showing movies: switch to albums"
+                    }
+                    onClick={() => setMedia((m) => (m === "albums" ? "movies" : "albums"))}
+                  >
+                    <NavIcon kind={media === "albums" ? "music" : "movie"} />
+                  </button>
+                ) : (
+                  <CalendarButton onClick={() => setCalOpen(true)} />
+                )}
                 <span className="date" key={tab}>
                   {tab === "catalog"
                     ? `All ${albums.length} Albums`
@@ -416,7 +474,40 @@ export default function App() {
           className={`${viewingCatalogAlbum ? "tab-today tab-catalog-album" : `tab-${tab}`}${page.hidden ? " page-loading" : ""}`}
           ref={mainRef}
         >
-          {tab === "today" && (
+          {tab === "today" && movie && (
+            <div className="today">
+              {showSceneGame ? (
+                <SceneGame
+                  key={shownDate}
+                  movie={movie}
+                  titles={movieTitles.length ? movieTitles : movies}
+                  game={movieDay?.game ?? newGame()}
+                  onGuess={(g) => {
+                    const next = play(movieDay?.game ?? newGame(), g, movie.id, SCENES);
+                    if (next.result === "won" || next.result === "lost") setMovieResultFor(shownDate);
+                    setMovieGame(shownDate, movie.id, (cur) => play(cur, g, movie.id, SCENES));
+                  }}
+                  onGiveUp={() => setMovieGame(shownDate, movie.id, giveUp)}
+                  day={shownDate !== date ? monthDay(shownDate) : undefined}
+                  theme={state.backdrop}
+                />
+              ) : (
+                <MovieDetail
+                  key={movie.id}
+                  movie={movie}
+                  entry={movieRating}
+                  onRate={(h, r) => rateMovie(movie.id, h, r)}
+                  onShare={
+                    movieDay?.game?.result && movieDay.game.result !== "skipped"
+                      ? () => share(movieShareText(dayNumber(shownDate), movieDay.game!, movie.id, SITE_URL))
+                      : undefined
+                  }
+                  onClear={() => clearMovieRating(movie.id)}
+                />
+              )}
+            </div>
+          )}
+          {tab === "today" && !movie && (
             <div className="today">
               {showGame ? (
                 <SnippetGame
@@ -461,11 +552,15 @@ export default function App() {
           {tab === "collection" && (
             <div hidden={viewingCatalogAlbum}>
               <Collection
+                key={media}
                 state={state}
                 byId={byId}
                 todayDate={date}
+                media={media}
+                movies={movies}
                 onOpen={openCatalogAlbum}
                 onRushmore={(rushmore) => setState((s) => ({ ...s, rushmore }))}
+                onMovieRushmore={(movieRushmore) => setState((s) => ({ ...s, movieRushmore }))}
                 onBackdrop={(backdrop) => setState((s) => ({ ...s, backdrop }))}
                 onAllAlbums={() => setTab("catalog")}
                 onSettings={() => setSettingsOpen(true)}
@@ -540,6 +635,15 @@ export default function App() {
             vars={albumTheme(album.colors)}
           />
         )}
+        {movie && movieResultFor === shownDate && movieDay?.game?.result && (
+          <MovieResultSheet
+            movie={movie}
+            game={movieDay.game}
+            onShare={() => share(movieShareText(dayNumber(shownDate), movieDay.game!, movie.id, SITE_URL))}
+            onClose={() => setMovieResultFor(null)}
+            theme={state.backdrop}
+          />
+        )}
         {commentsFor && (
           <CommentsSheet
             db={db}
@@ -558,6 +662,9 @@ export default function App() {
             today={date}
             shown={shownDate}
             streak={streakDays}
+            movies={movies}
+            movieDays={state.movieDays}
+            movieRatings={state.movieRatings}
             covers={!!state.calendarCovers}
             onCovers={(on) => setState((s) => ({ ...s, calendarCovers: on }))}
             onPick={(d) => {

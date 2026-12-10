@@ -2,7 +2,8 @@ import { useState, type CSSProperties } from "react";
 import { albumForDate } from "../lib/schedule";
 import { needsGame } from "../lib/game";
 import { monthGrid, monthTitle, months, openable } from "../lib/calendar";
-import type { Album, BackdropId, DayEntry } from "../types";
+import { movieForDate } from "../lib/movies";
+import type { Album, AppState, BackdropId, DayEntry, Movie } from "../types";
 import { Sheet } from "./Sheet";
 
 interface Props {
@@ -12,6 +13,10 @@ interface Props {
   today: string;
   /** Day currently shown on Today (ringed). */
   shown: string;
+  /** Weekend movies (lib/movies): Saturdays and Sundays show the movie's poster and state, not the album. */
+  movies?: Movie[];
+  movieDays?: AppState["movieDays"];
+  movieRatings?: AppState["movieRatings"];
   /** Days in a row played, shown right of the "Calendar" title (also when 0). */
   streak?: number;
   covers: boolean;
@@ -33,6 +38,9 @@ export function CalendarSheet({
   today,
   shown,
   streak,
+  movies = [],
+  movieDays = {},
+  movieRatings = {},
   covers,
   onCovers,
   onPick,
@@ -88,18 +96,39 @@ export function CalendarSheet({
         </div>
         <div className="cal-grid" role="grid" aria-label={monthTitle(ym)}>
           {["S", "M", "T", "W", "T", "F", "S"].map((d, k) => (
-            <span key={k} className="cal-wd" aria-hidden="true">
+            <span key={k} className={k === 0 || k === 6 ? "cal-wd weekend" : "cal-wd"} aria-hidden="true">
               {d}
             </span>
           ))}
           {monthGrid(ym).map((d, k) => {
+            // Saturday and Sunday columns (the grid starts on Sunday): movie days, styled apart
+            const we = k % 7 === 0 || k % 7 === 6 ? " weekend" : "";
             if (!d) return <span key={k} />;
             const n = Number(d.slice(8));
             if (!openable(d, today)) {
               return (
-                <span key={d} className="cal-day off" aria-hidden="true">
+                <span key={d} className={`cal-day off${we}`} aria-hidden="true">
                   {n}
                 </span>
+              );
+            }
+            const movie = movieForDate(movies, d);
+            if (movie) {
+              const md = movieDays[d];
+              const rated = movieRatings[movie.id] !== undefined;
+              const mState = rated ? "rated" : md ? "seen" : "missed";
+              const done = rated || md?.game?.result === "won" || md?.game?.result === "lost";
+              const showPoster = covers || done;
+              return (
+                <button
+                  key={d}
+                  className={`cal-day movie ${showPoster ? mState : "blank"}${we}${d === today ? " is-today" : ""}${d === shown ? " is-shown" : ""}`}
+                  aria-label={`${d}, movie${rated ? ", rated" : mState === "missed" ? ", missed" : ""}`}
+                  onClick={() => onPick(d)}
+                >
+                  {showPoster && movie.poster ? <img src={movie.poster} alt="" loading="lazy" /> : null}
+                  <span className="cal-n">{n}</span>
+                </button>
               );
             }
             const e = days[d];
@@ -109,7 +138,7 @@ export function CalendarSheet({
             // With covers off, only days whose game is still to play are hidden: a finished, rated or
             // clip-less day has nothing left to spoil.
             const showCover = covers || !needsGame(album, e);
-            const cls = `cal-day ${showCover ? state : "blank"}${d === today ? " is-today" : ""}${d === shown ? " is-shown" : ""}`;
+            const cls = `cal-day ${showCover ? state : "blank"}${we}${d === today ? " is-today" : ""}${d === shown ? " is-shown" : ""}`;
             return (
               <button
                 key={d}

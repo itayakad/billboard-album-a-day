@@ -1,5 +1,8 @@
-/** Top-right nav icons (the menu was replaced): profile on Today, Today everywhere else; gear for Settings. */
-export function NavIcon({ kind }: { kind: "today" | "profile" | "settings" }) {
+/**
+ * Top-bar and Settings icons: profile on Today, Today (the soundwave logo) everywhere else, gear for
+ * Settings, and the Profile screen's albums/movies switch (music note / film).
+ */
+export function NavIcon({ kind }: { kind: "today" | "profile" | "settings" | "music" | "movie" }) {
   const p = {
     width: 20,
     height: 20,
@@ -12,10 +15,25 @@ export function NavIcon({ kind }: { kind: "today" | "profile" | "settings" }) {
     "aria-hidden": true,
   };
   if (kind === "today")
+    // the app logo (a soundwave: rounded bars, tallest in the middle) in the line-icon style
     return (
       <svg {...p}>
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="2.5" />
+        <path d="M3 11v2M6.6 8.5v7M10.2 4v16M13.8 6.5v11M17.4 9v6M21 11v2" />
+      </svg>
+    );
+  if (kind === "music")
+    return (
+      <svg {...p}>
+        <path d="M9 18V5l11-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="17" cy="16" r="3" />
+      </svg>
+    );
+  if (kind === "movie")
+    return (
+      <svg {...p}>
+        <rect x="3" y="4" width="18" height="16" rx="2.5" />
+        <path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" />
       </svg>
     );
   if (kind === "profile")

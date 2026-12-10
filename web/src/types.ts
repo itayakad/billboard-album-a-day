@@ -29,6 +29,64 @@ export interface Album {
   runtime?: number | null;
 }
 
+/** A movie: the weekend pick (movies.json, from scripts/build_movie_data.py; TMDB images). */
+export interface Movie {
+  id: string;
+  title: string;
+  year: number;
+  /** Poster image URL (portrait, 2:3). */
+  poster: string | null;
+  /** Place in the 500-movie catalogue. */
+  rank?: number;
+  /** The scene game's stills, hardest to easiest to guess. */
+  stills?: string[];
+  /** Minutes. */
+  runtime?: number | null;
+  director?: string | null;
+  genre?: string | null;
+  /** Box office in today's dollars. */
+  boxOffice?: number | null;
+  /** Rotten Tomatoes critic and audience scores (%). */
+  critic?: number | null;
+  audience?: number | null;
+  blurb?: string;
+  /** The blurb's Wikipedia source ("Learn More"). */
+  blurbSource?: string | null;
+  /** Wins at the Oscars, Golden Globes, BAFTAs and the Cannes, Venice and Berlin top prizes, and the Oscars among them. */
+  awards?: number | null;
+  oscars?: number | null;
+  /** Too few stills for the game: in the catalogue, but never the movie of the day. */
+  excluded?: boolean;
+  /** YouTube trailer URL. */
+  trailer?: string | null;
+}
+
+/** A catalogue movie in the guess search (movie_titles.json). */
+export interface MovieTitle {
+  id: string;
+  title: string;
+  year: number;
+}
+
+/** A weekend day's movie and its scene game (the rating is in AppState.movieRatings, by movie id). */
+export interface MovieDay {
+  movieId: string;
+  game?: GameState;
+  /** Finished later, from the calendar: doesn't count toward the streak. */
+  late?: boolean;
+}
+
+/** Anything shown as a cover on the Profile screen (Mount Rushmore, cover flow): an album or a movie. */
+export interface CoverItem {
+  id: string;
+  title: string;
+  /** Album cover or movie poster. */
+  artwork: string | null;
+}
+
+/** Which collection the Profile screen shows. */
+export type Media = "albums" | "movies";
+
 export interface ChartRun {
   from: string;
   to: string;
@@ -91,7 +149,13 @@ export interface AppState {
   albumRatings?: Record<string, { heat: number; review?: string; date: string }>;
   /** Collection screen: the user's four favorite album ids, left to right (null = empty slot). */
   rushmore?: (string | null)[];
-  /** Collection screen: the scene behind the Mount Rushmore. */
+  /** Weekend days the user opened, with the scene game (key: local date YYYY-MM-DD). */
+  movieDays?: Record<string, MovieDay>;
+  /** Ratings given to movies, by movie id (same shape as albumRatings). */
+  movieRatings?: Record<string, { heat: number; review?: string; date: string }>;
+  /** Collection screen, movies: the user's two favorite movie ids (null = empty slot). */
+  movieRushmore?: (string | null)[];
+  /** Collection screen: the scene behind the Mount Rushmore (shared by albums and movies). */
   backdrop?: BackdropId;
   /** Calendar: show album covers on days (off by default, so unplayed days aren't spoiled). */
   calendarCovers?: boolean;

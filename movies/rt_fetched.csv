@@ -1,0 +1,818 @@
+film_id,rt_id,rt_title,critic,critic_n,audience,audience_n
+8a469730c7,spider_man_brand_new_day,Spider-Man: Brand New Day,90.0,441.0,97.0,25000.0
+5ac33d2c12,ne_zha_ii,Ne Zha II,91.0,88.0,98.0,1000.0
+5acaa21719,star_wars_episode_vii_the_force_awakens,Star Wars: The Force Awakens,93.0,448.0,84.0,100000.0
+7229e256a1,zootopia_2,Zootopia 2,92.0,228.0,95.0,10000.0
+1f3ec028ec,the_odyssey_2026,The Odyssey,94.0,519.0,96.0,25000.0
+5d21484372,inside_out_2,Inside Out 2,91.0,329.0,94.0,10000.0
+336e338089,marvels_the_avengers,Marvel's the Avengers,91.0,363.0,91.0,250000.0
+764c874c46,avatar_fire_and_ash,Avatar: Fire and Ash,65.0,364.0,89.0,10000.0
+e4e099d572,barbie,Barbie,88.0,509.0,83.0,10000.0
+09c06336f6,the_super_mario_bros_movie,The Super Mario Bros. Movie,58.0,293.0,95.0,10000.0
+93e0bc2444,deadpool_and_wolverine,Deadpool & Wolverine,77.0,421.0,94.0,25000.0
+ee7ffa6a7e,star_wars_the_last_jedi,Star Wars: The Last Jedi,91.0,483.0,41.0,100000.0
+9e1626b2d0,toy_story_5,Toy Story 5,92.0,333.0,94.0,10000.0
+68ec7fdb37,star_wars_the_rise_of_skywalker,Star Wars: The Rise of Skywalker,51.0,522.0,86.0,50000.0
+d5650e1cb7,moana_2,Moana 2,61.0,246.0,85.0,10000.0
+ec453b13d4,lilo_and_stitch_2025,Lilo & Stitch,73.0,219.0,91.0,10000.0
+747cf614e9,harry_potter_and_the_sorcerers_stone,Harry Potter and the Sorcerer's Stone,80.0,196.0,82.0,250000.0
+6d3e7dd542,michael,Michael,38.0,312.0,97.0,25000.0
+09e95c865c,the_super_mario_galaxy_movie,The Super Mario Galaxy Movie,42.0,226.0,87.0,10000.0
+36bd104b0e,oppenheimer_2023,Oppenheimer,93.0,510.0,91.0,10000.0
+f4c22c3b12,despicable_me_4,Despicable Me 4,56.0,166.0,86.0,5000.0
+bc2b81b172,a_minecraft_movie,A Minecraft Movie,47.0,194.0,84.0,10000.0
+dd4c5bb995,finding_nemo,Finding Nemo,99.0,263.0,86.0,250000.0
+542777a805,wolf_warrior_ii,Wolf Warrior II,67.0,15.0,74.0,1000.0
+09a980da15,jurassic_world_rebirth,Jurassic World Rebirth,50.0,406.0,70.0,10000.0
+7b31c6416f,guardians_of_the_galaxy_vol_3,Guardians of the Galaxy Vol. 3,82.0,409.0,94.0,10000.0
+bb520c235d,hi_mom_2021,"Hi, Mom",,4.0,87.0,50.0
+c78dda7dfe,demon_slayer_kimetsu_no_yaiba_infinity_castle,Demon Slayer: Kimetsu no Yaiba Infinity Castle,98.0,63.0,98.0,10000.0
+d45c080636,wicked_2024,Wicked,88.0,407.0,95.0,25000.0
+a93d961a12,mufasa_the_lion_king,Mufasa: The Lion King,56.0,221.0,88.0,5000.0
+1676f8c271,dune_part_two,Dune: Part Two,92.0,466.0,95.0,5000.0
+3a623bbef8,fast_x,Fast X,56.0,314.0,84.0,5000.0
+0903a90f0e,the_devil_wears_prada_2,The Devil Wears Prada 2,78.0,346.0,84.0,10000.0
+9ea2be2e9c,spider_man_across_the_spider_verse,Spider-Man: Across the Spider-Verse,95.0,398.0,95.0,10000.0
+8f4ff36914,project_hail_mary,Project Hail Mary,95.0,431.0,95.0,25000.0
+b113dcce84,ice_age_the_meltdown,Ice Age: The Meltdown,56.0,143.0,71.0,250000.0
+69f752ba60,pegasus_3,Pegasus 3,,4.0,97.0,50.0
+99c8ac644b,how_to_train_your_dragon_2025,How to Train Your Dragon,78.0,258.0,97.0,10000.0
+d84dc3ea21,wonka,Wonka,82.0,332.0,90.0,5000.0
+10dcb0ecfd,f1_the_movie,F1 The Movie,82.0,369.0,97.0,10000.0
+a957280ace,the_battle_at_lake_changjin_water_gate_bridge,The Battle at Lake Changjin: Water Gate Bridge,,4.0,65.0,50.0
+fddb8eae4a,iron_man_2,Iron Man 2,72.0,300.0,71.0,250000.0
+4fdf5c141f,superman_2025,Superman,83.0,508.0,90.0,25000.0
+bbf5fc0a5a,mission_impossible_the_final_reckoning,Mission: Impossible - The Final Reckoning,80.0,428.0,88.0,10000.0
+26bf9647ab,godzilla_x_kong_the_new_empire,Godzilla x Kong: The New Empire,54.0,251.0,89.0,5000.0
+1fd2f20c1c,mission_impossible_dead_reckoning_part_one,Mission: Impossible - Dead Reckoning Part One,96.0,438.0,94.0,5000.0
+6884773baf,the_little_mermaid_2023,The Little Mermaid,67.0,349.0,93.0,10000.0
+5de8068ad7,the_grinch,Dr. Seuss' The Grinch,60.0,197.0,54.0,10000.0
+6646d59aa3,kung_fu_panda_4,Kung Fu Panda 4,71.0,164.0,84.0,2500.0
+9ed79d61aa,mission_impossible_2,Mission: Impossible II,58.0,210.0,42.0,250000.0
+96e768efa3,madagascar,Madagascar,56.0,185.0,67.0,50000.0
+de4df1364f,wicked_for_good,Wicked: For Good,66.0,356.0,92.0,10000.0
+948eb83428,gu_zhu_yi_zhi,No More Bets,80.0,5.0,,50.0
+3566d2a40e,minions_and_monsters,Minions & Monsters,89.0,186.0,74.0,2500.0
+d109584299,obsession_2025,Obsession,93.0,331.0,94.0,10000.0
+0fdb52f7d3,the_fantastic_four_first_steps,The Fantastic Four: First Steps,86.0,408.0,90.0,10000.0
+351604f730,the_hunger_games_sunrise_on_the_reaping,The Hunger Games: Sunrise on the Reaping,67.0,231.0,94.0,5000.0
+d2d2f43bf7,detective_chinatown_1900,Detective Chinatown 1900,,6.0,84.0,100.0
+12a062b697,the_conjuring_last_rites,The Conjuring: Last Rites,57.0,192.0,76.0,5000.0
+e5c6a8577c,elemental_2023,Elemental,73.0,266.0,93.0,2500.0
+bbc1669e47,sonic_the_hedgehog_3,Sonic the Hedgehog 3,86.0,152.0,95.0,10000.0
+51a0967db8,lost_in_the_stars_2022,Lost in the Stars,100.0,6.0,100.0,50.0
+1ed815d466,venom_the_last_dance,Venom: The Last Dance,40.0,225.0,79.0,5000.0
+f7b81fb0de,gladiator_ii,Gladiator II,70.0,408.0,80.0,10000.0
+206812f4d6,moon_man_2022,Moon Man,,3.0,93.0,50.0
+90df1b0601,beetlejuice_beetlejuice,Beetlejuice Beetlejuice,76.0,378.0,78.0,10000.0
+29f6592e8d,my_people_my_country,"My People, My Country",,1.0,72.0,50.0
+779e9a5a50,transformers_rise_of_the_beasts,Transformers: Rise of the Beasts,51.0,236.0,91.0,5000.0
+8d9cb525a7,aquaman_and_the_lost_kingdom,Aquaman and the Lost Kingdom,33.0,212.0,79.0,2500.0
+5cd716cb97,yolo,YOLO,82.0,11.0,95.0,50.0
+c9d86f97cd,bad_boys_for_life,Bad Boys for Life,76.0,270.0,96.0,25000.0
+e6f548689f,resident_evil_2026,Resident Evil,96.0,310.0,90.0,10000.0
+30f27b9967,pegasus_2,Pegasus 2,,2.0,93.0,50.0
+3d537ca697,dead_to_rights_2025,Dead to Rights,100.0,11.0,97.0,100.0
+97f9f4e1fa,successor,Successor,,1.0,86.0,50.0
+5730537248,captain_america_brave_new_world,Captain America: Brave New World,46.0,368.0,75.0,10000.0
+c453444c5f,ice_age_collision_course,Ice Age: Collision Course,18.0,120.0,38.0,25000.0
+d8761255b1,x2_xmen_united,X2,85.0,248.0,85.0,250000.0
+9a4ba01581,bad_boys_ride_or_die,Bad Boys: Ride or Die,65.0,252.0,96.0,5000.0
+d5784d5af6,the_housemaid_2025,The Housemaid,74.0,202.0,92.0,5000.0
+301e1aa375,backrooms,Backrooms,85.0,326.0,74.0,10000.0
+f80de06a7c,meg_2_the_trench,Meg 2: The Trench,27.0,183.0,72.0,1000.0
+e638ab7fb8,kingdom_of_the_planet_of_the_apes,Kingdom of the Planet of the Apes,80.0,330.0,77.0,2500.0
+e1e817f66f,grease,Grease,65.0,158.0,87.0,250000.0
+4dba5d15de,hoppers,Hoppers,94.0,235.0,93.0,5000.0
+dcfb8765a1,indiana_jones_and_the_dial_of_destiny,Indiana Jones and the Dial of Destiny,71.0,441.0,87.0,10000.0
+1a6456086d,thunderbolts,Thunderbolts*,88.0,385.0,93.0,10000.0
+45396eb01d,fifty_shades_darker,Fifty Shades Darker,11.0,207.0,47.0,25000.0
+d4749ec99c,monsters_vs_aliens,Monsters vs. Aliens,73.0,215.0,59.0,250000.0
+fef722b323,sinners_2025,Sinners,97.0,440.0,96.0,25000.0
+ac1df366e7,creation_of_the_gods_i_kingdom_of_storms,Creation of the Gods I: Kingdom of Storms,60.0,10.0,97.0,50.0
+0a1a54bada,twisters,Twisters,75.0,397.0,90.0,10000.0
+b856854eee,hello_mr_billionare,Hello Mr. Billionaire,,2.0,71.0,50.0
+379ef598f1,the_hunger_games_the_ballad_of_songbirds_and_snakes,The Hunger Games: The Ballad of Songbirds & Snakes,64.0,245.0,89.0,2500.0
+11b3952b0e,once_upon_a_time_in_the_middle_east,Once Upon a Time in the Middle East,100.0,17.0,96.0,50.0
+b703c184a8,it_ends_with_us,It Ends With Us,55.0,196.0,87.0,5000.0
+ac68f867fe,kung_fu_soccer,Kung Fu Soccer,22.0,18.0,,50.0
+291dd02e1f,alien_romulus,Alien: Romulus,80.0,411.0,85.0,5000.0
+cfafe675a1,the_lorax_2012,Dr. Seuss' the Lorax,53.0,153.0,63.0,100000.0
+bd0b712263,star_wars_the_mandalorian_and_grogu,Star Wars: The Mandalorian and Grogu,60.0,336.0,86.0,10000.0
+3a969499a9,never_say_die_2017,Never Say Die,,0.0,56.0,50.0
+d5545685b2,the_wild_robot,The Wild Robot,97.0,261.0,98.0,5000.0
+3cadacb9af,10008502-christmas_carol,Disney's A Christmas Carol,52.0,193.0,58.0,250000.0
+647e09a70e,moana_2026,Moana,34.0,200.0,87.0,1000.0
+c4121ab0d7,final_destination_bloodlines,Final Destination Bloodlines,92.0,235.0,86.0,5000.0
+a9f590b55d,all_wishes_come_true,All Wishes Come True!,100.0,11.0,97.0,50.0
+acd24be37b,the_ex_file_3_the_return_of_the_exes,The Ex-File 3: The Return of the Exes,,0.0,40.0,50.0
+644abaf308,dangal,Dangal Yuddham,89.0,18.0,93.0,2500.0
+e7d4107dba,never_say_never,Never Say Never,,1.0,90.0,50.0
+196b0f978e,superman_the_movie,Superman: The Movie,87.0,123.0,86.0,250000.0
+153b14e631,rocky_iv,Rocky IV,38.0,134.0,82.0,250000.0
+9fe4a71cb3,migration_2023,Migration,73.0,105.0,87.0,2500.0
+31d9e5c6e1,oceans_8,Ocean's 8,69.0,360.0,47.0,10000.0
+68c9e5193d,look_whos_talking,Look Who's Talking,55.0,38.0,47.0,250000.0
+396f267207,the_boy_and_the_heron,The Boy and the Heron,96.0,276.0,88.0,1000.0
+2c1adf3c79,dr_dolittle,Dr. Dolittle,45.0,49.0,35.0,250000.0
+b9f8744e11,five_nights_at_freddys,Five Nights at Freddy's,33.0,215.0,85.0,2500.0
+5b37ebff70,dear_you,Dear You,91.0,23.0,97.0,100.0
+e10222177a,divergent,Divergent,41.0,235.0,69.0,100000.0
+8df5681c3e,731,731,,7.0,53.0,50.0
+518f388748,the_nutty_professor_1996,The Nutty Professor,65.0,51.0,44.0,250000.0
+740073ae5e,the_flash_2023,The Flash,63.0,388.0,81.0,5000.0
+c22ef2cac6,weapons,Weapons,93.0,401.0,85.0,10000.0
+0c7a3de9c8,the_nun_ii,The Nun II,51.0,136.0,72.0,1000.0
+ba996b318e,michael_jackson_this_is_it,Michael Jackson's This Is It,81.0,179.0,82.0,100000.0
+093ac99a59,borat,Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan,90.0,218.0,79.0,250000.0
+f7238f38d8,a_quiet_place_day_one,A Quiet Place: Day One,86.0,288.0,72.0,2500.0
+2a19a12b2d,taylor_swift_the_eras_tour,TAYLOR SWIFT | THE ERAS TOUR,98.0,96.0,98.0,2500.0
+db640aefae,mojin_the_lost_legend,The Ghouls,56.0,9.0,56.0,500.0
+30a35abcbd,the_garfield_movie,The Garfield Movie,36.0,136.0,79.0,1000.0
+5b3d6eaffa,pegasus_2019,Pegasus,,3.0,75.0,50.0
+0e2cab9d92,wish_2023,Wish,48.0,228.0,80.0,1000.0
+2ad618ddf4,dark_phoenix,Dark Phoenix,22.0,383.0,64.0,10000.0
+1304a7407d,sound_of_freedom,Sound of Freedom,57.0,79.0,99.0,10000.0
+7172ec2130,disclosure_day,Disclosure Day,79.0,444.0,69.0,5000.0
+4aff9a08f4,the_first_slam_dunk,The First Slam Dunk,100.0,47.0,99.0,100.0
+2d7227eb1e,now_you_see_me_now_you_dont_2025,Now You See Me: Now You Don't,61.0,148.0,79.0,2500.0
+a1cf33967b,the_bravest,The Bravest,,3.0,59.0,50.0
+aa64177f06,welcome_to_the_sticks,Welcome to the Land of Ch'tis,67.0,9.0,78.0,10000.0
+486dceee07,wuthering_heights_2026,Wuthering Heights,57.0,357.0,74.0,2500.0
+b1e0c2fedd,the_bad_guys_2,The Bad Guys 2,88.0,115.0,94.0,2500.0
+e063ce263a,crocodile_dundee_2,Crocodile Dundee II,12.0,34.0,38.0,250000.0
+477a51a8d0,five_nights_at_freddys_2,Five Nights at Freddy's 2,17.0,131.0,81.0,5000.0
+768991870a,1097865-gone_in_60_seconds,Gone in Sixty Seconds,26.0,136.0,77.0,250000.0
+645ec0916f,scary_movie_2026,Scary Movie,23.0,141.0,63.0,5000.0
+f68a767bfc,nobody_2025,Nobody,,2.0,99.0,50.0
+b77eb36fbc,interview_with_the_vampire,Interview With the Vampire,70.0,69.0,86.0,250000.0
+c020b6fc37,napoleon_2023,Napoleon,58.0,343.0,58.0,1000.0
+700f47e8cf,presumed_innocent,Presumed Innocent,86.0,56.0,67.0,10000.0
+a4d06ebdff,anyone_but_you_2023,Anyone But You,53.0,118.0,87.0,1000.0
+af8c4dfabb,bram_stokers_dracula,Bram Stoker's Dracula,69.0,128.0,79.0,250000.0
+a9c13fd309,blades_of_the_guardians_wind_rises_in_the_desert,Blades of the Guardians: Wind Rises in the Desert,94.0,34.0,96.0,100.0
+116874f126,disclosure,Disclosure,58.0,59.0,43.0,25000.0
+9f5c6a5bb4,one_battle_after_another,One Battle After Another,94.0,447.0,85.0,5000.0
+05c3bbaa0e,lemony_snicket,Lemony Snicket's A Series of Unfortunate Events,72.0,156.0,63.0,250000.0
+fb3515bceb,paddington_in_peru,Paddington in Peru,93.0,193.0,90.0,1000.0
+1fa496afdc,trolls_band_together,Trolls Band Together,64.0,88.0,92.0,1000.0
+983706c515,scream_7,Scream 7,29.0,228.0,72.0,5000.0
+8cfbb9e3ad,joker_folie_a_deux,Joker: Folie à Deux,31.0,373.0,31.0,5000.0
+deef9325c6,paranormal_activity_3,Paranormal Activity 3,68.0,124.0,51.0,50000.0
+f4f71b07c3,the_marvels,The Marvels,63.0,377.0,79.0,2500.0
+dac7fbc1be,ramayana_rise_of_a_legend,Ramayana: Rise of a Legend,79.0,68.0,93.0,1000.0
+4e34b9a34b,paw_patrol_the_mighty_movie,PAW Patrol: The Mighty Movie,71.0,49.0,93.0,500.0
+089d9cee69,ghostbusters_frozen_empire,Ghostbusters: Frozen Empire,41.0,305.0,81.0,2500.0
+01fc37032c,crazy_alien_2019,Crazy Alien,,,,
+f588ff7ddb,di_er_shi_tiao,Article 20,,,,
+484a6ba3a1,horton_hears_a_who,Horton Hears a Who!,,,,
+f3813cdebb,boonie_bears_time_twist,Boonie Bears: Time Twist,,,,
+30d06b0fa2,,,,,,
+09361589d6,my_country_my_parents,"My Country, My Parents",,,,
+3bfb6fd768,home_coming_2022,Home Coming,,,,
+1dfaa891ee,boonie_bears_guardian_code,Boonie Bears: Guardian Code,,,,
+5a7fd75497,,,,,,
+314e3baa40,101_dalmatians,One Hundred and One Dalmatians,98.0,50.0,76.0,250000.0
+261917d16b,snow_white_2025,Snow White,,,,
+5e50831bc5,whoopee,Whoopee!,100,5,67,50
+0f711bb668,common_clay,Common Clay,,,,
+32515f95c0,son_of_the_gods,Son of the Gods,,,62,50
+0c2b4a3579,the_man_who_came_back,The Man Who Came Back,,,,
+59abd0df62,,,,,,
+1d75315598,roman_scandals,Roman Scandals,,,75,50
+1f41291b6a,tugboat-annie,Tugboat Annie,,,69,50
+813bcdbbfd,wonder_bar,Wonder Bar,,,46,50
+59859ada2e,steamboat-around-the-bend,Steamboat 'Round the Bend,,,71,100
+02fc7840be,1057133-crusades,The Crusades,100,6,48,100
+5a76715291,in_old_kentucky_2014,In Old Kentucky,,,,
+c3115241f4,the_plainsman_1936,The Plainsman,100,22,53,1000
+27dc6a8dba,rose_marie_1936,Rose Marie,100,5,70,250
+c15657ccd6,rosalie_1938,Rosalie,,,29,100
+ffe5572c68,thin_ice_1937,Thin Ice,,,25,100
+f23f880327,snow_white_and_the_seven_dwarfs,Snow White and the Seven Dwarfs,97,127,78,250000
+feff0bed57,,,,,,
+8518ed69fb,northwest_mounted_police,Northwest Mounted Police,,,,
+a2a8662860,caught_in_the_draft,Caught in the Draft,,,75,50
+3d28adaf74,yankee_doodle_dandy,Yankee Doodle Dandy,90,29,83,5000
+666a6ab4c6,reap_the_wild_wind,Reap the Wild Wind,80,10,56,1000
+81ce3577a7,coney_island_2012,Coney Island,,,,
+fc576411b2,whistling_in_dixie,Whistling in Dixie,,,62,50
+0919763095,welcome_stranger,Welcome Stranger,,,57,50
+8ce4539b05,cass_timberlane,Cass Timberlane,,,59,50
+b31766f32b,1001816-battleground,Battleground,78,9,82,2500
+3240d9bb11,sailor_beware,Sailor Beware,,,67,500
+21bffd10d0,cinerama_holiday_2013,Cinerama Holiday,,,,
+68365ad9a4,the_new_7_wonders_of_the_world_2008,7 Wonders of the World,,,,
+80110599fb,search_for_paradise,Search for Paradise,,,,
+77ada51ba1,raintree_county,Raintree County,0,8,51,500
+ae6cb01098,1010540-indiscreet,Indiscreet,100,20,69,5000
+efa32e4b41,oceans_11,Ocean's Eleven,45,31,81,100000
+614f8ed378,from_the_terrace,From the Terrace,30,10,59,1000
+7fac23cbc0,1011626-king_of_kings,King of Kings,82,17,78,2500
+5b13c31e67,the_bible,The Bible,33,6,55,5000
+4e7e67b71e,,,,,,
+7a6696f8bb,1008243-getaway,The Getaway,83,24,81,5000
+cb0da4c55a,brother_of_the_wind,Brother of the Wind,,,,
+54f48b31f8,magnum_force,Magnum Force,67,27,78,25000
+5d3d53e8d9,the_trial_of_billy_jack,The Trial of Billy Jack,36,11,47,1000
+de4e69a7dc,airport_1975,Airport 1975,32,22,38,5000
+c0669acda6,the_life_and_times_of_grizzly_adams,The Life and Times of Grizzly Adams,,,80,50
+b312779120,1019017-silver_streak,Silver Streak,78,27,71,5000
+d8ff7ac488,in_search_of_noahs_ark,In Search of Noah's Ark,,,44,50
+2167abefb2,deep,The Deep,36,25,39,5000
+9298f52972,semitough,Semi-Tough,80,10,33,1000
+7c5af417a7,1009548-heroes,Heroes,27,15,52,500
+b8a9a4260c,gauntlet,The Gauntlet,75,28,54,5000
+496857237e,bad_news_bears_in_breaking_training,The Bad News Bears in Breaking Training,42,65,40,500
+ab24db5dbf,for_the_love_of_benji,For the Love of Benji,,,59,2500
+2deb077286,1002526-black_sunday,Black Sunday,77,30,65,2500
+4fecbdc7ef,orca_the_killer_whale,Orca,10,39,33,5000
+52474e78a1,bobby_deerfield,Bobby Deerfield,33,12,44,1000
+ec2c63dd80,1010762-islands_in_the_stream,Islands in the Stream,91,11,59,100
+d9233eb734,march_or_die,March or Die,,,47,500
+c59c44afdb,joseph_andrews,Joseph Andrews,,,45,1000
+2b719b555e,fraternity_row_1977,Fraternity Row,,,,
+6eb557ad12,every_which_way_but_loose,Every Which Way But Loose,41,27,56,25000
+2b5c1f887d,jaws_2,Jaws 2,56,43,40,250000
+b0fbefedda,revenge_of_the_pink_panther,Revenge of the Pink Panther,80,20,69,25000
+60f53f8cf3,the_lord_of_the_rings,The Lord of the Rings,48,46,64,250000
+526a9c27a0,house_calls,House Calls,50,10,48,1000
+da6566d3ea,damien_omen_ii,Damien: Omen II,52,27,48,50000
+b7b1f3dce7,1004703-convoy,Convoy,58,19,71,5000
+98fd360025,fist,F.I.S.T.,60,10,55,1000
+3296d1c3aa,sgt-peppers-lonely-hearts-club-band,Sgt. Pepper's Lonely Hearts Club Band,11,28,44,5000
+e2f32a80f6,eyes_of_laura_mars,Eyes of Laura Mars,63,40,42,2500
+f1ae488a06,corvette_summer,Corvette Summer,43,7,43,2500
+961b5feeb9,the_greek_tycoon,The Greek Tycoon,0,5,29,50
+cc4d9f3fee,big_fix,The Big Fix,88,16,54,250
+d2a3adc118,the_other_side_of_the_mountain_part_2,The Other Side of the Mountain Part 2,,,76,500
+57d715b3aa,moment-by-moment,Moment by Moment,20,10,21,250
+22c14c9a26,american-hot-wax,American Hot Wax,67,6,83,1000
+043000d1f3,force_10_from_navarone,Force 10 From Navarone,68,22,56,5000
+a9423be98a,paradise_alley,Paradise Alley,40,5,43,2500
+901947bcac,international_velvet,International Velvet,,,69,500
+f586bcb13f,gray_lady_down,Gray Lady Down,63,8,37,1000
+8e19ad5b24,escape_from_alcatraz,Escape From Alcatraz,97,31,85,50000
+25e6d59288,1013089-main_event,The Main Event,33,9,42,1000
+6ac28bba0f,buck_rogers_in_the_25th_century,Buck Rogers in the 25th Century,25,12,54,2500
+d02dcf4d33,la_cage_aux_folles,La cage aux folles,92,24,85,5000
+9e64479e68,,,,,,
+8434936e61,monty_pythons_life_of_brian,Life of Brian,96,70,93,250000
+67bc402cd3,1016842-prophecy,Prophecy,35,23,36,2500
+9e04bfebbd,roller_boogie,Roller Boogie,0,7,53,1000
+3c49f4b8ec,the_great_train_robbery_1979,The Great Train Robbery,83,30,69,5000
+148a1265bf,the_concorde_airport_79,The Concorde: Airport '79,25,8,13,1000
+ed38036e45,little_darlings,Little Darlings,67,9,74,5000
+541d46b67a,bronco_billy,Bronco Billy,72,18,50,5000
+71f51db1cd,,,,,,
+1b2248450e,final_countdown,The Final Countdown,57,21,60,5000
+9ce9c7a79c,1010230-hunter,The Hunter,54,13,50,2500
+7a891d617a,long_riders,The Long Riders,78,23,73,5000
+548a79a059,the_island_1980,The Island,50,8,49,5000
+cc00824bb4,oh_god_book_ii,"Oh, God! Book II",43,7,37,2500
+bf95b90a2e,wholly_moses,Wholly Moses!,14,7,41,250
+10c6900c21,1001240-arthur,Arthur,88,33,77,25000
+4a27dac3de,cannonball_run,The Cannonball Run,29,31,61,25000
+72598b6c81,american_werewolf_in_london,An American Werewolf in London,81,154,85,100000
+621e8530d8,1016793-private_lessons,Private Lessons,0,6,32,1000
+970321ef45,halloween_ii,Halloween II,27,109,64,50000
+efaec67d25,paternity,Paternity,,,26,100
+16aa87d6f1,howling,The Howling,77,132,60,25000
+acda91d281,devil_and_max_devlin,The Devil and Max Devlin,20,10,26,1000
+e854a00a7e,night_the_lights_went_out_in_georgia,The Night the Lights Went Out in Georgia,,,76,500
+e9e759af45,48_hrs,48 HRS.,92,50,69,50000
+9c07bf1609,first_blood,First Blood,87,47,86,100000
+27fa1fe0a9,firefox,Firefox,41,17,42,10000
+ec2f31805e,young_doctors_in_love,Young Doctors in Love,29,14,34,1000
+7e1da8418c,airplane_2_the_sequel,Airplane II: The Sequel,43,23,50,50000
+832c4eccc7,mad_max_2_the_road_warrior,Mad Max 2: The Road Warrior,93,58,86,50000
+130afe16f0,man_from_snowy_river,The Man From Snowy River,77,13,89,25000
+38f91bd382,six_pack,Six Pack,,,72,1000
+4aecdb2a7b,dead_men_dont_wear_plaid,Dead Men Don't Wear Plaid,71,28,72,10000
+a1300d1839,zapped,Zapped!,8,13,39,5000
+231f44b56c,trading_places,Trading Places,86,50,85,50000
+4aefc0ecd9,staying_alive,Staying Alive,4,28,40,10000
+af69da4f6f,superman_iii,Superman III,31,104,23,100000
+510912fad7,never_say_never_again,Never Say Never Again,70,54,37,50000
+ef015cc4a1,jaws_3,Jaws III,10,39,17,100000
+f311c03fa2,porkys_ii_the_next_day,Porky's II: The Next Day,9,11,40,10000
+34b30c47a1,never_cry_wolf,Never Cry Wolf,100,17,84,5000
+f76d869515,twilight_zone_the_movie,Twilight Zone: The Movie,59,39,55,25000
+6fe7082db6,high_road_to_china,High Road to China,,,65,2500
+dc996dd5f0,1022225-two_of_a_kind,Two of a Kind,18,11,37,5000
+ffe668dcf9,my_tutor,My Tutor,,,37,1000
+48827f5f0a,christine,Christine,69,124,65,50000
+042f14dd67,spacehunter_adventures_in_the_forbidden_zone,Spacehunter: Adventures in the Forbidden Zone,33,12,37,2500
+44ea0f1d36,still_smokin,Cheech & Chong Still Smokin',10,10,64,25000
+9bf8771230,tightrope,Tightrope,86,14,50,5000
+452131bd50,2010_the_year_we_make_contact,2010,67,33,61,25000
+a34097fdea,1001526-bachelor_party,Bachelor Party,60,25,56,25000
+2ae45eccd0,city_heat,City Heat,25,16,25,5000
+49c55496e9,1000640-all_of_me,All of Me,85,39,67,10000
+a8182d1c08,,,,,,
+b13afeb35e,the_last_starfighter,The Last Starfighter,76,90,70,25000
+0e63e770f8,cannonball_run_2,Cannonball Run II,13,15,45,10000
+c88a84780d,protocol,Protocol,33,9,39,2500
+5bd582360e,micki_and_maude,Micki & Maude,64,11,43,1000
+182f432f81,flamingo_kid,The Flamingo Kid,85,20,55,5000
+de231a7b06,rhinestone,Rhinestone,13,16,35,5000
+aa37f6ef04,weekend_pass,Weekend Pass,,,0,50
+53a56bb1ed,jewel_of_the_nile,The Jewel of the Nile,48,27,37,50000
+f54d0b5f5c,police_academy_2_their_first_assignment,Police Academy 2: Their First Assignment,32,19,43,50000
+a5777cdd4c,peewees_big_adventure,Pee-wee's Big Adventure,78,121,79,100000
+71b299d54f,a_nightmare_on_elm_street_2_freddys_revenge,A Nightmare on Elm Street 2: Freddy's Revenge,46,35,33,250000
+18135f42a0,desperately_seeking_susan,Desperately Seeking Susan,86,35,63,25000
+e10448fac1,the_emerald_forest,The Emerald Forest,82,17,79,5000
+6b5d8c688b,santa_claus_the_movie,Santa Claus,22,23,68,10000
+0bc479d66f,the_black_cauldron,The Black Cauldron,59,34,48,25000
+22b4a1bfc8,porkys_revenge,Porky's Revenge,15,13,33,5000
+27165e42e6,1024232-year_of_the_dragon,Year of the Dragon,55,20,53,5000
+edbd1e4505,sure_thing,The Sure Thing,81,113,79,10000
+296c870b1b,1010685-invasion_usa,Invasion U.S.A.,21,24,52,5000
+faaea1ae6d,golden_child,The Golden Child,21,28,47,50000
+c4d6f7eb66,down_and_out_in_beverly_hills,Down and Out in Beverly Hills,79,28,52,10000
+2a251c422d,cobra,Cobra,27,22,44,25000
+3e91e1c6ee,american_tail,An American Tail,76,87,71,250000
+caf2af0945,police_academy_3_back_in_training,Police Academy 3: Back in Training,40,10,39,50000
+2801f39950,poltergeist_ii_the_other_side,Poltergeist II,20,55,35,10000
+f98d5b24d5,1018009-running_scared,Running Scared,65,23,58,5000
+08d5a1c52b,money_pit,The Money Pit,52,23,58,50000
+57c5464ed3,nothing_in_common,Nothing in Common,58,24,40,5000
+4adb26ed20,heartburn,Heartburn,48,25,46,5000
+eeb2e1c574,1021765-tough_guys,Tough Guys,47,17,55,2500
+06e99c5b58,fx,F/X,92,26,54,10000
+4dabe135f7,,,,,,
+e3059ec721,three_men_and_a_baby,Three Men and a Baby,66,67,48,250000
+94417e5924,secret_of_my_success,The Secret of My Success,46,41,58,25000
+06b84fc9da,1019779-stakeout,Stakeout,89,27,56,10000
+6163675040,1006250-dragnet,Dragnet,52,33,41,25000
+6e54f2b1b6,1002571-blind_date,Blind Date,27,26,42,10000
+eefd918ea4,1015218-no_way_out,No Way Out,91,46,73,10000
+2b24065c9b,1012362-like_father_like_son,"Like Father, Like Son",,,36,5000
+a0ac25db38,adventures_in_babysitting,Adventures in Babysitting,74,47,70,100000
+ae0835d155,batteries_not_included,*batteries not Included,57,21,64,50000
+2d86954ca0,cant_buy_me_love,Can't Buy Me Love,48,23,74,25000
+bdf9839167,revenge_of_the_nerds_ii_nerds_in_paradise,Revenge of the Nerds II: Nerds in Paradise,8,26,35,25000
+81dff4cbbe,police_academy_4_citizens_on_patrol,Police Academy 4: Citizens on Patrol,0,19,38,50000
+b6e488a460,ernest_goes_to_camp,Ernest Goes to Camp,62,13,51,25000
+e36adfafb4,the_naked_gun_from_the_files_of_police_squad,The Naked Gun: From the Files of Police Squad!,88,145,84,100000
+9283fd86f9,1004485-colors,Colors,76,41,71,25000
+ae5bf720b1,biloxi_blues,Biloxi Blues,76,25,63,10000
+99f0b5a9fe,dirty_rotten_scoundrels,Dirty Rotten Scoundrels,90,41,84,25000
+e029f614c9,great_outdoors,The Great Outdoors,44,39,71,25000
+6015a134e2,dead_pool,The Dead Pool,56,32,44,10000
+82bdcecf95,1018880-shoot_to_kill,Deadly Pursuit,100,15,65,5000
+058152bb8c,license_to_drive,License to Drive,25,24,62,10000
+14c5b7bbb3,short_circuit_2,Short Circuit 2,43,14,54,50000
+050f4ec9b6,presidio,The Presidio,41,32,33,5000
+750c4b37f5,action_jackson,Action Jackson,24,17,36,10000
+7b53386564,police_academy_5_assignment_miami_beach,Police Academy 5: Assignment Miami Beach,0,7,33,25000
+9a9fb8eb58,war_of_the_roses,The War of the Roses,83,41,71,25000
+ef0524ca39,turner_and_hooch,Turner & Hooch,50,28,52,100000
+c76bb29fc2,tango_and_cash,Tango & Cash,31,49,52,50000
+14bf985589,sea_of_love,Sea of Love,76,33,67,10000
+568fba8b37,see_no_evil_hear_no_evil,"See No Evil, Hear No Evil",29,31,72,25000
+0197fd9b5d,k9,K-9,36,11,44,50000
+1c87980b4f,three_fugitives,Three Fugitives,14,14,51,5000
+9619ae110c,the_karate_kid_part_iii,The Karate Kid Part III,18,61,35,50000
+b5977a565f,weekend_at_bernies,Weekend at Bernie's,52,27,57,50000
+a48b0982d1,1006287-dream_team,The Dream Team,50,16,61,5000
+fc3236a795,a_nightmare_on_elm_street_5_the_dream_child,A Nightmare on Elm Street 5: The Dream Child,28,36,31,100000
+472881b435,dad,Dad,58,12,61,2500
+1b8874fb0f,1012605-lock_up,Lock Up,31,16,51,10000
+8a38509b2e,another_48_hrs,Another 48 Hrs.,22,36,35,50000
+9cda2d7536,three_men_and_a_little_lady,Three Men and a Little Lady,37,19,43,50000
+0f4c34fed1,bird_on_a_wire,Bird on a Wire,27,26,41,50000
+c5452f781d,problem_child,Problem Child,3,31,43,50000
+52c1a4cad4,arachnophobia,Arachnophobia,92,48,55,100000
+69ba593254,look_whos_talking_too,Look Who's Talking Too,7,15,32,100000
+8887637ba4,hard_to_kill,Hard to Kill,36,14,47,25000
+84d0400f4f,marked_for_death,Marked for Death,25,12,49,10000
+a02440d087,robocop_2,RoboCop 2,31,144,37,50000
+1234298777,joe_versus_the_volcano,Joe Versus the Volcano,65,37,54,50000
+91e450036a,mermaids,Mermaids,71,24,70,50000
+acbbf87a6b,predator_2,Predator 2,36,120,44,100000
+2367daf7c1,pacific_heights,Pacific Heights,53,32,48,5000
+a3f2845c46,1031087-memphis_belle,Memphis Belle,67,24,79,25000
+6335a3e37f,exorcist_3,The Exorcist III,60,47,58,25000
+c03eb87d6c,1029427-navy_seals,Navy SEALS,16,37,42,10000
+b7733193d2,ghost_dad,Ghost Dad,6,31,32,25000
+8e5819b392,naked_gun_2_12_the_the_smell_of_fear,The Naked Gun 2 1/2: The Smell of Fear,77,114,66,100000
+9a522cd5b2,1036179-hot_shots,Hot Shots!,83,29,65,100000
+18d5dd945d,what_about_bob,What About Bob?,71,124,79,100000
+f349dcddea,last_boy_scout,The Last Boy Scout,50,44,68,50000
+75e051d295,1037649-my_girl,My Girl,57,23,77,250000
+e0d844454e,doc_hollywood,Doc Hollywood,66,50,51,25000
+9a3afa708c,regarding_henry,Regarding Henry,50,34,63,10000
+3eddf5510a,out_for_justice,Out for Justice,25,20,53,10000
+2aac99d5cf,1037015-doctor,The Doctor,80,20,73,2500
+2f7620cc4f,bill_and_teds_bogus_journey,Bill & Ted's Bogus Journey,57,54,56,100000
+870e8a4ebc,king_ralph,King Ralph,31,13,28,10000
+33b6f77354,dying_young,Dying Young,26,39,65,25000
+5e089ec44f,double_impact,Double Impact,35,23,43,25000
+326391235a,1037177-deceived,Deceived,35,20,46,2500
+0adc8ebb85,hard_way,The Hard Way,79,24,53,10000
+26a5e74cd3,white_men_cant_jump,White Men Can't Jump,75,107,69,100000
+8f632d2ce4,1039796-boomerang,Boomerang,49,39,59,25000
+c2236082da,far_and_away,Far and Away,51,39,62,50000
+d73c5cc0e6,housesitter,Housesitter,41,22,48,25000
+f112ad8918,1041862-forever_young,Forever Young,54,24,53,50000
+817add5b2b,alien3,Alien 3,43,127,46,250000
+b80dccf02f,the-distinguished-gentleman,The Distinguished Gentleman,13,16,37,10000
+13e623f832,1038176-medicine_man,Medicine Man,18,22,46,25000
+ee9597fd5b,passenger_57,Passenger 57,36,28,38,50000
+9565122b03,encino_man,Encino Man,18,33,56,100000
+ef4045a268,sleepwalkers,Sleepwalkers,32,19,32,25000
+aa9d00ab9c,final_analysis,Final Analysis,57,28,44,5000
+8f593d3226,stop_or_my_mom_will_shoot,Stop! Or My Mom Will Shoot,19,27,22,50000
+f9a5df5754,demolition_man,Demolition Man,64,42,67,250000
+6015cd09f2,1043960-made_in_america,Made in America,33,30,29,25000
+928be10869,teenage_mutant_ninja_turtles_iii,Teenage Mutant Ninja Turtles III,21,29,33,50000
+306688ab81,hocus_pocus,Hocus Pocus,42,64,72,250000
+facfcce984,dead_alive,Dead Alive,88,43,86,50000
+94ddb7514b,son_in_law_1993,Son-in-Law,33,21,59,50000
+0d34c08eaf,sliver,Sliver,21,28,30,10000
+dd83f71827,hard_target,Hard Target,62,39,50,25000
+b7293271d2,cop_and_12,Cop and a Half,14,14,35,10000
+8bc2d974bf,1056079-specialist,The Specialist,10,29,29,25000
+2a2ccb3b70,d2_the_mighty_ducks,D2: The Mighty Ducks,20,15,59,250000
+c555ae6e02,timecop,Timecop,45,42,39,50000
+3a3a925732,1057637-jungle_book,Rudyard Kipling's The Jungle Book,79,42,56,25000
+805e7aa55c,beverly_hills_cop_3,Beverly Hills Cop III,12,50,35,10000
+836e7186cf,on_deadly_ground,On Deadly Ground,15,34,34,25000
+4f2fa98473,1054344-it_could_happen_to_you,It Could Happen to You,73,33,55,25000
+8ac0233f85,1058516-street_fighter,Street Fighter,20,90,21,50000
+9a7d3d654d,i_love_trouble,I Love Trouble,23,44,33,10000
+51671ff790,1052838-blown_away,Blown Away,41,22,41,25000
+a561085482,drop_zone,Drop Zone,40,20,32,10000
+e8a7308bc7,while_you_were_sleeping,While You Were Sleeping,80,59,79,100000
+dec53b7679,congo,Congo,25,51,30,50000
+ce81b82a37,father_of_the_bride_part_ii,Father of the Bride Part II,52,23,60,100000
+7204f2c367,grumpier_old_men,Grumpier Old Men,20,20,63,50000
+db2250603e,mortal_kombat,Mortal Kombat,44,78,58,250000
+ef121d0d98,outbreak,Outbreak,59,64,56,100000
+4cb0bb0e53,species,Species,42,73,31,25000
+9fe4d5cd06,net,The Net,45,56,44,100000
+fc302ef0a8,under_siege_2_dark_territory,Under Siege 2,31,32,38,25000
+329c5a2eb1,walk_in_the_clouds,A Walk in the Clouds,48,27,75,50000
+2f12bdae44,first_knight,First Knight,43,46,54,100000
+d2d2c6f33e,just_cause,Just Cause,27,30,46,10000
+1f11283f62,money_train,Money Train,22,32,29,50000
+cab287fdaa,1072381-time_to_kill,A Time to Kill,70,53,85,50000
+e5aa9ec4b2,1069241-broken_arrow,Broken Arrow,55,33,44,100000
+919e772cb5,cable_guy,The Cable Guy,56,85,51,250000
+2849a1af02,executive_decision,Executive Decision,63,41,53,25000
+388a24f25f,william_shakespeares_romeo_and_juliet,William Shakespeare's Romeo + Juliet,79,139,77,250000
+bc23a0b30c,set_it_off,Set It Off,73,37,89,50000
+2604acbb68,thin_line_between_love_and_hate,A Thin Line Between Love and Hate,17,23,77,10000
+aa12c94a4e,long_kiss_goodnight,The Long Kiss Goodnight,66,59,71,50000
+ec66812740,striptease,Striptease,10,69,24,50000
+601ccd378a,daylight,Daylight,30,43,37,50000
+1c2fb925d7,homeward_bound_2_lost_in_san_francisco,Homeward Bound II: Lost in San Francisco,56,18,45,25000
+8ad88cda8f,1077847-george_of_the_jungle,George of the Jungle,56,50,42,250000
+57c9e30638,flubber,Flubber,23,35,33,250000
+f8e6006f64,anaconda,Anaconda,41,58,24,250000
+1b342d1186,mouse_hunt,Mouse Hunt,56,34,50,100000
+e093074462,saint,The Saint,28,46,63,50000
+ae210c811b,starship_troopers,Starship Troopers,71,80,70,100000
+99e4071448,1077077-breakdown,Breakdown,82,55,69,25000
+b8a2961a8c,absolute_power,Absolute Power,58,55,52,25000
+d174ef01dc,speed_2_cruise_control,Speed 2: Cruise Control,4,74,16,100000
+10e2605323,the_game,The Game,78,63,84,100000
+98228a561b,gi_jane,G.I. Jane,53,36,53,100000
+d920c122d6,1080867-rainmaker,John Grisham's The Rainmaker,82,57,78,25000
+39e04feab5,six_days_seven_nights,"Six Days, Seven Nights",41,37,36,100000
+7996a26795,stepmom,Stepmom,45,92,75,250000
+f7d947c766,xfiles_fight_the_future,The X-Files,66,71,73,50000
+46487ea752,pokemon_the_first_movie_with_bonus_features,Pokémon,17,88,79,50000
+065201ce70,inspector_gadget,Inspector Gadget,21,58,19,250000
+f93f5002be,shes_all_that,She's All That,42,59,55,250000
+82d4fbc085,south_park_bigger_longer_and_uncut,"South Park: Bigger, Longer & Uncut",81,95,88,250000
+c8abcd2591,pokemon_the_movie_2000_2000,Pokémon the Movie 2000,,,38,50
+a867592ae8,disneys_the_kid,Disney's The Kid,49,90,49,2500
+fd301917d1,rugrats_in_paris,Rugrats in Paris: The Movie,76,72,56,50000
+c312fac21f,hero,Hero,94,205,87,100000
+867993cc4d,space_station,Space Station,86,22,76,2500
+be3ffe0666,spy_kids_2_island_of_lost_dreams,Spy Kids 2: The Island of Lost Dreams,75,130,40,100000
+2ad0c19776,asterix-obelix-mission-cleopatre,Asterix & Obelix: Mission Cleopatre,86,7,79,10000
+4a018f3209,,,,,,
+fd0e0a906d,dr_seuss_the_cat_in_the_hat,Dr. Seuss' The Cat in the Hat,11,149,59,1000
+2147690185,corpse_bride,Tim Burton's Corpse Bride,84,199,77,250000
+fb02ded1b7,poseidon,Poseidon,33,203,43,250000
+255ec012a2,deja_vu,Déjà Vu,55,157,73,250000
+e75a3708dc,barnyard_the_original_party_animals,Barnyard: The Original Party Animals,22,94,53,100000
+53219988d9,wheel_of_knowing_a_story_of_hope,Wheel of Knowing: A Story of Hope,,,,
+484a6ba3a1,horton_hears_a_who,Horton Hears a Who!,,,,
+8b42fc7602,red-cliff-part-ii,Red Cliff II,,,82,2500
+cc1ba25c37,knight_and_day,Knight and Day,51,229,49,100000
+7f41fac68a,jackass_3,Jackass 3,66,108,69,50000
+4adf510378,step_up_3,Step Up 3,47,121,64,100000
+2f914c0b86,the_secret_world_of_arrietty,The Secret World of Arrietty,94,151,86,10000
+9e34709c95,lost_in_thailand,Lost in Thailand,67,6,50,250
+1d1796de31,12_chinese_zodiac_heads,12 Chinese Zodiac Heads,,,,
+4d6c7808f7,lee_daniels_the_butler,Lee Daniels' The Butler,72,200,78,50000
+cb0afa9f48,breakup_buddies,Breakup Buddies,,,71,500
+d877572817,stand_by_me_doraemon_2014,Stand by Me Doraemon,,,75,250
+7a75f406b6,serial_2014,Serial (Bad) Weddings,,,62,500
+7b28763845,da_nao_tian_gong,The Monkey King,,,27,250
+4e679c7534,jian_bing_man,Jian Bing Man,,,54,100
+ee88d820c8,from_vegas_to_macau_ii,From Vegas to Macau II,,,,
+3ae71d4ecc,focus_2015,Focus,55,229,53,10000
+340fc33575,from_vegas_to_macau_iii,From Vegas to Macau III,20,5,13,50
+01fc37032c,crazy_alien_2019,Crazy Alien,,,,
+2bf3832f2a,the_white_storm_2_drug_lords,The White Storm 2: Drug Lords,50,8,61,50
+5a7fd75497,,,,,,
+d6808712f0,the_sacrifice_3,The Sacrifice,,,40,50
+aa3e719972,warm_hug,Warm Hug,,,,
+ee41bbbc6a,soul,Soul,95,357,88,5000
+7fba7fbb9d,caught_in_time,Caught in Time,,,,
+ef13097b27,mulan_2020,Mulan,71,326,46,10000
+aa9ccb63e1,the_yin_yang_master_dream_of_eternity,The Yin-Yang Master: Dream of Eternity,43,7,82,100
+65736ad407,stand_by_me_doraemon_2,Stand by Me Doraemon 2,,,89,50
+9becbab6ad,love_you_forever,Love You Forever,,,,
+4505b441bf,greenland,Greenland,78,161,63,2500
+b0ef136da2,tolo_tolo,Tolo Tolo,,,,
+9b63f7eaa3,fantasy_island_2020,Blumhouse's Fantasy Island,9,114,48,2500
+9435b160f9,from_today_its_my_turn_the_movie,"From Today, It's My Turn!! : The Movie",,,,
+f3a6d51374,tanhaji_the_unsung_warrior,Tanhaji: The Unsung Warrior,75,12,88,500
+96e17dbab5,the_end_of_love_2020,The End of Love,,,,
+b09c7e07a6,train_to_busan_presents_peninsula,Train to Busan Presents: Peninsula,55,132,76,100
+b6dbe0185e,sarileru_neekevvaru,Sarileru Nekevvaru,,,64,500
+0a1f06642d,new_interpretation_records_of_the_three_kingdoms,New Interpretation Records of the Three Kingdoms,,,,
+11220f54e1,the_confidence_man_jp_princess,The Confidence Man JP: Princess,,,,
+f11984fd51,my_mom_is_a_character_3,My Mom is a Character 3,,,89,50
+c2214620ac,doraemon_the_movie_nobitas_new_dinosaur,Doraemon the Movie: Nobita's New Dinosaur,,,72,50
+cc86c97fcd,deliver_us_from_evil_2020,Deliver Us From Evil,95,19,81,50
+09361589d6,my_country_my_parents,"My Country, My Parents",,,,
+b757a302ac,chinese_doctors,Chinese Doctors,,,10,50
+16fe58b2fa,jujutsu_kaisen_0_the_movie,Jujutsu Kaisen 0: The Movie,96,55,98,2500
+91b06ef8c9,the_boss_baby_family_business,The Boss Baby: Family Business,47,101,89,1000
+c80d565c75,be_somebody_2021,Be Somebody,,,,
+3240398b78,brother_and_sister_2022,Brother and Sister,60,20,,
+e78f619273,esme_my_love,"Esme, My Love",73,11,85,50
+78a2524b23,detective_conan_the_scarlet_bullet_2021,Detective Conan: The Scarlet Bullet,,,,
+c42475fad5,evangelion_30_101_thrice_upon_a_time,EVANGELION:3.0+1.01 Thrice Upon a Time,100,29,100,100
+da6d6211ab,,,,,,
+308bccd4ea,boonie_bears_the_wild_life,Boonie Bears: The Wild Life,,,,
+3bfb6fd768,home_coming_2022,Home Coming,,,,
+30d06b0fa2,,,,,,
+1dfaa891ee,boonie_bears_guardian_code,Boonie Bears: Guardian Code,,,,
+baa79dd640,the_equalizer_3,The Equalizer 3,76,167,94,2500
+50e5a8994c,under_the_light,Under the Light,,,56,50
+1eeee5e371,insidious_the_red_door,Insidious: The Red Door,40,120,69,1000
+2c6658d22b,teenage_mutant_ninja_turtles_mutant_mayhem,Teenage Mutant Ninja Turtles: Mutant Mayhem,95,252,90,2500
+967fca5ea9,godspeed_2022,Godspeed,40,5,75,50
+a2e8c91f70,johnny_keep_walking,Johnny Keep Walking!,,,93,50
+dc78aa47ea,killers_of_the_flower_moon,Killers of the Flower Moon,93,476,84,2500
+87a235b7f2,the_ex_files_4_marriage_plan,The Ex-Files 4: Marriage Plan,,,58,50
+f588ff7ddb,di_er_shi_tiao,Article 20,,,,
+f3813cdebb,boonie_bears_time_twist,Boonie Bears: Time Twist,,,,
+d1fb7ebd88,if_2024,IF,50,213,85,1000
+9d0ccbb804,red_one,Red One,29,186,89,5000
+a555c03222,nosferatu_2024,Nosferatu,85,385,73,10000
+bac3c8bb8c,the_fall_guy_2024,The Fall Guy,81,377,84,2500
+163cc9a4a8,bob_marley_one_love,Bob Marley: One Love,43,198,90,2500
+f93688fc72,pushpa_the_rule_part_2,Pushpa: The Rule - Part 2,,,76,500
+f10630f5fc,furiosa_a_mad_max_saga,Furiosa: A Mad Max Saga,90,426,88,2500
+6ddc395d37,a_place_called_silence_2024,A Place Called Silence,,,,
+0c10fd9abb,the_beekeeper_2024,The Beekeeper,71,181,92,2500
+b4e152cf4d,,,,,,
+724a18a591,a_complete_unknown,A Complete Unknown,81,343,95,5000
+aa85dbe604,smile_2,Smile 2,86,212,81,2500
+ec7df7015f,transformers_one,Transformers One,89,170,97,5000
+75a8e54054,longlegs,Longlegs,85,323,61,2500
+038d6a03a9,conclave,Conclave,93,338,86,2500
+44c0d615eb,civil_war_2024,Civil War,81,411,69,1000
+d58c65d38d,kalki_2898_ad,KALKI,76,38,86,500
+5a48ba05d0,detective_conan_the_million_dollar_pentagram_2024,Detective Conan: The Million-dollar Pentagram,,,,
+15b536a90d,mean_girls_2024,Mean Girls,69,255,62,1000
+7ea5f86b7b,madame_web,Madame Web,10,270,53,1000
+3e14011ebe,haikyu_the_dumpster_battle,HAIKYU!! The Dumpster Battle,76,21,99,500
+261917d16b,snow_white_2025,Snow White,,,,
+9cdbf1900b,marty_supreme,Marty Supreme,93,363,82,5000
+4d357cd629,predator_badlands,Predator: Badlands,86,277,94,5000
+550477611f,the_spongebob_movie_search_for_squarepants,The SpongeBob Movie: Search for SquarePants,78,72,67,1000
+8def3e98f8,detective_conan_one_eyed_flashback,Detective Conan: One-Eyed Flashback,,,,
+1a7ae8a0c6,chainsaw_man_the_movie_reze_arc,Chainsaw Man - The Movie: Reze Arc,96,49,98,5000
+8594a67b4c,elio,Elio,83,229,89,2500
+390836f048,freakier_friday,Freakier Friday,73,227,91,2500
+b3fe32369b,28_years_later,28 Years Later,88,399,63,5000
+d5377c312e,dog_man,Dog Man,82,105,81,2500
+28d4942e62,tron_ares,TRON: Ares,52,272,83,5000
+9394f8f042,bridget_jones_4_mad_about_the_boy,Bridget Jones: Mad About the Boy,88,130,72,1000
+e89c983c6d,ballerina_2025,Ballerina,75,305,92,5000
+55a611989a,dhurandhar,Dhurandhar (Raw & Undekha),35,20,96,1000
+b17a61a960,anaconda_2025,Anaconda,49,160,74,2500
+25def22239,kokuho,Kokuho,95,60,96,100
+9eef8f6aba,mickey_17,Mickey 17,77,363,73,2500
+33841c42fc,black_phone_2,Black Phone 2,72,196,82,2500
+f4208c11c6,smurfs,Smurfs,21,100,64,1000
+08aeee68d6,karate_kid_legends,Karate Kid: Legends,57,199,89,2500
+280ea087e4,hamnet,Hamnet,86,352,93,2500
+4ac937ca02,materialists,Materialists,77,307,65,2500
+614d1426c7,scare_out,Scare Out,36,11,,
+bfaf65c9dd,heart_of_the_beast,Heart of the Beast,84,189,94,2500
+23e1a153ee,goat_2026,GOAT,83,94,92,2500
+facb280a5e,verity,Verity,31,191,71,1000
+6ca69c5a04,insidious_out_of_the_further,Insidious: Out of the Further,57,141,68,2500
+bf1fe8c6d2,paw_patrol_the_dino_movie,PAW Patrol: The Dino Movie,84,37,94,500
+bf3c4e9079,chiikawa_the_movie_the_secret_of_mermaid_island,Chiikawa the Movie: The Secret of Mermaid Island,,,,
+5605b43f11,dhurandhar_the_revenge,Dhurandhar: The Revenge,36,22,95,1000
+96af813269,boonie_bears_the_hidden_protector,Boonie Bears: The Hidden Protector,,,,
+191767a5f4,clayface,Clayface,77,235,94,5000
+e6d1a8e8ab,the_drama,The Drama,76,303,78,2500
+e78037ea3c,the_sheep_detectives,The Sheep Detectives,95,219,96,2500
+4346b8e774,mortal_kombat_ii,Mortal Kombat II,63,207,86,5000
+c81c3af2bf,you_can_see_everything,You Can See Everything,97,283,95,2500
+a238b1af02,supergirl_2026,Supergirl,52,383,71,5000
+528a3a6e0a,ebenezer_2026,Ebenezer,55,173,90,2500
+85999cba2f,other_mommy,Other Mommy,19,106,48,1000
+572514b45c,the_kings_warden,The King's Warden,,,96,100
+cf2d544430,the_end_of_oak_street,The End of Oak Street,86,352,75,2500
+f0cace9c19,godzilla_minus_zero,Godzilla Minus Zero,91,229,95,5000
+9e41b9334c,traces_of_justice,Traces of Justice,,,,
+99c4dbd4bd,masters_of_the_universe_2026,Masters of the Universe,67,270,85,5000
+01e78c79c8,practical_magic_2,Practical Magic 2,36,178,90,2500
+f3b4cada48,street_fighter_2026,Street Fighter,42,148,78,2500
+0f711bb668,common_clay,Common Clay,,,,
+0c2b4a3579,the_man_who_came_back,The Man Who Came Back,,,,
+59abd0df62,1035072-possessed,Possessed,,,68,250
+5a76715291,in_old_kentucky_2014,In Old Kentucky,,,,
+feff0bed57,,,,,,
+8518ed69fb,northwest_mounted_police,Northwest Mounted Police,,,,
+81ce3577a7,coney_island_2012,Coney Island,,,,
+21bffd10d0,cinerama_holiday_2013,Cinerama Holiday,,,,
+68365ad9a4,the_new_7_wonders_of_the_world_2008,7 Wonders of the World,,,,
+80110599fb,search_for_paradise,Search for Paradise,,,,
+4e7e67b71e,,,,,,
+cb0da4c55a,brother_of_the_wind,Brother of the Wind,,,,
+2b719b555e,fraternity_row_1977,Fraternity Row,,,,
+9e64479e68,,,,,,
+71f51db1cd,,,,,,
+a8182d1c08,the-gods-must-be-crazy,The Gods Must Be Crazy,86,28,84,25000
+4dabe135f7,,,,,,
+4a018f3209,,,,,,
+53219988d9,wheel_of_knowing_a_story_of_hope,Wheel of Knowing: A Story of Hope,,,,
+484a6ba3a1,horton_hears_a_who,Horton Hears a Who!,,,,
+1d1796de31,12_chinese_zodiac_heads,12 Chinese Zodiac Heads,,,,
+ee88d820c8,from_vegas_to_macau_ii,From Vegas to Macau II,,,,
+01fc37032c,crazy_alien_2019,Crazy Alien,,,,
+5a7fd75497,,,,,,
+aa3e719972,warm_hug,Warm Hug,,,,
+7fba7fbb9d,caught_in_time,Caught in Time,,,,
+9becbab6ad,love_you_forever,Love You Forever,,,,
+b0ef136da2,tolo_tolo,Tolo Tolo,,,,
+9435b160f9,from_today_its_my_turn_the_movie,"From Today, It's My Turn!! : The Movie",,,,
+96e17dbab5,the_end_of_love_2020,The End of Love,,,,
+0a1f06642d,new_interpretation_records_of_the_three_kingdoms,New Interpretation Records of the Three Kingdoms,,,,
+11220f54e1,the_confidence_man_jp_princess,The Confidence Man JP: Princess,,,,
+09361589d6,my_country_my_parents,"My Country, My Parents",,,,
+c80d565c75,be_somebody_2021,Be Somebody,,,,
+78a2524b23,detective_conan_the_scarlet_bullet_2021,Detective Conan: The Scarlet Bullet,,,,
+da6d6211ab,,,,,,
+308bccd4ea,boonie_bears_the_wild_life,Boonie Bears: The Wild Life,,,,
+3bfb6fd768,home_coming_2022,Home Coming,,,,
+30d06b0fa2,,,,,,
+1dfaa891ee,boonie_bears_guardian_code,Boonie Bears: Guardian Code,,,,
+f588ff7ddb,di_er_shi_tiao,Article 20,,,,
+f3813cdebb,boonie_bears_time_twist,Boonie Bears: Time Twist,,,,
+6ddc395d37,a_place_called_silence_2024,A Place Called Silence,,,,
+b4e152cf4d,,,,,,
+5a48ba05d0,detective_conan_the_million_dollar_pentagram_2024,Detective Conan: The Million-dollar Pentagram,,,,
+261917d16b,snow_white_2025,Snow White,,,,
+8def3e98f8,detective_conan_one_eyed_flashback,Detective Conan: One-Eyed Flashback,,,,
+bf3c4e9079,chiikawa_the_movie_the_secret_of_mermaid_island,Chiikawa the Movie: The Secret of Mermaid Island,,,,
+96af813269,boonie_bears_the_hidden_protector,Boonie Bears: The Hidden Protector,,,,
+9e41b9334c,traces_of_justice,Traces of Justice,,,,
+0f711bb668,common_clay,Common Clay,,,,
+0c2b4a3579,the_man_who_came_back,The Man Who Came Back,,,,
+5a76715291,in_old_kentucky_2014,In Old Kentucky,,,,
+feff0bed57,,,,,,
+8518ed69fb,northwest_mounted_police,Northwest Mounted Police,,,,
+81ce3577a7,coney_island_2012,Coney Island,,,,
+21bffd10d0,cinerama_holiday_2013,Cinerama Holiday,,,,
+68365ad9a4,the_new_7_wonders_of_the_world_2008,7 Wonders of the World,,,,
+80110599fb,search_for_paradise,Search for Paradise,,,,
+4e7e67b71e,,,,,,
+cb0da4c55a,brother_of_the_wind,Brother of the Wind,,,,
+2b719b555e,fraternity_row_1977,Fraternity Row,,,,
+11887a427d,our_winning_season,Our Winning Season,,,,
+48dff1765d,skateboard,Skateboard,,,,
+cf45eb124d,uncle-joe-shannon,Uncle Joe Shannon,,,,
+e5e3938eee,nunzio,Nunzio,,,,
+9e64479e68,,,,,,
+2c9e714a95,fish_that_saved_pittsburgh,The Fish That Saved Pittsburgh,,,70,1000
+485cffcba0,sidney_sheldons_bloodline_1979,Bloodline,,,24,250
+b6b172e5c6,americathon_1998,Americathon,,,35,250
+369bdb64f7,,,,,,
+31fa492666,cuba,Cuba,45,11,28,1000
+b739b87a49,1016437-players,Players,14,7,33,50
+df0a3bf70c,hanover_street,Hanover Street,70,10,41,2500
+bc0f327f2c,,,,,,
+27df18c969,sunburn,Sunburn,,,43,50
+d90fa1cf6a,rich_kids,Rich Kids,71,7,42,50
+e57347178e,last_embrace,Last Embrace,58,26,32,500
+3949e257e4,goldengirl,Goldengirl,,,,
+2ecf53390d,10005395-passage,The Passage,,,43,100
+df6654a1bf,a_man_a_woman_and_a_bank,"A Man, a Woman and a Bank",,,30,1000
+5e721d34b3,five_days_from_home,Five Days From Home,,,,
+ef9bf04b69,fast-charlie-the-moonbeam-rider,Fast Charlie... The Moonbeam Rider,,,,
+c317c7dfa9,almost_perfect_affair,An Almost Perfect Affair,,,57,500
+ec4e233404,nest_of_vipers,Nest of Vipers,,,,
+71f51db1cd,,,,,,
+df0f4168bd,last_married_couple_in_america,The Last Married Couple in America,,,21,50
+ac02e4b15f,mirror_crackd,The Mirror Crack'd,67,21,45,1000
+05e916a8f0,saturn_3,Saturn 3,31,16,30,2500
+0838b4080e,1002306-big_brawl,The Big Brawl,67,6,43,5000
+601a698f4a,1001428-awakening,The Awakening,0,6,22,250
+c118bd9ad0,,,,,,
+958634a46f,foxes,Foxes,73,11,56,2500
+d7272d94c4,gong_show_movie,The Gong Show Movie,,,40,500
+d9b01616bc,motel_hell,Motel Hell,63,27,55,5000
+b26f384b9c,oh_heavenly_dog,"Oh, Heavenly Dog!",,,45,2500
+675da04c30,divine_madness,Divine Madness,100,5,88,1000
+403c96e303,,,,,,
+a77c675147,coast_to_coast-1980,Coast to Coast,,,47,50
+65c3a07c94,roadie,Roadie,17,6,58,1000
+b1e7d49911,kagemusha,Kagemusha,89,27,92,10000
+1205c98148,hide_in_plain_sight,Hide in Plain Sight,80,5,45,50
+7fc77138f9,guyana_crime_of_the_century,"Guyana, Cult of the Damned",,,23,50
+1835fc116c,ffolkes,ffolkes,43,7,48,1000
+0e7486139e,1012874-loving_couples,Loving Couples,,,19,1000
+22bc4b7d1f,the_black_marble,The Black Marble,33,6,57,500
+e55d336135,gilda_live,Gilda Live,,,75,50
+a60fddbeba,why-would-i-lie,Why Would I Lie?,,,,
+47e096b368,one_trick_pony,One-Trick Pony,,,44,100
+5a5bcc7df6,those_lips_those_eyes_1980,"Those Lips, Those Eyes",,,57,50
+6227aa5bfa,small_circle_of_friends,A Small Circle of Friends,,,25,1000
+9b701f3497,leo_and_loree,Leo and Loree,,,,
+87ca498617,home_movies,Home Movies,,,39,5000
+5bc36913ac,,,,,,
+9ebfd86243,breaking_glass,Breaking Glass,,,88,500
+817e0b9458,true_confessions,True Confessions,71,17,53,2500
+8a94921347,1012184-legend_of_the_lone_ranger,The Legend of the Lone Ranger,,,41,250
+d02f47df32,first_monday_in_october,First Monday in October,,,46,500
+a6a062918b,1003547-carbon_copy,Carbon Copy,,,39,1000
+a20262a8f8,buddy_buddy,Buddy Buddy,64,14,42,500
+24ee2c1fe0,la_cage_aux_folles_ii,La Cage aux Folles II,57,7,53,1000
+bb224488a5,_all_the_marbles,...All the Marbles,,,70,250
+aa4d31cf07,1006917-eyewitness,Eyewitness,63,8,40,1000
+9af56c659b,the_dogs_of_war,The Dogs of War,82,17,53,5000
+f21edcad76,watcher_in_the_woods,The Watcher in the Woods,52,25,57,5000
+1db8e28138,1000639-all_night_long,All Night Long,33,9,21,1000
+bc7b992a40,,,,,,
+be453e4590,raggedy_man,Raggedy Man,100,5,57,1000
+6a4a6f30be,1011631-king_of_the_mountain,King of the Mountain,,,45,100
+c52e7a8400,silence_of_the_north,Silence of the North,,,60,50
+fc41f52d40,night_school,Night School,,,33,100
+9fd19db4b6,sunday_lovers,Sunday Lovers,,,,
+b35a7dd1f1,beyond_the_reef,Beyond the Reef,,,56,50
+4635476aca,hard_country,Hard Country,,,25,100
+e538a0b68a,,,,,,
+5630039835,1018440-sea_wolves,The Sea Wolves,,,41,1000
+bb8932287b,second_hand_hearts,Second-Hand Hearts,,,,
+423994d817,beastmaster,The BeastMaster,50,12,54,25000
+e01f672d32,visiting_hours,Visiting Hours,15,13,24,1000
+ffc5c44e6e,amityville_2_the_possession,Amityville II: The Possession,29,21,36,10000
+b088bc7e9d,monsignor,Monsignor,0,5,17,50
+1aba67aeb4,making_love,Making Love,58,24,58,1000
+203f984a47,national_lampoons_class_reunion,National Lampoon's Class Reunion,0,7,39,2500
+00776af94e,hanky_panky,Hanky Panky,42,12,30,1000
+7d91ef53d4,if_you_could_see_what_i_hear,If You Could See What I Hear,,,78,250
+b78f35c027,pirate_movie,The Pirate Movie,8,12,77,10000
+a35fdd48c8,i_ought_to_be_in_pictures,I Ought to Be in Pictures,80,5,42,50
+3a02f686c9,1000734-amateur,The Amateur,,,40,100
+eaad71b315,six_weeks,Six Weeks,,,68,250
+f37082e06a,the_soldier_1982,The Soldier,,,25,100
+cf90378a84,evil_under_the_sun,Evil Under the Sun,86,14,73,5000
+c6750293c9,still_of_the_night,Still of the Night,67,9,45,500
+83d5817cae,last_american_virgin,The Last American Virgin,77,13,65,5000
+e5c6f2f29b,megaforce,Megaforce,6,16,43,1000
+437df0b72a,,,,,,
+359483c3f5,1022537-venom,Venom,38,8,33,2500
+3caede70ed,inchon,Inchon!,0,7,6,250
+96a0e22815,heidis_song,Heidi's Song,,,86,50
+31d949ce11,summer_lovers,Summer Lovers,25,8,56,1000
+2e9d4d6fb2,wrong_is_right,Wrong Is Right,13,8,37,500
+ce74e6c056,fighting_back,Fighting Back,,,38,50
+080b6a6cde,penitentiary_ii,Penitentiary II,,,,
+d8e737b65f,the_challenge_1982,The Challenge,53,17,66,250
+e13d896255,1009849-homework,Homework,,,5,250
+5fcdd2f81a,it_came_from_hollywood,It Came From Hollywood,,,55,1000
+f06bc13bff,stranger_is_watching,A Stranger Is Watching,,,19,2500
+7ad4c1a857,barbarosa,Barbarosa,100,5,71,1000
+6c28ceafbd,1010263-i_the_jury,"I, the Jury",50,10,39,250
+f60c7cb456,come_back_to_the_5_and_dime_jimmy_dean_jimmy_dean,"Come Back to the 5 & Dime Jimmy Dean, Jimmy Dean",90,10,82,2500
+935a24d582,the_weavers_wasnt_that_a_time,The Weavers: Wasn't That a Time!,,,,
+8b93ca311d,monty_python_live_at_the_hollywood_bowl,Monty Python Live at the Hollywood Bowl,,,91,10000
+b3f67b596a,im_dancing_as_fast_as_i_can,I'm Dancing as Fast as I Can,33,6,56,1000
+0f711bb668,common_clay,Common Clay,,,,
+0c2b4a3579,the_man_who_came_back,The Man Who Came Back,,,,
+5a76715291,in_old_kentucky_2014,In Old Kentucky,,,,
+feff0bed57,,,,,,
+81ce3577a7,coney_island_2012,Coney Island,,,,
+8518ed69fb,northwest_mounted_police,Northwest Mounted Police,,,,
+52505d31cf,once_upon_a_time_in_america,Once Upon a Time in America,87,54,93,50000
+c3c32cdec8,leon_the_professional,The Professional,75,64,95,250000
+b86f1f0dc4,attack_on_titan_the_last_attack,Attack on Titan: The Last Attack,,,99,1000
+430cb5d131,wildwood,Wildwood,97,203,96,5000

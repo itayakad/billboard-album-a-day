@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ALBUMS, album } from "../test/fixtures";
+import { ALBUMS, MOVIES, album } from "../test/fixtures";
 import { CalendarSheet } from "./CalendarSheet";
 
 const clip = { source: "itunes" as const, track: "t", url: "https://clip" };
@@ -61,5 +61,53 @@ describe("CalendarSheet", () => {
     const { onPick } = setup();
     fireEvent.click(screen.getByRole("button", { name: "2026-12-04, missed" }));
     expect(onPick).toHaveBeenCalledWith("2026-12-04");
+  });
+
+  it("marks the Saturday and Sunday columns as weekend (movie days)", () => {
+    const { container } = setup();
+    const headers = [...container.querySelectorAll(".cal-wd")];
+    expect(headers.map((h) => h.classList.contains("weekend"))).toEqual([
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+    ]);
+    // Dec 5, 2026 is a Saturday, the 6th a Sunday; the 4th a Friday
+    expect(screen.getByRole("button", { name: /^2026-12-05/ })).toHaveClass("weekend");
+    expect(screen.getByRole("button", { name: "2026-12-04, missed" })).not.toHaveClass("weekend");
+    expect([...container.querySelectorAll(".cal-day.off")].find((d) => d.textContent === "6")).toHaveClass("weekend");
+  });
+});
+
+describe("CalendarSheet, weekend movies", () => {
+  it("shows the movie's poster on weekends once played, and hides it while its game is still to play", () => {
+    const movies = [{ ...MOVIES[0], poster: "https://img/poster.jpg" }];
+    const base = {
+      albums,
+      byId: new Map(albums.map((a) => [a.id, a])),
+      days: {},
+      today: "2026-12-06",
+      shown: "2026-12-06",
+      movies,
+      onCovers: () => {},
+      onPick: () => {},
+      onClose: () => {},
+    };
+    const { container, rerender } = render(
+      <CalendarSheet
+        {...base}
+        covers={false}
+        movieDays={{ "2026-12-05": { movieId: "m1", game: { guesses: ["m1"], result: "won" } } }}
+      />,
+    );
+    const sat = screen.getByRole("button", { name: "2026-12-05, movie" });
+    expect(sat.querySelector("img")).toHaveAttribute("src", "https://img/poster.jpg");
+    expect(screen.getByRole("button", { name: "2026-12-06, movie, missed" }).querySelector("img")).toBeNull();
+    rerender(<CalendarSheet {...base} covers movieRatings={{ m1: { heat: 80, date: "2026-12-06" } }} />);
+    expect(screen.getByRole("button", { name: "2026-12-06, movie, rated" }).querySelector("img")).not.toBeNull();
+    expect(container.querySelectorAll(".cal-day.movie")).toHaveLength(2);
   });
 });

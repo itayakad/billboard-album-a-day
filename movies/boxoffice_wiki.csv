@@ -1,0 +1,412 @@
+year,year_rank,title,gross
+1930,1,Whoopee!,2655000
+1930,2,Check and Double Check,1751000
+1930,3,All Quiet on the Western Front,1634000
+1930,4,Hell's Angels,1600000
+1930,5,The Big House,1279000
+1930,6,Common Clay,1246000
+1930,7,Min and Bill,1223000
+1930,8,Song o' My Heart,1200000
+1930,9,Son of the Gods,1069000
+1931,1,City Lights,2000000
+1931,2,Trader Horn,1642000
+1931,3,Palmy Days,1601000
+1931,4,The Man Who Came Back,1400000
+1931,5,Arrowsmith,1250000
+1931,6,A Connecticut Yankee,1200000
+1931,7,Cimarron,1122000
+1931,8,Bad Girl,1100000
+1931,9,Possessed,1030000
+1932,1,The Sign of the Cross,2738993
+1932,2,The Kid from Spain,2621000
+1932,3,Emma,1409000
+1932,4,A Farewell to Arms,1000000
+1933,1,Roman Scandals,2443000
+1933,2,I'm No Angel,2250000
+1933,3,Gold Diggers of 1933,2202000
+1933,4,She Done Him Wrong,2200000
+1933,5,The Bowery,2000000
+1933,6,Tugboat Annie,1917000
+1933,7,Footlight Parade,1601000
+1933,8,Dancing Lady,1490000
+1933,9,42nd Street,1438000
+1933,10,Dinner at Eight,1398000
+1934,1,Kid Millions,2000000
+1934,2,Cleopatra,1929161
+1934,3,Forsaking All Others,1399000
+1934,4,It Happened One Night,1366000
+1934,5,Chained,1301000
+1934,6,Wonder Bar,1264000
+1934,7,The Barretts of Wimpole Street,1258000
+1934,8,Here Comes the Navy,1183000
+1934,9,Judge Priest,1176000
+1934,10,Treasure Island,1164000
+1935,1,Mutiny on the Bounty,2250000
+1935,2,Top Hat,1782000
+1935,3,China Seas,1710000
+1935,4,Steamboat Round the Bend,1528000
+1935,5,The Crusades,1491471
+1935,6,Roberta,1467000
+1935,7,In Old Kentucky,1438000
+1936,1,The Great Ziegfeld,3089000
+1936,2,The Plainsman,2278533
+1936,3,After the Thin Man,1992000
+1936,4,Modern Times,1800000
+1936,5,Anthony Adverse,1783000
+1936,6,Strike Me Pink,1700000
+1936,7,Rose Marie,1695000
+1936,8,Swing Time,1624000
+1936,9,Libeled Lady,1601000
+1937,1,Saratoga,2432000
+1937,2,Stella Dallas,2000000
+1937,3,Rosalie,1946000
+1937,4,Lost Horizon,1683000
+1937,5,A Day at the Races,1602000
+1937,6,Thin Ice,1590000
+1938,1,Snow White and the Seven Dwarfs,3996000
+1938,2,Boys Town,2828000
+1938,3,Alexander's Ragtime Band,2630000
+1938,4,Test Pilot,2431000
+1938,5,You Can't Take It with You,2182000
+1938,6,Sweethearts,2017000
+1938,7,In Old Chicago,1964000
+1938,8,The Adventures of Robin Hood,1928000
+1938,9,Love Finds Andy Hardy,1637000
+1939,1,Gone with the Wind,20000000
+1939,2,Mr. Smith Goes to Washington,3500000
+1939,3,Jesse James,2335000
+1939,4,Babes in Arms,2311000
+1939,5,Dodge City,1668000
+1939,6,The Rains Came,1656000
+1939,7,The Women,1610000
+1939,8,Drums Along the Mohawk,1558000
+1940,1,Boom Town,3664000
+1940,2,The Great Dictator,3500000
+1940,3,Rebecca,3000000
+1940,4,North West Mounted Police,2750000
+1940,5,Strike Up the Band,2265000
+1940,6,The Fighting 69th,1822000
+1940,7,Kitty Foyle,1710000
+1941,1,Sergeant York,6075000
+1941,2,Honky Tonk,2893000
+1941,3,Louisiana Purchase,2750000
+1941,4,How Green Was My Valley,2447000
+1941,5,The Philadelphia Story,2374000
+1941,6,Caught in the Draft,2200000
+1941,7,A Yank in the R.A.F.,2063000
+1941,8,Men of Boys Town,2009000
+1941,9,They Died with Their Boots On,1871000
+1942,1,Mrs. Miniver,5358000
+1942,2,Yankee Doodle Dandy,4631000
+1942,3,Reap the Wild Wind,4000000
+1942,4,The Pride of the Yankees,3332000
+1942,5,Kings Row,3143000
+1942,6,For Me and My Gal,2894000
+1943,1,This is the Army,8301000
+1943,2,For Whom the Bell Tolls,6300000
+1943,3,The Song of Bernadette,4700000
+1943,4,Stage Door Canteen,4350000
+1943,5,Star Spangled Rhythm,3850000
+1943,6,Thousands Cheer,3751000
+1943,7,Casablanca,3398000
+1943,8,Coney Island,3305000
+1943,9,Destination Tokyo,3237000
+1943,10,Dixie,3100000
+1944,1,Going My Way,6500000
+1944,2,Meet Me in St. Louis,5016000
+1944,3,Since You Went Away,4950000
+1944,4,Thirty Seconds Over Tokyo,4297000
+1944,5,The Story of Dr. Wassell,4209968
+1944,6,The White Cliffs of Dover,4045000
+1944,7,Hollywood Canteen,3831000
+1944,8,Bathing Beauty,3284000
+1945,1,The Bells of St. Mary's,8000000
+1945,2,Leave Her to Heaven,5550000
+1945,3,Spellbound,4975000
+1945,4,The Valley of Decision,4566000
+1945,5,The Lost Weekend,4300000
+1945,6,State Fair,4050000
+1945,7,National Velvet,3678000
+1946,1,Duel in the Sun,10000000
+1946,2,The Best Years of Our Lives,7675000
+1946,3,The Jolson Story,7600000
+1946,4,Blue Skies,5700000
+1946,5,Saratoga Trunk,5148000
+1946,6,The Razor's Edge,5000000
+1946,7,Night and Day,4990000
+1946,8,Notorious,4850000
+1946,9,The Yearling,4768000
+1947,1,Welcome Stranger,6100000
+1947,2,The Egg and I,5500000
+1947,3,Life with Father,5057000
+1947,4,Forever Amber,5000000
+1947,5,Unconquered,4633486
+1947,6,Green Dolphin Street,4384380
+1947,7,The Bachelor and the Bobby-Soxer,4200000
+1947,8,Mother Wore Tights,4100000
+1947,9,Cass Timberlane,3983000
+1948,1,The Red Shoes,5000000
+1948,2,Red River,4506825
+1948,3,The Paleface,4500000
+1948,4,Johnny Belinda,4266000
+1948,5,Easter Parade,4144000
+1948,6,The Snake Pit,4100000
+1948,7,The Emperor Waltz,4000000
+1948,8,Homecoming,3699000
+1948,9,Sitting Pretty,3550000
+1949,1,Jolson Sings Again,5000000
+1949,2,Battleground,4722000
+1949,3,I Was a Male War Bride,4100000
+1949,4,Sands of Iwo Jima,4000000
+1949,5,The Stratton Story,3831000
+1949,6,Pinky,3800000
+1949,7,Neptune's Daughter,3477000
+1950,1,Samson and Delilah,9000000
+1950,2,King Solomon's Mines,5047000
+1950,3,Cheaper by the Dozen,4425000
+1950,4,Cinderella,4275000
+1950,5,Born Yesterday,4100000
+1950,6,Father of the Bride,4036000
+1950,7,Broken Arrow,3600000
+1950,8,Three Little Words,3019000
+1951,1,Quo Vadis,11143000
+1951,2,David and Bathsheba,4720000
+1951,3,The Great Caruso,4309000
+1951,4,A Streetcar Named Desire,4250000
+1951,5,The African Queen,4100000
+1951,6,That's My Boy,3800000
+1951,7,An American in Paris,3750000
+1951,8,A Place in the Sun,3500000
+1952,1,The Greatest Show on Earth,12800000
+1952,2,This Is Cinerama,12500000
+1952,3,The Snows of Kilimanjaro,6500000
+1952,4,Hans Christian Andersen,6000000
+1952,5,Ivanhoe,5810000
+1952,6,Sailor Beware,4300000
+1952,7,Moulin Rouge,4252000
+1952,8,Jumping Jacks,4000000
+1952,9,The Quiet Man,3800000
+1952,10,High Noon,3750000
+1953,1,The Robe,17500000
+1953,2,From Here to Eternity,12200000
+1953,3,Shane,8000000
+1953,4,How to Marry a Millionaire,7300000
+1953,5,Peter Pan,6000000
+1953,6,House of Wax,5500000
+1953,7,Gentlemen Prefer Blondes,5100000
+1953,8,Salome,4750000
+1953,9,Mogambo,4576000
+1954,1,White Christmas,12000000
+1954,2,The Caine Mutiny,8700000
+1954,3,"20,000 Leagues Under the Sea",8000000
+1954,4,The Glenn Miller Story,7600000
+1954,5,The Country Girl,6500000
+1954,6,The High and the Mighty,6100000
+1954,7,Seven Brides for Seven Brothers,5526000
+1954,8,Rear Window,5300000
+1954,9,Magnificent Obsession,5200000
+1954,10,There's No Business Like Show Business,5103555
+1955,1,Cinerama Holiday,10000000
+1955,2,Mister Roberts,8500000
+1955,3,Oklahoma!,7100000
+1955,4,Guys and Dolls,6801000
+1955,5,Lady and the Tramp,6500000
+1955,6,Picnic,6300000
+1955,7,Not as a Stranger,6200000
+1955,8,Strategic Air Command,6000000
+1955,9,I'll Cry Tomorrow,5873000
+1956,1,The Ten Commandments,34200000
+1956,2,Around the World in 80 Days,22000000
+1956,3,Giant,12000000
+1956,4,Seven Wonders of the World,9300000
+1956,5,The King and I,8500000
+1956,6,Trapeze,7300000
+1956,7,War and Peace,6250000
+1956,8,High Society,5602000
+1956,9,The Eddy Duchin Story,5300000
+1957,1,The Bridge on the River Kwai,15000000
+1957,2,Peyton Place,11000000
+1957,3,Sayonara,10500000
+1957,4,Search for Paradise,6500000
+1957,5,Old Yeller,5900000
+1957,6,Raintree County,5830000
+1957,7,Island in the Sun,5000000
+1957,8,Pal Joey,4700000
+1957,9,Gunfight at the O.K. Corral,4300000
+1957,10,Don't Go Near the Water,4265000
+1958,1,South Pacific,16300000
+1958,2,Auntie Mame,9100000
+1958,3,Cat on a Hot Tin Roof,7660000
+1958,4,No Time for Sergeants,7500000
+1958,5,Gigi,6500000
+1958,6,The Vikings,6000000
+1958,7,The Young Lions,4480000
+1958,8,Some Came Running,4245000
+1958,9,Indiscreet,3600000
+1959,1,Ben-Hur,36000000
+1959,2,The Shaggy Dog,9600000
+1959,3,Operation Petticoat,9321555
+1959,4,Some Like It Hot,8127835
+1959,5,Pillow Talk,7669713
+1959,6,"Suddenly, Last Summer",6375000
+1959,7,Rio Bravo,5750000
+1959,8,North by Northwest,5740000
+1959,9,Anatomy of a Murder,5500000
+1960,1,Spartacus,14000000
+1960,2,Psycho,9100000
+1960,3,Exodus,8500000
+1960,4,Swiss Family Robinson,8100000
+1960,5,The Alamo,7900000
+1960,6,The World of Suzie Wong,7500000
+1960,7,BUtterfield 8,6800000
+1960,8,The Apartment,6700000
+1960,9,Ocean's 11,5500000
+1960,10,From the Terrace,5200000
+1961,1,West Side Story,19645000
+1961,2,The Guns of Navarone,13000000
+1961,3,El Cid,12000000
+1961,4,The Parent Trap,9300000
+1961,5,King of Kings,8000000
+1961,6,Lover Come Back,7625000
+1961,7,One Hundred and One Dalmatians,6200000
+1961,8,La Dolce Vita,6000000
+1961,9,Come September,5772000
+1962,1,The Longest Day,15250000
+1962,2,Lawrence of Arabia,15000000
+1962,3,The Music Man,8000000
+1962,4,That Touch of Mink,7942000
+1962,5,Mutiny on the Bounty,7410000
+1962,6,To Kill a Mockingbird,7112000
+1962,7,Hatari!,7000000
+1962,8,Gypsy,6000000
+1962,9,Bon Voyage!,5000000
+1962,10,In Search of the Castaways,4900000
+1963,1,Cleopatra,26000000
+1963,2,How the West Was Won,20932883
+1963,3,"It's a Mad, Mad, Mad, Mad World",20800000
+1963,4,Son of Flubber,9100000
+1963,5,Dr. No,6435000
+1963,6,Charade,6363000
+1963,7,Bye Bye Birdie,6200000
+1963,8,Come Blow Your Horn,6000000
+1964,1,Mary Poppins,31000000
+1964,2,My Fair Lady,30000000
+1964,3,Goldfinger,22500000
+1964,4,The Carpetbaggers,15500000
+1964,5,From Russia With Love,9200000
+1964,6,What a Way to Go!,6100000
+1964,7,The Unsinkable Molly Brown,6040000
+1964,8,The Pink Panther,5935000
+1965,1,The Sound of Music,72000000
+1965,2,Doctor Zhivago,43000000
+1965,3,Thunderball,27000000
+1965,4,Those Magnificent Men in their Flying Machines,14000000
+1965,5,The Great Race,11400000
+1965,6,That Darn Cat!,9500000
+1965,7,Cat Ballou,9300000
+1965,8,What's New Pussycat?,8469000
+1965,9,Shenandoah,7771000
+1965,10,Von Ryan's Express,7700000
+1966,1,Hawaii,15600000
+1966,2,The Bible: In the Beginning...,15000000
+1966,3,Who's Afraid of Virginia Woolf?,14500000
+1966,4,The Sand Pebbles,13500000
+1966,5,A Man for All Seasons,12800000
+1966,6,"The Russians Are Coming, the Russians Are Coming",9800000
+1966,7,Grand Prix,9300000
+1966,8,The Professionals,8800000
+1966,9,Alfie,8500000
+1966,10,Georgy Girl,7600000
+1967,1,The Graduate,43100000
+1967,2,Guess Who's Coming to Dinner,25500000
+1967,3,Bonnie and Clyde,22000000
+1967,4,The Dirty Dozen,20100000
+1967,5,Valley of the Dolls,20000000
+1967,6,"To Sir, with Love",19100000
+1967,7,You Only Live Twice,18000000
+1967,8,Thoroughly Modern Millie,14700000
+1967,9,The Jungle Book,13000000
+1967,10,Camelot,12300000
+1968,1,Funny Girl,24900000
+1968,2,2001: A Space Odyssey,21500000
+1968,3,The Odd Couple,20000000
+1968,4,Bullitt,19000000
+1968,5,Oliver!,16800000
+1968,6,Planet of the Apes,15000000
+1968,7,Rosemary's Baby,15000000
+1968,8,Romeo and Juliet,14500000
+1968,9,"Yours, Mine and Ours",11500000
+1968,10,The Lion in Winter,10006000
+1969,1,Butch Cassidy and the Sundance Kid,29200000
+1969,2,The Love Bug,21000000
+1969,3,Midnight Cowboy,20500000
+1969,4,Easy Rider,16900000
+1969,5,"Hello, Dolly!",15000000
+1969,6,Bob & Carol & Ted & Alice,14600000
+1969,7,Paint Your Wagon,14500000
+1969,8,A Boy Named Charlie Brown,12000000
+1969,9,Cactus Flower,11900000
+1970,1,Love Story,50000000
+1970,2,Airport,44500000
+1970,3,M*A*S*H,30000000
+1970,4,Woodstock,16400000
+1970,5,Little Big Man,15000000
+1970,6,Tora! Tora! Tora!,13700000
+1970,7,Ryan's Daughter,13400000
+1970,8,Catch-22,12300000
+1970,9,The Owl and the Pussycat,11500000
+1971,1,Fiddler on the Roof,40500000
+1971,2,Billy Jack,32500000
+1971,3,The French Connection,26300000
+1971,4,Summer of '42,20500000
+1971,5,Diamonds Are Forever,19727000
+1971,6,Dirty Harry,18000000
+1971,7,Carnal Knowledge,14075000
+1971,8,The Last Picture Show,13110000
+1971,9,Bedknobs and Broomsticks,11426000
+1972,1,The Godfather,86300000
+1972,2,The Poseidon Adventure,42000000
+1972,3,"What's Up, Doc?",28000000
+1972,4,Cabaret,20250000
+1972,5,Deep Throat,20000000
+1972,6,The Getaway,18000000
+1972,7,Brother of the Wind,12000000
+1972,8,Lady Sings the Blues,9666000
+1973,1,The Exorcist,88500000
+1973,2,The Sting,79000000
+1973,3,Papillon,22500000
+1973,4,The Way We Were,22457000
+1973,5,Magnum Force,20100000
+1973,6,Last Tango in Paris,16711000
+1973,7,Paper Moon,16559000
+1973,8,Live and Let Die,15925000
+1973,9,Serpico,15400000
+1974,1,The Towering Inferno,50000000
+1974,2,Blazing Saddles,45200000
+1974,3,Young Frankenstein,38800000
+1974,4,Earthquake,36300000
+1974,5,The Trial of Billy Jack,31100000
+1974,6,The Godfather Part II,30700000
+1974,7,Airport 1975,25800000
+1974,8,The Longest Yard,23000000
+1974,9,The Life and Times of Grizzly Adams,21895000
+1975,1,Jaws,133400000
+1975,2,One Flew Over the Cuckoo's Nest,59200000
+1975,3,The Rocky Horror Picture Show,50420000
+1975,4,Shampoo,23822000
+1975,5,Dog Day Afternoon,22500000
+1975,6,The Return of the Pink Panther,20017000
+1975,7,Three Days of the Condor,20014000
+1975,8,Funny Lady,19313000
+1975,9,The Other Side of the Mountain,18012000
+1975,10,Tommy,17793000
+1976,1,Rocky,55900000
+1976,2,A Star Is Born,37100000
+1976,3,King Kong,36900000
+1976,4,Silver Streak,30018000
+1976,5,All the President's Men,30000000
+1976,6,The Omen,28500000
+1976,7,The Bad News Bears,24800000
+1976,8,The Enforcer,24000000
+1976,9,In Search of Noah's Ark,23800000
+1976,10,Midway,21610435

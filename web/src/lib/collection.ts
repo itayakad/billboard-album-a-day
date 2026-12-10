@@ -1,4 +1,4 @@
-import type { Album, AppState, BackdropId } from "../types";
+import type { Album, AppState, BackdropId, Media, Movie } from "../types";
 
 /** Top color of each backdrop's sky (matches the .page-sky gradients in styles.css). */
 export const SKY_TOP: Record<BackdropId, string> = {
@@ -85,9 +85,34 @@ export function searchCatalog(albums: Album[], query: string, sort: CatalogSort 
 }
 
 /** Put an album in a Rushmore slot (0-3). An album can only be in one slot; it moves if already placed. */
-export function setRushmoreSlot(current: (string | null)[] | undefined, slot: number, albumId: string | null) {
-  const next = [0, 1, 2, 3].map((i) => current?.[i] ?? null);
-  if (albumId) for (let i = 0; i < 4; i++) if (next[i] === albumId) next[i] = null;
+export function setRushmoreSlot(
+  current: (string | null)[] | undefined,
+  slot: number,
+  albumId: string | null,
+  size = RUSHMORE_SIZE.albums,
+) {
+  const next = Array.from({ length: size }, (_, i) => current?.[i] ?? null);
+  if (albumId) for (let i = 0; i < size; i++) if (next[i] === albumId) next[i] = null;
   next[slot] = albumId;
   return next;
+}
+
+/** Favorite spots on the Profile screen: four albums on the mountains, two movies. */
+export const RUSHMORE_SIZE: Record<Media, number> = { albums: 4, movies: 2 };
+
+/** A rated movie on the Profile screen. */
+export interface RatedMovie {
+  movie: Movie;
+  date: string;
+  heat: number;
+}
+
+/** Movies the user has rated (up to today), newest first, like rated() for albums. */
+export function ratedMovies(state: AppState, byId: Map<string, Movie>, todayDate: string): RatedMovie[] {
+  return Object.entries(state.movieRatings ?? {})
+    .flatMap(([id, r]) => {
+      const movie = byId.get(id);
+      return movie && r.date <= todayDate ? [{ movie, date: r.date, heat: r.heat }] : [];
+    })
+    .sort((a, b) => b.date.localeCompare(a.date));
 }

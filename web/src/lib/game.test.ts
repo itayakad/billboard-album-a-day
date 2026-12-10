@@ -43,3 +43,12 @@ describe("game", () => {
     expect(needsGame(withClip, { game: { guesses: [], result: "skipped" } })).toBe(false);
   });
 });
+
+describe("play with a custom number of tries (the 5-still movie game)", () => {
+  it("ends lost after the 5th miss", () => {
+    let g = { guesses: [] as (string | null)[] } as import("../types").GameState;
+    for (let i = 0; i < 4; i++) g = play(g, "x", "m1", 5);
+    expect(g.result).toBeUndefined();
+    expect(play(g, null, "m1", 5).result).toBe("lost");
+  });
+});

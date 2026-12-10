@@ -1,5 +1,16 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SITE_URL, albumShareText, albumUrl, linkedAlbum, played, share, shareText, squares, streak } from "./share";
+import {
+  SITE_URL,
+  albumShareText,
+  albumUrl,
+  linkedAlbum,
+  moviePlayed,
+  played,
+  share,
+  shareText,
+  squares,
+  streak,
+} from "./share";
 
 const won = { albumId: "a", game: { guesses: ["x", "a"], result: "won" as const } };
 
@@ -62,5 +73,26 @@ describe("album links", () => {
   it("reads the album back from the link", () => {
     expect(linkedAlbum(albumUrl("a b"))).toBe("a b");
     expect(linkedAlbum(SITE_URL)).toBeNull();
+  });
+});
+
+describe("streak with weekend movies", () => {
+  const won = { guesses: ["m1"], result: "won" as const };
+  it("counts a weekend whose movie was played, on time", () => {
+    const days = { "2026-12-04": { albumId: "a", heat: 50 }, "2026-12-07": { albumId: "b", heat: 50 } };
+    expect(streak(days, "2026-12-07")).toBe(1);
+    const movieDays = { "2026-12-05": { movieId: "m1", game: won }, "2026-12-06": { movieId: "m2" } };
+    // Sunday's movie only rated that day
+    expect(streak(days, "2026-12-07", movieDays, { m2: { heat: 70, date: "2026-12-06" } })).toBe(4);
+    expect(streak(days, "2026-12-07", { ...movieDays, "2026-12-05": { movieId: "m1", game: won, late: true } })).toBe(
+      1,
+    );
+  });
+
+  it("moviePlayed needs a finished game or a rating that day", () => {
+    expect(moviePlayed({ movieId: "m1" }, "2026-12-05")).toBe(false);
+    expect(moviePlayed({ movieId: "m1", game: { guesses: [null] } }, "2026-12-05")).toBe(false);
+    expect(moviePlayed({ movieId: "m1" }, "2026-12-05", { m1: { heat: 1, date: "2026-12-05" } })).toBe(true);
+    expect(moviePlayed({ movieId: "m1" }, "2026-12-05", { m1: { heat: 1, date: "2026-12-01" } })).toBe(false);
   });
 });

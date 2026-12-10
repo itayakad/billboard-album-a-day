@@ -34,3 +34,13 @@ describe("Rushmore peaks", () => {
     expect(Math.max(...ys)).toBeGreaterThan(100);
   });
 });
+
+describe("Rushmore posters (movies)", () => {
+  it("draws two portrait spots and no peaks", () => {
+    const { container } = render(<Rushmore backdrop="sunset" posters slots={[null, null]} onSlot={() => {}} />);
+    expect(container.querySelector(".rushmore")).toHaveClass("rushmore-posters");
+    expect(container.querySelectorAll(".rm-slot")).toHaveLength(2);
+    expect(container.querySelector(".rm-peak")).toBeNull();
+    expect(screen.getByRole("button", { name: "Choose favorite movie 1" })).toBeInTheDocument();
+  });
+});

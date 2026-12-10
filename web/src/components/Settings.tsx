@@ -94,6 +94,14 @@ export function Settings({ state, onProvider, onUnit, account, onOpenAccount, on
           Delete account
         </button>
       )}
+      {/* TMDB's terms ask apps using its API to credit it */}
+      <p className="set-credit">
+        Movie images and details from{" "}
+        <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">
+          TMDB
+        </a>
+        . This product uses the TMDB API but is not endorsed or certified by TMDB.
+      </p>
     </div>
   );
 }

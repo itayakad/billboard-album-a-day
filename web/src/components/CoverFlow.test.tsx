@@ -34,3 +34,10 @@ describe("CoverFlow", () => {
     expect(t).toMatch(/rotateY\(-\d/); // right-hand cards turn left, toward the center
   });
 });
+
+describe("CoverFlow posters", () => {
+  it("marks the flow as portrait posters", () => {
+    const { container } = render(<CoverFlow posters albums={ALBUMS} onIndex={() => {}} onOpen={() => {}} />);
+    expect(container.querySelector(".coverflow")).toHaveClass("cf-posters");
+  });
+});

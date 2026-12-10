@@ -1,31 +1,49 @@
-import type { Album, BackdropId } from "../types";
+import type { BackdropId, CoverItem } from "../types";
 import { BackdropBack, BackdropFront } from "./Backdrop";
+import { MovieSceneBack, MovieSceneFront } from "./MovieScene";
 
-const art = (a: Album, size = "400x400") => a.artwork?.replace("600x600", size) ?? null;
+const art = (a: CoverItem, size = "400x400") => a.artwork?.replace("600x600", size) ?? null;
 
-/** The user's four favorite albums standing on a mountain ridge, over the chosen backdrop. */
+/**
+ * The user's favorites over the chosen backdrop: four albums standing on a mountain ridge, or (posters)
+ * two movie posters at an outdoor screening (MovieScene.tsx) in the same colors, with no mountains.
+ */
 export function Rushmore({
   backdrop,
   slots,
   onSlot,
   onEditBackdrop,
   land,
+  posters,
 }: {
   backdrop: BackdropId;
-  slots: (Album | null)[];
+  slots: (CoverItem | null)[];
   /** Tap a slot to choose its album. Omit for a static preview. */
   onSlot?: (slot: number) => void;
   onEditBackdrop?: () => void;
   /** Draw only the mountains and covers (the sky is drawn behind, by the page). */
   land?: boolean;
+  /** Movies: two portrait posters, no peaks. */
+  posters?: boolean;
 }) {
+  const count = posters ? 2 : 4;
+  const spots = Array.from({ length: count }, (_, i) => i);
+  const noun = posters ? "movie" : "";
   return (
-    <div className={`rushmore rushmore-${backdrop}`}>
-      <BackdropBack id={backdrop} layer={land ? "land" : undefined} wide={land} />
+    <div className={`rushmore rushmore-${backdrop}${posters ? " rushmore-posters" : ""}`}>
+      {posters ? (
+        <>
+          {/* the page draws the sky behind the land; a preview draws its own */}
+          {!land && <BackdropBack id={backdrop} layer="sky" />}
+          <MovieSceneBack backdrop={backdrop} />
+        </>
+      ) : (
+        <BackdropBack id={backdrop} layer={land ? "land" : undefined} wide={land} />
+      )}
       <div className="rushmore-covers">
         {/* four peaks, one behind each cover, rising just over it (sized from the covers, so they line up
-            at every width) */}
-        {[0, 1, 2, 3].map((i) => (
+            at every width); movie posters stand on the scene without them */}
+        {(posters ? [] : spots).map((i) => (
           <svg
             key={`peak${i}`}
             className={`rm-peak rm-peak-${i}`}
@@ -41,10 +59,12 @@ export function Rushmore({
             <path className="rm-peak-edge" d="M-15 130L50 0L115 130" />
           </svg>
         ))}
-        {[0, 1, 2, 3].map((i) => {
+        {spots.map((i) => {
           const a = slots[i] ?? null;
           const src = a && art(a);
-          const label = a ? `Favorite ${i + 1}: ${a.title}` : `Choose favorite ${i + 1}`;
+          const label = a
+            ? `Favorite ${noun ? noun + " " : ""}${i + 1}: ${a.title}`
+            : `Choose favorite ${noun ? noun + " " : ""}${i + 1}`;
           const face = src ? (
             <img src={src} alt="" />
           ) : a ? (
@@ -68,7 +88,7 @@ export function Rushmore({
           );
         })}
       </div>
-      <BackdropFront id={backdrop} wide={land} />
+      {posters ? <MovieSceneFront backdrop={backdrop} /> : <BackdropFront id={backdrop} wide={land} />}
 
       {onEditBackdrop && (
         <button className="rushmore-edit" aria-label="Change backdrop" onClick={onEditBackdrop}>

@@ -1,0 +1,17 @@
+{
+ "514bbc78f6": {
+  "wins": 15,
+  "oscars": 11,
+  "note": "Ben-Hur (1959): Wikidata lists its score Oscar twice and a BAFTA for direction it didn't win"
+ },
+ "185593d459": {
+  "wins": 10,
+  "oscars": 5,
+  "note": "Wikidata double-lists Oscars under old and new category names; it won 5"
+ },
+ "2e2c72f9e1": {
+  "wins": 14,
+  "oscars": 8,
+  "note": "Wikidata misses one of its 8 Oscars"
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "model_version": "3.0.0",
+  "generated": "2026-12-08",
+  "acclaim": {
+    "critic": 0.3,
+    "audience": 0.15,
+    "imdb_rating": 0.4,
+    "imdb_votes": 0.15
+  },
+  "critic_weight": 1.15,
+  "chart_share": 0.1,
+  "age_penalty": 0.15,
+  "critic_prior": 20,
+  "by_era": true,
+  "catalogue": {
+    "size": 500,
+    "min_acclaim": 0.0,
+    "old_before": 1970,
+    "old_share": 0.1,
+    "old_min_acclaim": 1.0
+  }
+}

@@ -9,11 +9,11 @@ export const newGame = (): GameState => ({ guesses: [] });
 /** Seconds of clip unlocked so far. */
 export const clipLength = (g: GameState) => CLIP_SECONDS[Math.min(g.guesses.length, MAX_TRIES - 1)];
 
-/** A guess (album id) or a skipped clip (null). Ends the game on a right guess or the last try. */
-export function play(g: GameState, guess: string | null, answerId: string): GameState {
+/** A guess (album or movie id) or a skip (null). Ends the game on a right guess or the last of `tries`. */
+export function play(g: GameState, guess: string | null, answerId: string, tries = MAX_TRIES): GameState {
   if (g.result) return g;
   const guesses = [...g.guesses, guess];
-  const result = guess === answerId ? "won" : guesses.length >= MAX_TRIES ? "lost" : undefined;
+  const result = guess === answerId ? "won" : guesses.length >= tries ? "lost" : undefined;
   return { guesses, result };
 }
 

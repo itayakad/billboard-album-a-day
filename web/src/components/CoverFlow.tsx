@@ -1,16 +1,22 @@
 import { forwardRef, useImperativeHandle, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import type { Album } from "../types";
+import type { CoverItem } from "../types";
 import { cardStyle } from "../lib/coverflow";
 
 export interface CoverFlowHandle {
   scrollTo: (index: number) => void;
 }
 
-/** Horizontally swipeable covers; the center one is the current album. */
+/** Horizontally swipeable covers (album covers, or portrait movie posters); the center one is current. */
 export const CoverFlow = forwardRef<
   CoverFlowHandle,
-  { albums: Album[]; onIndex: (i: number) => void; onOpen: (i: number) => void; initialIndex?: number }
->(function CoverFlow({ albums, onIndex, onOpen, initialIndex = 0 }, handle) {
+  {
+    albums: CoverItem[];
+    onIndex: (i: number) => void;
+    onOpen: (i: number) => void;
+    initialIndex?: number;
+    posters?: boolean;
+  }
+>(function CoverFlow({ albums, onIndex, onOpen, initialIndex = 0, posters }, handle) {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(initialIndex);
 
@@ -33,7 +39,7 @@ export const CoverFlow = forwardRef<
   };
 
   return (
-    <div className="coverflow" ref={ref} onScroll={onScroll} role="list">
+    <div className={posters ? "coverflow cf-posters" : "coverflow"} ref={ref} onScroll={onScroll} role="list">
       {albums.map((a, i) => {
         const c = cardStyle(i - pos);
         return (

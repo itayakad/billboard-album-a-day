@@ -1,0 +1,809 @@
+film_id,title,year,rule
+4e7e67b71e,Deep Throat,1972,manual
+71f51db1cd,Song of the South,1980,manual
+867993cc4d,Space Station 3D,2002,manual
+8d5b1b35fb,Check and Double Check,1930,no-scores
+0f711bb668,Common Clay,1930,no-scores
+04de313b9d,Song o' My Heart,1930,no-scores
+32515f95c0,Son of the Gods,1930,no-scores
+f304603f34,Palmy Days,1931,no-scores
+0c2b4a3579,The Man Who Came Back,1931,no-scores
+302ef09732,A Connecticut Yankee,1931,no-scores
+04de83f5a9,The Kid from Spain,1932,no-scores
+1d75315598,Roman Scandals,1933,no-scores
+9720653893,The Bowery,1933,no-scores
+1f41291b6a,Tugboat Annie,1933,no-scores
+a76687025d,Kid Millions,1934,no-scores
+813bcdbbfd,Wonder Bar,1934,no-scores
+5a76715291,In Old Kentucky,1935,no-scores
+09fc19d69d,Strike Me Pink,1936,no-scores
+c15657ccd6,Rosalie,1937,no-scores
+ffe5572c68,Thin Ice,1937,no-scores
+feff0bed57,Sweethearts,1938,no-scores
+5bfa8b6f84,Louisiana Purchase,1941,no-scores
+a2a8662860,Caught in the Draft,1941,no-scores
+282f357de3,Star Spangled Rhythm,1943,no-scores
+81ce3577a7,Coney Island,1943,no-scores
+fc576411b2,Dixie,1943,no-scores
+0919763095,Welcome Stranger,1947,no-scores
+ce45fc2887,Mother Wore Tights,1947,no-scores
+21bffd10d0,Cinerama Holiday,1955,no-scores
+68365ad9a4,Seven Wonders of the World,1956,no-scores
+80110599fb,Search for Paradise,1957,no-scores
+cc0c8c27b0,Don't Go Near the Water,1957,no-scores
+df7771d2ef,Bon Voyage!,1962,no-scores
+cb0da4c55a,Brother of the Wind,1972,no-scores
+d8ff7ac488,In Search of Noah's Ark,1976,no-scores
+c59c44afdb,Joseph Andrews,1977,no-scores
+2b719b555e,Fraternity Row,1977,no-scores
+d2a3adc118,The Other Side of the Mountain: Part II,1978,no-scores
+11887a427d,Our Winning Season,1978,no-scores
+48dff1765d,Skateboard,1978,no-scores
+cf45eb124d,Uncle Joe Shannon,1978,no-scores
+e5e3938eee,Nunzio,1978,no-scores
+e624518c8d,The Promise,1979,no-scores
+369bdb64f7,Running,1979,no-scores
+8be5204d02,Lost and Found,1979,no-scores
+bc0f327f2c,Voices,1979,no-scores
+27df18c969,Sunburn,1979,no-scores
+a767b236a7,Walk Proud,1979,no-scores
+3949e257e4,Goldengirl,1979,no-scores
+df6654a1bf,"A Man, a Woman and a Bank",1979,no-scores
+5e721d34b3,Five Days from Home,1979,no-scores
+ef9bf04b69,Fast Charlie... the Moonbeam Rider,1979,no-scores
+c317c7dfa9,An Almost Perfect Affair,1979,no-scores
+ec4e233404,Nest of Vipers,1979,no-scores
+df0f4168bd,The Last Married Couple in America,1980,no-scores
+b950f7f59a,Tribute,1980,no-scores
+c118bd9ad0,How to Become a Detective,1980,no-scores
+d7272d94c4,The Gong Show Movie,1980,no-scores
+a77c675147,Coast to Coast,1980,no-scores
+7fc77138f9,Guyana: Cult of the Damned,1980,no-scores
+0e7486139e,Loving Couples,1980,no-scores
+e55d336135,Gilda Live,1980,no-scores
+a8f1ed61b9,Just Tell Me What You Want,1980,no-scores
+a60fddbeba,Why Would I Lie?,1980,no-scores
+47e096b368,One-Trick Pony,1980,no-scores
+5a5bcc7df6,"Those Lips, Those Eyes",1980,no-scores
+6227aa5bfa,A Small Circle of Friends,1980,no-scores
+9b701f3497,Leo and Loree,1980,no-scores
+bc7b992a40,Gas,1981,no-scores
+6a4a6f30be,King of the Mountain,1981,no-scores
+c52e7a8400,Silence of the North,1981,no-scores
+11ecba2eb5,From Mao to Mozart: Isaac Stern in China,1981,no-scores
+9fd19db4b6,Sunday Lovers,1981,no-scores
+b35a7dd1f1,Beyond the Reef,1981,no-scores
+4635476aca,Hard Country,1981,no-scores
+e538a0b68a,Kelly,1981,no-scores
+bb8932287b,Second-Hand Hearts,1981,no-scores
+96a0e22815,Heidi's Song,1982,no-scores
+080b6a6cde,Penitentiary II,1982,no-scores
+e13d896255,Homework,1982,no-scores
+410bcdcad2,A Little Sex,1982,no-scores
+935a24d582,The Weavers: Wasn't That a Time,1982,no-scores
+44b9c69658,The Escape Artist,1982,no-scores
+0db3b59ffe,Love & Money,1982,no-scores
+199850aa01,The Sword in the Stone,1983,no-scores
+656afdd3a9,The Smurfs and the Magic Flute,1983,no-scores
+e413a307b1,The Golden Seal,1983,no-scores
+4b47cfc39f,Trenchcoat,1983,no-scores
+64ad69cd6b,Let's Spend the Night Together,1983,no-scores
+d531fe00f9,Running Brave,1983,no-scores
+8e5b754690,The Man Who Wasn't There,1983,no-scores
+08613681dd,Table for Five,1983,no-scores
+1393af8443,The Evil Dead,1983,no-scores
+6f2edee0c3,"Man, Woman and Child",1983,no-scores
+3e149973fd,Savage Islands,1983,no-scores
+bc3794e882,Stryker,1983,no-scores
+5280318639,Possession,1983,no-scores
+4ca81322ae,"Say Amen, Somebody",1983,no-scores
+89bc5add25,Getting It On,1983,no-scores
+87884ec2bb,American Playhouse: The Ballad of Gregorio Cortez,1983,no-scores
+b44f9ff6b0,Lonely Hearts,1983,no-scores
+0a63baa8db,Boarding School,1983,no-scores
+ef9587c92f,Puberty Blues,1983,no-scores
+46739a15a8,The Girl with the Red Hair,1983,no-scores
+aa37f6ef04,Weekend Pass,1984,no-scores
+b8ceb111d2,Hard to Hold,1984,no-scores
+96dc3ce181,Until September,1984,no-scores
+76b3655a15,"Careful, He Might Hear You",1984,no-scores
+6ffa90692e,The Bear,1984,no-scores
+0ec28c3935,Body Rock,1984,no-scores
+412de13786,Misunderstood,1984,no-scores
+b27a2a98de,The Power,1984,no-scores
+f0cb4122c7,Scandalous,1984,no-scores
+77ddd6ee50,Windy City,1984,no-scores
+c979e75187,The Stone Boy,1984,no-scores
+202bf493ec,Champions,1984,no-scores
+52c08cff5d,Heartbreakers,1984,no-scores
+8373b32d87,Slayground,1984,no-scores
+4164de34ad,Here Come the Littles,1985,no-scores
+d540b4ae44,Rappin',1985,no-scores
+c0866e267e,Fast Forward,1985,no-scores
+f9e64624d7,Hot Moves,1985,no-scores
+0750e9f702,Bring on the Night,1985,no-scores
+942aee3278,Certain Fury,1985,no-scores
+49251dba32,Pumping Iron II: The Women,1985,no-scores
+68654dffee,Fever Pitch,1985,no-scores
+93e9c6dfbc,Joshua Then and Now,1985,no-scores
+431c24c0a2,Sylvester,1985,no-scores
+2990170c45,Movers & Shakers,1985,no-scores
+cc3e3dc3a0,The Bay Boy,1985,no-scores
+e55769806b,Petit Con,1985,no-scores
+dc35b9252c,Almost You,1985,no-scores
+96207b712a,Bullies,1986,no-scores
+08e0ee5cf1,Playing for Keeps,1986,no-scores
+074d6c2dc9,Heathcliff: The Movie,1986,no-scores
+0a96806860,Streets of Gold,1986,no-scores
+772438d63d,P.O.W. the Escape,1986,no-scores
+f453ce9cc4,Sky Bandits,1986,no-scores
+9207da240e,Turtle Diary,1986,no-scores
+ae2a0678cc,Quiet Cool,1986,no-scores
+2ef0a60d7b,GoBots: Battle of the Rock Lords,1986,no-scores
+a14ced2eab,Native Son,1986,no-scores
+cda2bfb931,The Adventures of the American Rabbit,1986,no-scores
+d6c47b2452,Home of the Brave: A Film by Laurie Anderson,1986,no-scores
+55c6c36b1d,Belizaire the Cajun,1986,no-scores
+8dc3bc2f81,Marlene,1986,no-scores
+8e09435128,Where the River Runs Black,1986,no-scores
+f82cf2b8a6,Knights of the City,1986,no-scores
+13ea375cf7,Code Name: Wild Geese,1986,no-scores
+d945edcbad,Nobody's Fool,1986,no-scores
+80d6a604a9,Dream Lover,1986,no-scores
+00c250b4c6,Weekend Warriors,1986,no-scores
+c09dd2490e,Willy/Milly,1986,no-scores
+028be6c649,The Gospel According to Vic,1986,no-scores
+a3a45f9892,Radioactive Dreams,1986,no-scores
+4aad21ab84,The Girl in the Picture,1986,no-scores
+b338968f1e,Jocks,1986,no-scores
+d9b26bb339,Stripper,1986,no-scores
+d85a9da196,16 Days of Glory,1986,no-scores
+932be033bf,Pinocchio and the Emperor of the Night,1987,no-scores
+637e812438,Penitentiary III,1987,no-scores
+3438fcf2f4,Steele Justice,1987,no-scores
+f33346ba50,Dancers,1987,no-scores
+c9a08bbb10,Campus Man,1987,no-scores
+3d12bb6099,Million Dollar Mystery,1987,no-scores
+68af522b74,Waiting for the Moon,1987,no-scores
+461f00219e,Oviri,1987,no-scores
+20bebb14dc,The Good Father,1987,no-scores
+a14a9ecb93,Number One with a Bullet,1987,no-scores
+0f300c390d,Tougher Than Leather,1988,no-scores
+6a62cd809b,Vincent,1988,no-scores
+9af6293f1a,Midnight Crossing,1988,no-scores
+a3334cda62,A Time of Destiny,1988,no-scores
+92de7fa510,Julia and Julia,1988,no-scores
+ceb38425b9,Da,1988,no-scores
+da01be1103,Spike of Bensonhurst,1988,no-scores
+ba5ecf9c12,Pound Puppies and the Legend of Big Paw,1988,no-scores
+a677ed068b,Aloha Summer,1988,no-scores
+63f1a44425,Rooftops,1989,no-scores
+7da4dc7cb2,The Simpsons: Family Portrait/Beat Dedication/Propagandance/Scaredy Cat!/Rarg/Knick Knack/Pencil Dance/Quinoscopio 2/Umbabarauma/Goodnight Norma... Goodnight Milton.../Tin Toy/25 Ways to Quit Smoking,1989,no-scores
+8bea8275c5,Queen of Hearts,1989,no-scores
+c688897571,Murmur of the Heart,1989,no-scores
+8df098b512,Heart of Dixie,1989,no-scores
+7457a93036,Welcome Home,1989,no-scores
+a7f71369b3,Getting It Right,1989,no-scores
+ebdcfdffd9,Crack House,1989,no-scores
+e1e9787573,Wuthering Heights,1989,no-scores
+17c14ede09,Heavy Petting,1989,no-scores
+176881bf4a,Weapons of the Spirit,1989,no-scores
+e6623512ce,Cinema Paradiso,1990,no-scores
+e6755f32bb,China Cry: A True Story,1990,no-scores
+511dde8718,The Lemon Sisters,1990,no-scores
+0fad72c490,Body Chemistry,1990,no-scores
+f24012b276,The Rain Killer,1990,no-scores
+963e4cfb78,Streets,1990,no-scores
+dd16a4b4ef,Daddy's Dyin'... Who's Got the Will?,1990,no-scores
+2de8cfa665,Bloodfist II,1990,no-scores
+2f78f141de,The Third Animation Celebration Multi-title release including: Not Frank's Planet/Snowie and the Seven Dorps/Poumse...,1990,no-scores
+7619943887,Vital Signs,1990,no-scores
+ac9fbeccbe,Without You I'm Nothing,1990,no-scores
+dbcebd1a08,Corporate Affairs,1990,no-scores
+22e39bfa9f,Waiting for the Light,1990,no-scores
+dfffc5b90b,Listen Up: The Lives of Quincy Jones,1990,no-scores
+d79cdbeafe,22nd Annual International Tournée of Animation,1990,no-scores
+c50ef563df,Strapless,1990,no-scores
+344df14221,Livin' Large!,1991,no-scores
+c1cddee8ce,My Heroes Have Always Been Cowboys,1991,no-scores
+9212fe72d5,Straight Out of Brooklyn,1991,no-scores
+d9dd441d07,Daddy Nostalgia,1991,no-scores
+4d6cfae659,Screenplay: Antonia and Jane,1991,no-scores
+b0d4769191,The 23rd Tournee of Animation,1991,no-scores
+657245088e,The Story of Boys & Girls,1991,no-scores
+b385d4ebce,The British Invasion Returns,1991,no-scores
+79ce4cf42e,Dice Rules,1991,no-scores
+1a6e174c77,The Search for Signs of Intelligent Life in the Universe,1991,no-scores
+9ade57f621,Rich Girl,1991,no-scores
+c0cec4dad0,Blade Runner The Final Cut,1992,no-scores
+75d84c3960,Gate 2: The Trespassers,1992,no-scores
+616a4b0061,Spike & Mike's Festival of Animation Volume 1,1992,no-scores
+07dc591bf2,The Hairdresser's Husband,1992,no-scores
+1208e5a1c2,Freddie as F.R.O.7.,1992,no-scores
+b1c702a32f,Steeper & Deeper,1992,no-scores
+9638a96d6e,35 Up,1992,no-scores
+6b4bff44ba,Rampage,1992,no-scores
+fea902713d,Turtle Beach,1992,no-scores
+141759ce35,Danzón,1992,no-scores
+33f348ded2,Monster in a Box,1992,no-scores
+10ddc0e2c8,Hard Promises,1992,no-scores
+c62df63074,Becoming Colette,1992,no-scores
+174c1cdb0c,Screen Two: The Snapper,1993,no-scores
+36aa8f6b1f,The Judas Project,1993,no-scores
+bde1a4584c,Rich in Love,1993,no-scores
+49af72cc63,The Nutcracker,1993,no-scores
+84b5834f85,Screen Two: The Clothes in the Wardrobe,1993,no-scores
+4f167dabf4,Black Diamond Rush,1993,no-scores
+fbe8a136b6,"We Love It!/The Man Who Yelled/The Stain/Billy Nayer/Little Wolf/The Square of Light/Prehistoric Beast/I Think I Was an Alcoholic/The Sandman/Words, Words, Words/Gahan Wilson's Diner",1993,no-scores
+9042491798,The Princess and the Goblin,1994,no-scores
+4bc03b6ab7,Vertical Reality,1994,no-scores
+c8dc74059a,Drop Squad,1994,no-scores
+b99faabc25,Savage Nights,1994,no-scores
+a023f4f234,Where the Rivers Flow North,1994,no-scores
+81988477d1,Across the Sea of Time,1995,no-scores
+f968bbd457,Wings of Courage,1995,no-scores
+0bdb88cb90,The Walking Dead,1995,no-scores
+818b362f7e,Belle de Jour,1995,no-scores
+43defadd0e,The Show,1995,no-scores
+e8c21ae217,Endless Winter,1995,no-scores
+4443c9d00e,Police Story 3: Supercop,1996,no-scores
+a4093bcc6e,Once Upon a Time... When We Were Colored,1996,no-scores
+24450d8af1,Snowriders,1996,no-scores
+6ce0c1fc7e,Nueba Yol 3: Bajo la nueva ley,1996,no-scores
+2ac82a3cc7,Chungking Express,1996,no-scores
+cca0ab0fb0,Thrill Ride: The Science of Fun,1997,no-scores
+c5c5af9afc,Operation Condor,1997,no-scores
+ad60c2b4cb,Snowriders II,1997,no-scores
+56fa3d33aa,When Night Is Falling,1997,no-scores
+1df9303252,Contempt,1997,no-scores
+7b169bec79,Mysteries of Egypt,1998,no-scores
+8159592d7b,Africa's Elephant Kingdom,1998,no-scores
+af58b58979,Ride,1998,no-scores
+176de3cd41,Freeriders,1998,no-scores
+d4054bfd16,Mark Twain's America in,1998,no-scores
+71984b7b2e,Galapagos,1999,no-scores
+fef76fb170,Alien Adventure,1999,no-scores
+60af8990ce,Extreme,1999,no-scores
+4b7fde5c9b,Black Mask,1999,no-scores
+3f7acc6306,Island of the Sharks,1999,no-scores
+08e25b719e,Twin Dragons,1999,no-scores
+92989ba0e9,Wolves,1999,no-scores
+c7001240f5,Fifty,1999,no-scores
+63ca82b2ec,Princess Mononoke,1999,no-scores
+3d19116db0,Wildfire: Feel the Heat,1999,no-scores
+78b6854a63,Cirque du Soleil: Journey of Man,2000,no-scores
+1726cd3c60,CyberWorld,2000,no-scores
+f2c7d81ed0,Solarmax,2000,no-scores
+b1a612c4f4,Croupier,2000,no-scores
+11845863be,Now or Never,2000,no-scores
+55c1913665,Pettson & Findus - Katten och gubbens år,2000,no-scores
+5cc128246c,Left Luggage,2000,no-scores
+45515bb9a6,Marlene,2000,no-scores
+64c033553a,Shackleton's Antarctic Adventure,2001,no-scores
+fe44163599,The Little Polar Bear,2001,no-scores
+e178ab43c9,Tini: The New Life of Violetta,2001,no-scores
+cc67af280b,The Prince and the Pirate,2001,no-scores
+48899bc456,China: The Panda Adventure,2001,no-scores
+8c12bd9d1d,E.T. the Extra-Terrestrial 20th Anniversary,2002,no-scores
+3558f02845,Family Honor,2002,no-scores
+ed3a350c89,Jail Breakers,2002,no-scores
+c1f0c1c649,Doraemon: Nobita and the Robot Kingdom,2002,no-scores
+d2bbe1d6d9,Wet Dreams,2002,no-scores
+73b20119ff,Toei Spring Anime Fair,2002,no-scores
+43e5cf2b75,Mohou-han,2002,no-scores
+5011cd2b46,Adrenaline Rush: The Science of Risk,2002,no-scores
+a699e79957,Champion,2002,no-scores
+ebe28d68f5,Kamen Rider Ryuki: Episode Final,2002,no-scores
+5f9c12f0f5,Pulse: A Stomp Odyssey,2002,no-scores
+4a018f3209,Bayside Shakedown 2,2003,no-scores
+cb6f7d5610,Resurrection,2003,no-scores
+07d80aa003,The New World,2003,no-scores
+4137653ea0,Would I Lie to You? 2,2003,no-scores
+ede9cd8cdb,Football Days,2003,no-scores
+ead58709fb,Onmyoji 2,2003,no-scores
+f5c790f1de,Kamen Rider 555: Paradise Lost,2003,no-scores
+72fa7fa75a,Kisarazu Cat's Eye: Nihon Series,2003,no-scores
+b3cf8ab530,Shin Chan: The Adult Empire Strikes Back,2003,no-scores
+2acc2f7c85,18 Years Later,2003,no-scores
+ba7b156bdf,NASCAR: The IMAX Experience,2004,no-scores
+c3731f7de6,Quai des illusions,2004,no-scores
+c6c64bbed1,"Nin x Nin: Ninja Hattori-kun, the Movie",2004,no-scores
+336a3dbac2,Half a Confession,2004,no-scores
+f04553fb9c,French Spies,2004,no-scores
+6f6d511940,Umizaru,2004,no-scores
+a2d6028a47,Negotiator: Mashita Masayoshi,2005,no-scores
+8bdafb6b90,Wild Safari - A South African Adventure,2005,no-scores
+dfcc4de077,The Suspect: Muroi Shinji,2005,no-scores
+8a229e7974,Marrying the Mafia 2: Enemy-in-Law,2005,no-scores
+b5bc223d4f,Another Public Enemy,2005,no-scores
+9011f9dbf8,Year One in the North,2005,no-scores
+bc9ec3d48a,Lorelei,2005,no-scores
+edc95a8362,Mapado,2005,no-scores
+38c14dc6f7,Aegis,2005,no-scores
+ae6e8042aa,"Murder, Take One",2005,no-scores
+c93c24ace3,Most Beautiful Week in My Life,2005,no-scores
+06ed97e059,Samurai Commando: Mission 1549,2005,no-scores
+9133464ed8,Deep Sea 3D,2006,no-scores
+31e89bf86d,Limit of Love: Umizaru,2006,no-scores
+fa19271d31,Bambi II,2006,no-scores
+c4797f2c9e,Twosabu ilchae,2006,no-scores
+6154cb9db7,Movie: Marrying the Mafia 3 - Family Hustle,2006,no-scores
+ca1e4bbf38,Hanbando,2006,no-scores
+40de917b4a,Memories of Tomorrow,2006,no-scores
+53219988d9,Knowing,2007,no-scores
+6041469d43,Sea Monsters: A Prehistoric Adventure,2007,no-scores
+1bb83aa113,Monkey Magic,2007,no-scores
+b838d8fb45,A Tale of Mari and Three Puppies,2007,no-scores
+0a0eeb9ce2,Unfair: The Movie,2007,no-scores
+e515019b21,Le Grand Chef,2007,no-scores
+53917eac85,Kitaro,2007,no-scores
+e9265b3ff1,Girl in Captivity: Psycho Torture Chamber,2008,no-scores
+f7f243fa6b,Forever the Moment,2008,no-scores
+6b5c42fd34,Public Enemy Returns,2008,no-scores
+ee71068475,I'm a Cat Stalker,2008,no-scores
+adf287ad57,Paco and the Magical Book,2008,no-scores
+5a15167e0a,The Divine Weapon,2008,no-scores
+81133692ce,Lyubov 2 Morkov,2008,no-scores
+569fc26315,Rookies the Movie: Graduation,2009,no-scores
+84274a56ef,Under the Sea 3D,2009,no-scores
+f33172c79e,Amalfi: Rewards of the Goddess,2009,no-scores
+e47cfe4432,Gokusen: The Movie,2009,no-scores
+c7bfb03c0c,April Bride,2009,no-scores
+9cf1aa4e2b,Natale a Beverly Hills,2009,no-scores
+6a7321732a,The Unbroken,2009,no-scores
+04f0873e22,Mt. Tsurugidake,2009,no-scores
+e36d365245,Pandemic,2009,no-scores
+513a785b4d,Drop,2009,no-scores
+92f026298d,Kamen Rider Decade: All Riders vs. Dai-Shocker,2009,no-scores
+0dd53e61f5,Ballad,2009,no-scores
+001ea73d43,Harmony,2010,no-scores
+911b13fb73,Umizaru 3: The Last Message,2010,no-scores
+c10c3ee1ae,Bayside Shakedown 3: Set the Guys Loose,2010,no-scores
+7e6c2b27dc,StreetDance 2,2010,no-scores
+a989d7358a,SP: The Motion Picture I,2010,no-scores
+74c515ccf5,Kokkuri-san: Gekijô-ban,2010,no-scores
+80284b9c4d,The Lady Shogun and Her Men,2010,no-scores
+86b9f76139,Christmas in South Africa,2010,no-scores
+0d7fa1c3d9,Just Call Me Nobody,2010,no-scores
+f42899a515,A Thousand Words,2010,no-scores
+d0826423da,Inazuma Eleven GO the Movie: The Ultimate Bonds Gryphon,2010,no-scores
+e33d2ffa9a,About Her Brother,2010,no-scores
+685760ca87,Trick the Movie: Psychic Battle Royale,2010,no-scores
+92af3ad8fb,Hot Summer Days,2010,no-scores
+1945ab03af,Hankyu Railways - A 15-minute Miracle,2011,no-scores
+dac0d119fb,Tempest 3D,2011,no-scores
+3b1467c713,SP: The Motion Picture II,2011,no-scores
+80210ed075,Kaibutsu-kun: The Movie,2011,no-scores
+318f5e8fc6,"All's Well, Ends Well 2011",2011,no-scores
+9ca4dce5c5,Eternal Moment,2011,no-scores
+ba3e43771c,My Own Swordsman,2011,no-scores
+14f8406d7c,Unfair: The Answer,2011,no-scores
+8ab76d06f2,In His Chart,2011,no-scores
+95a1d98217,Andalucia: Revenge of the Goddess,2011,no-scores
+ff899eda9b,Friends: Naki on the Monster Island,2011,no-scores
+d2ae21dd65,Kamen Rider OOO Wonderful: The Shogun and the 21 Core Medals,2011,no-scores
+a07c2addc1,Pleasant Goat and Big Big Wolf 3,2011,no-scores
+323acf11aa,Brave Hearts: Umizaru,2012,no-scores
+129442ecab,Bayside Shakedown the Final,2012,no-scores
+bf9ce7ea3f,The Secret of the Gods,2012,no-scores
+934fc83c07,Always: Sunset on Third Street '64,2012,no-scores
+d451a2a6da,The Floating Castle,2012,no-scores
+d1b4059ad9,SPEC: Heaven,2012,no-scores
+db38d02b03,We Were There: True Love,2012,no-scores
+9f3a36dbba,Dearest,2012,no-scores
+a192b3794a,Dancing Queen,2012,no-scores
+02a4501743,Liar Game: Reborn,2012,no-scores
+6f35bc6471,To the Arctic 3D,2012,no-scores
+97e3680c06,Hotaru the Movie: It's Only a Little Light in My Life,2012,no-scores
+7091236b0e,Fall in Love Like a Star,2012,no-scores
+3d00db7f4f,Unbowed,2012,no-scores
+ccea17477a,"The Chef, The Actor, The Scoundrel",2013,no-scores
+9df384c335,Antoine and Sebastian,2013,no-scores
+b2b10b86dd,Pokémon,2013,no-scores
+c3bd601a80,The After-Dinner Mysteries,2013,no-scores
+70843b1d75,101 Proposals,2013,no-scores
+eec4e9f433,A Wedding Invitation,2013,no-scores
+70a1732dfd,The Kiyosu Conference,2013,no-scores
+406dc6ab4c,One Night Surprise,2013,no-scores
+36bec39b66,Platinum Data,2013,no-scores
+489c67b20d,SPEC: Close - Incarnation,2013,no-scores
+9da827fe66,Man on the Edge,2013,no-scores
+d197d9437b,Out of Inferno,2013,no-scores
+90ada80140,Bring Happiness Home,2013,no-scores
+8b0fa69ec2,"Dad, Where Are We Going?",2014,no-scores
+6c2a5095ca,The Breakup Guru,2014,no-scores
+919c37ee4b,Fleet of Time,2014,no-scores
+ec9dd912e5,My Old Classmate,2014,no-scores
+52338947c6,The House That Never Dies,2014,no-scores
+399700cb76,Tinker Bell and the Pirate Fairy,2014,no-scores
+b57c00f9ad,Love on the Cloud,2014,no-scores
+d38743dad6,Thermae Romae II,2014,no-scores
+6514f7ab8a,Boonie Bears: To the Rescue,2014,no-scores
+aea543ea5b,But Always,2014,no-scores
+8002a339f7,Black & White: The Dawn of Justice,2014,no-scores
+f97779a040,"My Love, Don't Cross That River",2014,no-scores
+a5da762b77,Don't Go Breaking My Heart 2,2014,no-scores
+6e954fa6c8,Girls,2014,no-scores
+fa9ade3d98,Old Boys: The Way of the Dragon,2014,no-scores
+29e0b3240d,Tinker Bell and the Legend of the NeverBeast,2014,no-scores
+e0a87181de,Meet Miss Anxiety,2014,no-scores
+b03fb10588,Hot Road,2014,no-scores
+718974de78,Devil and Angel,2015,no-scores
+ea11d84eee,The Left Ear,2015,no-scores
+1938d0d70a,Tiny Times 4.0,2015,no-scores
+71b1db3d54,Running Man,2015,no-scores
+b7f79052a1,The Hundred Regiments Offensive,2015,no-scores
+7b6c147d65,Forever Young,2015,no-scores
+8014ef228d,You Are My Sunshine,2015,no-scores
+967c5972fa,Hollywood Adventures,2015,no-scores
+583024c506,"Yo-kai Watch Movie: It's the Secret of Birth, Meow!",2015,no-scores
+57a6663637,Boonie Bears: A Mystical Winter,2015,no-scores
+3373de2342,Let's Get Married,2015,no-scores
+34dce7d0d6,Somewhere Only We Know,2015,no-scores
+fa1c62347c,Ex-Files 2: The Backup Strikes Back,2015,no-scores
+eeb618de44,"Dad, Where Are We Going 2",2015,no-scores
+c9e5563587,Triumph in the Skies,2015,no-scores
+1cceddcb76,Bride Wars,2015,no-scores
+6b03651953,Detective K: Secret of the Lost Island,2015,no-scores
+6c544ca9dc,Time Raiders,2016,no-scores
+e3ebdf8184,I Belonged to You,2016,no-scores
+6fb70e47fc,A Chinese Odyssey: Part Three,2016,no-scores
+561b4d7e1b,Boonie Bears: The Big Top Secret,2016,no-scores
+3be96ab5ec,Masterpiece Mystery: Sherlock: The Abominable Bride,2016,no-scores
+16a08562df,Mission Milano,2016,no-scores
+e84fac5e50,Nobunaga Concerto: The Movie,2016,no-scores
+1a20ea08ad,S Storm,2016,no-scores
+32849100a6,"Yôkai Watch: the Movie: The Flying Whale and the Grand Adventure of the Double Worlds, Meow!",2016,no-scores
+56eb814da1,When Larry Meets Mary,2016,no-scores
+acfee579e1,Yesterday Once More,2016,no-scores
+575cd6442b,Sweet Sixteen,2016,no-scores
+acd24be37b,The Ex-File 3: Return of the Exes,2017,no-scores
+e7d9b287e0,Buddies in India,2017,no-scores
+9c18feffa5,Fantastica: A Boonie Bears Adventure,2017,no-scores
+7dbb3be0c3,Goldbuster,2017,no-scores
+930ab30a31,Hanson and the Beast,2017,no-scores
+c9e8c78940,Guilty of Mind,2017,no-scores
+5ca78750a6,Namiya,2017,no-scores
+88f6415e5c,The Liquidator,2017,no-scores
+820e96e9ec,The House That Never Dies: Reawakening,2017,no-scores
+81d5a5f798,One Hundred Thousand Bad Jokes 2,2017,no-scores
+80f5f51345,Boonie Bears: The Big Shrink,2018,no-scores
+961fe0d6af,Kill Mobile,2018,no-scores
+6c2d93b7c6,"Hello, Mrs. Money",2018,no-scores
+eb50676cb3,iPartment the Movie,2018,no-scores
+86db5a8b09,L Storm,2018,no-scores
+f03ce1d416,A or B,2018,no-scores
+080c6f5e52,Go Brother!,2018,no-scores
+713f849881,Cry Me a Sad River,2018,no-scores
+37e0abcc81,"Lost, Found",2018,no-scores
+b24cf958f0,Fat Buddies,2018,no-scores
+7e49b30f33,Till the End of the World,2018,no-scores
+dd03dee529,A Strong Insect Crossing the River,2018,no-scores
+ce5eeda2bf,VIP Policeman,2018,no-scores
+3775cbbe7d,The Faces of My Gene,2018,no-scores
+b239180f03,The Accidental Detective 2: In Action,2018,no-scores
+b454e31ffb,New Happy Dad and Son 3: Adventure in Russia,2018,no-scores
+154d78ae2a,Europe Raiders,2018,no-scores
+d05c2c5f3c,Mojin: The Worm Valley,2018,no-scores
+ac737f6c80,Looking Up,2019,no-scores
+9e0911d83b,P Storm,2019,no-scores
+27b57d34f9,Boonie Bears: Blast Into the Past,2019,no-scores
+b0f3c932aa,Adoring,2019,no-scores
+206521e4c9,My Best Summer,2019,no-scores
+f791e4ca0d,The Big Shot,2019,no-scores
+53c3e0a354,Song of Youth,2019,no-scores
+3cd3ab0eb3,The Last Wish,2019,no-scores
+a7b4204d35,A Witness Out of the Blue,2019,no-scores
+1d64c759cd,Warrior of the Hornor,2019,no-scores
+d85b4d4c83,Fly Me to the Saitama,2019,no-scores
+a329644ef5,Hit Me Anyone One More Time!,2019,no-scores
+d0ab8440e6,Somewhere Winter,2019,no-scores
+9e48b6f308,Two Tigers,2019,no-scores
+4ba1bbec01,My Dear Liar,2019,no-scores
+911f7054ca,Fall In Love At First Kiss,2019,no-scores
+586537a0d8,Almost a Comedy,2019,no-scores
+c961e23823,The Confidence Man JP,2019,no-scores
+4979169036,Ossan's Love: Love or Dead,2019,no-scores
+1cff093e96,Integrity,2019,no-scores
+3930f328e0,The Secret Mission,2019,no-scores
+c9804c3560,This Is Tomas,2019,no-scores
+a9aa45bf69,Always Miss You,2019,no-scores
+e92cf0eb3b,Kureyon Shinchan: Shinkon Ryoko Hariken Ushinawareta Hiroshi,2019,no-scores
+aa3e719972,Warm Hug,2020,no-scores
+9becbab6ad,Love You Forever,2020,no-scores
+9435b160f9,"From Today, It's My Turn: The Movie",2020,no-scores
+96e17dbab5,The End of Endless Love,2020,no-scores
+0a1f06642d,The Untold Tale of the Three Kingdoms,2020,no-scores
+16b504e65e,Bath Buddy,2020,no-scores
+aecefe5a51,Stigmatized Properties,2020,no-scores
+947e76cad0,Threads - Our Tapestry of Love,2020,no-scores
+a03b0ea9a8,Soul Snatcher,2020,no-scores
+369d5e562c,Takizawa Enbujo Zero,2020,no-scores
+ff42590f7c,Kaiji: Final Game,2020,no-scores
+2e7cda10c0,Samjin Company English Class,2020,no-scores
+7a529978c3,Ducobu 3,2020,no-scores
+5e0d308e97,Shinchan: Crash! Scribble Kingdom and Almost Four Heroes,2020,no-scores
+da04178e27,Wotakoi: Love Is Hard for Otaku,2020,no-scores
+cd3455616e,The Voice of Sin,2020,no-scores
+dac973121e,Me contro Te - Il film: La vendetta del Signor S,2020,no-scores
+ae07f902fa,Honest Candidate,2020,no-scores
+b23d82b2a2,Stolen Identity 2,2020,no-scores
+8af4293fb6,Inception 10th Anniversary re-release,2020,no-scores
+5b77f638ac,L'appel de la forêt,2020,no-scores
+32a6d2a241,Les blagues de Toto,2020,no-scores
+e83a5b9417,AI Amok,2020,no-scores
+0e1c1d86c5,Spirited Away Studio Ghibli Fest 2020,2020,no-scores
+dc1c9c03c1,Princess Mononoke Studio Ghibli Fest 2020,2020,no-scores
+7b6f7c9d96,Back to the Wharf,2020,no-scores
+fcd7489481,Blood Moon Party,2020,no-scores
+480297edcb,"Love Me, Love Me Not",2020,no-scores
+9dfd1fc3b8,Midnight Swan,2020,no-scores
+3b2449bc63,My Boyfriend's Meds,2020,no-scores
+69aa50deaf,The Legacy of Dr. Death: Black File,2020,no-scores
+501f665608,A Piece of Cake,2020,no-scores
+733f06af28,The Innocent,2020,no-scores
+4db880393e,Twiceborn,2020,no-scores
+eb8834c86a,The Royal Bride,2020,no-scores
+f64a183bda,Klassikokkutulek 2: Pulmad ja matused,2020,no-scores
+fa4a0dbe52,Cats & Dogs 3: Paws Unite,2020,no-scores
+964494cc6f,Masked Ward,2020,no-scores
+a477d439d5,The Real Exorcist,2020,no-scores
+0e06533d08,Godai - The Wunderkind,2020,no-scores
+dd6b5b550a,The Tales for Old and Young,2020,no-scores
+5c66c3eae5,The Vets,2020,no-scores
+bc81955393,Gladiator 20th Anniversary,2020,no-scores
+10604ceeb3,Paw Patrol: Jet to the Rescue,2020,no-scores
+09361589d6,"My Country, My Parents",2021,no-scores
+308bccd4ea,Boonie Bears: The Wild Life,2021,no-scores
+724603ae8e,1921,2021,no-scores
+e3641625b0,Upcoming,2021,no-scores
+8674651d39,Break Through the Darkness,2021,no-scores
+68ae127b37,Love Will Tear Us Apart,2021,no-scores
+6f37fa7552,Arashi Anniversary Tour 5 x 20 Film: Record of Memories,2021,no-scores
+1444d473d1,The Door Lock,2021,no-scores
+791f4fdf01,Big Red Envelope,2021,no-scores
+74d58bd6b7,Once Upon a Time in Hong Kong,2021,no-scores
+28e892376b,Home Sweet Home,2021,no-scores
+c8113f2375,99.9 Criminal Lawyer: The Movie,2021,no-scores
+392c09dff6,The Day We Lit Up the Sky,2021,no-scores
+566c00e940,The Pioneer,2021,no-scores
+9b03385d26,Railway Heroes,2021,no-scores
+1d33425157,Your Turn to Kill,2021,no-scores
+c5305d4868,Legend No. 17,2021,no-scores
+15cfea60e8,Something About Love,2021,no-scores
+f1cdfcd4d6,And So the Baton Is Passed,2021,no-scores
+62d37af651,The Monkey King: Reborn,2021,no-scores
+ecb31b734d,The Bodin's in the Land of Smile,2021,no-scores
+d9e77efde4,On Your Mark,2021,no-scores
+fff362c454,Stand by Me,2021,no-scores
+eedcaf553b,What Did You Eat Yesterday?,2021,no-scores
+43417d0272,Realm of Terracotta,2021,no-scores
+2d96eaa76f,"Caution, Hazardous Wife: The Movie",2021,no-scores
+ca41a789ec,Detective Conan: The Scarlet Alibi,2021,no-scores
+f15dfbf644,Never Stop,2021,no-scores
+38bc609299,Eiga Sumikkogurashi: Aoi tsukiyo no mahô no ko,2021,no-scores
+3a7aa1b161,Baragaki: Unbroken Samurai,2021,no-scores
+ef45b043ac,All About My Mother,2021,no-scores
+08c62d8ec0,The Eleventh Chapter,2021,no-scores
+c45bcb9d6d,Kaguya-sama: Love Is War,2021,no-scores
+7ed75e46c7,Moonbound,2021,no-scores
+372c0a2642,Agent Backkom: King's Bear,2021,no-scores
+4b72158c18,Honey Lemon Soda,2021,no-scores
+7a4e10a422,I Don't Have Any Money Left in My Retirement Account,2021,no-scores
+d2d61cf68a,New Happy Dad and Son 4,2021,no-scores
+f14d69e504,Sunny Sisters,2021,no-scores
+78b6b8d90c,Little Canned Men,2021,no-scores
+3bfb6fd768,Home Coming,2022,no-scores
+d43379e2e8,Too Cool to Kill,2022,no-scores
+0231e1ce92,The Confidence Man JP: Episode of the Hero,2022,no-scores
+67122f2867,Silent Parade,2022,no-scores
+5c5a6bf8ba,Crayon Shin-chan: Mononoke Ninja Chinpuden,2022,no-scores
+5d6bff9170,School of Magical Animals 2,2022,no-scores
+006ce9bf16,Fragments of the Last Will,2022,no-scores
+120d785808,Dr. Coto's Clinic,2022,no-scores
+00a3e9cd66,"Utapri Movie 2, Uta No Prince-Sama Maji Love Starish Tours Movie",2022,no-scores
+821e8726a0,The Chosen Season 3: Episode 1 & 2,2022,no-scores
+45aa6268af,Land of Legends,2022,no-scores
+124452309d,Vaillante,2022,no-scores
+57b8b10ac3,Smack Dab Kakha,2022,no-scores
+56af3f001a,Yolki 9,2022,no-scores
+a810bcce10,Rabbit Academy: Mission Eggpossible,2022,no-scores
+03a766c935,Ducobu 4 President,2022,no-scores
+228810bc3e,Finnick,2022,no-scores
+0b8fa6955b,Phases of the Moon,2022,no-scores
+1fe291f664,Lesson in Murder,2022,no-scores
+aeb73f3a1a,Listy do M. 5,2022,no-scores
+73753fe9b4,Laid-Back Camp Movie,2022,no-scores
+e7d4107dba,Never Say Never,2023,no-scores
+1dfaa891ee,Boonie Bears: Guardian Code,2023,no-scores
+87a235b7f2,The Ex-Files 4: Marriage Plan,2023,no-scores
+246e2eb4fe,The Volunteers: To the War,2023,no-scores
+4673cc7986,Titanic 25 Year Anniversary,2023,no-scores
+44a1225c72,The Bremen Town Musicians,2023,no-scores
+3f66962c39,Don't Call it Mystery: The Movie,2023,no-scores
+45dd67e306,Tokyo MER,2023,no-scores
+101374b1a8,I Wish I Could Meet You Again on the Hill Where That Flower Blooms (2023),2023,no-scores
+32ee28b9dc,Shin Jigen! Crayon Shin-chan the Movie,2023,no-scores
+4141e28f3a,IDOLiSH7 Movie: LIVE 4bit - BEYOND THE PERiOD,2023,no-scores
+074430bec8,The House of No Man,2023,no-scores
+6a8375c4a5,Tokyo Revengers 2: Bloody Halloween - Destiny,2023,no-scores
+bcbbf48521,The Legend & Butterfly,2023,no-scores
+e53be62458,Tonde Saitama: Biwako yori ai o komete,2023,no-scores
+84d80b1950,Tokyo Revengers 2: Bloody Halloween - Decisive Battle,2023,no-scores
+39c1ab0647,Three heroes and the Navel of the Earth,2023,no-scores
+819055e7ed,Jungle Bunch: Operation Meltdown,2023,no-scores
+065570cf33,Face Off 6: The Ticket of Destiny,2023,no-scores
+cf36f9ccec,Samurai Beyond Their Dreams: Becoming the Best in the World,2023,no-scores
+4bbe8393b0,Honey Sweet,2023,no-scores
+b0fb33ecc0,The Nightmare Before Christmas 30th Anniversary Re-Release,2023,no-scores
+c590e0b234,Talk to Her Undated France Release,2023,no-scores
+f3813cdebb,Boonie Bears: Time Twist,2024,no-scores
+b4e152cf4d,The Volunteers: The Battle of Life and Death,2024,no-scores
+0cc36c37eb,Coraline 15th Anniversary,2024,no-scores
+3903538a20,A Strange House,2024,no-scores
+cd2ebf9a25,Finist: The First Warrior,2024,no-scores
+efc9e9a75d,School of Magical Animals 3,2024,no-scores
+8d4c23d04f,Grand Maison Paris,2024,no-scores
+d324b108bd,The Firefighters,2024,no-scores
+b2e9f662a5,Crayon Shin-chan: Our Dinosaur Diary,2024,no-scores
+d8b820d185,Gekijô-ban Nintama Rantarô Dokutake Ninja-tai Saikyô no Gunshi,2024,no-scores
+a07ec6cf35,Ice 3,2024,no-scores
+9f1165fb03,"La planète des singes, une odyssée de l'espèce",2024,no-scores
+33eb6348e7,Face Off 7: One Wish,2024,no-scores
+4b7c1f50ed,Doctor X: The Movie,2024,no-scores
+c3c08e0eeb,The Chosen: S4 Episodes 1-3,2024,no-scores
+d7d4189ed5,Father There is Only One 4,2024,no-scores
+79efb8ce87,Yolki 11,2024,no-scores
+8bca515d0d,Niko: Beyond the Northern Lights,2024,no-scores
+537914ed46,Letuchiy korabl,2024,no-scores
+1abae60c75,Little Brownie Kuzya,2024,no-scores
+290728021d,Bonhoeffer,2024,no-scores
+a07affdd46,Till We Meet Again on the Lily Hil,2024,no-scores
+faa7a91981,Muroi Shinji: Not Defeated,2024,no-scores
+52cc288bca,The Enchanted Tinderbox,2024,no-scores
+afac4da6dd,Maison de retraite 2,2024,no-scores
+de56c3da90,Ruki vverkh!,2024,no-scores
+1ffb714e28,Mrs. Green Apple: The White Lounge,2024,no-scores
+1c29a3d643,All About Suomi,2024,no-scores
+9f383003dc,Muroi Shinji: Ikitsuzukeru Mono,2024,no-scores
+d669519c39,Io e te dobbiamo parlare,2024,no-scores
+dd78d12290,Letters to Santa 6,2024,no-scores
+f48feb2390,The Chosen: S4 Episodes 4-6,2024,no-scores
+36261c3718,A Smile Doesn't Lie,2024,no-scores
+2a04f1ee7d,Cheburashka 2,2025,no-scores
+fef4992e5e,Star Wars: Episode III - Revenge of the Sith 20th anniversary,2025,no-scores
+db68f5b46b,Tokyo Mer the Movie: Nankai Mission,2025,no-scores
+3ebdd81c07,Fredonia: The Movie,2025,no-scores
+a66aed754d,Pinocchio,2025,no-scores
+68a3dd2da5,School of Magical Animals 4,2025,no-scores
+3382e8a416,Mobile Suit Gundam GQuuuuuuX: Beginning,2025,no-scores
+5985364b12,The Chosen: Last Supper,2025,no-scores
+89b877d7ea,God Save the Tuche,2025,no-scores
+bce6a073f9,Batya 2. Ded,2025,no-scores
+a8e2abe22f,My Pet Dragon,2025,no-scores
+217137e714,1st Kiss,2025,no-scores
+3065bfce00,Crayon Shin-chan the Movie: Super Hot! The Spicy Kasukabe Dancers,2025,no-scores
+cb43633ea8,Hitman 2,2025,no-scores
+f2cf281355,Hypnosismic -Division Rap Battle- Interactive Movie,2025,no-scores
+9c0920497f,366 Days,2025,no-scores
+ef62ea300f,Boss,2025,no-scores
+456f9cbff3,Alice in Wonderland,2025,no-scores
+108c2a07d8,Father There is Only One 5,2025,no-scores
+b4d3649bec,5 Centimeters Per Second,2025,no-scores
+c1263d658a,Black Showman,2025,no-scores
+67b8a564e7,The 4 Rascals,2025,no-scores
+76a0afe91c,Back to the Future 40th Anniversary,2025,no-scores
+e1ce55147e,Shinso wo Ohanashi Shimasu,2025,no-scores
+b547a5f114,Kill Bill: The Whole Bloody Affair,2025,no-scores
+d0235e58aa,A Mouse Hunt for Christmas,2025,no-scores
+8426894835,The Chosen: Woes/The Chosen: The Same Coin/The Chosen: Because of Me,2025,no-scores
+7410d75961,The Chosen: Reunions/The Chosen: The Upper Room Part I/The Chosen: The Upper Room Part II,2025,no-scores
+bffef56246,Uta No Prince-Sama: Maji Love Taboo Night Xxxx,2025,no-scores
+e2c8b65e37,Trillion Game,2025,no-scores
+925321e52b,Papiny dochki. Mama vernulas,2025,no-scores
+283fc75b68,It's Okay!,2025,no-scores
+cd77f91d1f,A PAW Patrol Christmas,2025,no-scores
+48f3c988db,To the Village to Grandpa,2025,no-scores
+a3d6b97244,Eiga Last Man: First Love,2025,no-scores
+236ab1bb0c,Oi vita mia,2025,no-scores
+bf3c4e9079,Chiikawa the Movie: The Secret of Mermaid Island,2026,no-scores
+96af813269,Boonie Bears: The Hidden Protector,2026,no-scores
+9e41b9334c,Traces of Justice,2026,no-scores
+b6c9cf0f9b,Detective Conan: Fallen Angel of the Highway,2026,no-scores
+17f604506f,V,2026,no-scores
+f0ef5ffbb2,Vanishing Point,2026,no-scores
+4c428caa84,Mr. & Mrs. Pardon,2026,no-scores
+5eedd18b80,Cold War 1994,2026,no-scores
+311b41ef6d,Kingdom 5,2026,no-scores
+cb47e17d58,Crossing,2026,no-scores
+2b9f454c90,A Werewolf Boy,2026,no-scores
+e9326454ed,All Our Tomorrows,2026,no-scores
+effbe3cf40,It's OK,2026,no-scores
+0159d1b006,Until We Meet Again,2026,no-scores
+86852cb3d0,The Tale of Tsar Saltan,2026,no-scores
+ebf1429f9f,Doraemon: Nobita and the New Castle of the Undersea Devil,2026,no-scores
+23b636150a,A Part of Me,2026,no-scores
+33a226d963,The Perfect Holiday,2026,no-scores
+cf71cb74aa,Bayside Shakedown N.E.W.,2026,no-scores
+4deadde403,Keep Real,2026,no-scores
+00f5c816fc,Puella Magi Madoka Magica the Movie -Walpurgisnacht Rising-,2026,no-scores
+a1fcac8ec2,Tad and the Magic Lamp,2026,no-scores
+db589af275,Mobile Suit Gundam Hathaway: The Sorcery of Nymph Circe,2026,no-scores
+149809beb9,Steckerlfischfiasko,2026,no-scores
+b7ededd6ae,Crayon Shin-chan the Movie: Spooky! My Yokai Vocation,2026,no-scores
+3c2974ffda,Bunny!!,2026,no-scores
+6851e9966d,Sakamoto Days,2026,no-scores
+31f4f3c960,I Know Who You Are,2026,no-scores
+7c51d0c507,Race to Monte Carlo,2026,no-scores
+7a0b6a1956,The Caged Butterfly,2026,no-scores
+ac254254c9,Hypnosismic -Division Rap Battle- Rule the Stage -Battle of Pride 2023,2026,no-scores
+922d844fe7,To Your Island,2026,no-scores
+583a6e3707,The Three Investigators: Isle of Death,2026,no-scores
+9d759b236e,"You, Like a Star",2026,no-scores
+7eab12cbb1,La venganza del charro negro,2026,no-scores
+e95ed243e9,The Three Kingdoms Part 1: The Battle for Luoyang,2026,no-scores
+c07f620830,Kyojo: Requiem,2026,no-scores
+f118787f9c,Night King,2026,no-scores
+a0f42bd22f,Kholop 3,2026,no-scores
+3e4900eabe,Rise of the Empire,2026,no-scores
+939971db2f,Little Brownie Kuzya 2,2026,no-scores
+1f3006004b,Woodwalkers 2,2026,no-scores
+89649d9e63,The Eyes,2026,no-scores
+4974ed715e,The Decisive Moment,2026,no-scores
+cf00ac17c6,Now I Met Her,2026,no-scores
+0569827742,Be Yourself,2026,no-scores
+28abae5a0d,Children of the Resistance,2026,no-scores
+4b3f645eae,Hakucho to Komori,2026,no-scores
+8293b79cbd,Being Towards Death,2026,no-scores
+5c99945dc5,Santiago: The Camino Therapy,2026,no-scores
+0d6870d23c,Woodstock,1970,performance
+675da04c30,Divine Madness,1980,performance
+eb914c7dea,This Is Elvis,1981,performance
+38234845e7,Richard Pryor: Live on the Sunset Strip,1982,performance
+5fcdd2f81a,It Came from Hollywood,1982,performance
+8b93ca311d,Monty Python Live at the Hollywood Bowl,1982,performance
+fe73f0980d,Koyaanisqatsi,1983,performance
+15116cd4cb,Stop Making Sense,1984,performance
+6321fa5589,That's Dancing!,1985,performance
+b57623f098,Eddie Murphy: Raw,1987,performance
+6d055c9b64,Sign 'o' the Times,1987,performance
+3b5e94dfd7,Chuck Berry: Hail! Hail! Rock 'n' Roll,1987,performance
+51bfba8929,U2: Rattle and Hum,1988,performance
+0694efb133,Imagine: John Lennon,1988,performance
+79fce14ceb,Powaqqatsi,1988,performance
+9da6d27c38,The Decline of Western Civilization Part II: The Metal Years,1988,performance
+1be3301041,"Thelonious Monk: Straight, No Chaser",1989,performance
+c7c1b703c9,Madonna: Truth or Dare,1991,performance
+c8d2c27bd3,Martin Lawrence: You So Crazy,1994,performance
+8b664bce8c,Crumb,1995,performance
+e25a676641,Buena Vista Social Club,1999,performance
+85ededde76,The Original Kings of Comedy,2000,performance
+929a02a415,Jackass: The Movie,2002,performance
+26c8d3de2a,Martin Lawrence Live: Runteldat,2002,performance
+36c0b55054,What the #$*! Do We (K)now!?,2004,performance
+a12e7554e5,Jackass Number Two,2006,performance
+5495dfe1b2,Hannah Montana and Miley Cyrus: Best of Both Worlds Concert,2008,performance
+b3b6723109,U2 3D,2008,performance
+ba996b318e,This Is It,2009,performance
+f89a6d913e,Jonas Brothers: The 3D Concert Experience,2009,performance
+7f41fac68a,Jackass 3D,2010,performance
+f75933edfe,Justin Bieber: Never Say Never,2011,performance
+74eec26837,Katy Perry: Part of Me,2012,performance
+958de1f2d7,One Direction: This Is Us,2013,performance
+f81d8504a8,Kevin Hart: Let Me Explain,2013,performance
+b673c03a0b,Kevin Hart: What Now?,2016,performance
+c05608fa61,Break the Silence: The Movie,2020,performance
+aec7dbbd4b,Jackass Forever,2022,performance
+68d5561bac,BTS Permission to Dance on Stage - Seoul: Live Viewing,2022,performance
+e349fbc0d5,Moonage Daydream,2022,performance
+2a19a12b2d,Taylor Swift: The Eras Tour,2023,performance
+7267f5ce41,BTS: Yet to Come in Cinemas,2023,performance
+e1d894fb33,Renaissance: A Film by Beyoncé,2023,performance
+7d1e85c95e,Am I Racist?,2024,performance
+cfc99e5da7,Jung Kook: I Am Still,2024,performance
+e2d46f976e,Becoming Led Zeppelin,2025,performance
+1e5ca21f9a,Jackass: Best and Last,2026,performance
+ddefc8e8d5,Billie Eilish: Hit Me Hard and Soft,2026,performance
+eefb035f64,Stray Kids: The Dominate Experience,2026,performance
+5e18458b8a,Epic: Elvis Presley in Concert,2026,performance
+61050b44fb,Don't Look Back in Anger,2026,performance

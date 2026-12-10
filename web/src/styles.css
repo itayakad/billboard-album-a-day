@@ -5293,3 +5293,223 @@ main > * {
   font-weight: 500;
   opacity: 0.55;
 }
+
+/* Profile, movies (the top-left switch): two portrait posters standing on the backdrop scene, with no
+   mountains, angled toward each other like the outer GOATs. Same backdrops as albums (shared choice). */
+.rushmore-posters .rushmore-covers {
+  justify-content: center;
+  gap: 9%;
+}
+.rushmore-posters .rm-slot {
+  width: 27%;
+  aspect-ratio: 2 / 3;
+}
+.rushmore-posters .rm-0 {
+  transform: rotateY(14deg) rotateZ(-2deg) translateY(4%);
+}
+.rushmore-posters .rm-1 {
+  transform: rotateY(-14deg) rotateZ(2deg) translateY(4%);
+}
+.backdrop-opt .rushmore-posters .rm-slot {
+  width: 24%;
+}
+/* movie cover flow and pickers: portrait posters */
+.cf-posters .cf-card {
+  aspect-ratio: 2 / 3;
+}
+.goat-row-movies {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 50%;
+  margin: 0 auto;
+}
+.goat-row-movies .pick img,
+.goat-row-movies .pick-text,
+.goat-grid-movies .pick img,
+.goat-grid-movies .pick-text {
+  aspect-ratio: 2 / 3;
+}
+
+/* Movie outdoor screening (MovieScene.tsx): the posters are the picture, drawn in 400x240 units: the covers
+   row spans the full width and its bottom is at y=180 (25%), in the projector's beam. */
+.collection .rushmore-posters .rushmore-covers,
+.rushmore-posters .rushmore-covers {
+  left: 0;
+  right: 0;
+  height: 62%;
+  bottom: 25%;
+  gap: 5%;
+}
+.rushmore-posters .rm-slot,
+.backdrop-opt .rushmore-posters .rm-slot {
+  width: 19%;
+}
+/* the movie scene has the audience at the very bottom: fade only the last few pixels */
+.collection .hero-panel:first-child:has(.rushmore-posters) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 94%, transparent);
+  mask-image: linear-gradient(to bottom, #000 94%, transparent);
+}
+
+/* Calendar: Saturday and Sunday columns (movie days) stand apart: a tinted band down each column, the
+   weekday letter in the theme accent, and weekend tiles edged in it. Column width = (100% - 6 gaps of 6px) / 7. */
+.cal-sheet .cal-grid {
+  --cal-col: calc((100% - 36px) / 7);
+  position: relative;
+  isolation: isolate;
+}
+/* one band per weekend column, a little wider than the tiles, with discreetly rounded corners */
+.cal-sheet .cal-grid::before,
+.cal-sheet .cal-grid::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: calc(var(--cal-col) + 6px);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: -1;
+  pointer-events: none;
+}
+.cal-sheet .cal-grid::before {
+  left: -3px;
+}
+.cal-sheet .cal-grid::after {
+  right: -3px;
+}
+.cal-sheet .cal-wd.weekend {
+  color: var(--accent);
+  opacity: 1;
+}
+.cal-sheet .cal-day.weekend:not(.off) {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.cal-sheet .cal-day.weekend.is-today {
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    0 0 14px rgba(255, 255, 255, 0.25);
+}
+
+/* Movie page (MovieDetail.tsx): the poster sits in the album cover's square, full height and centered, so the
+   page keeps the album layout (and still never scrolls). It isn't a link, so no hover effect. */
+.poster-frame {
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  cursor: default;
+}
+.today .poster-frame {
+  border-radius: 0;
+}
+.poster-frame .cover.poster {
+  width: auto;
+  height: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+}
+.poster-frame:hover .cover {
+  filter: none;
+}
+
+/* Scene game (SceneGame.tsx): the album game's layout, with the current still where the play button was and
+   the unlocked stills as thumbnails under it. */
+.scene-still {
+  position: relative;
+  flex: none;
+  margin: 0;
+  width: min(100%, calc(var(--app-h, 100dvh) * 0.5));
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.45);
+}
+.scene-still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.scene-count {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.scene-thumbs {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.scene-thumb {
+  width: 48px;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.scene-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.scene-thumb.on {
+  border-color: var(--accent);
+}
+.scene-thumb.locked {
+  cursor: default;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+}
+
+/* Movie result sheet (MovieResultSheet.tsx): the poster where the album's play button is, and the trailer link
+   as an accent pill under the director and year. */
+.result-poster {
+  flex: none;
+  width: 52px;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.result-trailer {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #111;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Profile, movies: All Movies is there but off for now */
+.all-albums-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Settings: the TMDB credit at the bottom (its API terms require one) */
+.set-credit {
+  margin: 14px 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  opacity: 0.6;
+  text-align: center;
+}
+.set-credit a {
+  color: inherit;
+}

@@ -81,4 +81,10 @@ describe("Settings", () => {
     fireEvent.click(screen.getByRole("button", { name: "Delete" }));
     await waitFor(() => expect(onDeleteAccount).toHaveBeenCalledOnce());
   });
+
+  it("credits TMDB for the movie data", () => {
+    setup();
+    expect(screen.getByRole("link", { name: "TMDB" })).toHaveAttribute("href", "https://www.themoviedb.org/");
+    expect(screen.getByText(/not endorsed or certified by TMDB/)).toBeInTheDocument();
+  });
 });

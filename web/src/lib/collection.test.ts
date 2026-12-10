@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ALBUMS, album } from "../test/fixtures";
-import { albumDay, discovered, rated, searchCatalog, setRushmoreSlot } from "./collection";
+import { albumDay, discovered, rated, ratedMovies, searchCatalog, setRushmoreSlot } from "./collection";
 
 const byId = new Map(ALBUMS.map((a) => [a.id, a]));
 
@@ -96,5 +96,35 @@ describe("setRushmoreSlot", () => {
     expect(setRushmoreSlot(undefined, 2, "a1")).toEqual([null, null, "a1", null]);
     expect(setRushmoreSlot(["a1", "a2", null, null], 3, "a1")).toEqual([null, "a2", null, "a1"]);
     expect(setRushmoreSlot(["a1", "a2", null, null], 1, null)).toEqual(["a1", null, null, null]);
+  });
+});
+
+describe("setRushmoreSlot for movies (two spots)", () => {
+  it("keeps two slots and moves a movie that is already placed", () => {
+    expect(setRushmoreSlot(undefined, 1, "m1", 2)).toEqual([null, "m1"]);
+    expect(setRushmoreSlot(["m1", "m2"], 1, "m1", 2)).toEqual([null, "m1"]);
+  });
+});
+
+describe("ratedMovies", () => {
+  it("lists rated movies up to today, newest first, skipping unknown ids", () => {
+    const movies = new Map([
+      ["m1", { id: "m1", title: "Jaws", year: 1975, poster: null }],
+      ["m2", { id: "m2", title: "Alien", year: 1979, poster: null }],
+    ]);
+    const state = {
+      version: 2 as const,
+      days: {},
+      movieRatings: {
+        m1: { heat: 80, date: "2026-12-03" },
+        m2: { heat: 60, date: "2026-12-04" },
+        gone: { heat: 10, date: "2026-12-04" },
+      },
+    };
+    expect(ratedMovies(state, movies, "2026-12-04").map((r) => [r.movie.id, r.heat])).toEqual([
+      ["m2", 60],
+      ["m1", 80],
+    ]);
+    expect(ratedMovies(state, movies, "2026-12-03").map((r) => r.movie.id)).toEqual(["m1"]);
   });
 });

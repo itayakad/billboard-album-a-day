@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import type { Album } from "../types";
+import type { Album, Movie } from "../types";
 
 export const album = (over: Partial<Album> = {}): Album => ({
   id: "a1",
@@ -38,6 +38,31 @@ export const COLLECTION: Album[] = ALBUMS.map((a) =>
 );
 
 /** Routes for the fake fetch: URL substring -> JSON body (undefined = 404). Edit per test. */
+/** movies.json for tests (not served by default: weekends show the album unless a test adds it). */
+export const MOVIES: Movie[] = [
+  {
+    id: "m1",
+    rank: 1,
+    title: "The Dark Knight",
+    year: 2008,
+    poster: "https://img/poster.jpg",
+    stills: ["https://img/1.jpg", "https://img/2.jpg", "https://img/3.jpg", "https://img/4.jpg", "https://img/5.jpg"],
+    runtime: 152,
+    director: "Christopher Nolan",
+    genre: "Action",
+    boxOffice: 1_551_535_127,
+    critic: 94,
+    audience: 94,
+    awards: 4,
+    oscars: 2,
+  },
+];
+export const MOVIE_TITLES = [
+  { id: "m1", title: "The Dark Knight", year: 2008 },
+  { id: "m2", title: "The Godfather", year: 1972 },
+  { id: "m3", title: "The Dark Knight Rises", year: 2012 },
+];
+
 export const routes: Record<string, unknown> = {};
 
 export function resetFetch() {

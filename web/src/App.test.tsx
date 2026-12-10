@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { resetReady, splashLeaving } from "./lib/splash";
-import { COLLECTION, routes } from "./test/fixtures";
+import { COLLECTION, MOVIES, MOVIE_TITLES, routes } from "./test/fixtures";
 
 const KEY = "albumADay.v2";
 
@@ -67,14 +67,22 @@ describe("App", () => {
     expect(container.querySelector(".page-sky")).toHaveClass("sky-sunset"); // Settings: the backdrop sky
   });
 
-  it("shows the calendar button and Profile in the top bar on Collection", async () => {
+  it("shows the albums/movies switch (not the calendar) and Profile in the top bar on Collection", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     const { container } = render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
     fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     expect(container.querySelector(".topbar .date")).toHaveTextContent("Profile");
-    fireEvent.click(screen.getByRole("button", { name: "Calendar" }));
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Calendar" })).toBeNull();
+    expect(screen.getByRole("button", { name: "All Albums" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Showing albums/ }));
+    // movies: two empty poster spots, no mountains, no All Albums
+    expect(screen.getByText("Movies you rate collect here.")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /Choose favorite movie/ })).toHaveLength(2);
+    expect(container.querySelector(".rm-peak")).toBeNull();
+    expect(screen.queryByRole("button", { name: "All Albums" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Showing movies/ }));
+    expect(screen.getAllByRole("button", { name: /Choose favorite \d/ })).toHaveLength(4);
   });
 
   it("has no menu: Profile from Today, Today from everywhere else, Settings via the Profile gear", async () => {
@@ -373,5 +381,42 @@ describe("App", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Calendar" }));
     expect(screen.getByRole("img", { name: "0-day streak" })).toBeInTheDocument(); // late days don't count
+  });
+
+  describe("weekends", () => {
+    beforeEach(() => {
+      routes["movies.json"] = MOVIES;
+      routes["movie_titles.json"] = MOVIE_TITLES;
+      window.history.replaceState(null, "", "/?date=2026-12-05");
+    });
+
+    it("plays the scene game, then shows the movie and saves its rating for Profile", async () => {
+      localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+      render(<App />);
+      expect(await screen.findByText("Name today's movie")).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Skip (next scene)" }));
+      fireEvent.change(screen.getByRole("searchbox", { name: "Guess the movie" }), {
+        target: { value: "dark knight" },
+      });
+      fireEvent.click(screen.getByRole("option", { name: "The Dark Knight 2008" }));
+      // the result sheet slides up; closing it shows the movie
+      expect(await screen.findByText("Got it in 2!")).toBeInTheDocument();
+      fireEvent.keyDown(document, { key: "Escape" });
+      expect(await screen.findByRole("heading", { name: "The Dark Knight", level: 2 })).toBeInTheDocument();
+      const saved = JSON.parse(localStorage.getItem(KEY)!);
+      expect(saved.movieDays["2026-12-05"]).toEqual({ movieId: "m1", game: { guesses: [null, "m1"], result: "won" } });
+      fireEvent.change(screen.getByRole("slider"), { target: { value: "88" } });
+      await waitFor(() =>
+        expect(JSON.parse(localStorage.getItem(KEY)!).movieRatings.m1).toEqual({ heat: 88, date: "2026-12-05" }),
+      );
+    });
+
+    it("shows the album on weekends when there's no movie data", async () => {
+      delete routes["movies.json"];
+      localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+      render(<App />);
+      await screen.findByRole("button", { name: "Profile" });
+      expect(screen.queryByText("Name today's movie")).toBeNull();
+    });
   });
 });

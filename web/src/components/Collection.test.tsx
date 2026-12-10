@@ -163,3 +163,80 @@ describe("Collection", () => {
     expect(dots[0]).toHaveAttribute("aria-selected", "true");
   });
 });
+
+describe("Collection, movies", () => {
+  const MOVIES = [
+    { id: "m1", title: "Jaws", year: 1975, poster: "jaws.jpg" },
+    { id: "m2", title: "Alien", year: 1979, poster: null },
+    { id: "m3", title: "Heat", year: 1995, poster: "heat.jpg" },
+  ];
+  const MSTATE: AppState = {
+    ...STATE,
+    backdrop: "night",
+    movieRatings: { m1: { heat: 90, date: "2026-12-03" }, m2: { heat: 40, date: "2026-12-04" } },
+  };
+  function setupMovies(state: AppState = MSTATE) {
+    const props = {
+      onOpen: vi.fn(),
+      onOpenMovie: vi.fn(),
+      onRushmore: vi.fn(),
+      onMovieRushmore: vi.fn(),
+      onBackdrop: vi.fn(),
+      onAllAlbums: vi.fn(),
+      onSettings: vi.fn(),
+    };
+    const r = render(
+      <Collection state={state} byId={byId} todayDate="2026-12-04" media="movies" movies={MOVIES} {...props} />,
+    );
+    return { ...r, ...props };
+  }
+
+  it("shows two poster spots on the same backdrop, without the mountains", () => {
+    const { container } = setupMovies();
+    expect(container.querySelector(".collection")).toHaveClass("theme-night");
+    expect(container.querySelector(".rushmore-posters")).not.toBeNull();
+    expect(container.querySelectorAll(".hero-panels .rm-slot")).toHaveLength(2);
+    expect(container.querySelector(".rm-peak")).toBeNull();
+  });
+
+  it("shows All Movies in place of All Albums, disabled for now", () => {
+    setupMovies();
+    expect(screen.getByRole("button", { name: "All Movies" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "All Albums" })).toBeNull();
+  });
+
+  it("lists rated movies (newest first) in a poster cover flow with year and heat", () => {
+    const { container } = setupMovies();
+    const flow = container.querySelector(".coverflow") as HTMLElement;
+    expect(flow).toHaveClass("cf-posters");
+    expect(
+      within(flow)
+        .getAllByRole("button")
+        .map((b) => b.getAttribute("aria-label")),
+    ).toEqual(["Alien", "Jaws"]);
+    expect(container.querySelector(".col-meta")?.textContent).toMatch(/^19(75|79)$/);
+    expect(container.querySelector(".col-caption .heat-chip, .col-caption [class*='heat']")).not.toBeNull();
+  });
+
+  it("fills a movie GOAT spot from Customize and saves it to the movie picks", () => {
+    const { onMovieRushmore, onRushmore } = setupMovies({ ...MSTATE, movieRushmore: ["m1", null] });
+    fireEvent.click(screen.getByRole("button", { name: "Choose favorite movie 2" }));
+    const sheet = screen.getByRole("dialog");
+    expect(within(sheet).getAllByRole("button", { name: /GOAT \d/ })).toHaveLength(2);
+    fireEvent.click(within(sheet).getByRole("button", { name: /^Alien/ }));
+    expect(onMovieRushmore).toHaveBeenCalledWith(["m1", "m2"]);
+    expect(onRushmore).not.toHaveBeenCalled();
+  });
+
+  it("opens a placed movie and hides All Albums", () => {
+    const { onOpenMovie } = setupMovies({ ...MSTATE, movieRushmore: [null, "m1"] });
+    fireEvent.click(screen.getByRole("button", { name: "Favorite movie 2: Jaws" }));
+    expect(onOpenMovie).toHaveBeenCalledWith("m1");
+    expect(screen.queryByRole("button", { name: "All Albums" })).toBeNull();
+  });
+
+  it("says where rated movies will show when there are none", () => {
+    setupMovies({ ...STATE });
+    expect(screen.getByText("Movies you rate collect here.")).toBeInTheDocument();
+  });
+});

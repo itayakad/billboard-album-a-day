@@ -1,4 +1,4 @@
-import type { DayEntry, GameState } from "../types";
+import type { AppState, DayEntry, GameState, MovieDay } from "../types";
 import { MAX_TRIES } from "./game";
 
 export const SITE_URL = "https://itayakad.github.io/billboard-album-a-day/";
@@ -13,13 +13,24 @@ function prevDay(date: string): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** A weekend movie day counts once its scene game is won or lost, or the movie was rated that day. */
+export const moviePlayed = (m: MovieDay | undefined, d: string, ratings?: AppState["movieRatings"]) =>
+  !!m && (m.game?.result === "won" || m.game?.result === "lost" || ratings?.[m.movieId]?.date === d);
+
 /** Days in a row played on the day itself, ending today (or yesterday, if today isn't played yet). Days
- * caught up later from the calendar (`late`) don't count. */
-export function streak(days: Record<string, DayEntry>, today: string): number {
-  const onTime = (e?: DayEntry) => played(e) && !e?.late;
-  let d = onTime(days[today]) ? today : prevDay(today);
+ * caught up later from the calendar (`late`) don't count. On weekends, playing the movie (or the album, from
+ * before movies) keeps the streak going. */
+export function streak(
+  days: Record<string, DayEntry>,
+  today: string,
+  movieDays: AppState["movieDays"] = {},
+  movieRatings?: AppState["movieRatings"],
+): number {
+  const onTime = (d: string) =>
+    (played(days[d]) && !days[d]?.late) || (moviePlayed(movieDays[d], d, movieRatings) && !movieDays[d]?.late);
+  let d = onTime(today) ? today : prevDay(today);
   let n = 0;
-  while (onTime(days[d])) {
+  while (onTime(d)) {
     n++;
     d = prevDay(d);
   }
