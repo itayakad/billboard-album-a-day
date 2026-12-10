@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { BuildError, buildItem, fromRows, loadCommunity, rankLabel } from "./community";
+import { BuildError, buildItem, fromRows, loadCommunity } from "./community";
 
 const album = { id: "x1", title: "Obscure", performer: "Someone", rank: null, releaseYear: "1999" };
 const movie = { id: "tmdb-5", title: "Heat", year: 1995 };
@@ -33,10 +33,5 @@ describe("community items", () => {
     await expect(buildItem(limited as unknown as SupabaseClient, "album", "1")).rejects.toEqual(
       new BuildError("limit"),
     );
-  });
-
-  it("labels ranked and unranked pages", () => {
-    expect(rankLabel(1412)).toBe("No. 1,412");
-    expect(rankLabel(0)).toBe("Suggested");
   });
 });

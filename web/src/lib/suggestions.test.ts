@@ -42,36 +42,18 @@ describe("submitSuggestion", () => {
 });
 
 describe("search", () => {
-  it("maps iTunes albums to hits", async () => {
-    const { routes } = await import("../test/fixtures");
-    routes["itunes.apple.com/search"] = {
-      results: [
-        {
-          collectionId: 1146195596,
-          collectionName: "Blonde",
-          artistName: "Frank Ocean",
-          releaseDate: "2016-08-20T07:00:00Z",
-          artworkUrl100: "https://art/100.jpg",
-        },
-        { wrapperType: "artist" }, // no collection: dropped
-      ],
-    };
-    const { searchItunes } = await import("./suggestions");
-    expect(await searchItunes("blonde")).toEqual([
-      { id: "1146195596", title: "Blonde", creator: "Frank Ocean", year: 2016, artwork: "https://art/100.jpg" },
-    ]);
-    expect(await searchItunes("  ")).toEqual([]);
-  });
-
-  it("searches TMDB through the tmdb-search function", async () => {
+  it("searches iTunes and TMDB through their Edge Functions", async () => {
     const invoke = vi.fn().mockResolvedValue({
       data: { results: [{ id: 949, title: "Heat", year: 1995, artwork: null }] },
       error: null,
     });
     const db = { functions: { invoke } } as unknown as SupabaseClient;
-    const { searchTmdb } = await import("./suggestions");
+    const { searchItunes, searchTmdb } = await import("./suggestions");
     expect(await searchTmdb(db, "heat")).toEqual([{ id: "949", title: "Heat", year: 1995, artwork: null }]);
-    expect(invoke).toHaveBeenCalledWith("tmdb-search", { body: { query: "heat" } });
+    expect(invoke).toHaveBeenLastCalledWith("tmdb-search", { body: { query: "heat" } });
+    await searchItunes(db, " blonde ");
+    expect(invoke).toHaveBeenLastCalledWith("itunes-search", { body: { query: "blonde" } });
+    expect(await searchItunes(db, "  ")).toEqual([]);
   });
 });
 

@@ -13,6 +13,7 @@ import {
   type SuggestionKind,
 } from "../lib/suggestions";
 import { Sheet } from "./Sheet";
+import { BuildingOverlay } from "./BuildingOverlay";
 
 interface Props {
   kind: SuggestionKind;
@@ -76,9 +77,8 @@ export function SuggestSheet({
     const q = query.trim();
     if (!q) return;
     let live = true;
-    const ctrl = new AbortController();
     const t = setTimeout(() => {
-      const run = isAlbum ? searchItunes(q, ctrl.signal) : db ? searchTmdb(db, q) : Promise.resolve([]);
+      const run = db ? (isAlbum ? searchItunes(db, q) : searchTmdb(db, q)) : Promise.resolve([]);
       run
         .then((h) => live && (setHits(h), setSearchError(false)))
         .catch(() => live && (setHits([]), setSearchError(true)));
@@ -86,7 +86,6 @@ export function SuggestSheet({
     return () => {
       live = false;
       clearTimeout(t);
-      ctrl.abort();
     };
   }, [query, signedIn, manual, picked, isAlbum, db, debounceMs]);
 
@@ -180,7 +179,7 @@ export function SuggestSheet({
             >
               {building === "building" ? "Making the page…" : "Add it"}
             </button>
-            {building === "building" && <p className="muted suggest-wait">This takes about half a minute.</p>}
+            {building === "building" && <BuildingOverlay kind={kind} />}
           </>
         ) : (
           <>

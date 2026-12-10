@@ -4,9 +4,21 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { routes } from "../test/fixtures";
 import { SuggestSheet } from "./SuggestSheet";
 
+// the search Edge Functions answer from routes (itunes-search: iTunes's own result shape, mapped like the function)
 const fakeDb = (error: unknown = null, movies: unknown[] = []) => {
   const insert = vi.fn().mockResolvedValue({ error });
-  const invoke = vi.fn().mockResolvedValue({ data: { results: movies }, error: null });
+  const invoke = vi.fn(async (fn: string) => {
+    if (fn !== "itunes-search") return { data: { results: movies }, error: null };
+    const raw = (routes["itunes.apple.com/search"] as { results: Record<string, unknown>[] }).results;
+    const results = raw.map((x) => ({
+      id: String(x.collectionId),
+      title: x.collectionName,
+      creator: x.artistName,
+      year: Number(String(x.releaseDate ?? "").slice(0, 4)) || null,
+      artwork: x.artworkUrl100 ?? null,
+    }));
+    return { data: { results }, error: null };
+  });
   return { db: { from: vi.fn(() => ({ insert })), functions: { invoke } } as unknown as SupabaseClient, insert };
 };
 
@@ -139,7 +151,9 @@ describe("SuggestSheet", () => {
     fireEvent.click(await screen.findByRole("button", { name: /Channel Orange/ }));
     expect(screen.queryByRole("button", { name: "Suggest" })).toBeNull(); // building replaces suggesting
     fireEvent.click(screen.getByRole("button", { name: "Add it" }));
+    expect(screen.getByText("Hang tight, getting the details…")).toBeInTheDocument(); // while it builds
     expect(await screen.findByText(/You've added 10 today/)).toBeInTheDocument();
+    expect(screen.queryByText("Hang tight, getting the details…")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Add it" }));
     expect(onBuild).toHaveBeenLastCalledWith(expect.objectContaining({ id: "2", title: "Channel Orange" }));
   });

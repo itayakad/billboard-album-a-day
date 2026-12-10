@@ -3,8 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 /**
  * "Can't find your album/movie? Suggest one": saved to the suggestions table
  * (supabase/migrations/20261210000000_suggestions.sql) for review by hand. Signed-in users only.
- * The form searches iTunes (albums, straight from the browser: no key) or TMDB (movies, through the
- * tmdb-search Edge Function, which keeps the key on the server) so a suggestion is a real, specific item.
+ * The form searches iTunes (albums) or TMDB (movies) through Edge Functions so a pick is a real, specific item.
  */
 
 export type SuggestionKind = "album" | "movie";
@@ -66,35 +65,18 @@ export async function submitSuggestion(db: SupabaseClient, s: Suggestion): Promi
   if (error) throw error;
 }
 
-/** iTunes album results → hits (bigger artwork, release year). */
-export function itunesHits(data: { results?: Record<string, unknown>[] }): SearchHit[] {
-  return (data.results ?? [])
-    .filter((r) => r.collectionId && r.collectionName)
-    .map((r) => ({
-      id: String(r.collectionId),
-      title: String(r.collectionName),
-      creator: r.artistName ? String(r.artistName) : undefined,
-      year: typeof r.releaseDate === "string" ? Number(r.releaseDate.slice(0, 4)) || null : null,
-      artwork: typeof r.artworkUrl100 === "string" ? r.artworkUrl100 : null,
-    }));
-}
-
-export async function searchItunes(query: string, signal?: AbortSignal): Promise<SearchHit[]> {
+/** Search through an Edge Function: itunes-search (iTunes sends iPhone browsers to the Music app instead of
+ * answering) or tmdb-search (keeps the TMDB key on the server). */
+async function searchVia(db: SupabaseClient, fn: string, query: string): Promise<SearchHit[]> {
   const q = query.trim();
   if (!q) return [];
-  const url = `https://itunes.apple.com/search?media=music&entity=album&limit=8&term=${encodeURIComponent(q)}`;
-  const r = await fetch(url, { signal });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return itunesHits(await r.json());
-}
-
-export async function searchTmdb(db: SupabaseClient, query: string): Promise<SearchHit[]> {
-  const q = query.trim();
-  if (!q) return [];
-  const { data, error } = await db.functions.invoke("tmdb-search", { body: { query: q } });
+  const { data, error } = await db.functions.invoke(fn, { body: { query: q } });
   if (error) throw error;
   return ((data as { results?: SearchHit[] })?.results ?? []).map((h) => ({ ...h, id: String(h.id) }));
 }
+
+export const searchItunes = (db: SupabaseClient, query: string) => searchVia(db, "itunes-search", query);
+export const searchTmdb = (db: SupabaseClient, query: string) => searchVia(db, "tmdb-search", query);
 
 export const foldTitle = (s: string) =>
   s

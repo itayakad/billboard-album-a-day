@@ -5675,3 +5675,61 @@ main > * {
   margin: 0;
   font-size: 14px;
 }
+
+/* Building a listener's pick (BuildingOverlay): the screen dims behind, and the logo wave fills in cold to
+   hot over ~30s as a progress bar (it eases toward the end and waits there until the page is ready) */
+.building {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: var(--app-h, 100dvh);
+  padding: 0 32px;
+  background: rgba(2, 3, 26, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: building-in 0.25s ease-out;
+}
+.building-title {
+  margin: 0;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+.building-mark {
+  width: min(60vw, 240px);
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(255, 110, 30, 0.35));
+}
+.building-mark .hw-wave {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: building-fill 32s cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
+}
+.building-step {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 15px;
+  animation: building-in 0.4s ease-out;
+}
+@keyframes building-fill {
+  to {
+    stroke-dashoffset: 0.06;
+  }
+}
+@keyframes building-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .building-mark .hw-wave {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

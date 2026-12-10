@@ -6,7 +6,8 @@ import { MovieDetail } from "./components/MovieDetail";
 import { MovieCatalog } from "./components/MovieCatalog";
 import { SuggestSheet } from "./components/SuggestSheet";
 import type { SuggestionKind } from "./lib/suggestions";
-import { buildItem, loadCommunity, rankLabel, type Community } from "./lib/community";
+import { buildItem, loadCommunity, type Community } from "./lib/community";
+import { RankTitle } from "./components/RankTitle";
 import { MovieResultSheet } from "./components/MovieResultSheet";
 import { SCENES, loadMovieTitles, loadMovies, movieForDate, movieShareText } from "./lib/movies";
 import { albumForDate, dayNumber, today } from "./lib/schedule";
@@ -475,8 +476,7 @@ export default function App() {
                   </svg>
                 </button>
                 <span className="date rank-title" key={catalogMovie}>
-                  {rankLabel(viewedMovie?.rank)}{" "}
-                  {!viewedMovie?.community && <span className="rank-of">of {movies.length}</span>}
+                  <RankTitle item={viewedMovie} total={movies.length} />
                 </span>
               </>
             ) : tab === "catalog" && viewingCatalogAlbum ? (
@@ -498,8 +498,7 @@ export default function App() {
                   </svg>
                 </button>
                 <span className="date rank-title" key={catalogAlbum}>
-                  {rankLabel(shownAlbum?.rank)}{" "}
-                  {!shownAlbum?.community && <span className="rank-of">of {albums.length}</span>}
+                  <RankTitle item={shownAlbum} total={albums.length} />
                 </span>
               </>
             ) : tab === "collection" || tab === "catalog" || tab === "movies" ? (

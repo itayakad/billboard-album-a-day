@@ -53,5 +53,5 @@ export async function buildItem(db: SupabaseClient, kind: "album" | "movie", sou
   return fromRows([{ kind, data: item }])[kind === "album" ? "albums" : "movies"][0];
 }
 
-/** The page title for an item opened from a list: its rank, or "Suggested" if it never ranked. */
-export const rankLabel = (rank: number | undefined | null) => (rank ? `No. ${rank.toLocaleString()}` : "Suggested");
+/** The page title for a community item, in place of "No. N of 1000". */
+export const FAN_PICK = "Fan Pick";

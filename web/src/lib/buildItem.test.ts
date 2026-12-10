@@ -10,6 +10,7 @@ import {
   shrink,
   titleVariants,
 } from "../../../supabase/functions/_shared/chart";
+import { countAwards } from "../../../supabase/functions/_shared/awards";
 import { clean, fill, isAlbumArticle, isArtistArticle, usable } from "../../../supabase/functions/_shared/blurb";
 
 describe("build-item chart helpers", () => {
@@ -84,5 +85,20 @@ describe("build-item blurb helpers", () => {
     expect(isAlbumArticle(album, "Rumours", "Fleetwood Mac", "Rumours (album)")).toBe(true);
     expect(isArtistArticle(band)).toBe(true);
     expect(isAlbumArticle(band, "Rumours", "Fleetwood Mac", "Fleetwood Mac")).toBe(false);
+  });
+});
+
+describe("build-item awards", () => {
+  it("counts wins like movie_awards.py: the big groups once each, and the Oscars among them", () => {
+    expect(countAwards(["Cannes Best Director Award"])).toEqual({ awards: 0, oscars: 0 });
+    expect(
+      countAwards([
+        "Academy Award for Best Supporting Actor",
+        "Academy Award for Best Sound Editing",
+        "BAFTA Award for Best Supporting Actor",
+        "Academy Award for Best Supporting Actor",
+        "Saturn Award",
+      ]),
+    ).toEqual({ awards: 3, oscars: 2 });
   });
 });

@@ -5,6 +5,7 @@
 // POST { kind: "album" | "movie", sourceId } → { item }. Google-signed-in users only; 10 new pages a day each.
 // Secrets: GEMINI_API_KEY, TMDB_API_KEY (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are built in).
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { AWARDS_QUERY, countAwards } from "../_shared/awards.ts";
 import { albumId, chartRun, chartStats, titleVariants, type Week } from "../_shared/chart.ts";
 import { ALBUM_PROMPT, MOVIE_PROMPT, clean, fill, isAlbumArticle, isOtherArticle, usable, wikiNorm } from "../_shared/blurb.ts";
 
@@ -210,6 +211,7 @@ async function buildAlbum(db: SupabaseClient, sourceId: string) {
     id,
     community: true,
     rank: r?.rank ?? null,
+    rankOf: r ? await rankOf(db, "album_rankings") : undefined,
     title,
     performer,
     peak: stats?.peak ?? r?.peak ?? null,
@@ -232,6 +234,24 @@ async function buildAlbum(db: SupabaseClient, sourceId: string) {
 }
 
 // ---------- Movies ----------
+
+/** Awards from Wikidata (null if it can't be reached, so the page shows "–" rather than a wrong 0). */
+async function movieAwards(imdbId: string | null) {
+  if (!imdbId || !/^tt\d+$/.test(imdbId)) return { awards: null, oscars: null };
+  try {
+    const q = new URLSearchParams({ query: AWARDS_QUERY.replace("%s", imdbId), format: "json" });
+    const d = await getJson(`https://query.wikidata.org/sparql?${q}`, { headers: UA });
+    return countAwards((d.results?.bindings ?? []).map((b: { awardLabel: { value: string } }) => b.awardLabel.value));
+  } catch {
+    return { awards: null, oscars: null };
+  }
+}
+
+/** How many items a ranking table holds ("No. 912 of 8,676"). */
+async function rankOf(db: SupabaseClient, table: string) {
+  const { count } = await db.from(table).select("rank", { count: "exact", head: true });
+  return count ?? undefined;
+}
 
 async function tmdb(path: string, params: Record<string, string> = {}) {
   const key = Deno.env.get("TMDB_API_KEY") ?? "";
@@ -262,6 +282,7 @@ async function buildMovie(db: SupabaseClient, sourceId: string) {
     vids.find((v: { type: string }) => v.type === "Trailer") ??
     vids.find((v: { type: string }) => v.type === "Teaser");
   const [context, source] = await movieContext(m.title, year);
+  const { awards, oscars } = await movieAwards(m.imdb_id ?? null);
   const blurb = await gemini(
     fill(MOVIE_PROMPT, {
       title: m.title,
@@ -275,6 +296,7 @@ async function buildMovie(db: SupabaseClient, sourceId: string) {
     id: r?.film_id ?? `tmdb-${m.id}`,
     community: true,
     rank: r?.rank ?? undefined,
+    rankOf: r ? await rankOf(db, "movie_rankings") : undefined,
     title: m.title,
     year,
     poster: m.poster_path ? `https://image.tmdb.org/t/p/w500${m.poster_path}` : null,
@@ -285,6 +307,8 @@ async function buildMovie(db: SupabaseClient, sourceId: string) {
     boxOffice: r?.boxoffice_adj ?? null,
     critic: r?.critic ?? null,
     audience: r?.audience ?? null,
+    awards,
+    oscars,
     blurb: blurb ?? undefined,
     blurbSource: source,
     trailer: trailer ? `https://www.youtube.com/watch?v=${trailer.key}` : null,

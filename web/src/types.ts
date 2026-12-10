@@ -29,6 +29,8 @@ export interface Album {
   runtime?: number | null;
   /** Built on demand from a listener's suggestion (community_items; rank 0 if it never ranked). */
   community?: boolean;
+  /** Community pages: how many albums the ranking holds ("No. 1,412 of 22,840"). */
+  rankOf?: number;
 }
 
 /** A movie: the weekend pick (movies.json, from scripts/build_movie_data.py; TMDB images). */
@@ -63,6 +65,8 @@ export interface Movie {
   trailer?: string | null;
   /** Built on demand from a listener's suggestion (community_items). */
   community?: boolean;
+  /** Community pages: how many movies the ranking holds ("No. 912 of 8,676"). */
+  rankOf?: number;
 }
 
 /** A catalogue movie in the guess search (movie_titles.json). */
