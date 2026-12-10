@@ -47,4 +47,14 @@ describe("MovieCatalog", () => {
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
     expect(screen.getByText(/No movies match/)).toBeInTheDocument();
   });
+
+  it("offers to suggest a movie at the end of the list, with the search text", () => {
+    const onSuggest = vi.fn();
+    const { container } = render(<MovieCatalog movies={MOVIES} onOpen={() => {}} onSuggest={onSuggest} />);
+    const btn = screen.getByRole("button", { name: /Can't find your movie\? Suggest one/ });
+    expect(container.querySelector(".catalog-scroll")!.lastElementChild).toBe(btn);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
+    fireEvent.click(screen.getByRole("button", { name: /Suggest one/ }));
+    expect(onSuggest).toHaveBeenCalledWith("zzz");
+  });
 });

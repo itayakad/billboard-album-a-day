@@ -5533,3 +5533,131 @@ main > * {
 .collection .coverflow.cf-posters {
   --cf-w: calc(min(44vw, 260px, calc(var(--fit-h) * 0.45)) * 2 / 3);
 }
+
+/* "Can't find your album/movie? Suggest one" at the end of All Albums / All Movies, and its sheet */
+.catalog-suggest {
+  display: block;
+  width: 100%;
+  margin: 8px 0 calc(24px + env(safe-area-inset-bottom));
+  padding: 16px;
+  background: none;
+  border: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  font-size: 15px;
+  text-align: center;
+  cursor: pointer;
+}
+.catalog-suggest strong {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.suggest {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.suggest label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.suggest input,
+.suggest textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px; /* 16px+ keeps iOS from zooming in on focus */
+  font-weight: 400;
+  resize: none;
+}
+.suggest .suggest-send {
+  margin: 4px auto 0;
+  justify-content: center;
+  min-width: 140px;
+}
+.suggest-done {
+  text-align: center;
+  font-size: 17px;
+  margin: 8px 0;
+}
+.suggest-error {
+  color: #ff8a80;
+  margin: 0;
+  font-size: 14px;
+}
+/* Suggest sheet search: results like All Albums rows, picked item, links */
+.suggest .suggest-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.suggest-hits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+.suggest-hit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.suggest-hit.picked {
+  border-bottom: 0;
+  cursor: default;
+}
+.suggest-art {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #26282d;
+}
+.suggest-art.poster {
+  height: 72px;
+}
+.suggest-here {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+.suggest-link {
+  align-self: center;
+  background: none;
+  border: 0;
+  padding: 6px;
+  color: rgba(255, 255, 255, 0.8);
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

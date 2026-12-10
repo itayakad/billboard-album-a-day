@@ -7,7 +7,16 @@ const SORT_LABEL: Record<CatalogSort, string> = { rank: "Rank", title: "Title", 
 const PAGE = 60;
 
 /** The full catalogue: search, sort, and open any album's page. */
-export function Catalog({ albums, onOpen }: { albums: Album[]; onOpen: (albumId: string) => void }) {
+export function Catalog({
+  albums,
+  onOpen,
+  onSuggest,
+}: {
+  albums: Album[];
+  onOpen: (albumId: string) => void;
+  /** "Can't find your album? Suggest one" at the end of the list (with the search text). */
+  onSuggest?: (query: string) => void;
+}) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<CatalogSort>("rank");
   const [shown, setShown] = useState(PAGE);
@@ -74,6 +83,11 @@ export function Catalog({ albums, onOpen }: { albums: Album[]; onOpen: (albumId:
         {shown < hits.length && (
           <button className="catalog-more" onClick={() => setShown((n) => n + PAGE * 2)}>
             Show more
+          </button>
+        )}
+        {onSuggest && shown >= hits.length && (
+          <button className="catalog-suggest" onClick={() => onSuggest(query)}>
+            Can't find your album? <strong>Suggest one</strong>
           </button>
         )}
       </div>

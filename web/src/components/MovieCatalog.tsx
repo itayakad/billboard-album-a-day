@@ -7,7 +7,16 @@ const SORT_LABEL: Record<MovieSort, string> = { rank: "Rank", title: "Title", di
 const PAGE = 60;
 
 /** All Movies: the movie catalogue, like All Albums — search, sort, and open any movie's page. */
-export function MovieCatalog({ movies, onOpen }: { movies: Movie[]; onOpen: (movieId: string) => void }) {
+export function MovieCatalog({
+  movies,
+  onOpen,
+  onSuggest,
+}: {
+  movies: Movie[];
+  onOpen: (movieId: string) => void;
+  /** "Can't find your movie? Suggest one" at the end of the list (with the search text). */
+  onSuggest?: (query: string) => void;
+}) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<MovieSort>("rank");
   const [shown, setShown] = useState(PAGE);
@@ -72,6 +81,11 @@ export function MovieCatalog({ movies, onOpen }: { movies: Movie[]; onOpen: (mov
         {shown < hits.length && (
           <button className="catalog-more" onClick={() => setShown((n) => n + PAGE * 2)}>
             Show more
+          </button>
+        )}
+        {onSuggest && shown >= hits.length && (
+          <button className="catalog-suggest" onClick={() => onSuggest(query)}>
+            Can't find your movie? <strong>Suggest one</strong>
           </button>
         )}
       </div>

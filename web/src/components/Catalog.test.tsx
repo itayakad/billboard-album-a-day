@@ -43,4 +43,14 @@ describe("Catalog", () => {
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
     expect(screen.getByText(/No albums match/)).toBeInTheDocument();
   });
+
+  it("offers to suggest a album at the end of the list, with the search text", () => {
+    const onSuggest = vi.fn();
+    const { container } = render(<Catalog albums={ALBUMS} onOpen={() => {}} onSuggest={onSuggest} />);
+    const btn = screen.getByRole("button", { name: /Can't find your album\? Suggest one/ });
+    expect(container.querySelector(".catalog-scroll")!.lastElementChild).toBe(btn);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
+    fireEvent.click(screen.getByRole("button", { name: /Suggest one/ }));
+    expect(onSuggest).toHaveBeenCalledWith("zzz");
+  });
 });

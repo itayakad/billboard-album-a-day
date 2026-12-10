@@ -4,6 +4,8 @@ import type { Album, AppState, Media, Movie, MovieTitle } from "./types";
 import { SceneGame } from "./components/SceneGame";
 import { MovieDetail } from "./components/MovieDetail";
 import { MovieCatalog } from "./components/MovieCatalog";
+import { SuggestSheet } from "./components/SuggestSheet";
+import type { SuggestionKind } from "./lib/suggestions";
 import { MovieResultSheet } from "./components/MovieResultSheet";
 import { SCENES, loadMovieTitles, loadMovies, movieForDate, movieShareText } from "./lib/movies";
 import { albumForDate, dayNumber, today } from "./lib/schedule";
@@ -96,6 +98,8 @@ export default function App() {
   // An album opened from All Albums (the list stays mounted underneath so search and scroll survive).
   // a movie opened from All Movies or Profile, shown over that screen
   const [catalogMovie, setCatalogMovie] = useState<string | null>(null);
+  // "Suggest an album/movie" from the bottom of All Albums / All Movies (with the search text)
+  const [suggest, setSuggest] = useState<{ kind: SuggestionKind; query: string } | null>(null);
   const [catalogAlbum, setCatalogAlbum] = useState<string | null>(() => linkedAlbum());
   // drop ?album= once it's been opened, so a reload lands on Today
   useEffect(() => {
@@ -641,12 +645,20 @@ export default function App() {
           )}
           {tab === "catalog" && (
             <div hidden={viewingCatalogAlbum}>
-              <Catalog albums={albums} onOpen={openCatalogAlbum} />
+              <Catalog
+                albums={albums}
+                onOpen={openCatalogAlbum}
+                onSuggest={(query) => setSuggest({ kind: "album", query })}
+              />
             </div>
           )}
           {tab === "movies" && (
             <div hidden={viewingMovie}>
-              <MovieCatalog movies={movies} onOpen={openMovie} />
+              <MovieCatalog
+                movies={movies}
+                onOpen={openMovie}
+                onSuggest={(query) => setSuggest({ kind: "movie", query })}
+              />
             </div>
           )}
           {viewedMovie && (
@@ -740,6 +752,35 @@ export default function App() {
             onChange={() => countComments(commentsFor)}
             theme={state.backdrop}
             vars={albumTheme(colors)}
+          />
+        )}
+        {suggest && (
+          <SuggestSheet
+            kind={suggest.kind}
+            initialTitle={suggest.query}
+            signedIn={!!account && !account.anonymous}
+            db={db}
+            items={
+              suggest.kind === "album"
+                ? (albums ?? []).map((a) => ({
+                    id: a.id,
+                    title: a.title,
+                    creator: a.performer,
+                    year: a.releaseYear,
+                    rank: a.rank,
+                  }))
+                : movies.map((m) => ({ id: m.id, title: m.title, creator: m.director, year: m.year, rank: m.rank }))
+            }
+            onOpenExisting={(id) => {
+              setSuggest(null);
+              if (suggest.kind === "album") openCatalogAlbum(id);
+              else openMovie(id);
+            }}
+            onSignIn={() => {
+              setSuggest(null);
+              setTab("account");
+            }}
+            onClose={() => setSuggest(null)}
           />
         )}
         {calOpen && (
