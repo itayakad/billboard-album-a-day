@@ -26,6 +26,8 @@ interface Props {
   onAllAlbums: () => void;
   onAllMovies?: () => void;
   onSettings: () => void;
+  /** Open the calendar (left of Settings). */
+  onCalendar?: () => void;
 }
 
 /** The Customize sheet, on its Backdrop or Favorites (GOATs) tab; slot = the GOAT spot being filled. */
@@ -54,6 +56,7 @@ export function Collection({
   onAllAlbums,
   onAllMovies,
   onSettings,
+  onCalendar,
 }: Props) {
   const isMovies = media === "movies";
   const movieById = useMemo(() => new Map(movies.map((m) => [m.id, m])), [movies]);
@@ -184,6 +187,11 @@ export function Collection({
         <button className="all-albums-btn" onClick={() => setOpen({ tab: "backdrop", slot: firstEmpty })}>
           Customize
         </button>
+        {onCalendar && (
+          <button className="all-albums-btn settings-btn" aria-label="Calendar" onClick={onCalendar}>
+            <NavIcon kind="calendar" />
+          </button>
+        )}
         <button className="all-albums-btn settings-btn" aria-label="Settings" onClick={onSettings}>
           <NavIcon kind="settings" />
         </button>

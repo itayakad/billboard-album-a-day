@@ -62,31 +62,24 @@ describe("AlbumDetail", () => {
     expect(right).toContainElement(screen.getByRole("button", { name: "Comments" }));
   });
 
-  it("puts Restore where Shuffle was, keeping Share, once shuffled", () => {
+  it("keeps Shuffle (no restore) in the row: share, clear | comments, shuffle", () => {
     render(
       <AlbumDetail
         album={album()}
         provider="spotify"
         onRate={() => {}}
-        onRestore={() => {}}
+        onShuffle={() => {}}
         onClear={() => {}}
         onShare={async () => "copied" as const}
       />,
     );
     const order = [...document.querySelectorAll(".title-row button")].map((b) => b.getAttribute("aria-label"));
-    expect(order).toEqual(["Share", "Clear rating", "Comments", "Restore the album of the day"]);
+    expect(order).toEqual(["Share", "Clear rating", "Comments", "Shuffle to a different genre"]);
   });
 
   it("disables Clear rating when there's no rating", () => {
     render(
-      <AlbumDetail
-        album={album()}
-        provider="spotify"
-
-        onRate={() => {}}
-        onShuffle={() => {}}
-        onClear={() => {}}
-      />,
+      <AlbumDetail album={album()} provider="spotify" onRate={() => {}} onShuffle={() => {}} onClear={() => {}} />,
     );
     expect(screen.getByRole("button", { name: "Clear rating" })).toBeDisabled();
   });

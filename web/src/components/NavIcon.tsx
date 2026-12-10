@@ -2,7 +2,7 @@
  * Top-bar and Settings icons: profile on Today, Today (the soundwave logo) everywhere else, gear for
  * Settings, and the Profile screen's albums/movies switch (music note / film).
  */
-export function NavIcon({ kind }: { kind: "today" | "profile" | "settings" | "music" | "movie" }) {
+export function NavIcon({ kind }: { kind: "today" | "profile" | "settings" | "music" | "movie" | "calendar" }) {
   const p = {
     width: 20,
     height: 20,
@@ -14,6 +14,13 @@ export function NavIcon({ kind }: { kind: "today" | "profile" | "settings" | "mu
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
   };
+  if (kind === "calendar")
+    return (
+      <svg {...p}>
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M3 10h18M8 3v4M16 3v4" />
+      </svg>
+    );
   if (kind === "today")
     // the app logo (a soundwave: rounded bars, tallest in the middle) in the line-icon style
     return (

@@ -22,6 +22,7 @@ function setup(state: AppState = STATE) {
     onBackdrop: vi.fn(),
     onAllAlbums: vi.fn(),
     onSettings: vi.fn(),
+    onCalendar: vi.fn(),
   };
   const r = render(<Collection state={state} byId={byId} todayDate="2026-12-04" {...props} />);
   return { ...r, ...props };
@@ -55,14 +56,16 @@ describe("Collection", () => {
     expect(onOpen).toHaveBeenCalledWith("a1");
   });
 
-  it("orders the buttons All Albums, Customize, Settings gear", () => {
-    const { onSettings, container } = setup();
+  it("orders the buttons All Albums, Customize, Calendar, Settings gear", () => {
+    const { onSettings, onCalendar, container } = setup();
+    fireEvent.click(screen.getByRole("button", { name: "Calendar" }));
+    expect(onCalendar).toHaveBeenCalled();
     const gear = screen.getByRole("button", { name: "Settings" });
     expect(
       [...container.querySelectorAll(".col-buttons > button")].map(
         (b) => b.textContent || b.getAttribute("aria-label"),
       ),
-    ).toEqual(["All Albums", "Customize", "Settings"]);
+    ).toEqual(["All Albums", "Customize", "Calendar", "Settings"]);
     fireEvent.click(gear);
     expect(onSettings).toHaveBeenCalled();
   });

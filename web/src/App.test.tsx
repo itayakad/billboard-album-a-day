@@ -73,7 +73,10 @@ describe("App", () => {
     await screen.findByRole("heading", { name: "Loose" });
     fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     expect(container.querySelector(".topbar .date")).toHaveTextContent("Profile");
-    expect(screen.queryByRole("button", { name: "Calendar" })).toBeNull();
+    expect(container.querySelector(".topbar .cal-btn[aria-label='Calendar']")).toBeNull(); // calendar is in the page
+    fireEvent.click(screen.getByRole("button", { name: "Calendar" })); // left of Settings
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.getByRole("button", { name: "All Albums" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Showing albums/ }));
     // movies: two empty poster spots, no mountains, no All Albums
@@ -368,9 +371,15 @@ describe("App", () => {
       expect(s.days["2026-12-03"]).toMatchObject({ albumId: "a2", shuffle: { shownId: id, seen: [id] } });
       expect(s.days["2026-12-03"].heat).toBeUndefined();
     });
-    fireEvent.click(screen.getByRole("button", { name: "Restore the album of the day" }));
+    // shuffle stays shuffle; undo takes the calendar's place in the top bar
+    expect(screen.getByRole("button", { name: "Shuffle to a different genre" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Calendar" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Shuffle to a different genre" }));
+    await screen.findByRole("heading", { name: /Tattoo You|Tragic Kingdom/ });
+    fireEvent.click(screen.getByRole("button", { name: "Undo shuffle" }));
     expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Restore the album of the day" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Undo shuffle" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Calendar" })).toBeInTheDocument();
   });
 
   it("doesn't offer Shuffle until the game is done", async () => {

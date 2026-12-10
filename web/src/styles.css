@@ -5513,3 +5513,17 @@ main > * {
 .set-credit a {
   color: inherit;
 }
+
+/* Profile button row with the calendar added (All, Customize, calendar, gear): the pills share what's left
+   so the row fits an iPhone SE without spilling off the sides */
+.col-buttons {
+  padding: 0 16px;
+  gap: 8px;
+}
+.col-buttons .all-albums-btn:not(.settings-btn) {
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 0;
+  padding-left: 12px;
+  padding-right: 12px;
+}
