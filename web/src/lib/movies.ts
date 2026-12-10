@@ -79,3 +79,24 @@ export function formatMoney(n: number): string {
   if (n >= 1e6) return `$${Math.round(n / 1e6)}M`;
   return `$${Math.round(n / 1e3)}K`;
 }
+
+export type MovieSort = "rank" | "title" | "director" | "year";
+
+const foldText = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+/** The movie catalogue filtered by a search over title, director, genre and year, then sorted. */
+export function filterMovies(movies: Movie[], query: string, sort: MovieSort = "rank"): Movie[] {
+  const words = foldText(query).split(/\s+/).filter(Boolean);
+  const hits = movies.filter((m) => {
+    const hay = foldText(`${m.title} ${m.director ?? ""} ${m.genre ?? ""} ${m.year}`);
+    return words.every((w) => hay.includes(w));
+  });
+  const rank = (m: Movie) => m.rank ?? Infinity;
+  const by: Record<MovieSort, (a: Movie, b: Movie) => number> = {
+    rank: (a, b) => rank(a) - rank(b),
+    title: (a, b) => a.title.localeCompare(b.title),
+    director: (a, b) => (a.director ?? "").localeCompare(b.director ?? "") || rank(a) - rank(b),
+    year: (a, b) => a.year - b.year || rank(a) - rank(b),
+  };
+  return hits.sort(by[sort]);
+}

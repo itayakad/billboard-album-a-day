@@ -24,6 +24,7 @@ interface Props {
   onMovieRushmore?: (slots: (string | null)[]) => void;
   onBackdrop: (id: BackdropId) => void;
   onAllAlbums: () => void;
+  onAllMovies?: () => void;
   onSettings: () => void;
 }
 
@@ -51,6 +52,7 @@ export function Collection({
   onMovieRushmore,
   onBackdrop,
   onAllAlbums,
+  onAllMovies,
   onSettings,
 }: Props) {
   const isMovies = media === "movies";
@@ -170,9 +172,8 @@ export function Collection({
       )}
 
       <div className="col-buttons">
-        {/* All Movies: shown but off until there's a movie catalogue page */}
         {isMovies ? (
-          <button className="all-albums-btn" disabled>
+          <button className="all-albums-btn" onClick={onAllMovies} disabled={!onAllMovies}>
             All Movies
           </button>
         ) : (

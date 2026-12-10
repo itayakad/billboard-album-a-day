@@ -114,7 +114,7 @@ export function CalendarSheet({
             }
             const movie = movieForDate(movies, d);
             if (movie) {
-              const md = movieDays[d];
+              const md = movieDays[d]?.movieId === movie.id ? movieDays[d] : undefined;
               const rated = movieRatings[movie.id] !== undefined;
               const mState = rated ? "rated" : md ? "seen" : "missed";
               const done = rated || md?.game?.result === "won" || md?.game?.result === "lost";

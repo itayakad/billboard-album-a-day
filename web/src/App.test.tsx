@@ -178,6 +178,27 @@ describe("App", () => {
     expect(document.querySelector(".collection")).not.toBeNull();
   });
 
+  it("opens All Movies from Profile, opens a movie and goes back", async () => {
+    routes["movies.json"] = MOVIES;
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
+    fireEvent.click(screen.getByRole("button", { name: /switch to movies/ }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "All Movies" })).toBeEnabled());
+    fireEvent.click(screen.getByRole("button", { name: "All Movies" }));
+    expect(screen.getByRole("searchbox", { name: "Search movies" })).toBeInTheDocument();
+    await screen.findByText("All 1 Movies");
+    fireEvent.click(screen.getByRole("button", { name: /The Dark Knight/ }));
+    expect(screen.getByRole("button", { name: "Back to all movies" })).toBeInTheDocument();
+    expect(document.querySelector(".rank-title")).toHaveTextContent("No. 1 of 1");
+    fireEvent.click(screen.getByRole("button", { name: "Back to all movies" }));
+    expect(screen.getByRole("searchbox", { name: "Search movies" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
+    expect(document.querySelector(".collection")).not.toBeNull();
+    delete routes["movies.json"];
+  });
+
   it("saves the Mount Rushmore and backdrop", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     render(<App />);

@@ -11,6 +11,7 @@ file grows as tmdb_media.py runs. Order = catalogue rank.
 
 import json
 import math
+import random
 from pathlib import Path
 
 import pandas as pd
@@ -85,6 +86,9 @@ def titles(catalogue: pd.DataFrame) -> list[dict]:
     return [{"id": f, "title": t, "year": int(y)} for f, t, y in catalogue[["film_id", "title", "year"]].values]
 
 
+SEED = 20261209  # fixed shuffle seed for the weekend order
+
+
 def main() -> None:
     media_path = MOVIES / "media.json"
     media = json.loads(media_path.read_text()) if media_path.exists() else {}
@@ -93,6 +97,8 @@ def main() -> None:
     blurbs = json.loads(blurbs_path.read_text()) if blurbs_path.exists() else {}
     awards = load_awards(MOVIES)
     movies = build(cat, pd.read_csv(MOVIES / "rankings.csv"), media, blurbs, awards)
+    # weekend order: a fixed shuffle (like the albums) so the schedule never hints at the ranking
+    random.Random(SEED).shuffle(movies)
     OUT.write_text(json.dumps(movies, ensure_ascii=False, indent=1) + "\n")
     TITLES.write_text(json.dumps(titles(cat), ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"{len(movies)} movies -> {OUT.relative_to(ROOT)}")

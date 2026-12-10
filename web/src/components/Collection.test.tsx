@@ -199,7 +199,7 @@ describe("Collection, movies", () => {
     expect(container.querySelector(".rm-peak")).toBeNull();
   });
 
-  it("shows All Movies in place of All Albums, disabled for now", () => {
+  it("shows All Movies in place of All Albums (off without a handler)", () => {
     setupMovies();
     expect(screen.getByRole("button", { name: "All Movies" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "All Albums" })).toBeNull();

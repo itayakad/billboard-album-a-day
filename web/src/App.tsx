@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSPro
 import type { Album, AppState, Media, Movie, MovieTitle } from "./types";
 import { SceneGame } from "./components/SceneGame";
 import { MovieDetail } from "./components/MovieDetail";
+import { MovieCatalog } from "./components/MovieCatalog";
 import { MovieResultSheet } from "./components/MovieResultSheet";
 import { SCENES, loadMovieTitles, loadMovies, movieForDate, movieShareText } from "./lib/movies";
 import { albumForDate, dayNumber, today } from "./lib/schedule";
@@ -36,12 +37,13 @@ import { historyIds, pickShuffle } from "./lib/shuffle";
 import { SITE_URL, albumShareText, linkedAlbum, moviePlayed, played, share, shareText, streak } from "./lib/share";
 import { monthDay } from "./lib/calendar";
 
-type Tab = "today" | "collection" | "catalog" | "account";
+type Tab = "today" | "collection" | "catalog" | "movies" | "account";
 
 const TAB_LABEL: Record<Tab, string> = {
   today: "Today",
   collection: "Profile",
   catalog: "All Albums",
+  movies: "All Movies",
   account: "Account",
 };
 
@@ -92,6 +94,8 @@ export default function App() {
   // The weekend day whose scene game just ended here: its result sheet is open.
   const [movieResultFor, setMovieResultFor] = useState<string | null>(null);
   // An album opened from All Albums (the list stays mounted underneath so search and scroll survive).
+  // a movie opened from All Movies or Profile, shown over that screen
+  const [catalogMovie, setCatalogMovie] = useState<string | null>(null);
   const [catalogAlbum, setCatalogAlbum] = useState<string | null>(() => linkedAlbum());
   // drop ?album= once it's been opened, so a reload lands on Today
   useEffect(() => {
@@ -202,11 +206,14 @@ export default function App() {
   const shownAlbum = shownAlbumId ? byId.get(shownAlbumId) : undefined;
   // The background takes the album's colors during the snippet game too (the user chose this over hiding them).
   const colors = shownAlbum?.colors;
+  const viewingMovie = (tab === "movies" || tab === "collection") && catalogMovie !== null;
   const albumView = tab === "today" || viewingCatalogAlbum;
   // On Collection, All Albums, Settings and Account, the chosen backdrop's sky fills the page (and themes
   // menus and buttons). The page draws under the translucent status bar, so it colors that area too.
   const collectionSky =
-    (tab === "collection" || tab === "catalog" || tab === "account") && !viewingCatalogAlbum
+    (tab === "collection" || tab === "catalog" || tab === "account" || tab === "movies") &&
+    !viewingCatalogAlbum &&
+    !viewingMovie
       ? (state.backdrop ?? "sunset")
       : null;
   // the color at the top of this screen, for iOS's fade under the status bar (lib/pageColor.ts)
@@ -330,6 +337,15 @@ export default function App() {
     listScroll.current = listScroller()?.scrollTop ?? 0;
     setCatalogAlbum(id);
   };
+  const viewedMovie = viewingMovie ? movies.find((m) => m.id === catalogMovie) : undefined;
+  const openMovie = (id: string) => {
+    listScroll.current = listScroller()?.scrollTop ?? 0;
+    setCatalogMovie(id);
+  };
+  const closeMovie = () => {
+    setCatalogMovie(null);
+    requestAnimationFrame(() => listScroller()?.scrollTo?.({ top: listScroll.current }));
+  };
   const closeCatalogAlbum = () => {
     setCatalogAlbum(null);
     requestAnimationFrame(() => listScroller()?.scrollTo?.({ top: listScroll.current }));
@@ -339,12 +355,15 @@ export default function App() {
 
   // Weekends: the day's movie (and its scene game) replaces the album on Today.
   const movie = tab === "today" ? movieForDate(movies, shownDate) : null;
-  const movieDay = movie ? state.movieDays?.[shownDate] : undefined;
+  // a saved game for a different movie (the weekend order was reshuffled) doesn't carry over
+  const savedMovieDay = movie ? state.movieDays?.[shownDate] : undefined;
+  const movieDay = savedMovieDay?.movieId === movie?.id ? savedMovieDay : undefined;
   const movieRating = movie ? state.movieRatings?.[movie.id] : undefined;
   const showSceneGame = !!movie?.stills?.length && movieRating === undefined && !movieDay?.game?.result;
   const setMovieGame = (d: string, movieId: string, f: (g: GameState) => GameState) =>
     setState((s) => {
-      const e = s.movieDays?.[d] ?? { movieId };
+      const saved = s.movieDays?.[d];
+      const e = saved?.movieId === movieId ? saved : { movieId };
       // a past weekend finished for the first time now (from the calendar) is late, as for albums
       const late = d !== date && !moviePlayed(e, d, s.movieRatings) ? { late: true } : {};
       return { ...s, movieDays: { ...s.movieDays, [d]: { ...e, ...late, game: f(e.game ?? newGame()) } } };
@@ -389,6 +408,32 @@ export default function App() {
                 <CalendarButton onClick={() => setCalOpen(true)} />
                 <FitDate key={shownDate} date={shownDate} />
               </>
+            ) : viewingMovie ? (
+              // a movie opened from All Movies or Profile: back on the left, its rank centered
+              <>
+                <button
+                  className="cal-btn"
+                  aria-label={tab === "movies" ? "Back to all movies" : "Back to profile"}
+                  onClick={() => closeMovie()}
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <span className="date rank-title" key={catalogMovie}>
+                  No. {viewedMovie?.rank} <span className="rank-of">of {movies.length}</span>
+                </span>
+              </>
             ) : tab === "catalog" && viewingCatalogAlbum ? (
               // an album opened from All Albums: back to the list on the left, its rank centered
               <>
@@ -411,7 +456,7 @@ export default function App() {
                   No. {shownAlbum?.rank} <span className="rank-of">of {albums.length}</span>
                 </span>
               </>
-            ) : tab === "collection" || tab === "catalog" ? (
+            ) : tab === "collection" || tab === "catalog" || tab === "movies" ? (
               // like Today (an album opened from Your Albums too): calendar on the left, title centered between the
               // two buttons. On Profile itself the left button switches between albums and movies instead.
               <>
@@ -431,9 +476,11 @@ export default function App() {
                 <span className="date" key={tab}>
                   {tab === "catalog"
                     ? `All ${albums.length} Albums`
-                    : viewingCatalogAlbum
-                      ? "Your Albums"
-                      : TAB_LABEL[tab]}
+                    : tab === "movies"
+                      ? `All ${movies.length} Movies`
+                      : viewingCatalogAlbum
+                        ? "Your Albums"
+                        : TAB_LABEL[tab]}
                 </span>
               </>
             ) : (
@@ -442,14 +489,16 @@ export default function App() {
               </span>
             )}
           </div>
-          {tab === "today" || tab === "catalog" || viewingCatalogAlbum ? (
+          {tab === "today" || tab === "catalog" || tab === "movies" || viewingCatalogAlbum || viewingMovie ? (
             // Today → Profile; All Albums and an album opened from Profile → back to Profile
             <button
               key="profile"
               className="menu-btn nav-btn"
               aria-label="Profile"
               onClick={() =>
-                tab === "collection" ? closeCatalogAlbum() : (setTab("collection"), setCatalogAlbum(null))
+                tab === "collection"
+                  ? (closeCatalogAlbum(), closeMovie())
+                  : (setTab("collection"), setCatalogAlbum(null), setCatalogMovie(null))
               }
             >
               <NavIcon kind="profile" />
@@ -463,6 +512,7 @@ export default function App() {
                 setTab("today");
                 setOpenDate(null);
                 setCatalogAlbum(null);
+                setCatalogMovie(null);
               }}
             >
               <NavIcon kind="today" />
@@ -471,7 +521,7 @@ export default function App() {
         </header>
         {page.spinner && <PageLoader />}
         <main
-          className={`${viewingCatalogAlbum ? "tab-today tab-catalog-album" : `tab-${tab}`}${page.hidden ? " page-loading" : ""}`}
+          className={`${viewingCatalogAlbum || viewingMovie ? "tab-today tab-catalog-album" : tab === "movies" ? "tab-catalog" : `tab-${tab}`}${page.hidden ? " page-loading" : ""}`}
           ref={mainRef}
         >
           {tab === "today" && movie && (
@@ -550,7 +600,7 @@ export default function App() {
             </div>
           )}
           {tab === "collection" && (
-            <div hidden={viewingCatalogAlbum}>
+            <div hidden={viewingCatalogAlbum || viewingMovie}>
               <Collection
                 key={media}
                 state={state}
@@ -562,7 +612,9 @@ export default function App() {
                 onRushmore={(rushmore) => setState((s) => ({ ...s, rushmore }))}
                 onMovieRushmore={(movieRushmore) => setState((s) => ({ ...s, movieRushmore }))}
                 onBackdrop={(backdrop) => setState((s) => ({ ...s, backdrop }))}
+                onOpenMovie={openMovie}
                 onAllAlbums={() => setTab("catalog")}
+                onAllMovies={() => setTab("movies")}
                 onSettings={() => setSettingsOpen(true)}
               />
             </div>
@@ -570,6 +622,22 @@ export default function App() {
           {tab === "catalog" && (
             <div hidden={viewingCatalogAlbum}>
               <Catalog albums={albums} onOpen={openCatalogAlbum} />
+            </div>
+          )}
+          {tab === "movies" && (
+            <div hidden={viewingMovie}>
+              <MovieCatalog movies={movies} onOpen={openMovie} />
+            </div>
+          )}
+          {viewedMovie && (
+            <div className="today">
+              <MovieDetail
+                key={viewedMovie.id}
+                movie={viewedMovie}
+                entry={state.movieRatings?.[viewedMovie.id]}
+                onRate={(h, r) => rateMovie(viewedMovie.id, h, r)}
+                onClear={() => clearMovieRating(viewedMovie.id)}
+              />
             </div>
           )}
           {viewingCatalogAlbum && catalogViewed && (
