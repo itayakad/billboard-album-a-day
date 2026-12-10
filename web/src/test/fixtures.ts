@@ -46,6 +46,7 @@ export const MOVIES: Movie[] = [
     title: "The Dark Knight",
     year: 2008,
     poster: "https://img/poster.jpg",
+    colors: ["#1a2b3c", "#445566"],
     stills: ["https://img/1.jpg", "https://img/2.jpg", "https://img/3.jpg", "https://img/4.jpg", "https://img/5.jpg"],
     runtime: 152,
     director: "Christopher Nolan",

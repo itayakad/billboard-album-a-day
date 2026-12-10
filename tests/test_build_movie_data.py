@@ -56,3 +56,11 @@ def test_load_awards_applies_hand_corrections(tmp_path):
     aw = build_movie_data.load_awards(tmp_path)
     assert aw["a"]["oscars"] == 11 and aw["b"] == {"wins": 1, "oscars": 0}
     assert build_movie_data.load_awards(tmp_path / "missing") == {}
+
+
+def test_build_adds_poster_colors():
+    cat = pd.DataFrame({"film_id": ["a", "b"], "title": ["A", "B"], "year": [2000, 2001]})
+    ranks = pd.DataFrame({"film_id": ["a", "b"], "boxoffice_adj": [1e8, 1e8], "critic": [90, 90], "audience": [90, 90]})
+    media = {f: {"poster": "/p.jpg", "stills": ["/s.jpg"] * 5} for f in ("a", "b")}
+    a, b = build_movie_data.build(cat, ranks, media, colors={"a": ["#112233", "#445566"]})
+    assert a["colors"] == ["#112233", "#445566"] and "colors" not in b

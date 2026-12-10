@@ -43,7 +43,12 @@ def load_awards(folder: Path) -> dict:
 
 
 def build(
-    catalogue: pd.DataFrame, rankings: pd.DataFrame, media: dict, blurbs: dict | None = None, awards: dict | None = None
+    catalogue: pd.DataFrame,
+    rankings: pd.DataFrame,
+    media: dict,
+    blurbs: dict | None = None,
+    awards: dict | None = None,
+    colors: dict | None = None,
 ) -> list[dict]:
     """One app record per catalogue movie with media, in catalogue order. `rank` is the place in the catalogue."""
     scores = rankings.set_index("film_id")
@@ -73,6 +78,8 @@ def build(
         )
         aw = (awards or {}).get(fid)
         out[-1] |= {"awards": aw["wins"], "oscars": aw["oscars"]} if aw else {"awards": None, "oscars": None}
+        if (colors or {}).get(fid):  # poster colors for the page background (movie_colors.py)
+            out[-1]["colors"] = colors[fid]
         if len(m["stills"]) < SCENES:  # too few for the game: in the catalogue, never movie of the day
             out[-1]["excluded"] = True
         b = (blurbs or {}).get(fid)
@@ -96,7 +103,9 @@ def main() -> None:
     blurbs_path = MOVIES / "blurbs.json"
     blurbs = json.loads(blurbs_path.read_text()) if blurbs_path.exists() else {}
     awards = load_awards(MOVIES)
-    movies = build(cat, pd.read_csv(MOVIES / "rankings.csv"), media, blurbs, awards)
+    colors_path = MOVIES / "colors.json"
+    colors = json.loads(colors_path.read_text()) if colors_path.exists() else {}
+    movies = build(cat, pd.read_csv(MOVIES / "rankings.csv"), media, blurbs, awards, colors)
     # weekend order: a fixed shuffle (like the albums) so the schedule never hints at the ranking
     random.Random(SEED).shuffle(movies)
     OUT.write_text(json.dumps(movies, ensure_ascii=False, indent=1) + "\n")

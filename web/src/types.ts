@@ -67,6 +67,8 @@ export interface Movie {
   community?: boolean;
   /** Community pages: how many movies the ranking holds ("No. 912 of 8,676"). */
   rankOf?: number;
+  /** [primary, secondary] hex colors from the poster, for the page background (scripts/movie_colors.py). */
+  colors?: [string, string];
 }
 
 /** A catalogue movie in the guess search (movie_titles.json). */

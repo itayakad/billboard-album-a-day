@@ -229,10 +229,17 @@ export default function App() {
         albumForDate(albums, todayDate).id)
       : undefined;
   const shownAlbum = shownAlbumId ? byId.get(shownAlbumId) : undefined;
-  // The background takes the album's colors during the snippet game too (the user chose this over hiding them).
-  const colors = shownAlbum?.colors;
   const viewingMovie = (tab === "movies" || tab === "collection") && catalogMovie !== null;
-  const albumView = tab === "today" || viewingCatalogAlbum;
+  // the movie on screen: one opened from a list, or the weekend's on Today
+  const pageMovie = viewingMovie
+    ? allMovies.find((m) => m.id === catalogMovie)
+    : tab === "today"
+      ? movieForDate(movies, openDate ?? date)
+      : null;
+  // The background takes the album's (or movie poster's) colors, during the games too (the user chose this
+  // over hiding them).
+  const colors = pageMovie ? pageMovie.colors : shownAlbum?.colors;
+  const albumView = tab === "today" || viewingCatalogAlbum || viewingMovie;
   // On Collection, All Albums, Settings and Account, the chosen backdrop's sky fills the page (and themes
   // menus and buttons). The page draws under the translucent status bar, so it colors that area too.
   const collectionSky =

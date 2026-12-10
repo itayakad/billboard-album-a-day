@@ -43,4 +43,10 @@ describe("MovieDetail", () => {
     expect(screen.getByRole("button", { name: "Comments" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Shuffle to a different genre" })).toBeDisabled();
   });
+
+  it("says Fan Pick for the rank of a listener's pick", () => {
+    const { container } = render(<MovieDetail movie={{ ...movie, rank: 912, community: true }} onRate={() => {}} />);
+    const rank = [...container.querySelectorAll("dt")].find((d) => d.textContent === "Rank")!.nextElementSibling;
+    expect(rank).toHaveTextContent("Fan Pick");
+  });
 });

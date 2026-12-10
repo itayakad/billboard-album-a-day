@@ -78,4 +78,10 @@ describe("InfoPanels", () => {
     render(<InfoPanels album={album({ chart: run })} />);
     expect(screen.getAllByRole("tab").map((t) => t.getAttribute("aria-label"))).toEqual(["Stats", "Chart"]);
   });
+
+  it("says Fan Pick for the model rank of a listener's pick", () => {
+    const { container } = render(<InfoPanels album={album({ rank: 1412, community: true })} />);
+    const rank = [...container.querySelectorAll(".stats > div")].find((d) => d.textContent?.startsWith("Model Rank"));
+    expect(rank).toHaveTextContent("Fan Pick");
+  });
 });

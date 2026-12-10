@@ -5,7 +5,9 @@
 // POST { kind: "album" | "movie", sourceId } → { item }. Google-signed-in users only; 10 new pages a day each.
 // Secrets: GEMINI_API_KEY, TMDB_API_KEY (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are built in).
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
+import jpeg from "npm:jpeg-js@0.4.4";
 import { AWARDS_QUERY, countAwards } from "../_shared/awards.ts";
+import { palette, pickColors, sample } from "../_shared/colors.ts";
 import { albumId, chartRun, chartStats, titleVariants, type Week } from "../_shared/chart.ts";
 import { ALBUM_PROMPT, MOVIE_PROMPT, clean, fill, isAlbumArticle, isOtherArticle, usable, wikiNorm } from "../_shared/blurb.ts";
 
@@ -138,6 +140,20 @@ async function gemini(prompt: string): Promise<string | null> {
 
 // ---------- Albums ----------
 
+/** A cover's or poster's two page colors (album_colors.py / movie_colors.py), from a small thumbnail (iTunes
+ * covers are asked for at 100px; pass TMDB posters at w92); null if it can't be read. */
+async function coverColors(artwork: string | null): Promise<[string, string] | null> {
+  if (!artwork) return null;
+  try {
+    const r = await fetch(artwork.replace(/\d+x\d+bb/, "100x100bb"));
+    if (!r.ok) return null;
+    const img = jpeg.decode(new Uint8Array(await r.arrayBuffer()), { useTArray: true });
+    return pickColors(palette(sample(img.data, img.width, img.height)));
+  } catch {
+    return null;
+  }
+}
+
 async function deezerTopSong(title: string, artist: string): Promise<string | null> {
   try {
     const q = encodeURIComponent(`artist:"${artist}" album:"${title}"`);
@@ -207,6 +223,7 @@ async function buildAlbum(db: SupabaseClient, sourceId: string) {
     }),
   );
   const q = encodeURIComponent(`${title} ${performer}`);
+  const artwork = typeof col.artworkUrl100 === "string" ? col.artworkUrl100.replace("100x100", "600x600") : null;
   return {
     id,
     community: true,
@@ -217,7 +234,8 @@ async function buildAlbum(db: SupabaseClient, sourceId: string) {
     peak: stats?.peak ?? r?.peak ?? null,
     weeks_charted: stats?.weeks_charted ?? 0,
     weeks_top100: stats?.weeks_top100 ?? 0,
-    artwork: typeof col.artworkUrl100 === "string" ? col.artworkUrl100.replace("100x100", "600x600") : null,
+    artwork,
+    colors: (await coverColors(artwork)) ?? undefined,
     appleUrl: col.collectionViewUrl ?? `https://music.apple.com/us/search?term=${q}`,
     releaseYear: year,
     genre: col.primaryGenreName ?? null,
@@ -300,6 +318,7 @@ async function buildMovie(db: SupabaseClient, sourceId: string) {
     title: m.title,
     year,
     poster: m.poster_path ? `https://image.tmdb.org/t/p/w500${m.poster_path}` : null,
+    colors: (m.poster_path && (await coverColors(`https://image.tmdb.org/t/p/w92${m.poster_path}`))) || undefined,
     stills: backdrops.slice(0, 5).map((b: { file_path: string }) => `https://image.tmdb.org/t/p/w780${b.file_path}`),
     runtime: m.runtime || null,
     director,

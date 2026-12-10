@@ -192,8 +192,10 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: "All Movies" }));
     expect(screen.getByRole("searchbox", { name: "Search movies" })).toBeInTheDocument();
     await screen.findByText("All 1 Movies");
+    expect(document.querySelector(".backdrop.tinted")).toBeNull(); // the list keeps the sky
     fireEvent.click(screen.getByRole("button", { name: /The Dark Knight/ }));
     expect(screen.getByRole("button", { name: "Back to all movies" })).toBeInTheDocument();
+    expect(document.querySelector(".backdrop.tinted")).not.toBeNull(); // the poster's colors
     expect(document.querySelector(".rank-title")).toHaveTextContent("No. 1 of 1");
     fireEvent.click(screen.getByRole("button", { name: "Back to all movies" }));
     expect(screen.getByRole("searchbox", { name: "Search movies" })).toBeVisible();

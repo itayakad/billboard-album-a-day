@@ -10,6 +10,8 @@ import {
   shrink,
   titleVariants,
 } from "../../../supabase/functions/_shared/chart";
+import swatches from "../test/coverSwatches.json";
+import { palette, pickColors, sample } from "../../../supabase/functions/_shared/colors";
 import { countAwards } from "../../../supabase/functions/_shared/awards";
 import { clean, fill, isAlbumArticle, isArtistArticle, usable } from "../../../supabase/functions/_shared/blurb";
 
@@ -100,5 +102,22 @@ describe("build-item awards", () => {
         "Saturn Award",
       ]),
     ).toEqual({ awards: 3, oscars: 2 });
+  });
+});
+
+describe("build-item cover colors", () => {
+  it("picks the same two colors as album_colors.py from the same palette", () => {
+    for (const c of swatches as unknown as { swatches: [[number, number, number], number][]; py: string[] }[])
+      expect(pickColors(c.swatches)).toEqual(c.py);
+  });
+
+  it("finds a cover's main colors and samples a 64x64 grid", () => {
+    const red: [number, number, number][] = Array(300).fill([220, 30, 50]);
+    const navy: [number, number, number][] = Array(100).fill([20, 30, 90]);
+    const pal = palette([...red, ...navy], 6);
+    expect(pal[0]).toEqual([[220, 30, 50], 300]);
+    expect(pickColors(pal)).toEqual(["#dc1e32", "#141e5a"]);
+    const rgba = new Uint8Array(4 * 100 * 100).fill(7);
+    expect(sample(rgba, 100, 100)).toHaveLength(64 * 64);
   });
 });

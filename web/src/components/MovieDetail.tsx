@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import type { Movie } from "../types";
 import { formatMoney } from "../lib/movies";
 import { formatRuntime } from "../lib/runtime";
+import { FAN_PICK } from "../lib/community";
 import { HeatSlider } from "./HeatSlider";
 
 interface Props {
@@ -126,7 +127,7 @@ export function MoviePanels({ movie }: { movie: Movie }) {
           <dl className="stats">
             <div>
               <dt>Rank</dt>
-              <dd>{movie.rank ? `#${movie.rank}` : "–"}</dd>
+              <dd>{movie.community ? FAN_PICK : movie.rank ? `#${movie.rank}` : "–"}</dd>
             </div>
             <div>
               <dt>Box Office</dt>

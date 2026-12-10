@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 
 import { formatRuntime } from "../lib/runtime";
 import { ChartRun } from "./ChartRun";
+import { FAN_PICK } from "../lib/community";
 import type { Album } from "../types";
 
 /**
@@ -42,7 +43,7 @@ export function InfoPanels({ album }: { album: Album }) {
           <dl className="stats">
             <div>
               <dt>Model Rank</dt>
-              <dd>{album.rank ? `#${album.rank}` : "–"}</dd>
+              <dd>{album.community ? FAN_PICK : album.rank ? `#${album.rank}` : "–"}</dd>
             </div>
             <div>
               <dt>Peak</dt>
