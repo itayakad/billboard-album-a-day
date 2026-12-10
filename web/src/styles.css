@@ -5527,3 +5527,9 @@ main > * {
   padding-left: 12px;
   padding-right: 12px;
 }
+
+/* Profile movie cover flow: posters are 3:2 tall, so they get 2/3 of the album width and stand as tall as an
+   album square (the full-width poster made the Profile screen scroll) */
+.collection .coverflow.cf-posters {
+  --cf-w: calc(min(44vw, 260px, calc(var(--fit-h) * 0.45)) * 2 / 3);
+}

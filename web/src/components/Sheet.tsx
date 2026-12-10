@@ -10,6 +10,7 @@ export const SHEET_CLOSE_MS = 200;
  */
 export function Sheet({
   title,
+  hideTitle,
   subtitle,
   onClose,
   action,
@@ -23,6 +24,8 @@ export function Sheet({
   /** Extra class on the sheet's wrapper (e.g. a theme). */
   className?: string;
   title: string;
+  /** Keep the title for screen readers only (no heading shown). */
+  hideTitle?: boolean;
   /** Shown at the right end of the title row (e.g. a toggle). */
   action?: ReactNode;
   /** Shown right after the title (e.g. the streak on the calendar). */
@@ -127,7 +130,7 @@ export function Sheet({
           onPointerCancel={onUp}
         >
           <div className="sheet-handle" aria-hidden="true" />
-          {action ? (
+          {hideTitle ? null : action ? (
             <div className="sheet-head">
               {heading}
               {action}

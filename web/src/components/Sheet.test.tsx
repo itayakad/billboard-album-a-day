@@ -101,4 +101,14 @@ describe("Sheet", () => {
     expect(onAct).toHaveBeenCalled();
     vi.useRealTimers();
   });
+
+  it("can hide its title, keeping it as the dialog's name", () => {
+    render(
+      <Sheet title="Customize" hideTitle onClose={() => {}}>
+        <p>body</p>
+      </Sheet>,
+    );
+    expect(screen.getByRole("dialog", { name: "Customize" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Customize" })).toBeNull();
+  });
 });

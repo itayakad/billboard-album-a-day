@@ -80,6 +80,8 @@ describe("Collection", () => {
     const { onRushmore } = setup();
     fireEvent.click(screen.getByRole("button", { name: "Choose favorite 2" }));
     const sheet = screen.getByRole("dialog", { name: "Customize" });
+    expect(within(sheet).queryByRole("heading", { name: "Customize" })).toBeNull(); // no title text
+    expect(within(sheet).queryByText(/Tap a spot/)).toBeNull();
     expect(within(sheet).getByRole("tab", { name: "Favorites" })).toHaveAttribute("aria-selected", "true");
     expect(within(sheet).getByRole("button", { name: "GOAT 2: empty" })).toHaveAttribute("aria-pressed", "true");
     expect(within(sheet).queryByText("Tragic Kingdom")).not.toBeInTheDocument(); // seen but not rated

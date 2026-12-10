@@ -200,13 +200,8 @@ export function Collection({
       {open && (
         <Sheet
           title="Customize"
-          subtitle={
-            open.tab === "favorites"
-              ? mine.length
-                ? `Tap a spot, then ${isMovies ? "a movie" : "an album"} to put there.`
-                : `Rate ${noun}s to add them to your GOATs.`
-              : undefined
-          }
+          hideTitle
+          subtitle={open.tab === "favorites" && !mine.length ? `Rate ${noun}s to add them to your GOATs.` : undefined}
           onClose={() => setOpen(null)}
         >
           <div className="seg customize-tabs" role="tablist">
