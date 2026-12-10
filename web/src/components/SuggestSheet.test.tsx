@@ -120,4 +120,27 @@ describe("SuggestSheet", () => {
     fireEvent.click(screen.getByRole("button", { name: "Suggest" }));
     expect(await screen.findByText(/Couldn't send that/)).toBeInTheDocument();
   });
+
+  it("adds a picked album: builds its page, or says why it couldn't", async () => {
+    routes["itunes.apple.com/search"] = ITUNES;
+    const onBuild = vi.fn().mockRejectedValueOnce({ reason: "limit" }).mockResolvedValueOnce(undefined);
+    render(
+      <SuggestSheet
+        kind="album"
+        initialTitle="frank"
+        signedIn
+        db={fakeDb().db}
+        debounceMs={0}
+        onBuild={onBuild}
+        onSignIn={() => {}}
+        onClose={() => {}}
+      />,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: /Channel Orange/ }));
+    expect(screen.queryByRole("button", { name: "Suggest" })).toBeNull(); // building replaces suggesting
+    fireEvent.click(screen.getByRole("button", { name: "Add it" }));
+    expect(await screen.findByText(/You've added 10 today/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Add it" }));
+    expect(onBuild).toHaveBeenLastCalledWith(expect.objectContaining({ id: "2", title: "Channel Orange" }));
+  });
 });

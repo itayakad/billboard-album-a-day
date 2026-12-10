@@ -27,6 +27,8 @@ interface Props {
   onOpenExisting?: (id: string) => void;
   onSignIn: () => void;
   onClose: () => void;
+  /** Build the picked item's page and open it (rejects with a BuildError reason on failure). */
+  onBuild?: (hit: SearchHit) => Promise<void>;
   /** Wait before searching while typing (ms); tests pass 0. */
   debounceMs?: number;
 }
@@ -44,6 +46,7 @@ export function SuggestSheet({
   onOpenExisting,
   onSignIn,
   onClose,
+  onBuild,
   debounceMs = 350,
 }: Props) {
   const isAlbum = kind === "album";
@@ -56,6 +59,16 @@ export function SuggestSheet({
   const [creator, setCreator] = useState("");
   const [note, setNote] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [building, setBuilding] = useState<"idle" | "building" | "limit" | "failed">("idle");
+  const build = async (h: SearchHit) => {
+    if (!onBuild) return;
+    setBuilding("building");
+    try {
+      await onBuild(h);
+    } catch (e) {
+      setBuilding((e as { reason?: string })?.reason === "limit" ? "limit" : "failed");
+    }
+  };
 
   // search as they type (debounced); the latest query wins
   useEffect(() => {
@@ -155,8 +168,26 @@ export function SuggestSheet({
             Change
           </button>
         </div>
-        {noteField}
-        {sendButton(s)}
+        {onBuild ? (
+          <>
+            {building === "limit" && <p className="suggest-error">You've added 10 today. Try again tomorrow.</p>}
+            {building === "failed" && <p className="suggest-error">Couldn't make the page. Try again in a moment.</p>}
+            <button
+              type="button"
+              className="all-albums-btn suggest-send"
+              disabled={building === "building"}
+              onClick={() => void build(picked)}
+            >
+              {building === "building" ? "Making the page…" : "Add it"}
+            </button>
+            {building === "building" && <p className="muted suggest-wait">This takes about half a minute.</p>}
+          </>
+        ) : (
+          <>
+            {noteField}
+            {sendButton(s)}
+          </>
+        )}
       </form>
     );
   } else if (manual) {

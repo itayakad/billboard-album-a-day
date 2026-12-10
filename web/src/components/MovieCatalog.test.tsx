@@ -57,4 +57,11 @@ describe("MovieCatalog", () => {
     fireEvent.click(screen.getByRole("button", { name: /Suggest one/ }));
     expect(onSuggest).toHaveBeenCalledWith("zzz");
   });
+
+  it("lists listeners' pages after the ranked movies", () => {
+    const extra = [{ ...M("t1", 0, "Obscure Film", 2001, "Someone"), rank: undefined, community: true }];
+    render(<MovieCatalog movies={MOVIES} community={extra} onOpen={() => {}} />);
+    expect(screen.getByRole("heading", { name: "Suggested by listeners" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Obscure Film/ })).toBeInTheDocument();
+  });
 });

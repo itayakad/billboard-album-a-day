@@ -9,10 +9,13 @@ const PAGE = 60;
 /** The full catalogue: search, sort, and open any album's page. */
 export function Catalog({
   albums,
+  community = [],
   onOpen,
   onSuggest,
 }: {
   albums: Album[];
+  /** Pages built from listeners' picks: listed after the ranked albums. */
+  community?: Album[];
   onOpen: (albumId: string) => void;
   /** "Can't find your album? Suggest one" at the end of the list (with the search text). */
   onSuggest?: (query: string) => void;
@@ -22,6 +25,7 @@ export function Catalog({
   const [shown, setShown] = useState(PAGE);
   const [sorting, setSorting] = useState(false);
   const hits = useMemo(() => searchCatalog(albums, query, sort), [albums, query, sort]);
+  const extra = useMemo(() => searchCatalog(community, query, "title"), [community, query]);
 
   return (
     <div className="catalog">
@@ -84,6 +88,33 @@ export function Catalog({
           <button className="catalog-more" onClick={() => setShown((n) => n + PAGE * 2)}>
             Show more
           </button>
+        )}
+        {shown >= hits.length && extra.length > 0 && (
+          <>
+            <h3 className="catalog-section">Suggested by listeners</h3>
+            <ul className="catalog-list">
+              {extra.map((a) => (
+                <li key={a.id}>
+                  <button className="catalog-row" onClick={() => onOpen(a.id)}>
+                    {a.artwork ? (
+                      <img src={a.artwork.replace("600x600", "100x100")} alt="" loading="lazy" />
+                    ) : (
+                      <span className="catalog-noart" aria-hidden="true" />
+                    )}
+                    <span className="catalog-text">
+                      <span className="catalog-title">{a.title}</span>
+                      <span className="catalog-meta">
+                        {a.performer} · {a.releaseYear}
+                      </span>
+                    </span>
+                    <span className="catalog-side">
+                      <span className="catalog-rank">{a.rank ? `#${a.rank.toLocaleString()}` : ""}</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
         {onSuggest && shown >= hits.length && (
           <button className="catalog-suggest" onClick={() => onSuggest(query)}>

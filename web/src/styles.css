@@ -5661,3 +5661,17 @@ main > * {
   text-underline-offset: 3px;
   cursor: pointer;
 }
+/* All Albums / All Movies: "Suggested by listeners" heading above community pages */
+.catalog-section {
+  margin: 20px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+.suggest-wait {
+  text-align: center;
+  margin: 0;
+  font-size: 14px;
+}

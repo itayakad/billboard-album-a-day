@@ -6,6 +6,7 @@ import { MovieDetail } from "./components/MovieDetail";
 import { MovieCatalog } from "./components/MovieCatalog";
 import { SuggestSheet } from "./components/SuggestSheet";
 import type { SuggestionKind } from "./lib/suggestions";
+import { buildItem, loadCommunity, rankLabel, type Community } from "./lib/community";
 import { MovieResultSheet } from "./components/MovieResultSheet";
 import { SCENES, loadMovieTitles, loadMovies, movieForDate, movieShareText } from "./lib/movies";
 import { albumForDate, dayNumber, today } from "./lib/schedule";
@@ -100,6 +101,8 @@ export default function App() {
   const [catalogMovie, setCatalogMovie] = useState<string | null>(null);
   // "Suggest an album/movie" from the bottom of All Albums / All Movies (with the search text)
   const [suggest, setSuggest] = useState<{ kind: SuggestionKind; query: string } | null>(null);
+  // pages built from listeners' picks (lib/community.ts): listed under "Suggested by listeners", never daily
+  const [community, setCommunity] = useState<Community>({ albums: [], movies: [] });
   const [catalogAlbum, setCatalogAlbum] = useState<string | null>(() => linkedAlbum());
   // drop ?album= once it's been opened, so a reload lands on Today
   useEffect(() => {
@@ -192,7 +195,24 @@ export default function App() {
     if (albums || error) markReady();
   }, [albums, error]);
 
-  const byId = useMemo(() => new Map((albums ?? []).map((a) => [a.id, a])), [albums]);
+  // every album with a page: the list's, plus community ones (the list's own entry wins on the same id)
+  const byId = useMemo(
+    () => new Map([...community.albums, ...(albums ?? [])].map((a) => [a.id, a])),
+    [albums, community.albums],
+  );
+  const listIds = useMemo(
+    () => new Set([...(albums ?? []).map((a) => a.id), ...movies.map((m) => m.id)]),
+    [albums, movies],
+  );
+  const communityAlbums = useMemo(() => community.albums.filter((a) => !listIds.has(a.id)), [community, listIds]);
+  const communityMovies = useMemo(() => community.movies.filter((m) => !listIds.has(m.id)), [community, listIds]);
+  const allMovies = useMemo(() => [...movies, ...communityMovies], [movies, communityMovies]);
+  useEffect(() => {
+    if (!db) return;
+    loadCommunity(db)
+      .then(setCommunity)
+      .catch(() => {});
+  }, [db]);
   // An album opened from Your Albums (Collection) or All Albums, shown over that screen.
   // (a shared link to an album we don't have shows the list rather than a blank page)
   const viewingCatalogAlbum =
@@ -341,7 +361,7 @@ export default function App() {
     listScroll.current = listScroller()?.scrollTop ?? 0;
     setCatalogAlbum(id);
   };
-  const viewedMovie = viewingMovie ? movies.find((m) => m.id === catalogMovie) : undefined;
+  const viewedMovie = viewingMovie ? allMovies.find((m) => m.id === catalogMovie) : undefined;
   const openMovie = (id: string) => {
     listScroll.current = listScroller()?.scrollTop ?? 0;
     setCatalogMovie(id);
@@ -455,7 +475,8 @@ export default function App() {
                   </svg>
                 </button>
                 <span className="date rank-title" key={catalogMovie}>
-                  No. {viewedMovie?.rank} <span className="rank-of">of {movies.length}</span>
+                  {rankLabel(viewedMovie?.rank)}{" "}
+                  {!viewedMovie?.community && <span className="rank-of">of {movies.length}</span>}
                 </span>
               </>
             ) : tab === "catalog" && viewingCatalogAlbum ? (
@@ -477,7 +498,8 @@ export default function App() {
                   </svg>
                 </button>
                 <span className="date rank-title" key={catalogAlbum}>
-                  No. {shownAlbum?.rank} <span className="rank-of">of {albums.length}</span>
+                  {rankLabel(shownAlbum?.rank)}{" "}
+                  {!shownAlbum?.community && <span className="rank-of">of {albums.length}</span>}
                 </span>
               </>
             ) : tab === "collection" || tab === "catalog" || tab === "movies" ? (
@@ -630,7 +652,7 @@ export default function App() {
                 byId={byId}
                 todayDate={date}
                 media={media}
-                movies={movies}
+                movies={allMovies}
                 onOpen={openCatalogAlbum}
                 onRushmore={(rushmore) => setState((s) => ({ ...s, rushmore }))}
                 onMovieRushmore={(movieRushmore) => setState((s) => ({ ...s, movieRushmore }))}
@@ -647,6 +669,7 @@ export default function App() {
             <div hidden={viewingCatalogAlbum}>
               <Catalog
                 albums={albums}
+                community={communityAlbums}
                 onOpen={openCatalogAlbum}
                 onSuggest={(query) => setSuggest({ kind: "album", query })}
               />
@@ -656,6 +679,7 @@ export default function App() {
             <div hidden={viewingMovie}>
               <MovieCatalog
                 movies={movies}
+                community={communityMovies}
                 onOpen={openMovie}
                 onSuggest={(query) => setSuggest({ kind: "movie", query })}
               />
@@ -762,15 +786,28 @@ export default function App() {
             db={db}
             items={
               suggest.kind === "album"
-                ? (albums ?? []).map((a) => ({
+                ? [...byId.values()].map((a) => ({
                     id: a.id,
                     title: a.title,
                     creator: a.performer,
                     year: a.releaseYear,
                     rank: a.rank,
                   }))
-                : movies.map((m) => ({ id: m.id, title: m.title, creator: m.director, year: m.year, rank: m.rank }))
+                : allMovies.map((m) => ({ id: m.id, title: m.title, creator: m.director, year: m.year, rank: m.rank }))
             }
+            onBuild={async (hit) => {
+              if (!db) throw new Error("offline");
+              const kind = suggest.kind;
+              const item = await buildItem(db, kind, hit.id);
+              setCommunity((c) =>
+                kind === "album"
+                  ? { ...c, albums: [item as Album, ...c.albums.filter((a) => a.id !== item.id)] }
+                  : { ...c, movies: [item as Movie, ...c.movies.filter((m) => m.id !== item.id)] },
+              );
+              setSuggest(null);
+              if (kind === "album") openCatalogAlbum(item.id);
+              else openMovie(item.id);
+            }}
             onOpenExisting={(id) => {
               setSuggest(null);
               if (suggest.kind === "album") openCatalogAlbum(id);

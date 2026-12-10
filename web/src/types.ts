@@ -27,6 +27,8 @@ export interface Album {
   chart?: ChartRun;
   /** Total length in seconds (scripts/runtime.py), the Length stat. */
   runtime?: number | null;
+  /** Built on demand from a listener's suggestion (community_items; rank 0 if it never ranked). */
+  community?: boolean;
 }
 
 /** A movie: the weekend pick (movies.json, from scripts/build_movie_data.py; TMDB images). */
@@ -59,6 +61,8 @@ export interface Movie {
   excluded?: boolean;
   /** YouTube trailer URL. */
   trailer?: string | null;
+  /** Built on demand from a listener's suggestion (community_items). */
+  community?: boolean;
 }
 
 /** A catalogue movie in the guess search (movie_titles.json). */

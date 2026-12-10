@@ -53,4 +53,15 @@ describe("Catalog", () => {
     fireEvent.click(screen.getByRole("button", { name: /Suggest one/ }));
     expect(onSuggest).toHaveBeenCalledWith("zzz");
   });
+
+  it("lists listeners' pages after the ranked albums", () => {
+    const extra = [{ ...ALBUMS[0], id: "c1", title: "Obscure Gem", rank: 0, community: true }];
+    const onOpen = vi.fn();
+    render(<Catalog albums={ALBUMS} community={extra} onOpen={onOpen} />);
+    expect(screen.getByRole("heading", { name: "Suggested by listeners" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Obscure Gem/ }));
+    expect(onOpen).toHaveBeenCalledWith("c1");
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
+    expect(screen.queryByRole("heading", { name: "Suggested by listeners" })).toBeNull();
+  });
 });

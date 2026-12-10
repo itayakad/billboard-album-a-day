@@ -42,11 +42,11 @@ export function InfoPanels({ album }: { album: Album }) {
           <dl className="stats">
             <div>
               <dt>Model Rank</dt>
-              <dd>#{album.rank}</dd>
+              <dd>{album.rank ? `#${album.rank}` : "–"}</dd>
             </div>
             <div>
               <dt>Peak</dt>
-              <dd>#{album.peak}</dd>
+              <dd>{album.peak ? `#${album.peak}` : "–"}</dd>
             </div>
             <div>
               <dt>Tracks</dt>
