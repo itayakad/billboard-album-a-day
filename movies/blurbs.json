@@ -2498,5 +2498,55 @@
   "blurb": "Robert Rodriguez and Frank Miller adapted comic books into a 2005 neo-noir film that redefined digital green-screen backdrops. The movie stands out by rendering stark black-and-white visuals with selective bursts of color. Watch for Mickey Rourke playing Marv amid high-contrast shadows.",
   "source": "https://en.wikipedia.org/wiki/Sin_City_(film)",
   "model": "gemini-3.5-flash-lite"
+ },
+ "4fe928f0b6": {
+  "blurb": "Sidney Lumet's 1957 feature debut remains a towering courtroom drama because it transforms a standard murder trial into a profound interrogation of American prejudice. Watch for Henry Fonda's quiet persistence as he slowly dismantles the initial consensus through meticulous reasoning.",
+  "source": "https://en.wikipedia.org/wiki/12_Angry_Men",
+  "model": "build-item"
+ },
+ "6c26915daa": {
+  "blurb": "Frank Capra defined 1940s Hollywood humanism by casting James Stewart as a despairing banker saved by divine intervention. Instead of sweet holiday cheer, the 1946 picture deploys brutal expressionist shadows to map small-town economic despair. Watch for Clarence Odbody stepping onto the snowy bridge to alter history.",
+  "source": "https://en.wikipedia.org/wiki/It's_a_Wonderful_Life",
+  "model": "build-item"
+ },
+ "d472058d55": {
+  "blurb": "Martin Scorsese and Paul Schrader defined 1970s neo-noir by fusing Vietnam-era urban decay with a chilling character study of alienation. Robert De Niro anchors the film through a descending mental state, driven by Bernard Herrmann's final, haunting jazz score. Watch for the solitary taxi rides through steam-filled New York streets at night.",
+  "source": "https://en.wikipedia.org/wiki/Taxi_Driver",
+  "model": "build-item"
+ },
+ "1190fb719c": {
+  "blurb": "Gene Kelly and Stanley Donen defined the 1952 movie musical by capturing Hollywood's 1927 shift from silent films to talkies. The picture elevates the genre through dynamic choreography built on pre-existing songs by Arthur Freed and Nacio Herb Brown. Watch for Donald O'Connor executing gravity-defying physical comedy during Make 'Em Laugh.",
+  "source": "https://en.wikipedia.org/wiki/Singin'_in_the_Rain",
+  "model": "build-item"
+ },
+ "cd2b19d5e1": {
+  "blurb": "Marlon Brando anchors Elia Kazan's 1954 crime drama as a conflicted longshoreman confronting Hoboken union corruption in a defining milestone of American method acting. The picture departs from polished studio conventions through Leonard Bernstein's sole original film score and gritty location photography. Watch for the famous taxi cab conversation between Brando and Rod Steiger.",
+  "source": "https://en.wikipedia.org/wiki/On_the_Waterfront",
+  "model": "build-item"
+ },
+ "d1d43bf4de": {
+  "blurb": "Joseph L. Mankiewicz wrote and directed this 1950 drama about aging Broadway star Margo Channing and ambitious fan Eve Harrington, setting a record of fourteen Academy Award nominations. Watch for George Sanders portraying the ruthless drama critic Addison DeWitt as he analyzes the mechanics of theatrical ambition.",
+  "source": "https://en.wikipedia.org/wiki/All_About_Eve",
+  "model": "build-item"
+ },
+ "64eef3cedb": {
+  "blurb": "Stanley Kubrick redefined political satire in nineteen sixty four by weaponizing Cold War anxiety into a black comedy about nuclear annihilation. Peter Sellers performs three distinct roles, anchoring a frantic war room dynamic that shattered traditional Hollywood reverence for military authority. Watch for the wild bull ride on the atomic bomb, capturing the absurd peak of the madness.",
+  "source": "https://en.wikipedia.org/wiki/Dr._Strangelove",
+  "model": "build-item"
+ },
+ "54b0cbd18b": {
+  "blurb": "Stanley Kubrick forged his early reputation with this 1957 anti-war drama, featuring Kirk Douglas as Colonel Dax defending three French soldiers framed for cowardice. The film broke genre conventions by replacing battlefield heroics with the cold bureaucracy of a military court-martial. Watch for the stark courtroom lighting that exposes the rigid vanity of the generals.",
+  "source": "https://en.wikipedia.org/wiki/Paths_of_Glory",
+  "model": "build-item"
+ },
+ "1c8565784f": {
+  "blurb": "Roman Polanski perfected 1970s American neo-noir in 1974 by tethering private eye tropes to California water wars. Jack Nicholson anchors the deception through a weary swagger that rejects traditional detective heroism. Watch for the bandage across Nicholson's nose during his early outdoor surveillance work in Los Angeles.",
+  "source": "https://en.wikipedia.org/wiki/Chinatown_(1974_film)",
+  "model": "build-item"
+ },
+ "47bb14ce9f": {
+  "blurb": "Errol Morris redefined the political documentary in 2003 by structuring history around eleven haunting lessons from former U.S. Secretary of Defense Robert McNamara. Watch for McNamara speaking directly into a forward-facing camera lens, creating an unsettling intimacy as he justifies the Vietnam War.",
+  "source": "https://en.wikipedia.org/wiki/The_Fog_of_War",
+  "model": "build-item"
  }
 }

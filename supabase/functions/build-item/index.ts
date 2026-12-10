@@ -3,6 +3,8 @@
 // history and ranking tables (chart_weeks, album_rankings, movie_rankings) for rank, chart run and stats,
 // Wikipedia + Gemini for the blurb. Saved in community_items, so each item is built once.
 // POST { kind: "album" | "movie", sourceId } → { item }. Google-signed-in users only; 10 new pages a day each.
+// Admin mode (header x-load-token, checked like load-data): builds and returns the item without saving it or
+// counting toward a limit; scripts/fill_movie_media.py uses it to fill media for new list movies.
 // Secrets: GEMINI_API_KEY, TMDB_API_KEY (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are built in).
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import jpeg from "npm:jpeg-js@0.4.4";
@@ -315,6 +317,9 @@ async function buildMovie(db: SupabaseClient, sourceId: string) {
     community: true,
     rank: r?.rank ?? undefined,
     rankOf: r ? await rankOf(db, "movie_rankings") : undefined,
+    tmdbId: m.id,
+    genres: (m.genres ?? []).map((g: { name: string }) => g.name),
+    overview: m.overview ?? null,
     title: m.title,
     year,
     poster: m.poster_path ? `https://image.tmdb.org/t/p/w500${m.poster_path}` : null,
@@ -340,6 +345,22 @@ async function buildMovie(db: SupabaseClient, sourceId: string) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const loadToken = req.headers.get("x-load-token");
+  if (loadToken) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(loadToken));
+    const hash = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const { data: ok } = await db.from("load_tokens").select("hash").eq("hash", hash).maybeSingle();
+    if (!ok) return json({ error: "forbidden" }, 403);
+    try {
+      const { kind, sourceId } = await req.json();
+      if ((kind !== "album" && kind !== "movie") || !/^\d{1,12}$/.test(String(sourceId)))
+        return json({ error: "bad request" }, 400);
+      const item = kind === "album" ? await buildAlbum(db, String(sourceId)) : await buildMovie(db, String(sourceId));
+      return json({ item });
+    } catch (e) {
+      return json({ error: String((e as Error).message ?? e) }, 502);
+    }
+  }
   const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer /, "");
   const { data: auth } = await db.auth.getUser(jwt);
   const user = auth?.user;

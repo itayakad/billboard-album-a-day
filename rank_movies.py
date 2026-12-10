@@ -9,7 +9,8 @@ Inputs (all in movies/):
   rt_fetched.csv  RT scores fetched for films the dataset misses (scripts/rt_fetch.py)
   imdb.csv        IMDb rating and vote count (scripts/imdb_scores.py)
   cpi.csv         US CPI by year (scripts/cpi.py)
-  canon.csv       canon lists, only for tuning the weights (scripts/canon_lists.py, scripts/tune_movies.py)
+  canon.csv       canon lists (scripts/canon_lists.py): for tuning the weights (scripts/tune_movies.py), and
+                  canon films missing from both box office lists join the ranking (see Steps)
   exclusions.csv  films to leave out by hand (title,year,reason); keep_list.csv rescues rule false positives
 
 Filters (before era means; removed films go to movies/excluded.csv with the rule): performance films
@@ -29,6 +30,9 @@ Steps:
   5. Films before 1970 lose AGE_PENALTY (0.15) per decade before 1970, the same for every film.
   6. As in rank_albums: score = max(boxoffice_z, CRITIC_WEIGHT x acclaim_z) + CHART_SHARE x boxoffice_z.
      Box office is the base and acclaim can only lift a film, never lower it.
+  7. Canon films (canon.csv) on neither box office list (flops that became classics: 12 Angry Men,
+     Citizen Kane) join with the lowest box office score, like an album that charted low. Every signal is
+     scored against the box office films only, so adding them changes no other film's score.
 
     python3 rank_movies.py
 """
@@ -44,7 +48,7 @@ import pandas as pd
 
 from rank_albums import rank_z
 
-MODEL_VERSION = "3.0.0"
+MODEL_VERSION = "3.1.0"
 MOVIES = Path(__file__).resolve().parent / "movies"
 
 
@@ -81,19 +85,36 @@ def apply_fetched(films: pd.DataFrame, fetched: pd.DataFrame) -> pd.DataFrame:
     return f
 
 
-def shrink(score, n, k):
-    """Pull a percentage toward the mean of all films when it rests on few reviews."""
+def shrink(score, n, k, ref=None):
+    """Pull a percentage toward the mean of all films (of the `ref` films, if given) when it rests on few
+    reviews."""
     score = np.asarray(score, float)
     n = np.nan_to_num(np.asarray(n, float))
-    mean = np.nanmean(score) if (~np.isnan(score)).any() else 0.0
+    pool = score if ref is None else score[np.asarray(ref, bool)]
+    mean = np.nanmean(pool) if (~np.isnan(pool)).any() else 0.0
     return np.where(np.isnan(score), np.nan, (score * n + mean * k) / (n + k))
 
 
-def signal_z(values: pd.Series) -> np.ndarray:
-    """Rank (highest = 1) -> normal score among films that have a value; NaN stays NaN."""
-    has = values.notna()
-    r = values.rank(ascending=False, method="average")
-    return np.where(has, rank_z(r.fillna(1), max(int(has.sum()), 1)), np.nan)
+def signal_z(values: pd.Series, ref: pd.Series | None = None) -> np.ndarray:
+    """Rank (highest = 1) -> normal score among films that have a value; NaN stays NaN.
+
+    With `ref`, only the ref films set the scale: they score exactly as if ranked alone, and every other film
+    takes the place its value would have among them (so adding films moves no ref film's score)."""
+    if ref is None:
+        has = values.notna()
+        r = values.rank(ascending=False, method="average")
+        return np.where(has, rank_z(r.fillna(1), max(int(has.sum()), 1)), np.nan)
+    ref = ref.reindex(values.index, fill_value=False).astype(bool)
+    rv = np.sort(values[ref].dropna().to_numpy())
+    n = max(len(rv), 1)
+    out = pd.Series(signal_z(values[ref]), index=values[ref].index).reindex(values.index)
+    other = (~ref) & values.notna()
+    v = values[other].to_numpy(float)
+    greater = len(rv) - np.searchsorted(rv, v, side="right")
+    ties = np.searchsorted(rv, v, side="right") - np.searchsorted(rv, v, side="left")
+    rank = np.clip(greater + (ties + 1) / 2, 1, n)  # the average place it would share among the ref films
+    out[other] = rank_z(rank, n)
+    return out.to_numpy()
 
 
 def film_id(title: pd.Series, year: pd.Series) -> pd.Series:
@@ -117,6 +138,27 @@ def load_films(movies: Path = MOVIES) -> pd.DataFrame:
     f = pd.concat([wiki, bom], ignore_index=True)[["title", "year", "year_rank", "gross", "basis"]]
     f["film_id"] = film_id(f["title"], f["year"])
     return f.drop_duplicates("film_id").set_index("film_id")
+
+
+def canon_extras(films: pd.DataFrame, canon: pd.DataFrame) -> pd.DataFrame:
+    """Canon films on neither box office list (normalized title, year within 1), as rows to add: no gross,
+    no year rank, and the box office basis their year would have."""
+    have = set(zip(norm_title(films["title"]), films["year"], strict=True))
+    c = canon.drop_duplicates(["title", "year"])
+    keys = list(zip(norm_title(c["title"]), c["year"], strict=True))
+    c = c[[not any((k, y + d) in have for d in (-1, 0, 1)) for k, y in keys]]
+    c = c.assign(key=norm_title(c["title"])).drop_duplicates("key", keep="first")  # one per title (1942 vs 1943)
+    out = pd.DataFrame(
+        {
+            "title": c["title"].to_numpy(),
+            "year": c["year"].to_numpy(),
+            "year_rank": np.nan,
+            "gross": np.nan,
+            "basis": np.where(c["year"] < 1977, "rentals", np.where(c["year"] < 1998, "domestic", "worldwide")),
+        }
+    )
+    out["film_id"] = film_id(out["title"], out["year"])
+    return out.drop_duplicates("film_id").set_index("film_id")
 
 
 def match_imdb(films: pd.DataFrame, imdb: pd.DataFrame) -> pd.DataFrame:
@@ -238,16 +280,21 @@ def era_relative(f: pd.DataFrame, top_k: int = 25, mean_depth: int = 10) -> pd.D
 
 
 def signal_zs(f: pd.DataFrame, critic_k: int = 20, by_era: bool = True) -> pd.DataFrame:
-    """One normal score per signal (columns SIGNALS); NaN where a film has no value."""
+    """One normal score per signal (columns SIGNALS); NaN where a film has no value. Films with box office set
+    every scale; canon extras (no box office) are placed on them and get the lowest box office score."""
     f = f.copy()
-    f["critic_adj"] = shrink(f["critic"], f["critic_n"], critic_k)
+    ref = f["gross"].notna() if "gross" in f else pd.Series(True, index=f.index)
+    f["critic_adj"] = shrink(f["critic"], f["critic_n"], critic_k, ref)
     f["era"] = era_of(f["year"], f["basis"] if "basis" in f else None)
     if by_era:
         rel = era_relative(f)
     else:
         raw = {"boxoffice": "boxoffice_adj", "critic": "critic_adj", "audience": "audience"}
         rel = pd.DataFrame({s: f[raw.get(s, s)] if raw.get(s, s) in f else np.nan for s in SIGNALS}, index=f.index)
-    return pd.DataFrame({s: signal_z(rel[s].astype(float)) for s in SIGNALS}, index=f.index)
+    zs = pd.DataFrame({s: signal_z(rel[s].astype(float), ref) for s in SIGNALS}, index=f.index)
+    if (~ref).any():
+        zs.loc[~ref, "boxoffice"] = np.nanmin(zs.loc[ref, "boxoffice"])
+    return zs
 
 
 def blend(
@@ -269,13 +316,14 @@ def blend(
     """
     acclaim = acclaim or ACCLAIM
     f = f.copy()
-    f["critic_adj"] = shrink(f["critic"], f["critic_n"], critic_k)
+    ref = f["gross"].notna() if "gross" in f else pd.Series(True, index=f.index)
+    f["critic_adj"] = shrink(f["critic"], f["critic_n"], critic_k, ref)
     f["era"] = era_of(f["year"], f["basis"] if "basis" in f else None)
     zs = signal_zs(f, critic_k, by_era)
     for s in SIGNALS:
         f[f"{s}_z"] = zs[s]
     raw = sum(w * np.nan_to_num(zs[s]) for s, w in acclaim.items()) / sum(acclaim.values())
-    f["acclaim_z"] = signal_z(pd.Series(raw, index=f.index))
+    f["acclaim_z"] = signal_z(pd.Series(raw, index=f.index), ref)
     bo = np.nan_to_num(f["boxoffice_z"].to_numpy())
     decades_old = (OLD_BEFORE - f["year"]).clip(lower=0).to_numpy() / 10
     f["score"] = (
@@ -289,6 +337,8 @@ def blend(
 def assemble(movies: Path = MOVIES) -> pd.DataFrame:
     """Every film with its box office (inflation-adjusted), RT and IMDb data: the input to blend()."""
     films = load_films(movies)
+    if (movies / "canon.csv").exists():
+        films = pd.concat([films, canon_extras(films, pd.read_csv(movies / "canon.csv"))])
     cpi = pd.read_csv(movies / "cpi.csv").set_index("year")["cpi"]
     films["boxoffice_adj"] = inflate(films["gross"], films["year"], cpi)
     films = match_rt(films, pd.read_csv(movies / "rt_scores.csv"))

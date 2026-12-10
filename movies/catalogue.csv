@@ -61,441 +61,441 @@ rank,film_id,title,year
 60,185593d459,Doctor Zhivago,1965
 61,99fb27cd80,The Graduate,1967
 62,feada1db86,Inglourious Basterds,2009
-63,bed9062dd0,Avatar: The Way of Water,2022
-64,1c45af1489,Iron Man,2008
-65,5d8a49afff,The Sixth Sense,1999
-66,f6bf468941,It Happened One Night,1934
-67,51c874f5b8,Seven,1995
-69,a89eca4612,Amadeus,1984
-70,9ea2be2e9c,Spider-Man: Across the Spider-Verse,2023
-71,8a469730c7,Spider-Man: Brand New Day,2026
-72,3e84625eff,Casino Royale,2006
-73,b40aae9726,Top Gun: Maverick,2022
-74,66e0b02405,No Country for Old Men,2007
-75,6ca9b09434,Independence Day,1996
-77,e1e817f66f,Grease,1978
-78,e610d725b3,Forrest Gump,1994
-79,db031bbcca,Whiplash,2014
-81,49c82f1cdd,How to Train Your Dragon,2010
-82,c93ce0851a,The Usual Suspects,1995
-83,f732f7c1a9,Harry Potter and the Deathly Hallows: Part 2,2011
-84,78a12cf2e6,Star Wars: Episode VI - Return of the Jedi,1983
-85,52a1cc5427,The Incredibles,2004
-86,09035fce59,Psycho,1960
-87,f8ab762e96,Fight Club,1999
-88,9cf8c4f609,Star Trek,2009
-89,a6ca95185c,The Wrestler,2008
-90,b036015953,Parasite,2019
-91,1f3ec028ec,The Odyssey,2026
-92,c79c561e7b,Die Hard,1988
-93,85b5850304,Home Alone,1990
-94,8bc393f0ec,The Matrix,1999
-95,60e0e0f611,The Bourne Ultimatum,2007
-96,fafc6a4658,Amélie,2001
-97,efa659f18d,Batman Begins,2005
-98,98d1381807,Batman,1989
-99,d33cfd7918,Das Boot,1982
-100,5ac33d2c12,Ne Zha 2,2025
-101,3c9b35c38c,The Terminator,1984
-102,75f411e3a3,The Shining,1980
-103,816cbdff0c,Spider-Man: No Way Home,2021
-104,2e2c72f9e1,Slumdog Millionaire,2008
-105,5acaa21719,Star Wars: Episode VII - The Force Awakens,2015
-106,1676f8c271,Dune: Part Two,2024
-107,c81c3af2bf,You Can See Everything,2026
-108,e4f2c68590,Rocky,1976
-109,6b71c0470d,Indiana Jones and the Last Crusade,1989
-110,336e338089,The Avengers,2012
-111,ff74a5dca0,Django Unchained,2012
-113,74d53aded3,Beverly Hills Cop,1984
-114,176166e412,North by Northwest,1959
-115,73dec7a650,Armageddon,1998
-116,cbca9660da,Lawrence of Arabia,1962
-117,c1b3bbc7cb,Million Dollar Baby,2004
-118,bd01ae6f00,Full Metal Jacket,1987
-119,8f4ff36914,Project Hail Mary,2026
-120,41d225e6ff,There Will Be Blood,2007
-121,6c5f404187,Love Story,1970
-122,005f8b3939,Avengers: Infinity War,2018
-123,b73df740dc,Goldfinger,1964
-124,73f531b7e6,Coco,2017
-125,d2506ebeb7,Heat,1995
-126,b166dec27b,The Prestige,2006
-127,a6da9a65f9,All Quiet on the Western Front,1930
-128,694f6d5a97,Unforgiven,1992
-129,648773affd,A Separation,2011
-130,d756a8d76b,Ghostbusters,1984
-131,3af40ecb2b,Howl's Moving Castle,2004
-132,bd648fce3b,Raging Bull,1980
-133,da2567b08a,Gladiator,2000
-134,3584f29ecd,Downfall,2004
-135,e85b7dcbc0,Fargo,1996
-136,1629ef12b3,12 Years a Slave,2013
-137,5f0a502c4f,The Princess Bride,1987
-138,747cf614e9,Harry Potter and the Philosopher's Stone,2001
-139,36bd104b0e,Oppenheimer,2023
-140,a78a1c8b2c,"Crouching Tiger, Hidden Dragon",2000
-141,d7c02e56f1,The Rocky Horror Picture Show,1975
-142,ba55cc78f7,Hotel Rwanda,2004
-143,2d1c5408c8,The Green Mile,1999
-144,fa0dac87bb,Spider-Man: Into the Spider-Verse,2018
-146,7b08becaea,The Dark Knight Rises,2012
-147,3d2bf53f73,Smokey and the Bandit,1977
-148,4434c6705b,Blade Runner,1982
-149,196b0f978e,Superman,1978
-150,1e169d2642,Harry Potter and the Prisoner of Azkaban,2004
-151,8bb44f62f2,The Truman Show,1998
-152,a1abcaad03,Rain Man,1988
-153,e8d2748de2,Before Sunset,2004
-154,5545401622,Toy Story 2,1999
-155,3a6f16d5dd,Guardians of the Galaxy,2014
-156,f0f505a1cb,The Best Years of Our Lives,1946
-157,82f53f6e59,The Bridge on the River Kwai,1957
-158,377edb34a1,American Beauty,1999
-159,e4227f57ad,Persepolis,2007
-160,d319850e16,Scarface,1983
-162,665eab0ab9,Modern Times,1936
-163,86a8eda571,Men in Black,1997
-164,310dcc213a,Twister,1996
-165,8609880857,Close Encounters of the Third Kind,1977
-167,f8d8e6e8e8,Airport,1970
-168,3ffbf09ab9,The King's Speech,2010
-169,7c54b43563,Annie Hall,1977
-170,25146136ae,The Elephant Man,1980
-171,d5545685b2,The Wild Robot,2024
-172,7229e256a1,Zootopia 2,2025
-173,9fafeba2b7,Shrek 2,2004
-174,da6d823df0,"It's a Mad, Mad, Mad, Mad World",1963
-175,e11fc02e12,Platoon,1986
-176,f16eda5147,Harry Potter and the Chamber of Secrets,2002
-177,4779779259,Ran,1985
-178,9eb43c8d98,Inside Out,2015
-180,cc654d1a6b,Interstellar,2014
-182,f44713a09e,Some Like It Hot,1959
-183,25775ed2f9,National Lampoon's Animal House,1978
-184,de1257e3ae,The Hurt Locker,2008
-185,b132d89fef,2001: A Space Odyssey,1968
-186,f995227f23,Jurassic World,2015
-187,aff8b795d5,Once,2007
-188,ce573b2fa3,Pirates of the Caribbean: Dead Man's Chest,2006
-189,931fae2a7e,Top Gun,1986
-190,37a9fd3afa,Stand by Me,1986
-191,d9d612ae3e,Frozen,2013
-192,27763b435b,Crocodile Dundee,1986
-193,493a98df78,The Apartment,1960
-194,a5e7af32a4,Little Miss Sunshine,2006
-195,8551e996fd,From Here to Eternity,1953
-196,02715d9242,Life Is Beautiful,1998
-197,2157af9974,Shrek,2001
-198,430cb5d131,Wildwood,2026
-199,a982971168,The Secret in Their Eyes,2009
-200,e98c604425,The Lost World: Jurassic Park,1997
-201,6461abdfd3,West Side Story,1961
-202,8434936e61,Monty Python's Life of Brian,1979
-203,c662f7fea1,Aladdin,1992
-204,fd766b371f,Shaun of the Dead,2004
-205,6220ef8039,White Christmas,1954
-206,4d0138017a,Trainspotting,1996
-207,85586c3c44,The Father,2020
-208,5fab6a5005,Ghost,1990
-209,d51aef9b9f,American History X,1998
-210,494fd4aacc,Children of Men,2006
-211,5d21484372,Inside Out 2,2024
-212,faec35e3ca,Gandhi,1982
-213,9f75667a13,The Thing,1982
-214,076766710b,The Diving Bell and the Butterfly,2007
-215,021ec5e251,Beauty and the Beast,1991
-216,c312fac21f,Hero,2002
-217,f83f739b4a,The Great Dictator,1940
-218,988c32e8ba,Tootsie,1982
-219,85945816f9,Lost in Translation,2003
-220,8bbb71fca6,Iron Man 3,2013
-221,91e349710e,The Fighter,2009
-222,0c3f5e4357,Zootopia,2016
-223,52505d31cf,Once Upon a Time in America,1984
-224,ad4f804c38,Groundhog Day,1993
-225,5eaab66ca8,Spider-Man,2002
-226,f88f85f49e,The Deer Hunter,1978
-227,cea02f96f3,The Social Network,2010
-228,eefe59ae27,Tarzan,1999
-229,ead435262e,District 9,2009
-231,1e1a35fcdf,The Lion King,2019
-232,02898e04a7,The Towering Inferno,1974
-234,69037f1216,Before Sunrise,1995
-235,ea41c9254c,Your Name.,2016
-236,86feade405,Airplane!,1980
-237,fa3fe4001c,The Grand Budapest Hotel,2014
-238,83400858f0,A Beautiful Mind,2001
-239,601311a458,The Poseidon Adventure,1972
-241,c78dda7dfe,Demon Slayer: Kimetsu No Yaiba Infinity Castle,2025
-242,af4d2140a8,Hot Fuzz,2007
-243,099c0627af,Fantastic Mr. Fox,2009
-244,aeb7796535,Dog Day Afternoon,1975
-245,ded5a60b50,Furious 7,2015
-246,d4a0a8d658,Gran Torino,2008
-247,e220c77720,Fiddler on the Roof,1971
-248,d6448fec22,Kill Bill: Vol. 1,2003
-249,94b28c405d,Indiana Jones and the Temple of Doom,1984
-250,e4c949fb45,Mad Max: Fury Road,2015
-251,6de4767688,Argo,2012
-252,7d340bc09a,Fanny and Alexander,1983
-253,2a46fdad67,Pirates of the Caribbean: The Curse of the Black Pearl,2003
-255,477d960c87,To Kill a Mockingbird,1962
-257,c5a994cace,Spider-Man 2,2004
-258,034167d5d7,Mrs. Doubtfire,1993
-259,c03e8a6c63,Sergeant York,1941
-260,095c0e6f1d,Skyfall,2012
-261,37b2e2362f,Dead Poets Society,1989
-262,ef3cc09b08,The Intouchables,2011
-263,acd358f677,Butch Cassidy and the Sundance Kid,1969
-264,26c1ab8083,Pirates of the Caribbean: At World's End,2007
-265,c3c32cdec8,Léon: The Professional,1994
-266,f75fe5c94f,X-Men: Days of Future Past,2014
-267,655fbdd882,Apollo 13,1995
-268,7b719dc300,Harry Potter and the Goblet of Fire,2005
-269,9e186f86cd,Rambo: First Blood Part II,1985
-270,d2ce580fe5,Juno,2007
-271,7e30e8fe98,Gone Girl,2014
-272,8b59f9e5c5,All the President's Men,1976
-273,ee41bbbc6a,Soul,2020
-275,3b38efe673,Logan,2017
-276,3c69d629b7,Harry Potter and the Order of the Phoenix,2007
-277,5527d8d440,The Red Shoes,1948
-278,1329fd8eb5,Kill Bill: Vol. 2,2004
-279,e0e5a09763,Fatal Attraction,1987
-280,0d021fcce2,The Imitation Game,2014
-281,96db1ec94f,Casino,1995
-282,42c3aa8708,In the Mood for Love,2001
-283,b9731af08a,Knives Out,2019
-284,1d13bfede5,Edge of Tomorrow,2014
-286,f525ec7061,Gravity,2013
-287,73488605d3,Snatch,2000
-288,7d1712fa3d,Saturday Night Fever,1977
-289,e35ecde745,Mystic River,2003
-290,5d90d1f805,Rebecca,1940
-291,866a83d303,The Lego Movie,2014
-292,35b6bbc8f9,The Nightmare Before Christmas,1993
-293,fef722b323,Sinners,2025
-294,e4e099d572,Barbie,2023
-295,f5420dc3a0,Spotlight,2015
-296,7a61fe3a18,The Matrix Reloaded,2003
-297,793d9de2c7,Guess Who's Coming to Dinner,1967
-298,73d5fc24e9,Bowling for Columbine,2002
-301,92bab83206,Young Frankenstein,1974
-302,b59b855bd1,Almost Famous,2000
-303,8e45664d07,Avengers: Age of Ultron,2015
-305,c6ecc5da01,Reservoir Dogs,1992
-306,e6642721b7,Puss in Boots: The Last Wish,2022
-307,61ca9f95de,Beverly Hills Cop II,1987
-308,45efbf7f66,The Bourne Identity,2002
-309,fe16eac579,Braveheart,1995
-310,cd9ddb16d9,12 Monkeys,1995
-311,568185eddd,Cast Away,2000
-312,da63db39e0,Requiem for a Dream,2000
-313,a178dcbc5c,Halloween,1978
-314,0e1a8fea1e,Blazing Saddles,1974
-316,b2fe7dc5b5,Ford v Ferrari,2019
-317,ef49e2f6f4,Demon Slayer: Kimetsu no Yaiba - The Movie: Mugen Train,2020
-318,9b83b310e1,Harry Potter and the Half-Blood Prince,2009
-319,1fd2f20c1c,Mission: Impossible - Dead Reckoning Part One,2023
-320,5ed50b9228,Gone Baby Gone,2007
-321,a75bf4feee,Star Wars: Episode III - Revenge of the Sith,2005
-322,41912772dd,Boyhood,2014
-323,549d4c16ec,Who Framed Roger Rabbit,1988
-324,d109584299,Obsession,2026
-325,b72be6df53,Dances with Wolves,1990
-326,764c874c46,Avatar: Fire and Ash,2025
-327,8d11194a91,Captain America: The Winter Soldier,2014
-328,3b12b8e79e,The Fugitive,1993
-329,f7cef24619,Sling Blade,1996
-330,1366b0e8b9,Sideways,2004
-331,014508a726,Captain Phillips,2013
-332,2da2a7c010,Spider-Man 3,2007
-333,86c842a291,Frozen II,2019
-335,891afc38e2,Sicko,2007
-337,c5dd7d68b1,This Is Spinal Tap,1984
-338,363fc9bb4d,The Hobbit: An Unexpected Journey,2012
-339,ae05043ccc,V for Vendetta,2006
-340,be4ecf7412,Kramer vs. Kramer,1979
-341,cf3337b218,Nightcrawler,2014
-342,9dc99962ce,Rosemary's Baby,1968
-343,d77ab3fac9,Wild Tales,2014
-345,cccc3ab008,Mr. Smith Goes to Washington,1939
-347,3b51d08f6d,Pretty Woman,1990
-348,9e912c6609,The Iron Giant,1999
-349,deb23a384c,Into the Wild,2007
-350,2de72a0228,Harry Potter and the Deathly Hallows: Part 1,2010
-351,c687353ba7,A Streetcar Named Desire,1951
-352,fb5fe7debb,"Spring, Summer, Fall, Winter... and Spring",2003
-353,09c06336f6,The Super Mario Bros. Movie,2023
-354,e74b84f198,Mission: Impossible,1996
-355,e7e248e7de,Funny Girl,1968
-356,cfa734125e,John Wick: Chapter 4,2023
-358,fc4050035d,There's Something About Mary,1998
-359,f82430c941,Boogie Nights,1997
-360,bc6e429e57,Letters from Iwo Jima,2006
-361,f8abdb2ec9,Get Out,2017
-362,bfb75fd348,Her,2013
-363,45d7e528d8,Ice Age: Dawn of the Dinosaurs,2009
-364,9cff7476e0,The Longest Day,1962
-366,2228b72542,Pride & Prejudice,2005
-367,e6936e795c,Big Hero 6,2014
-368,390a1bb676,The Breakfast Club,1985
-369,7de0eaabaf,Manhattan,1979
-370,3cfd11b5c0,How to Train Your Dragon 2,2014
-371,b75ee5f0aa,High Noon,1952
-372,d47e9e37d8,Liar Liar,1997
-373,5d99bc4356,Anatomy of a Murder,1959
-374,17fcc03814,"Paris, Texas",1984
-375,ee7ffa6a7e,Star Wars: Episode VIII - The Last Jedi,2017
-376,fa327a64f5,Dallas Buyers Club,2013
-377,501c100a82,Dune,2021
-378,9f064f5cbe,A Bug's Life,1998
-379,e546bd5daf,The Wolf of Wall Street,2013
-381,01850bd038,Black Panther,2018
-382,ab5b8610a3,In the Name of the Father,1993
-383,93e0bc2444,Deadpool & Wolverine,2024
-384,3644184287,The Artist,2011
-385,ae9a384ada,Milk,2008
-386,1a7ae8a0c6,Chainsaw Man - The Movie: Reze Arc,2025
-388,6ba5b9855a,Notting Hill,1999
-389,73cf8e80eb,Superbad,2007
-390,02480e9677,Like Stars on Earth,2007
-391,0bcd7f08f0,Despicable Me 2,2013
-392,e308b9a3aa,The Last Picture Show,1971
-393,5bd23f6862,Star Wars: Episode II - Attack of the Clones,2002
-394,ce83cdfc85,Zodiac,2007
-395,ae85d46a26,Thor: Ragnarok,2017
-396,5f021aa369,Being There,1979
-397,cccee461d9,Minority Report,2002
-398,4f41828076,The Philadelphia Story,1941
-399,8ef325fc9d,Touching the Void,2003
-400,dbf26c797b,Gremlins,1984
-401,27cc97d93f,Notorious,1946
-402,326b82b76d,La Dolce Vita,1961
-403,6d695779f2,A Christmas Story,1983
-404,12963e7a99,The Hobbit: The Desolation of Smaug,2013
-405,a79e1544ef,Rush,2013
-406,d1188b34b0,Do the Right Thing,1989
-407,3d1397bba9,Air Force One,1997
-408,74c5f4d139,When Harry Met Sally...,1989
-410,62805a6f67,Gold Diggers of 1933,1933
-411,8a826d8712,Everything Everywhere All at Once,2022
-413,a2b034594f,Frost/Nixon,2008
-415,a1e427ee38,The Queen,2006
-416,153b14e631,Rocky IV,1985
-418,9bc253a7e2,Brazil,1985
-419,6a6a78b22a,Lethal Weapon 2,1989
-420,621ccae3bf,Hoop Dreams,1994
-421,3666b0e88a,Coraline,2009
-422,2e2b87d359,Zombieland,2009
-423,9509f6b974,True Grit,2010
-424,b73822cfb1,Giant,1956
-425,a5f1729c33,Sense and Sensibility,1995
-426,d5dd5fa9a4,Beauty and the Beast,2017
-427,81615ad0c0,Silver Linings Playbook,2012
-428,7ab4a658fe,Wings of Desire,1988
-429,f233e5cf9f,Brokeback Mountain,2005
-430,9cb328b1bc,Glory,1989
-431,85f703fee6,The Hobbit: The Battle of the Five Armies,2014
-432,796deb0d61,Selma,2014
-433,2e0fe59552,The Tale of The Princess Kaguya,2013
-434,50d8851e78,Cinderella Man,2005
-436,8f5c71f270,1917,2019
-437,8e5e88be23,Good Bye Lenin!,2003
-438,049b7d8606,Toy Story 4,2019
-439,1cc4db7c7e,Prisoners,2013
-440,325dc576f1,The Lost Weekend,1945
-441,71a9d14312,American Gangster,2007
-442,3d42553dc6,Home Alone 2: Lost in New York,1992
-443,2778fb647b,Bonnie and Clyde,1967
-444,ce0d71aa15,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",2005
-445,c579cced57,Kung Fu Panda,2008
-446,f23f880327,Snow White and the Seven Dwarfs,1938
-447,2e9ddad51c,Drive,2011
-448,3be6e11de9,The Big Lebowski,1998
-449,b2341452de,The Fate of the Furious,2017
-450,1157bd8324,The Martian,2015
-451,7b31c6416f,Guardians of the Galaxy Vol. 3,2023
-452,d29a684c70,Kung Fu Hustle,2004
-454,9351c23293,Black Swan,2010
-456,11f597068b,Blue Velvet,1986
-457,b86f1f0dc4,Attack on Titan: The Last Attack,2024
-458,2a2f677a0e,Robin Hood: Prince of Thieves,1991
-459,b21dd75ea5,Spartacus,1960
-460,75cd83ac22,An Officer and a Gentleman,1982
-461,06688a87d0,Incredibles 2,2018
-462,db108153a5,The Batman,2022
-463,cfe638c411,In Bruges,2008
-464,63d80a5cc0,Moneyball,2011
-465,fc0545915c,Dawn of the Planet of the Apes,2014
-466,e73893e281,Mission: Impossible - Fallout,2018
-467,6d8f6f01e5,M*A*S*H,1970
-468,301363c7c6,The Blues Brothers,1980
-469,845034867a,Ponyo,2008
-472,c6e3aebd5c,Paper Moon,1973
-473,ff8e10e7d4,Walk the Line,2005
-475,cf46bfc8cb,Captain America: Civil War,2016
-476,c4fda37633,All About My Mother,1999
-478,b9bab6dba5,Indiana Jones and the Kingdom of the Crystal Skull,2008
-479,c299086150,Star Trek II: The Wrath of Khan,1982
-480,3908176ad4,3:10 to Yuma,2007
-481,6772bc6cc3,Ferris Bueller's Day Off,1986
-483,6cd26ab643,The Little Mermaid,1989
-484,8532fb0c08,RRR,2022
-485,9f5c6a5bb4,One Battle After Another,2025
-486,83e9695c4c,The Bourne Supremacy,2004
-487,22efabc43b,On Golden Pond,1981
-488,caf579f7f4,The Insider,1999
-489,cc1292c72f,Room,2015
-490,60ca2c8f95,Heaven Can Wait,1978
-491,3eac60e8b4,Deadpool,2016
-493,ca8c94a736,The Hunger Games: Catching Fire,2013
-494,77421be589,Traffic,2000
-496,9e3f780a65,Batman Returns,1992
-497,5741b4cbd7,Life of Pi,2012
-498,59f84a36c0,The Passion of the Christ,2004
-499,9f793d519e,"Good Morning, Vietnam",1987
-500,8a74e13e70,Jerry Maguire,1996
-501,3558a21bb1,Boyz n the Hood,1991
-502,8cfb36c050,Scent of a Woman,1992
-503,850473780f,The Triplets of Belleville,2003
-504,d27e4c0d54,Rocky III,1982
-505,1a0d4fed60,Coming to America,1988
-506,7c938b9f0d,The Killing Fields,1984
-507,520c5e0dba,Edward Scissorhands,1990
-508,57e3d8c0ab,Y tu mamá también,2001
-510,520af39d3f,Arrival,2016
-511,51b37769b3,Big,1988
-512,e90b5b3208,Moonrise Kingdom,2012
-514,832c4eccc7,The Road Warrior,1982
-515,763656b3d0,Tangled,2010
-516,adf1ca1de3,"Three Billboards Outside Ebbing, Missouri",2017
-517,fb37e9c251,9 to 5,1980
-518,b86de048bc,Joker,2019
-520,f92e780b23,The Girl with the Dragon Tattoo,2009
-521,5132446dd3,"Honey, I Shrunk the Kids",1989
-522,59524e2b2c,Ordinary People,1980
-523,1b50732cfa,Serenity,2005
-526,3953dcec53,The Untouchables,1987
-527,0834c369a3,Secrets & Lies,1996
-528,312f609b3c,Aquaman,2018
-529,3366a597db,The French Connection,1971
-530,869e2a6093,The Hangover,2009
-531,51c8aca394,True Romance,1993
-532,d3be62cd11,La La Land,2016
-533,9c07bf1609,First Blood,1982
-537,08e65c3f8f,My Left Foot,1989
-539,50e4392ab3,Capernaum,2018
-541,d38f235c5f,The Handmaiden,2016
-542,b312779120,Silver Streak,1976
-544,7fafa4bec2,Warrior,2011
-545,10fa3acc34,Inside Man,2006
-547,27bb3657ea,Adaptation.,2002
-548,154ae04d58,Transformers,2007
-551,910509d5c8,Won't You Be My Neighbor?,2018
-553,1d3e2e0e13,Misery,1990
-554,093ac99a59,Borat,2006
-555,42cf149778,Mulan,1998
-558,4011ac4678,Stir Crazy,1980
-560,53292a3c83,Sin City,2005
+63,4fe928f0b6,12 Angry Men,1957
+64,bed9062dd0,Avatar: The Way of Water,2022
+65,1c45af1489,Iron Man,2008
+66,5d8a49afff,The Sixth Sense,1999
+67,f6bf468941,It Happened One Night,1934
+68,51c874f5b8,Seven,1995
+70,a89eca4612,Amadeus,1984
+71,9ea2be2e9c,Spider-Man: Across the Spider-Verse,2023
+72,8a469730c7,Spider-Man: Brand New Day,2026
+73,3e84625eff,Casino Royale,2006
+74,b40aae9726,Top Gun: Maverick,2022
+75,66e0b02405,No Country for Old Men,2007
+76,6ca9b09434,Independence Day,1996
+78,e1e817f66f,Grease,1978
+79,e610d725b3,Forrest Gump,1994
+80,db031bbcca,Whiplash,2014
+82,49c82f1cdd,How to Train Your Dragon,2010
+83,c93ce0851a,The Usual Suspects,1995
+84,f732f7c1a9,Harry Potter and the Deathly Hallows: Part 2,2011
+85,78a12cf2e6,Star Wars: Episode VI - Return of the Jedi,1983
+86,52a1cc5427,The Incredibles,2004
+87,09035fce59,Psycho,1960
+88,f8ab762e96,Fight Club,1999
+89,9cf8c4f609,Star Trek,2009
+90,a6ca95185c,The Wrestler,2008
+91,b036015953,Parasite,2019
+92,1f3ec028ec,The Odyssey,2026
+93,c79c561e7b,Die Hard,1988
+94,85b5850304,Home Alone,1990
+95,8bc393f0ec,The Matrix,1999
+96,60e0e0f611,The Bourne Ultimatum,2007
+97,fafc6a4658,Amélie,2001
+98,efa659f18d,Batman Begins,2005
+99,98d1381807,Batman,1989
+100,d33cfd7918,Das Boot,1982
+101,5ac33d2c12,Ne Zha 2,2025
+102,3c9b35c38c,The Terminator,1984
+103,75f411e3a3,The Shining,1980
+104,816cbdff0c,Spider-Man: No Way Home,2021
+105,2e2c72f9e1,Slumdog Millionaire,2008
+106,5acaa21719,Star Wars: Episode VII - The Force Awakens,2015
+107,1676f8c271,Dune: Part Two,2024
+108,c81c3af2bf,You Can See Everything,2026
+109,e4f2c68590,Rocky,1976
+110,6b71c0470d,Indiana Jones and the Last Crusade,1989
+111,336e338089,The Avengers,2012
+112,ff74a5dca0,Django Unchained,2012
+114,74d53aded3,Beverly Hills Cop,1984
+115,176166e412,North by Northwest,1959
+116,73dec7a650,Armageddon,1998
+117,cbca9660da,Lawrence of Arabia,1962
+118,c1b3bbc7cb,Million Dollar Baby,2004
+119,bd01ae6f00,Full Metal Jacket,1987
+120,8f4ff36914,Project Hail Mary,2026
+121,41d225e6ff,There Will Be Blood,2007
+122,6c5f404187,Love Story,1970
+123,005f8b3939,Avengers: Infinity War,2018
+124,b73df740dc,Goldfinger,1964
+125,73f531b7e6,Coco,2017
+126,d2506ebeb7,Heat,1995
+127,b166dec27b,The Prestige,2006
+128,a6da9a65f9,All Quiet on the Western Front,1930
+129,694f6d5a97,Unforgiven,1992
+130,648773affd,A Separation,2011
+131,d756a8d76b,Ghostbusters,1984
+132,3af40ecb2b,Howl's Moving Castle,2004
+133,bd648fce3b,Raging Bull,1980
+134,da2567b08a,Gladiator,2000
+135,3584f29ecd,Downfall,2004
+136,e85b7dcbc0,Fargo,1996
+137,1629ef12b3,12 Years a Slave,2013
+138,5f0a502c4f,The Princess Bride,1987
+139,747cf614e9,Harry Potter and the Philosopher's Stone,2001
+140,36bd104b0e,Oppenheimer,2023
+141,a78a1c8b2c,"Crouching Tiger, Hidden Dragon",2000
+142,d7c02e56f1,The Rocky Horror Picture Show,1975
+143,ba55cc78f7,Hotel Rwanda,2004
+144,2d1c5408c8,The Green Mile,1999
+145,fa0dac87bb,Spider-Man: Into the Spider-Verse,2018
+147,7b08becaea,The Dark Knight Rises,2012
+148,3d2bf53f73,Smokey and the Bandit,1977
+149,4434c6705b,Blade Runner,1982
+150,196b0f978e,Superman,1978
+151,1e169d2642,Harry Potter and the Prisoner of Azkaban,2004
+152,8bb44f62f2,The Truman Show,1998
+153,a1abcaad03,Rain Man,1988
+154,e8d2748de2,Before Sunset,2004
+155,5545401622,Toy Story 2,1999
+156,3a6f16d5dd,Guardians of the Galaxy,2014
+157,f0f505a1cb,The Best Years of Our Lives,1946
+158,82f53f6e59,The Bridge on the River Kwai,1957
+159,377edb34a1,American Beauty,1999
+160,e4227f57ad,Persepolis,2007
+161,d319850e16,Scarface,1983
+163,665eab0ab9,Modern Times,1936
+164,86a8eda571,Men in Black,1997
+165,310dcc213a,Twister,1996
+166,8609880857,Close Encounters of the Third Kind,1977
+168,f8d8e6e8e8,Airport,1970
+169,3ffbf09ab9,The King's Speech,2010
+170,7c54b43563,Annie Hall,1977
+171,25146136ae,The Elephant Man,1980
+172,d5545685b2,The Wild Robot,2024
+173,7229e256a1,Zootopia 2,2025
+174,9fafeba2b7,Shrek 2,2004
+175,da6d823df0,"It's a Mad, Mad, Mad, Mad World",1963
+176,e11fc02e12,Platoon,1986
+177,f16eda5147,Harry Potter and the Chamber of Secrets,2002
+178,4779779259,Ran,1985
+179,9eb43c8d98,Inside Out,2015
+181,cc654d1a6b,Interstellar,2014
+183,f44713a09e,Some Like It Hot,1959
+184,25775ed2f9,National Lampoon's Animal House,1978
+185,de1257e3ae,The Hurt Locker,2008
+186,b132d89fef,2001: A Space Odyssey,1968
+187,f995227f23,Jurassic World,2015
+188,aff8b795d5,Once,2007
+189,ce573b2fa3,Pirates of the Caribbean: Dead Man's Chest,2006
+190,931fae2a7e,Top Gun,1986
+191,37a9fd3afa,Stand by Me,1986
+192,d9d612ae3e,Frozen,2013
+193,6c26915daa,It's a Wonderful Life,1946
+194,27763b435b,Crocodile Dundee,1986
+195,493a98df78,The Apartment,1960
+196,a5e7af32a4,Little Miss Sunshine,2006
+197,8551e996fd,From Here to Eternity,1953
+198,02715d9242,Life Is Beautiful,1998
+199,2157af9974,Shrek,2001
+200,430cb5d131,Wildwood,2026
+201,a982971168,The Secret in Their Eyes,2009
+202,e98c604425,The Lost World: Jurassic Park,1997
+203,6461abdfd3,West Side Story,1961
+204,8434936e61,Monty Python's Life of Brian,1979
+205,c662f7fea1,Aladdin,1992
+206,fd766b371f,Shaun of the Dead,2004
+207,6220ef8039,White Christmas,1954
+208,4d0138017a,Trainspotting,1996
+209,85586c3c44,The Father,2020
+210,5fab6a5005,Ghost,1990
+211,d51aef9b9f,American History X,1998
+212,494fd4aacc,Children of Men,2006
+213,5d21484372,Inside Out 2,2024
+214,faec35e3ca,Gandhi,1982
+215,9f75667a13,The Thing,1982
+216,076766710b,The Diving Bell and the Butterfly,2007
+217,021ec5e251,Beauty and the Beast,1991
+218,c312fac21f,Hero,2002
+219,f83f739b4a,The Great Dictator,1940
+220,988c32e8ba,Tootsie,1982
+221,85945816f9,Lost in Translation,2003
+222,8bbb71fca6,Iron Man 3,2013
+223,91e349710e,The Fighter,2009
+224,0c3f5e4357,Zootopia,2016
+225,52505d31cf,Once Upon a Time in America,1984
+226,ad4f804c38,Groundhog Day,1993
+227,5eaab66ca8,Spider-Man,2002
+228,f88f85f49e,The Deer Hunter,1978
+229,cea02f96f3,The Social Network,2010
+230,eefe59ae27,Tarzan,1999
+231,ead435262e,District 9,2009
+233,1e1a35fcdf,The Lion King,2019
+234,02898e04a7,The Towering Inferno,1974
+236,69037f1216,Before Sunrise,1995
+237,ea41c9254c,Your Name.,2016
+238,86feade405,Airplane!,1980
+239,fa3fe4001c,The Grand Budapest Hotel,2014
+240,83400858f0,A Beautiful Mind,2001
+241,601311a458,The Poseidon Adventure,1972
+243,c78dda7dfe,Demon Slayer: Kimetsu No Yaiba Infinity Castle,2025
+244,af4d2140a8,Hot Fuzz,2007
+245,099c0627af,Fantastic Mr. Fox,2009
+246,aeb7796535,Dog Day Afternoon,1975
+247,ded5a60b50,Furious 7,2015
+248,d4a0a8d658,Gran Torino,2008
+249,e220c77720,Fiddler on the Roof,1971
+250,d6448fec22,Kill Bill: Vol. 1,2003
+251,94b28c405d,Indiana Jones and the Temple of Doom,1984
+252,e4c949fb45,Mad Max: Fury Road,2015
+253,6de4767688,Argo,2012
+254,7d340bc09a,Fanny and Alexander,1983
+255,2a46fdad67,Pirates of the Caribbean: The Curse of the Black Pearl,2003
+257,477d960c87,To Kill a Mockingbird,1962
+259,c5a994cace,Spider-Man 2,2004
+260,034167d5d7,Mrs. Doubtfire,1993
+261,c03e8a6c63,Sergeant York,1941
+262,d472058d55,Taxi Driver,1976
+263,095c0e6f1d,Skyfall,2012
+264,37b2e2362f,Dead Poets Society,1989
+265,ef3cc09b08,The Intouchables,2011
+266,acd358f677,Butch Cassidy and the Sundance Kid,1969
+267,26c1ab8083,Pirates of the Caribbean: At World's End,2007
+268,c3c32cdec8,Léon: The Professional,1994
+269,f75fe5c94f,X-Men: Days of Future Past,2014
+270,655fbdd882,Apollo 13,1995
+271,1190fb719c,Singin' in the Rain,1952
+272,7b719dc300,Harry Potter and the Goblet of Fire,2005
+273,9e186f86cd,Rambo: First Blood Part II,1985
+274,d2ce580fe5,Juno,2007
+275,7e30e8fe98,Gone Girl,2014
+276,8b59f9e5c5,All the President's Men,1976
+277,ee41bbbc6a,Soul,2020
+279,3b38efe673,Logan,2017
+280,3c69d629b7,Harry Potter and the Order of the Phoenix,2007
+281,5527d8d440,The Red Shoes,1948
+282,1329fd8eb5,Kill Bill: Vol. 2,2004
+283,cd2b19d5e1,On the Waterfront,1954
+284,e0e5a09763,Fatal Attraction,1987
+285,0d021fcce2,The Imitation Game,2014
+286,96db1ec94f,Casino,1995
+287,42c3aa8708,In the Mood for Love,2001
+288,b9731af08a,Knives Out,2019
+289,1d13bfede5,Edge of Tomorrow,2014
+291,f525ec7061,Gravity,2013
+292,73488605d3,Snatch,2000
+293,7d1712fa3d,Saturday Night Fever,1977
+294,e35ecde745,Mystic River,2003
+295,5d90d1f805,Rebecca,1940
+296,866a83d303,The Lego Movie,2014
+297,35b6bbc8f9,The Nightmare Before Christmas,1993
+298,fef722b323,Sinners,2025
+299,e4e099d572,Barbie,2023
+300,d1d43bf4de,All About Eve,1950
+301,f5420dc3a0,Spotlight,2015
+302,7a61fe3a18,The Matrix Reloaded,2003
+303,793d9de2c7,Guess Who's Coming to Dinner,1967
+304,73d5fc24e9,Bowling for Columbine,2002
+307,64eef3cedb,Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb,1964
+308,92bab83206,Young Frankenstein,1974
+309,b59b855bd1,Almost Famous,2000
+310,8e45664d07,Avengers: Age of Ultron,2015
+312,c6ecc5da01,Reservoir Dogs,1992
+313,e6642721b7,Puss in Boots: The Last Wish,2022
+314,61ca9f95de,Beverly Hills Cop II,1987
+315,45efbf7f66,The Bourne Identity,2002
+316,fe16eac579,Braveheart,1995
+317,cd9ddb16d9,12 Monkeys,1995
+318,568185eddd,Cast Away,2000
+319,da63db39e0,Requiem for a Dream,2000
+320,a178dcbc5c,Halloween,1978
+321,0e1a8fea1e,Blazing Saddles,1974
+323,b2fe7dc5b5,Ford v Ferrari,2019
+324,ef49e2f6f4,Demon Slayer: Kimetsu no Yaiba - The Movie: Mugen Train,2020
+325,9b83b310e1,Harry Potter and the Half-Blood Prince,2009
+326,1fd2f20c1c,Mission: Impossible - Dead Reckoning Part One,2023
+327,5ed50b9228,Gone Baby Gone,2007
+328,a75bf4feee,Star Wars: Episode III - Revenge of the Sith,2005
+329,41912772dd,Boyhood,2014
+330,549d4c16ec,Who Framed Roger Rabbit,1988
+331,d109584299,Obsession,2026
+332,b72be6df53,Dances with Wolves,1990
+333,764c874c46,Avatar: Fire and Ash,2025
+334,8d11194a91,Captain America: The Winter Soldier,2014
+335,3b12b8e79e,The Fugitive,1993
+336,f7cef24619,Sling Blade,1996
+337,1366b0e8b9,Sideways,2004
+338,014508a726,Captain Phillips,2013
+339,2da2a7c010,Spider-Man 3,2007
+340,86c842a291,Frozen II,2019
+342,891afc38e2,Sicko,2007
+344,c5dd7d68b1,This Is Spinal Tap,1984
+345,363fc9bb4d,The Hobbit: An Unexpected Journey,2012
+346,ae05043ccc,V for Vendetta,2006
+347,be4ecf7412,Kramer vs. Kramer,1979
+348,cf3337b218,Nightcrawler,2014
+349,9dc99962ce,Rosemary's Baby,1968
+350,d77ab3fac9,Wild Tales,2014
+352,cccc3ab008,Mr. Smith Goes to Washington,1939
+354,3b51d08f6d,Pretty Woman,1990
+355,9e912c6609,The Iron Giant,1999
+356,deb23a384c,Into the Wild,2007
+357,2de72a0228,Harry Potter and the Deathly Hallows: Part 1,2010
+358,c687353ba7,A Streetcar Named Desire,1951
+359,fb5fe7debb,"Spring, Summer, Fall, Winter... and Spring",2003
+360,09c06336f6,The Super Mario Bros. Movie,2023
+361,e74b84f198,Mission: Impossible,1996
+362,e7e248e7de,Funny Girl,1968
+363,cfa734125e,John Wick: Chapter 4,2023
+365,fc4050035d,There's Something About Mary,1998
+366,f82430c941,Boogie Nights,1997
+367,bc6e429e57,Letters from Iwo Jima,2006
+368,f8abdb2ec9,Get Out,2017
+369,bfb75fd348,Her,2013
+370,45d7e528d8,Ice Age: Dawn of the Dinosaurs,2009
+371,9cff7476e0,The Longest Day,1962
+373,2228b72542,Pride & Prejudice,2005
+374,e6936e795c,Big Hero 6,2014
+375,390a1bb676,The Breakfast Club,1985
+376,7de0eaabaf,Manhattan,1979
+377,3cfd11b5c0,How to Train Your Dragon 2,2014
+378,b75ee5f0aa,High Noon,1952
+379,d47e9e37d8,Liar Liar,1997
+380,5d99bc4356,Anatomy of a Murder,1959
+381,17fcc03814,"Paris, Texas",1984
+382,ee7ffa6a7e,Star Wars: Episode VIII - The Last Jedi,2017
+383,fa327a64f5,Dallas Buyers Club,2013
+384,501c100a82,Dune,2021
+385,9f064f5cbe,A Bug's Life,1998
+386,e546bd5daf,The Wolf of Wall Street,2013
+388,01850bd038,Black Panther,2018
+389,ab5b8610a3,In the Name of the Father,1993
+390,93e0bc2444,Deadpool & Wolverine,2024
+391,3644184287,The Artist,2011
+392,ae9a384ada,Milk,2008
+393,1a7ae8a0c6,Chainsaw Man - The Movie: Reze Arc,2025
+395,6ba5b9855a,Notting Hill,1999
+396,73cf8e80eb,Superbad,2007
+397,02480e9677,Like Stars on Earth,2007
+398,0bcd7f08f0,Despicable Me 2,2013
+399,e308b9a3aa,The Last Picture Show,1971
+400,5bd23f6862,Star Wars: Episode II - Attack of the Clones,2002
+401,54b0cbd18b,Paths of Glory,1957
+402,ce83cdfc85,Zodiac,2007
+403,ae85d46a26,Thor: Ragnarok,2017
+404,5f021aa369,Being There,1979
+405,cccee461d9,Minority Report,2002
+406,4f41828076,The Philadelphia Story,1941
+407,8ef325fc9d,Touching the Void,2003
+408,dbf26c797b,Gremlins,1984
+409,27cc97d93f,Notorious,1946
+411,6d695779f2,A Christmas Story,1983
+412,12963e7a99,The Hobbit: The Desolation of Smaug,2013
+413,a79e1544ef,Rush,2013
+414,d1188b34b0,Do the Right Thing,1989
+415,3d1397bba9,Air Force One,1997
+416,74c5f4d139,When Harry Met Sally...,1989
+419,8a826d8712,Everything Everywhere All at Once,2022
+421,a2b034594f,Frost/Nixon,2008
+423,a1e427ee38,The Queen,2006
+424,153b14e631,Rocky IV,1985
+426,9bc253a7e2,Brazil,1985
+428,6a6a78b22a,Lethal Weapon 2,1989
+429,621ccae3bf,Hoop Dreams,1994
+430,3666b0e88a,Coraline,2009
+431,2e2b87d359,Zombieland,2009
+432,9509f6b974,True Grit,2010
+434,a5f1729c33,Sense and Sensibility,1995
+435,d5dd5fa9a4,Beauty and the Beast,2017
+436,81615ad0c0,Silver Linings Playbook,2012
+437,7ab4a658fe,Wings of Desire,1988
+438,f233e5cf9f,Brokeback Mountain,2005
+439,9cb328b1bc,Glory,1989
+440,85f703fee6,The Hobbit: The Battle of the Five Armies,2014
+441,796deb0d61,Selma,2014
+442,2e0fe59552,The Tale of The Princess Kaguya,2013
+443,50d8851e78,Cinderella Man,2005
+445,8f5c71f270,1917,2019
+446,8e5e88be23,Good Bye Lenin!,2003
+447,049b7d8606,Toy Story 4,2019
+448,1cc4db7c7e,Prisoners,2013
+450,71a9d14312,American Gangster,2007
+451,3d42553dc6,Home Alone 2: Lost in New York,1992
+453,ce0d71aa15,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",2005
+454,c579cced57,Kung Fu Panda,2008
+456,2e9ddad51c,Drive,2011
+457,3be6e11de9,The Big Lebowski,1998
+458,b2341452de,The Fate of the Furious,2017
+459,1157bd8324,The Martian,2015
+460,7b31c6416f,Guardians of the Galaxy Vol. 3,2023
+461,d29a684c70,Kung Fu Hustle,2004
+463,9351c23293,Black Swan,2010
+465,11f597068b,Blue Velvet,1986
+467,b86f1f0dc4,Attack on Titan: The Last Attack,2024
+468,2a2f677a0e,Robin Hood: Prince of Thieves,1991
+470,75cd83ac22,An Officer and a Gentleman,1982
+471,06688a87d0,Incredibles 2,2018
+472,db108153a5,The Batman,2022
+473,cfe638c411,In Bruges,2008
+474,63d80a5cc0,Moneyball,2011
+475,fc0545915c,Dawn of the Planet of the Apes,2014
+476,e73893e281,Mission: Impossible - Fallout,2018
+477,6d8f6f01e5,M*A*S*H,1970
+479,301363c7c6,The Blues Brothers,1980
+480,845034867a,Ponyo,2008
+483,c6e3aebd5c,Paper Moon,1973
+484,ff8e10e7d4,Walk the Line,2005
+486,cf46bfc8cb,Captain America: Civil War,2016
+487,c4fda37633,All About My Mother,1999
+489,b9bab6dba5,Indiana Jones and the Kingdom of the Crystal Skull,2008
+490,c299086150,Star Trek II: The Wrath of Khan,1982
+491,3908176ad4,3:10 to Yuma,2007
+492,6772bc6cc3,Ferris Bueller's Day Off,1986
+494,6cd26ab643,The Little Mermaid,1989
+495,8532fb0c08,RRR,2022
+496,9f5c6a5bb4,One Battle After Another,2025
+497,83e9695c4c,The Bourne Supremacy,2004
+498,22efabc43b,On Golden Pond,1981
+499,caf579f7f4,The Insider,1999
+500,cc1292c72f,Room,2015
+501,60ca2c8f95,Heaven Can Wait,1978
+502,3eac60e8b4,Deadpool,2016
+504,ca8c94a736,The Hunger Games: Catching Fire,2013
+505,77421be589,Traffic,2000
+507,9e3f780a65,Batman Returns,1992
+508,5741b4cbd7,Life of Pi,2012
+509,59f84a36c0,The Passion of the Christ,2004
+511,9f793d519e,"Good Morning, Vietnam",1987
+512,8a74e13e70,Jerry Maguire,1996
+513,3558a21bb1,Boyz n the Hood,1991
+514,8cfb36c050,Scent of a Woman,1992
+515,850473780f,The Triplets of Belleville,2003
+516,d27e4c0d54,Rocky III,1982
+517,1c8565784f,Chinatown,1974
+518,1a0d4fed60,Coming to America,1988
+519,7c938b9f0d,The Killing Fields,1984
+520,520c5e0dba,Edward Scissorhands,1990
+521,57e3d8c0ab,Y tu mamá también,2001
+523,520af39d3f,Arrival,2016
+524,51b37769b3,Big,1988
+525,e90b5b3208,Moonrise Kingdom,2012
+527,832c4eccc7,The Road Warrior,1982
+528,763656b3d0,Tangled,2010
+529,adf1ca1de3,"Three Billboards Outside Ebbing, Missouri",2017
+530,fb37e9c251,9 to 5,1980
+531,b86de048bc,Joker,2019
+533,f92e780b23,The Girl with the Dragon Tattoo,2009
+534,5132446dd3,"Honey, I Shrunk the Kids",1989
+535,47bb14ce9f,The Fog of War,2003
+536,59524e2b2c,Ordinary People,1980
+537,1b50732cfa,Serenity,2005
+540,3953dcec53,The Untouchables,1987
+541,0834c369a3,Secrets & Lies,1996
+542,312f609b3c,Aquaman,2018
+543,3366a597db,The French Connection,1971
+544,869e2a6093,The Hangover,2009
+545,51c8aca394,True Romance,1993
+546,d3be62cd11,La La Land,2016
+547,9c07bf1609,First Blood,1982
+551,08e65c3f8f,My Left Foot,1989
+553,50e4392ab3,Capernaum,2018
+555,d38f235c5f,The Handmaiden,2016
+556,b312779120,Silver Streak,1976
+558,7fafa4bec2,Warrior,2011
+559,10fa3acc34,Inside Man,2006
+561,27bb3657ea,Adaptation.,2002
+562,154ae04d58,Transformers,2007
+566,910509d5c8,Won't You Be My Neighbor?,2018
+568,1d3e2e0e13,Misery,1990
+569,093ac99a59,Borat,2006

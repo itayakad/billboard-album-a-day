@@ -199,3 +199,42 @@ def test_blend_age_penalty_is_the_same_for_every_old_film():
     aged = rm.blend(f, by_era=False, age_penalty=0.15)
     drop = plain["score"] - aged["score"]
     assert drop["epic"] == pytest.approx(0.15 * 3.1) == pytest.approx(drop["classic"]) and drop["new"] == 0
+
+
+def test_signal_z_with_ref_places_others_without_moving_ref():
+    v = pd.Series([90.0, 80.0, 70.0, 60.0, 85.0, np.nan], index=list("abcdxy"))
+    ref = pd.Series([True, True, True, True, False, False], index=v.index)
+    z = pd.Series(rm.signal_z(v, ref), index=v.index)
+    alone = rm.signal_z(v[:4])
+    assert np.allclose(z[:4], alone)  # the ref films score exactly as if ranked alone
+    assert z["a"] > z["x"] > z["b"] and np.isnan(z["y"])  # x lands between 90 and 80
+
+
+def test_canon_extras_adds_only_films_missing_from_box_office():
+    films = pd.DataFrame({"title": ["Casablanca", "Jaws"], "year": [1943, 1975]})
+    canon = pd.DataFrame(
+        {"list": ["afi", "nfr", "afi", "oscar"], "title": ["Casablanca", "12 Angry Men", "12 Angry Men", "Memento"],
+         "year": [1942, 1957, 1957, 2000]}
+    )  # fmt: skip
+    out = rm.canon_extras(films, canon)
+    assert sorted(out["title"]) == ["12 Angry Men", "Memento"]  # Casablanca matches 1943 (year within one)
+    assert out["gross"].isna().all() and out["year_rank"].isna().all()
+    assert dict(zip(out["title"], out["basis"], strict=True)) == {"12 Angry Men": "rentals", "Memento": "worldwide"}
+
+
+def test_blend_canon_extras_change_no_box_office_films_score():
+    f = pd.DataFrame(
+        {"year": [2000] * 4, "gross": [4e9, 3e9, 2e9, 1e9], "boxoffice_adj": [4e9, 3e9, 2e9, 1e9],
+         "critic": [10, 60, 50, 99], "critic_n": [300] * 4, "audience": [10, 60, 50, 99]},
+        index=["hit", "b", "c", "classic"],
+    )  # fmt: skip
+    before = rm.blend(f, by_era=False)
+    extra = pd.DataFrame(
+        {"year": [2000], "gross": [np.nan], "boxoffice_adj": [np.nan], "critic": [100], "critic_n": [300],
+         "audience": [100]},
+        index=["canon"],
+    )  # fmt: skip
+    after = rm.blend(pd.concat([f, extra]), by_era=False)
+    assert np.allclose(after.loc[before.index, "score"], before["score"])
+    assert after.loc["canon", "boxoffice_z"] == after.loc[before.index, "boxoffice_z"].min()  # lowest box office
+    assert after.loc["canon", "rank"] < after.loc["b", "rank"]  # lifted past ordinary films by acclaim alone
