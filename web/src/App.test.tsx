@@ -67,24 +67,27 @@ describe("App", () => {
     expect(container.querySelector(".page-sky")).toHaveClass("sky-sunset"); // Settings: the backdrop sky
   });
 
-  it("shows the albums/movies switch (not the calendar) and Profile in the top bar on Collection", async () => {
+  it("shows Profile with a Settings gear and an Albums / Movies switch in the page", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     const { container } = render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
     fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     expect(container.querySelector(".topbar .date")).toHaveTextContent("Profile");
-    expect(container.querySelector(".topbar .cal-btn[aria-label='Calendar']")).toBeNull(); // calendar is in the page
-    fireEvent.click(screen.getByRole("button", { name: "Calendar" })); // left of Settings
+    expect(container.querySelector(".topbar .cal-btn")).toBeNull(); // nothing on the left
+    expect(screen.getByRole("button", { name: "Profile" })).toHaveAttribute("aria-current", "page");
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     fireEvent.keyDown(document, { key: "Escape" });
-    expect(screen.getByRole("button", { name: "All Albums" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Showing albums/ }));
-    // movies: two empty poster spots, no mountains, no All Albums
+    const media = screen.getByRole("tablist", { name: "Profile media" });
+    expect(within(media).getByRole("tab", { name: "Albums" })).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(within(media).getByRole("tab", { name: "Movies" }));
+    // movies: two empty poster spots, no mountains
     expect(screen.getByText("Movies you rate collect here.")).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: /Choose favorite movie/ })).toHaveLength(2);
     expect(container.querySelector(".rm-peak")).toBeNull();
-    expect(screen.queryByRole("button", { name: "All Albums" })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: /Showing movies/ }));
+    fireEvent.click(
+      within(screen.getByRole("tablist", { name: "Profile media" })).getByRole("tab", { name: "Albums" }),
+    );
     expect(screen.getAllByRole("button", { name: /Choose favorite \d/ })).toHaveLength(4);
   });
 
@@ -164,34 +167,45 @@ describe("App", () => {
     expect(document.querySelector(".app")).toHaveClass("theme-alpine");
   });
 
-  it("opens Profile and goes to All Albums and back", async () => {
+  it("switches between Today, Browse and Profile from the tab bar", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
-    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
-    expect(document.querySelector(".collection")).not.toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: /All Albums/ }));
+    expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-current", "page");
+    fireEvent.click(screen.getByRole("button", { name: "Browse" }));
     expect(screen.getByRole("searchbox", { name: "Search albums" })).toBeInTheDocument();
-    expect(screen.getByText("All 3 Albums")).toBeInTheDocument(); // title counts the catalogue
-    expect(document.querySelector(".page-sky")).toHaveClass("sky-sunset"); // themed like Collection
+    expect(document.querySelector(".topbar .date")).toHaveTextContent("Browse");
+    expect(document.querySelector(".page-sky")).toHaveClass("sky-sunset"); // themed like Profile
     expect(document.querySelector(".app")).toHaveClass("theme-sunset");
-    expect(document.querySelector(".topbar .cal-btn")).not.toBeNull(); // calendar + centered title
-    expect(screen.queryByRole("button", { name: "Back to profile" })).toBeNull();
+    expect(document.querySelector(".topbar .cal-btn")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     expect(document.querySelector(".collection")).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Today" }));
+    expect(screen.getByRole("heading", { name: "Loose" })).toBeInTheDocument();
   });
 
-  it("opens All Movies from Profile, opens a movie and goes back", async () => {
+  it("tapping the current tab again goes back to its root (closes an open album)", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
+    render(<App />);
+    await screen.findByRole("heading", { name: "Loose" });
+    fireEvent.click(screen.getByRole("button", { name: "Browse" }));
+    fireEvent.click(screen.getByRole("button", { name: /Tragic Kingdom/ }));
+    expect(screen.getByRole("heading", { name: "Tragic Kingdom" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Browse" })).toHaveAttribute("aria-current", "page");
+    fireEvent.click(screen.getByRole("button", { name: "Browse" }));
+    expect(screen.getByRole("searchbox", { name: "Search albums" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Back to all albums" })).toBeNull();
+  });
+
+  it("opens Movies from Browse, opens a movie and goes back", async () => {
     routes["movies.json"] = MOVIES;
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
-    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
-    fireEvent.click(screen.getByRole("button", { name: /switch to movies/ }));
-    await waitFor(() => expect(screen.getByRole("button", { name: "All Movies" })).toBeEnabled());
-    fireEvent.click(screen.getByRole("button", { name: "All Movies" }));
+    fireEvent.click(screen.getByRole("button", { name: "Browse" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Movies" }));
     expect(screen.getByRole("searchbox", { name: "Search movies" })).toBeInTheDocument();
-    await screen.findByText("All 1 Movies");
+    await screen.findByRole("button", { name: /The Dark Knight/ });
     expect(document.querySelector(".backdrop.tinted")).toBeNull(); // the list keeps the sky
     fireEvent.click(screen.getByRole("button", { name: /The Dark Knight/ }));
     expect(screen.getByRole("button", { name: "Back to all movies" })).toBeInTheDocument();
@@ -236,12 +250,11 @@ describe("App", () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
-    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
-    fireEvent.click(screen.getByRole("button", { name: /All Albums/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Browse" }));
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "tragic" } });
     fireEvent.click(screen.getByRole("button", { name: /Tragic Kingdom/ }));
     expect(screen.getByRole("heading", { name: "Tragic Kingdom" })).toBeInTheDocument();
-    // the header shows its rank, with the calendar button like the other screens
+    // the header shows its rank, with a back button
     expect(document.querySelector(".topbar .rank-title")).toHaveTextContent("No. 99 of 3");
     expect(screen.queryByRole("button", { name: "Calendar" })).toBeNull(); // back button in its place
     expect(screen.getByRole("button", { name: "Clear rating" })).toBeInTheDocument(); // Today's buttons too
@@ -261,8 +274,7 @@ describe("App", () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
-    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
-    fireEvent.click(screen.getByRole("button", { name: /All Albums/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Browse" }));
     fireEvent.click(screen.getByRole("button", { name: /Loose/ }));
     fireEvent.change(screen.getByRole("slider"), { target: { value: "55" } });
     expect(JSON.parse(localStorage.getItem(KEY)!).days["2026-12-03"].heat).toBe(55);
@@ -299,10 +311,9 @@ describe("App", () => {
     fireEvent.click(document.querySelector(".cf-card")!);
     expect(screen.getByRole("heading", { name: "Tragic Kingdom" })).toBeInTheDocument();
     expect(screen.getByRole("slider")).toHaveValue("70");
-    // header like the other screens: calendar, "Your Albums", Profile (back to the profile page)
-    expect(screen.getByRole("button", { name: "Calendar" })).toBeInTheDocument();
-    expect(document.querySelector(".topbar .date")).toHaveTextContent("Your Albums");
-    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
+    // pushed page: back to Profile on the left, the album's rank as the title
+    expect(document.querySelector(".topbar .rank-title")).toHaveTextContent(/No\. \d+ of 3/);
+    fireEvent.click(screen.getByRole("button", { name: "Back to profile" }));
     expect(document.querySelector(".collection")).not.toBeNull();
   });
 

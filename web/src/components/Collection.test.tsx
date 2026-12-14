@@ -20,9 +20,6 @@ function setup(state: AppState = STATE) {
     onOpen: vi.fn(),
     onRushmore: vi.fn(),
     onBackdrop: vi.fn(),
-    onAllAlbums: vi.fn(),
-    onSettings: vi.fn(),
-    onCalendar: vi.fn(),
   };
   const r = render(<Collection state={state} byId={byId} todayDate="2026-12-04" {...props} />);
   return { ...r, ...props };
@@ -56,24 +53,12 @@ describe("Collection", () => {
     expect(onOpen).toHaveBeenCalledWith("a1");
   });
 
-  it("orders the buttons All Albums, Customize, Calendar, Settings gear", () => {
-    const { onSettings, onCalendar, container } = setup();
-    fireEvent.click(screen.getByRole("button", { name: "Calendar" }));
-    expect(onCalendar).toHaveBeenCalled();
-    const gear = screen.getByRole("button", { name: "Settings" });
-    expect(
-      [...container.querySelectorAll(".col-buttons > button")].map(
-        (b) => b.textContent || b.getAttribute("aria-label"),
-      ),
-    ).toEqual(["All Albums", "Customize", "Calendar", "Settings"]);
-    fireEvent.click(gear);
-    expect(onSettings).toHaveBeenCalled();
-  });
-
-  it("goes to All Albums", () => {
-    const { onAllAlbums } = setup();
-    fireEvent.click(screen.getByRole("button", { name: /All Albums/ }));
-    expect(onAllAlbums).toHaveBeenCalled();
+  it("keeps only Customize in its button row (navigation lives in the tab bar)", () => {
+    const { container } = setup();
+    expect([...container.querySelectorAll(".col-buttons > button")].map((b) => b.textContent)).toEqual(["Customize"]);
+    expect(screen.queryByRole("button", { name: /All Albums/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Settings" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Calendar" })).toBeNull();
   });
 
   it("fills an empty GOAT spot from Customize → Favorites, then moves on to the next empty spot", () => {
@@ -135,14 +120,12 @@ describe("Collection", () => {
     expect(container.querySelector(".col-caption .col-meta")).toHaveClass("one-line");
   });
 
-  it("changes the backdrop from Customize → Backdrop, left of All Albums", () => {
+  it("changes the backdrop from Customize → Backdrop", () => {
     const { container, onBackdrop } = setup();
     expect(container.querySelector(".hero-panels .rushmore")).toHaveClass("rushmore-sunset"); // default
     expect(container.querySelector(".collection")).toHaveClass("theme-sunset"); // menus and buttons follow it
     expect(screen.queryByRole("button", { name: "Change backdrop" })).toBeNull(); // no pencil on the graph
     const customize = screen.getByRole("button", { name: "Customize" });
-    expect(customize.previousElementSibling).toBe(screen.getByRole("button", { name: /All Albums/ }));
-    expect(screen.getByRole("button", { name: /All Albums/ })).toHaveTextContent(/^All Albums$/); // no chevron
     fireEvent.click(customize);
     const sheet = screen.getByRole("dialog", { name: "Customize" });
     expect(within(sheet).getByRole("tab", { name: "Backdrop" })).toHaveAttribute("aria-selected", "true");
@@ -187,8 +170,6 @@ describe("Collection, movies", () => {
       onRushmore: vi.fn(),
       onMovieRushmore: vi.fn(),
       onBackdrop: vi.fn(),
-      onAllAlbums: vi.fn(),
-      onSettings: vi.fn(),
     };
     const r = render(
       <Collection state={state} byId={byId} todayDate="2026-12-04" media="movies" movies={MOVIES} {...props} />,
@@ -202,12 +183,6 @@ describe("Collection, movies", () => {
     expect(container.querySelector(".rushmore-posters")).not.toBeNull();
     expect(container.querySelectorAll(".hero-panels .rm-slot")).toHaveLength(2);
     expect(container.querySelector(".rm-peak")).toBeNull();
-  });
-
-  it("shows All Movies in place of All Albums (off without a handler)", () => {
-    setupMovies();
-    expect(screen.getByRole("button", { name: "All Movies" })).toBeDisabled();
-    expect(screen.queryByRole("button", { name: "All Albums" })).toBeNull();
   });
 
   it("lists rated movies (newest first) in a poster cover flow with year and heat", () => {

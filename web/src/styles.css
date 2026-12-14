@@ -5733,3 +5733,114 @@ main > * {
     stroke-dashoffset: 0;
   }
 }
+
+/* ===== Bottom tab bar (Today / Browse / Profile) and the Albums / Movies switch ===== */
+.app {
+  padding-bottom: 0 !important;
+}
+.tabbar {
+  flex: none;
+  display: flex;
+  justify-content: space-around;
+  margin: 0 -16px;
+  padding: 6px 8px calc(6px + var(--sab, 0px)) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(17, 18, 20, 0.72);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  position: relative;
+  z-index: 10;
+}
+.tabbar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 0;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tabbar-item svg {
+  width: 22px;
+  height: 22px;
+}
+.tabbar-item.active {
+  color: #fff;
+}
+.segmented {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  margin: 0 0 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.segmented button {
+  flex: 1;
+  padding: 7px 0;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.segmented button.selected {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+/* The tab bar (~58px) comes out of the album page's cover, so Today and album pages still never scroll;
+   on Profile it and the Albums / Movies switch (~50px) come out of the hero and cover flow. */
+@media (max-width: 640px) {
+  .today .cover-link {
+    width: round(down, min(78vw, calc(var(--app-h, 100dvh) - 460px)), 2px) !important;
+  }
+}
+@media (max-width: 640px) and (max-height: 720px) {
+  .today .cover-link {
+    width: round(down, min(86vw, calc(var(--app-h, 100dvh) - 500px)), 2px) !important;
+  }
+}
+.collection {
+  margin-top: 0;
+  --fit-h: max(calc(var(--app-h, 100dvh) - 508px - env(safe-area-inset-top)), 140px);
+}
+.standalone .collection {
+  --fit-h: max(calc(var(--app-h, 100dvh) - 518px - env(safe-area-inset-top)), 140px);
+}
+/* Short phones (iPhone SE): icon-only tab bar, ~40px instead of ~58px */
+@media (max-height: 720px) {
+  .tabbar {
+    padding: 4px 8px calc(4px + var(--sab, 0px)) !important;
+  }
+  .tabbar-item span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .tabbar-item {
+    padding: 6px 0;
+  }
+  .segmented {
+    margin-bottom: 8px;
+  }
+  .segmented button {
+    padding: 5px 0;
+  }
+}
+@media (max-width: 640px) and (max-height: 720px) {
+  .game-play {
+    width: min(42vw, 180px, calc(var(--app-h, 100dvh) * 0.18)) !important;
+  }
+  .game-guesses li {
+    min-height: 20px;
+  }
+}

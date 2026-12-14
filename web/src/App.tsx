@@ -21,6 +21,8 @@ import type { Account } from "./lib/account";
 import { AuthScreen } from "./components/AuthScreen";
 import { NavIcon } from "./components/NavIcon";
 import { Sheet } from "./components/Sheet";
+import { Segmented } from "./components/Segmented";
+import { TabBar, type TabId } from "./components/TabBar";
 import { usePageColor } from "./lib/pageColor";
 import { usePageLoad } from "./lib/pageLoad";
 import { PageLoader } from "./components/Splash";
@@ -40,6 +42,11 @@ import type { DayEntry, GameState } from "./types";
 import { historyIds, pickShuffle } from "./lib/shuffle";
 import { SITE_URL, albumShareText, linkedAlbum, moviePlayed, played, share, shareText, streak } from "./lib/share";
 import { monthDay } from "./lib/calendar";
+
+const MEDIA_OPTIONS: { id: Media; label: string }[] = [
+  { id: "albums", label: "Albums" },
+  { id: "movies", label: "Movies" },
+];
 
 type Tab = "today" | "collection" | "catalog" | "movies" | "account";
 
@@ -88,6 +95,8 @@ export default function App() {
   const [tab, setTab] = useState<Tab>(() => (linkedAlbum() ? "catalog" : "today"));
   // Profile: albums or movies (the top-left switch); stays put while an album is opened and closed
   const [media, setMedia] = useState<Media>("albums");
+  // which list Browse shows (kept when leaving and coming back)
+  const [browseMedia, setBrowseMedia] = useState<Media>("albums");
   const [openDate, setOpenDate] = useState<string | null>(null);
   const [calOpen, setCalOpen] = useState(false);
   // Comments (lib/comments.ts): the album whose thread is open, and comment counts for the Comments button
@@ -412,6 +421,26 @@ export default function App() {
       return { ...s, movieRatings };
     });
 
+  // Bottom tab bar: Today, Browse (All Albums / All Movies) and Profile. Tapping a tab (even the current
+  // one) goes to that tab's root screen, closing any album or movie opened on it.
+  const browsing = tab === "catalog" || tab === "movies";
+  const activeTab: TabId = tab === "today" ? "today" : browsing ? "browse" : "profile";
+  const selectTab = (t: TabId) => {
+    setCatalogAlbum(null);
+    setCatalogMovie(null);
+    if (t === "today") {
+      setTab("today");
+      setOpenDate(null);
+    } else if (t === "browse") setTab(browseMedia === "movies" ? "movies" : "catalog");
+    else setTab("collection");
+  };
+  const browseTo = (m: Media) => {
+    setBrowseMedia(m);
+    setCatalogAlbum(null);
+    setCatalogMovie(null);
+    setTab(m === "movies" ? "movies" : "catalog");
+  };
+
   return (
     <UnitContext.Provider value={state.unit ?? defaultUnit()}>
       <div className={collectionSky ? `app theme-${collectionSky}` : "app"}>
@@ -423,19 +452,49 @@ export default function App() {
         {collectionSky && <div className={`page-sky sky-${collectionSky}`} aria-hidden="true" />}
         <header className="topbar">
           <div className="topbar-title">
-            {tab === "account" && (
-              <button
-                className="link back"
-                onClick={() => {
-                  setTab("collection");
-                  setSettingsOpen(true);
-                }}
-                aria-label="Back to settings"
-              >
-                ←
-              </button>
-            )}
-            {tab === "today" ? (
+            {tab === "account" ? (
+              <>
+                <button
+                  className="cal-btn"
+                  aria-label="Back to settings"
+                  onClick={() => {
+                    setTab("collection");
+                    setSettingsOpen(true);
+                  }}
+                >
+                  <NavIcon kind="back" />
+                </button>
+                <span className="date" key={tab}>
+                  {TAB_LABEL[tab]}
+                </span>
+              </>
+            ) : viewingMovie || viewingCatalogAlbum ? (
+              // a pushed album or movie page: back on the left, its rank centered
+              <>
+                <button
+                  className="cal-btn"
+                  aria-label={
+                    viewingMovie
+                      ? tab === "movies"
+                        ? "Back to all movies"
+                        : "Back to profile"
+                      : tab === "catalog"
+                        ? "Back to all albums"
+                        : "Back to profile"
+                  }
+                  onClick={() => (viewingMovie ? closeMovie() : closeCatalogAlbum())}
+                >
+                  <NavIcon kind="back" />
+                </button>
+                <span className="date rank-title" key={viewingMovie ? catalogMovie : catalogAlbum}>
+                  {viewingMovie ? (
+                    <RankTitle item={viewedMovie} total={movies.length} />
+                  ) : (
+                    <RankTitle item={shownAlbum} total={albums.length} />
+                  )}
+                </span>
+              </>
+            ) : tab === "today" ? (
               <>
                 {/* shuffled: undo (back to the album of the day) takes the calendar's place */}
                 {shuffled && !movie ? (
@@ -460,114 +519,15 @@ export default function App() {
                 )}
                 <FitDate key={shownDate} date={shownDate} />
               </>
-            ) : viewingMovie ? (
-              // a movie opened from All Movies or Profile: back on the left, its rank centered
-              <>
-                <button
-                  className="cal-btn"
-                  aria-label={tab === "movies" ? "Back to all movies" : "Back to profile"}
-                  onClick={() => closeMovie()}
-                >
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M19 12H5M12 19l-7-7 7-7" />
-                  </svg>
-                </button>
-                <span className="date rank-title" key={catalogMovie}>
-                  <RankTitle item={viewedMovie} total={movies.length} />
-                </span>
-              </>
-            ) : tab === "catalog" && viewingCatalogAlbum ? (
-              // an album opened from All Albums: back to the list on the left, its rank centered
-              <>
-                <button className="cal-btn" aria-label="Back to all albums" onClick={() => closeCatalogAlbum()}>
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M19 12H5M12 19l-7-7 7-7" />
-                  </svg>
-                </button>
-                <span className="date rank-title" key={catalogAlbum}>
-                  <RankTitle item={shownAlbum} total={albums.length} />
-                </span>
-              </>
-            ) : tab === "collection" || tab === "catalog" || tab === "movies" ? (
-              // like Today (an album opened from Your Albums too): calendar on the left, title centered between the
-              // two buttons. On Profile itself the left button switches between albums and movies instead.
-              <>
-                {tab === "collection" && !viewingCatalogAlbum ? (
-                  <button
-                    className="cal-btn media-btn"
-                    aria-label={
-                      media === "albums" ? "Showing albums: switch to movies" : "Showing movies: switch to albums"
-                    }
-                    onClick={() => setMedia((m) => (m === "albums" ? "movies" : "albums"))}
-                  >
-                    <NavIcon kind={media === "albums" ? "music" : "movie"} />
-                  </button>
-                ) : (
-                  <CalendarButton onClick={() => setCalOpen(true)} />
-                )}
-                <span className="date" key={tab}>
-                  {tab === "catalog"
-                    ? `All ${albums.length} Albums`
-                    : tab === "movies"
-                      ? `All ${movies.length} Movies`
-                      : viewingCatalogAlbum
-                        ? "Your Albums"
-                        : TAB_LABEL[tab]}
-                </span>
-              </>
             ) : (
-              <span className="date" key={tab}>
-                {TAB_LABEL[tab]}
+              <span className="date" key={browsing ? "browse" : tab}>
+                {browsing ? "Browse" : TAB_LABEL[tab]}
               </span>
             )}
           </div>
-          {tab === "today" || tab === "catalog" || tab === "movies" || viewingCatalogAlbum || viewingMovie ? (
-            // Today → Profile; All Albums and an album opened from Profile → back to Profile
-            <button
-              key="profile"
-              className="menu-btn nav-btn"
-              aria-label="Profile"
-              onClick={() =>
-                tab === "collection"
-                  ? (closeCatalogAlbum(), closeMovie())
-                  : (setTab("collection"), setCatalogAlbum(null), setCatalogMovie(null))
-              }
-            >
-              <NavIcon kind="profile" />
-            </button>
-          ) : (
-            <button
-              key="today"
-              className="menu-btn nav-btn"
-              aria-label="Today"
-              onClick={() => {
-                setTab("today");
-                setOpenDate(null);
-                setCatalogAlbum(null);
-                setCatalogMovie(null);
-              }}
-            >
-              <NavIcon kind="today" />
+          {tab === "collection" && !viewingCatalogAlbum && !viewingMovie && (
+            <button className="menu-btn nav-btn" aria-label="Settings" onClick={() => setSettingsOpen(true)}>
+              <NavIcon kind="settings" />
             </button>
           )}
         </header>
@@ -652,6 +612,7 @@ export default function App() {
           )}
           {tab === "collection" && (
             <div hidden={viewingCatalogAlbum || viewingMovie}>
+              <Segmented label="Profile media" value={media} onChange={setMedia} options={MEDIA_OPTIONS} />
               <Collection
                 key={media}
                 state={state}
@@ -664,15 +625,12 @@ export default function App() {
                 onMovieRushmore={(movieRushmore) => setState((s) => ({ ...s, movieRushmore }))}
                 onBackdrop={(backdrop) => setState((s) => ({ ...s, backdrop }))}
                 onOpenMovie={openMovie}
-                onAllAlbums={() => setTab("catalog")}
-                onAllMovies={() => setTab("movies")}
-                onSettings={() => setSettingsOpen(true)}
-                onCalendar={() => setCalOpen(true)}
               />
             </div>
           )}
           {tab === "catalog" && (
-            <div hidden={viewingCatalogAlbum}>
+            <div hidden={viewingCatalogAlbum} className="browse">
+              <Segmented label="Browse" value="albums" onChange={browseTo} options={MEDIA_OPTIONS} />
               <Catalog
                 albums={albums}
                 community={communityAlbums}
@@ -682,7 +640,8 @@ export default function App() {
             </div>
           )}
           {tab === "movies" && (
-            <div hidden={viewingMovie}>
+            <div hidden={viewingMovie} className="browse">
+              <Segmented label="Browse" value="movies" onChange={browseTo} options={MEDIA_OPTIONS} />
               <MovieCatalog
                 movies={movies}
                 community={communityMovies}
@@ -721,6 +680,7 @@ export default function App() {
           )}
           {tab === "account" && <AuthScreen onGoogle={() => googleSignIn(db)} />}
         </main>
+        <TabBar active={activeTab} onSelect={selectTab} />
         {settingsOpen && (
           <Sheet title="Settings" onClose={() => setSettingsOpen(false)}>
             <Settings
