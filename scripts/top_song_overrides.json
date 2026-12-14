@@ -149,10 +149,1046 @@
  },
  "2d19f4ffe7": {
   "album": "Barry Manilow Live — Barry Manilow",
-  "song": "Daybreak"
+  "song": "Could It Be Magic / Mandy (Live)"
  },
  "ea4781b2ee": {
   "album": "Live And More — Donna Summer",
   "song": "MacArthur Park"
+ },
+ "f00303f5b6": {
+  "album": "Nevermind — Nirvana",
+  "song": "Smells Like Teen Spirit"
+ },
+ "32085373d7": {
+  "album": "The Fame — Lady Gaga",
+  "song": "Poker Face"
+ },
+ "7c1e1bd404": {
+  "album": "Whitney Houston — Whitney Houston",
+  "song": "Greatest Love of All"
+ },
+ "7d02cc842f": {
+  "album": "Mariah Carey — Mariah Carey",
+  "song": "Vision of Love"
+ },
+ "5b84dada62": {
+  "album": "Saturday Night Fever — Soundtrack",
+  "song": "Stayin' Alive"
+ },
+ "604657703b": {
+  "album": "Hair — Original Cast Recording",
+  "song": "Aquarius"
+ },
+ "2f73d9e591": {
+  "album": "Thriller — Michael Jackson",
+  "song": "Billie Jean"
+ },
+ "1440484945": {
+  "album": "21 — Adele",
+  "song": "Rolling in the Deep"
+ },
+ "aa9711d391": {
+  "album": "Hysteria — Def Leppard",
+  "song": "Pour Some Sugar On Me"
+ },
+ "bb02e34958": {
+  "album": "Come Away With Me — Norah Jones",
+  "song": "Don't Know Why"
+ },
+ "bb47437607": {
+  "album": "Confessions — Usher",
+  "song": "Yeah!"
+ },
+ "fe3dfc576e": {
+  "album": "Falling Into You — Celine Dion",
+  "song": "Because You Loved Me"
+ },
+ "dcbcd1dd84": {
+  "album": "All The Right Reasons — Nickelback",
+  "song": "Photograph"
+ },
+ "0e01fd6a8b": {
+  "album": "Jesus Christ Superstar — Various Artists",
+  "song": "Superstar"
+ },
+ "dca9234ffc": {
+  "album": "Hollywood's Bleeding — Post Malone",
+  "song": "Circles"
+ },
+ "92906dd971": {
+  "album": "Graceland — Paul Simon",
+  "song": "You Can Call Me Al"
+ },
+ "e49958d8a1": {
+  "album": "Songs In The Key Of Life — Stevie Wonder",
+  "song": "Sir Duke"
+ },
+ "470758db1b": {
+  "album": "Lemonade — Beyoncé",
+  "song": "Formation"
+ },
+ "8f87917050": {
+  "album": "Rumours — Fleetwood Mac",
+  "song": "Dreams"
+ },
+ "a49a6e0c36": {
+  "album": "Dangerous: The Double Album — Morgan Wallen",
+  "song": "Wasted On You"
+ },
+ "be680653c1": {
+  "album": "SOS — SZA",
+  "song": "Kill Bill"
+ },
+ "96942579a2": {
+  "album": "Jagged Little Pill — Alanis Morissette",
+  "song": "Ironic"
+ },
+ "bfcb6762e7": {
+  "album": "Dirty Dancing — Soundtrack",
+  "song": "(I've Had) The Time of My Life"
+ },
+ "2314d3bd0c": {
+  "album": "The Blueprint — JAY-Z",
+  "song": "Izzo (H.O.V.A.)"
+ },
+ "72468b2632": {
+  "album": "Straight Outta Compton — N.W.A",
+  "song": "Straight Outta Compton"
+ },
+ "7279a31a87": {
+  "album": "The Dutchess — Fergie",
+  "song": "Big Girls Don't Cry"
+ },
+ "b1829cc0b3": {
+  "album": "Private Dancer — Tina Turner",
+  "song": "What's Love Got to Do with It"
+ },
+ "7ec27beb01": {
+  "album": "The Marshall Mathers LP — Eminem",
+  "song": "Stan"
+ },
+ "55d22992ea": {
+  "album": "Bad — Michael Jackson",
+  "song": "Man in the Mirror"
+ },
+ "6049827f1a": {
+  "album": "Breakfast In America — Supertramp",
+  "song": "The Logical Song"
+ },
+ "6083503a00": {
+  "album": "Paranoid — Black Sabbath",
+  "song": "Paranoid"
+ },
+ "98304924b1": {
+  "album": "Bridge Over Troubled Water — Simon & Garfunkel",
+  "song": "Bridge Over Troubled Water"
+ },
+ "1e4ac84bcb": {
+  "album": "Revolver — The Beatles",
+  "song": "Eleanor Rigby"
+ },
+ "18cf6d5f6b": {
+  "album": "Don't Be Cruel — Bobby Brown",
+  "song": "My Prerogative"
+ },
+ "907660d9ef": {
+  "album": "Disraeli Gears — Cream",
+  "song": "Sunshine of Your Love"
+ },
+ "b1277c2b25": {
+  "album": "Ctrl — SZA",
+  "song": "Love Galore"
+ },
+ "f3d5eef9df": {
+  "album": "Electric Ladyland — The Jimi Hendrix Experience",
+  "song": "All Along the Watchtower"
+ },
+ "b2279e1b6d": {
+  "album": "Hi Infidelity — REO Speedwagon",
+  "song": "Keep On Loving You"
+ },
+ "d700a72707": {
+  "album": "Meteora — Linkin Park",
+  "song": "Numb"
+ },
+ "dd93c7b0ac": {
+  "album": "Reckless — Bryan Adams",
+  "song": "Summer of '69"
+ },
+ "4e2499b22e": {
+  "album": "Sigh No More — Mumford & Sons",
+  "song": "The Cave"
+ },
+ "b87b00fa5b": {
+  "album": "Daughtry — Daughtry",
+  "song": "It's Not Over"
+ },
+ "cf7625970c": {
+  "album": "Midnights — Taylor Swift",
+  "song": "Anti-Hero"
+ },
+ "8a668b7c7d": {
+  "album": "Business As Usual — Men At Work",
+  "song": "Down Under"
+ },
+ "34422d2091": {
+  "album": "The Doors — The Doors",
+  "song": "Light My Fire"
+ },
+ "5ab61c9758": {
+  "album": "19 — Adele",
+  "song": "Chasing Pavements"
+ },
+ "fcd4444bb9": {
+  "album": "American Idiot — Green Day",
+  "song": "Boulevard of Broken Dreams"
+ },
+ "b4ea5ac47c": {
+  "album": "The Low End Theory — A Tribe Called Quest",
+  "song": "Scenario"
+ },
+ "90f86ef451": {
+  "album": "The Downward Spiral — Nine Inch Nails",
+  "song": "Closer"
+ },
+ "481fa1eb88": {
+  "album": "Raising Hell — Run-D.M.C.",
+  "song": "Walk This Way"
+ },
+ "96ab031bf3": {
+  "album": "Dookie — Green Day",
+  "song": "Basket Case"
+ },
+ "9fd023dec8": {
+  "album": "M!ssundaztood — P!nk",
+  "song": "Get the Party Started"
+ },
+ "1c3a365c25": {
+  "album": "Is This It — The Strokes",
+  "song": "Last Nite"
+ },
+ "e63a1efbf3": {
+  "album": "Songs In A Minor — Alicia Keys",
+  "song": "Fallin'"
+ },
+ "6981b9ddcf": {
+  "album": "Live Through This — Hole",
+  "song": "Doll Parts"
+ },
+ "fa905479cb": {
+  "album": "Led Zeppelin — Led Zeppelin",
+  "song": "Good Times Bad Times"
+ },
+ "8393b4f324": {
+  "album": "janet. — Janet Jackson",
+  "song": "That's the Way Love Goes"
+ },
+ "dc46285a80": {
+  "album": "Back Home Again — John Denver",
+  "song": "Annie's Song"
+ },
+ "9afdbf60d6": {
+  "album": "Get Rich Or Die Tryin' — 50 Cent",
+  "song": "In Da Club"
+ },
+ "b6a11bf147": {
+  "album": "Love Deluxe — Sade",
+  "song": "No Ordinary Love"
+ },
+ "ccfde94829": {
+  "album": "Cosmo's Factory — Creedence Clearwater Revival",
+  "song": "Up Around the Bend"
+ },
+ "99ba433a60": {
+  "album": "Bookends — Simon & Garfunkel",
+  "song": "Mrs. Robinson"
+ },
+ "15821eeacf": {
+  "album": "Unplugged — Eric Clapton",
+  "song": "Tears in Heaven"
+ },
+ "9fc25054d9": {
+  "album": "A Charlie Brown Christmas — Vince Guaraldi Trio",
+  "song": "Christmas Time Is Here"
+ },
+ "6c6f769f9b": {
+  "album": "Songs From The Big Chair — Tears For Fears",
+  "song": "Everybody Wants to Rule the World"
+ },
+ "19d904ad7f": {
+  "album": "The Black Album — JAY-Z",
+  "song": "99 Problems"
+ },
+ "5d3005a541": {
+  "album": "FutureSex/LoveSounds — Justin Timberlake",
+  "song": "SexyBack"
+ },
+ "3f9ab02f17": {
+  "album": "Certified Lover Boy — Drake",
+  "song": "Way 2 Sexy"
+ },
+ "64c13a04de": {
+  "album": "Bitches Brew — Miles Davis",
+  "song": "Miles Runs the Voodoo Down"
+ },
+ "651634ad53": {
+  "album": "Flashdance — Soundtrack",
+  "song": "Flashdance...What a Feeling"
+ },
+ "b540b8887d": {
+  "album": "Debí Tirar Más Fotos — Bad Bunny",
+  "song": "DtMF"
+ },
+ "d90384531d": {
+  "album": "Reasonable Doubt — JAY-Z",
+  "song": "Can't Knock the Hustle"
+ },
+ "57fbb2c7e7": {
+  "album": "Weezer — Weezer",
+  "song": "Buddy Holly"
+ },
+ "785bc5522f": {
+  "album": "Fear Of A Black Planet — Public Enemy",
+  "song": "Fight the Power"
+ },
+ "964d99b496": {
+  "album": "Monkey Business — The Black Eyed Peas",
+  "song": "Pump It"
+ },
+ "97cd2d8098": {
+  "album": "Silver Side Up — Nickelback",
+  "song": "How You Remind Me"
+ },
+ "fa23c3821d": {
+  "album": "The Queen Is Dead — The Smiths",
+  "song": "There Is a Light That Never Goes Out"
+ },
+ "8bb2b5d707": {
+  "album": "Station To Station — David Bowie",
+  "song": "Golden Years"
+ },
+ "49e3ae536e": {
+  "album": "Physical Graffiti — Led Zeppelin",
+  "song": "Kashmir"
+ },
+ "d3d49b69d8": {
+  "album": "Rubber Soul — The Beatles",
+  "song": "In My Life"
+ },
+ "cbaac6a805": {
+  "album": "All Eyez On Me — 2Pac",
+  "song": "California Love"
+ },
+ "19908cc6e8": {
+  "album": "Achtung Baby — U2",
+  "song": "One"
+ },
+ "e95cd4d5cd": {
+  "album": "Hot Buttered Soul — Isaac Hayes",
+  "song": "Walk On By"
+ },
+ "1c520b5084": {
+  "album": "Parsley, Sage, Rosemary And Thyme — Simon & Garfunkel",
+  "song": "Scarborough Fair / Canticle"
+ },
+ "fa21286dc3": {
+  "album": "New Jersey — Bon Jovi",
+  "song": "Bad Medicine"
+ },
+ "0619fa9f70": {
+  "album": "I Am...Sasha Fierce — Beyoncé",
+  "song": "Single Ladies (Put a Ring on It)"
+ },
+ "872eecc0a4": {
+  "album": "Exodus — Bob Marley And The Wailers",
+  "song": "Three Little Birds"
+ },
+ "eb06dfe535": {
+  "album": "Murmur — R.E.M.",
+  "song": "Radio Free Europe"
+ },
+ "3406c5e450": {
+  "album": "Crosby, Stills & Nash — Crosby, Stills & Nash",
+  "song": "Suite: Judy Blue Eyes"
+ },
+ "8f97ac3552": {
+  "album": "Chicago VII — Chicago",
+  "song": "Call on Me"
+ },
+ "ca7bc87878": {
+  "album": "Yankee Hotel Foxtrot — Wilco",
+  "song": "Jesus, Etc."
+ },
+ "5d662ca7b6": {
+  "album": "A Seat At The Table — Solange",
+  "song": "Cranes in the Sky"
+ },
+ "58d48181f3": {
+  "album": "Some Girls — The Rolling Stones",
+  "song": "Miss You"
+ },
+ "470f2fc239": {
+  "album": "Rage Against The Machine — Rage Against The Machine",
+  "song": "Killing in the Name"
+ },
+ "720102a10a": {
+  "album": "Pump — Aerosmith",
+  "song": "Going Down / Love In an Elevator"
+ },
+ "d531a1932f": {
+  "album": "Future Nostalgia — Dua Lipa",
+  "song": "Don't Start Now"
+ },
+ "b65620ecb7": {
+  "album": "Throwing Copper — Live",
+  "song": "Lightning Crashes"
+ },
+ "0e6cda0dd3": {
+  "album": "Significant Other — Limp Bizkit",
+  "song": "Break Stuff"
+ },
+ "3df2ff4328": {
+  "album": "Norman Fucking Rockwell! — Lana Del Rey",
+  "song": "Mariners Apartment Complex"
+ },
+ "5cd5464d1e": {
+  "album": "American Teen — Khalid",
+  "song": "Location"
+ },
+ "5a284a091c": {
+  "album": "Dangerous — Michael Jackson",
+  "song": "Black or White"
+ },
+ "a26262aaa6": {
+  "album": "Blood Sugar Sex Magik — Red Hot Chili Peppers",
+  "song": "Under the Bridge"
+ },
+ "d119b2d9fb": {
+  "album": "Doggystyle — Snoop Doggy Dogg",
+  "song": "Gin and Juice"
+ },
+ "9cd0e9f51e": {
+  "album": "Pretenders — Pretenders",
+  "song": "Brass in Pocket"
+ },
+ "29e3d3dfad": {
+  "album": "Homogenic — Björk",
+  "song": "Jóga"
+ },
+ "a78a40cd5f": {
+  "album": "Lady Soul — Aretha Franklin",
+  "song": "Chain of Fools"
+ },
+ "6e0d998e6d": {
+  "album": "Closer — Josh Groban",
+  "song": "You Raise Me Up"
+ },
+ "3472a36472": {
+  "album": "Bachman-Turner Overdrive II — Bachman-Turner Overdrive",
+  "song": "Takin' Care of Business"
+ },
+ "fd944a30be": {
+  "album": "Vanilla Fudge — Vanilla Fudge",
+  "song": "Stra (Illusions of My Childhood-Part One) / You Keep Me Hanging On / Wber (Illusions of My Childhood-Part Two)"
+ },
+ "0d873e4034": {
+  "album": "Full Moon Fever — Tom Petty",
+  "song": "Free Fallin'"
+ },
+ "7299f82722": {
+  "album": "Life After Death — The Notorious B.I.G.",
+  "song": "Hypnotize"
+ },
+ "d24f40db4c": {
+  "album": "25 — Adele",
+  "song": "Hello"
+ },
+ "33203ef210": {
+  "album": "Random Access Memories — Daft Punk",
+  "song": "Get Lucky"
+ },
+ "07d1b71ba1": {
+  "album": "After Hours — The Weeknd",
+  "song": "Blinding Lights"
+ },
+ "d7a91b296c": {
+  "album": "Lionel Richie — Lionel Richie",
+  "song": "Truly"
+ },
+ "e149d7ad87": {
+  "album": "In Through The Out Door — Led Zeppelin",
+  "song": "All My Love"
+ },
+ "7f7e0ab9b4": {
+  "album": "Frontiers — Journey",
+  "song": "Separate Ways (Worlds Apart)"
+ },
+ "d7110b87ed": {
+  "album": "Wildflowers — Tom Petty",
+  "song": "You Don't Know How It Feels"
+ },
+ "74797abe3b": {
+  "album": "Blooming Hits — Paul Mauriat And His Orchestra",
+  "song": "Love Is Blue"
+ },
+ "17c4851430": {
+  "album": "Surfacing — Sarah McLachlan",
+  "song": "Angel"
+ },
+ "6aee5c4687": {
+  "album": "Dr. Feelgood — Mötley Crüe",
+  "song": "Kickstart My Heart"
+ },
+ "d600ac82a6": {
+  "album": "Check Your Head — Beastie Boys",
+  "song": "So What'cha Want"
+ },
+ "0a88ec7735": {
+  "album": "Kala — M.I.A.",
+  "song": "Paper Planes"
+ },
+ "25058257eb": {
+  "album": "8701 — Usher",
+  "song": "U Remind Me"
+ },
+ "3054275776": {
+  "album": "What's The 411? — Mary J. Blige",
+  "song": "Real Love"
+ },
+ "0ec02f90ae": {
+  "album": "Liquid Swords — GZA",
+  "song": "Shadowboxin'"
+ },
+ "bd9ed290a0": {
+  "album": "Out Of Time — R.E.M.",
+  "song": "Losing My Religion"
+ },
+ "07c4a2dd6c": {
+  "album": "Zach Bryan — Zach Bryan",
+  "song": "I Remember Everything (feat. Kacey Musgraves)"
+ },
+ "bc3b78c0cc": {
+  "album": "Chicago VI — Chicago",
+  "song": "Just You 'N' Me"
+ },
+ "303cdc22ae": {
+  "album": "McCartney — Paul McCartney",
+  "song": "Maybe I'm Amazed"
+ },
+ "95fb9238ab": {
+  "album": "DS2 — Future",
+  "song": "Where Ya At (feat. Drake)"
+ },
+ "ba88fc956a": {
+  "album": "The Fame Monster — Lady Gaga",
+  "song": "Bad Romance"
+ },
+ "8fc0399e38": {
+  "album": "Music — Carole King",
+  "song": "Sweet Seasons"
+ },
+ "365356a3b4": {
+  "album": "Mr. Morale & The Big Steppers — Kendrick Lamar",
+  "song": "N95"
+ },
+ "6f22bf6ae4": {
+  "album": "Chicago Transit Authority — Chicago",
+  "song": "Does Anybody Really Know What Time It Is?"
+ },
+ "c09ea2dba5": {
+  "album": "Santana III — Santana",
+  "song": "Everybody's Everything"
+ },
+ "2794f3b290": {
+  "album": "Only Built 4 Cuban Linx… — Raekwon",
+  "song": "Ice Cream"
+ },
+ "e16ff3f669": {
+  "album": "Fear Of Music — Talking Heads",
+  "song": "Life During Wartime"
+ },
+ "fb3eeec7eb": {
+  "album": "Caribou — Elton John",
+  "song": "Don't Let the Sun Go Down on Me"
+ },
+ "df154a0c54": {
+  "album": "Nilsson Schmilsson — Nilsson",
+  "song": "Without You"
+ },
+ "6c6a71bbc3": {
+  "album": "Look Around — Sergio Mendes",
+  "song": "The Look of Love"
+ },
+ "936b9d2aad": {
+  "album": "Seventh Sojourn — The Moody Blues",
+  "song": "I'm Just a Singer (In a Rock and Roll Band)"
+ },
+ "cd058e244b": {
+  "album": "This Year's Model — Elvis Costello",
+  "song": "Pump It Up"
+ },
+ "0700cb4867": {
+  "album": "Born To Die — Lana Del Rey",
+  "song": "Video Games"
+ },
+ "e83a385d29": {
+  "album": "Planet Her — Doja Cat",
+  "song": "Kiss Me More"
+ },
+ "8447d44b41": {
+  "album": "Up! — Shania Twain",
+  "song": "I'm Gonna Getcha Good!"
+ },
+ "00e8708589": {
+  "album": "Black Messiah — D'Angelo And The Vanguard",
+  "song": "Really Love"
+ },
+ "15ae72f48f": {
+  "album": "The Velvet Rope — Janet Jackson",
+  "song": "Together Again"
+ },
+ "7f409b1fad": {
+  "album": "YHLQMDLG — Bad Bunny",
+  "song": "Yo Perreo Sola"
+ },
+ "72fa016904": {
+  "album": "Toxicity — System Of A Down",
+  "song": "Chop Suey!"
+ },
+ "6f58e0dddb": {
+  "album": "Mellon Collie And The Infinite Sadness — The Smashing Pumpkins",
+  "song": "1979"
+ },
+ "a8f30f79d5": {
+  "album": "Fever To Tell — Yeah Yeah Yeahs",
+  "song": "Maps"
+ },
+ "2b096c7101": {
+  "album": "Mama Said Knock You Out — LL Cool J",
+  "song": "Mama Said Knock You Out"
+ },
+ "15c158111a": {
+  "album": "My World — Justin Bieber",
+  "song": "One Time"
+ },
+ "18a21f88c9": {
+  "album": "Guts — Olivia Rodrigo",
+  "song": "vampire"
+ },
+ "216caa6978": {
+  "album": "Let's Dance — David Bowie",
+  "song": "Let's Dance"
+ },
+ "4b7a0b8e0a": {
+  "album": "Double Fantasy — John Lennon & Yoko Ono",
+  "song": "(Just Like) Starting Over"
+ },
+ "a14772f517": {
+  "album": "Funhouse — P!nk",
+  "song": "So What"
+ },
+ "70b0bb2d2f": {
+  "album": "Cowboy Carter — Beyoncé",
+  "song": "TEXAS HOLD 'EM"
+ },
+ "d4a1448267": {
+  "album": "Spirits Having Flown — Bee Gees",
+  "song": "Tragedy"
+ },
+ "4d28d699c3": {
+  "album": "Thick As A Brick — Jethro Tull",
+  "song": "Thick As A Brick, Pt. 1"
+ },
+ "b0a1d97f4a": {
+  "album": "Americana — The Offspring",
+  "song": "Pretty Fly (for a White Guy)"
+ },
+ "6cb23d3e87": {
+  "album": "Midnight Marauders — A Tribe Called Quest",
+  "song": "Electric Relaxation"
+ },
+ "e7b3e1f771": {
+  "album": "Pure Heroine — Lorde",
+  "song": "Royals"
+ },
+ "700a7d6432": {
+  "album": "Mama's Gun — Erykah Badu",
+  "song": "Didn't Cha Know"
+ },
+ "5988635430": {
+  "album": "Tuesday Night Music Club — Sheryl Crow",
+  "song": "All I Wanna Do"
+ },
+ "0c9bed9fd0": {
+  "album": "Fetch The Bolt Cutters — Fiona Apple",
+  "song": "I Want You To Love Me"
+ },
+ "1c4c5d6d3c": {
+  "album": "Desire — Bob Dylan",
+  "song": "Hurricane"
+ },
+ "c8a8853352": {
+  "album": "Ghost In The Machine — The Police",
+  "song": "Every Little Thing She Does Is Magic"
+ },
+ "70b6dd0115": {
+  "album": "Dirty Mind — Prince",
+  "song": "Uptown"
+ },
+ "5877f7079d": {
+  "album": "J.Lo — Jennifer Lopez",
+  "song": "I'm Real"
+ },
+ "a9494a0d24": {
+  "album": "Goats Head Soup — The Rolling Stones",
+  "song": "Angie"
+ },
+ "c3c4599c81": {
+  "album": "Elephunk — The Black Eyed Peas",
+  "song": "Where Is The Love?"
+ },
+ "0e8b999717": {
+  "album": "Spirit — Leona Lewis",
+  "song": "Bleeding Love"
+ },
+ "5dd0f88c94": {
+  "album": "Third Album — The Jackson 5",
+  "song": "I'll Be There"
+ },
+ "7d611e5c23": {
+  "album": "Tusk — Fleetwood Mac",
+  "song": "Tusk"
+ },
+ "461cd492e9": {
+  "album": "Shock'n Y'All — Toby Keith",
+  "song": "Whiskey Girl"
+ },
+ "239c8ca205": {
+  "album": "Whipped Cream & Other Delights — Herb Alpert & The Tijuana Brass",
+  "song": "A Taste of Honey"
+ },
+ "1dd347d9c9": {
+  "album": "The Dream Of The Blue Turtles — Sting",
+  "song": "If You Love Somebody Set Them Free"
+ },
+ "e530a772c9": {
+  "album": "Closer To Home — Grand Funk Railroad",
+  "song": "Closer to Home (I'm Your Captain)"
+ },
+ "f27770da11": {
+  "album": "Songs Of Leonard Cohen — Leonard Cohen",
+  "song": "Suzanne"
+ },
+ "19d1de0532": {
+  "album": "Stronger Than Pride — Sade",
+  "song": "Paradise"
+ },
+ "4f07ac3cb6": {
+  "album": "Still Bill — Bill Withers",
+  "song": "Lean on Me"
+ },
+ "b1a9960d79": {
+  "album": "Blind Faith — Blind Faith",
+  "song": "Can't Find My Way Home"
+ },
+ "6fd82a58c1": {
+  "album": "White Blood Cells — The White Stripes",
+  "song": "Fell in Love with a Girl"
+ },
+ "44638327c4": {
+  "album": "Commodores — Commodores",
+  "song": "Easy"
+ },
+ "2433dcae76": {
+  "album": "The Second — Steppenwolf",
+  "song": "Magic Carpet Ride"
+ },
+ "ec5c297671": {
+  "album": "Look What The Cat Dragged In — Poison",
+  "song": "Talk Dirty to Me"
+ },
+ "bf1c587d4a": {
+  "album": "My Way — Usher",
+  "song": "You Make Me Wanna..."
+ },
+ "9b3342391b": {
+  "album": "The Mamas & The Papas Deliver — The Mamas & The Papas",
+  "song": "Dedicated to the One I Love"
+ },
+ "9b90fc416a": {
+  "album": "The Grand Illusion — Styx",
+  "song": "Come Sail Away"
+ },
+ "737c9d10f8": {
+  "album": "Eat A Peach — The Allman Brothers Band",
+  "song": "Melissa"
+ },
+ "0e95ed201b": {
+  "album": "Joe Cocker! — Joe Cocker",
+  "song": "Delta Lady"
+ },
+ "3e2a3691ca": {
+  "album": "Use Your Illusion I — Guns N' Roses",
+  "song": "November Rain"
+ },
+ "893ca3c5e3": {
+  "album": "Use Your Illusion II — Guns N' Roses",
+  "song": "Knockin' on Heaven's Door"
+ },
+ "e48975f88e": {
+  "album": "Under My Skin — Avril Lavigne",
+  "song": "Don't Tell Me"
+ },
+ "69831f9b6b": {
+  "album": "Whole Lotta Red — Playboi Carti",
+  "song": "Sky"
+ },
+ "662d35b57b": {
+  "album": "Purple — Stone Temple Pilots",
+  "song": "Interstate Love Song"
+ },
+ "b9c6baa102": {
+  "album": "Eternal Atake — Lil Uzi Vert",
+  "song": "That Way"
+ },
+ "66938c7f32": {
+  "album": "This Is Happening — LCD Soundsystem",
+  "song": "I Can Change"
+ },
+ "f8f62a6c42": {
+  "album": "Sublime — Sublime",
+  "song": "Santeria"
+ },
+ "cbeb319015": {
+  "album": "One Nation Under A Groove — Funkadelic",
+  "song": "One Nation Under A Groove"
+ },
+ "c63fc3f36e": {
+  "album": "8 Mile — Soundtrack",
+  "song": "Lose Yourself"
+ },
+ "c4d1ff7e5f": {
+  "album": "Pisces, Aquarius, Capricorn, And Jones Ltd. — The Monkees",
+  "song": "Pleasant Valley Sunday"
+ },
+ "bb2b0b54c5": {
+  "album": "Blood, Sweat & Tears 3 — Blood, Sweat & Tears",
+  "song": "Hi-De-Ho"
+ },
+ "c32b93d417": {
+  "album": "Tubular Bells — Mike Oldfield",
+  "song": "Tubular Bells, Pt. I"
+ },
+ "a1fc3a7aa3": {
+  "album": "The Lexicon Of Love — ABC",
+  "song": "The Look of Love, Pt. 1"
+ },
+ "c4e9ac2197": {
+  "album": "Luv Is Rage 2 — Lil Uzi Vert",
+  "song": "XO TOUR Llif3"
+ },
+ "86f0b591dc": {
+  "album": "The Who Sell Out — The Who",
+  "song": "I Can See for Miles"
+ },
+ "36f3aa1d85": {
+  "album": "Harry's House — Harry Styles",
+  "song": "As It Was"
+ },
+ "0df76d27a0": {
+  "album": "Alive! — KISS",
+  "song": "Rock and Roll All Nite"
+ },
+ "d76917df60": {
+  "album": "Mirage — Fleetwood Mac",
+  "song": "Hold Me"
+ },
+ "11cf7935dc": {
+  "album": "Running On Empty — Jackson Browne",
+  "song": "Running on Empty"
+ },
+ "4c919541c6": {
+  "album": "The Breakthrough — Mary J. Blige",
+  "song": "Be Without You"
+ },
+ "20059a829f": {
+  "album": "Tunnel Of Love — Bruce Springsteen",
+  "song": "Brilliant Disguise"
+ },
+ "9c38115c42": {
+  "album": "Sounds Of Silence — Simon & Garfunkel",
+  "song": "The Sound of Silence"
+ },
+ "aff5bbfd87": {
+  "album": "Doolittle — Pixies",
+  "song": "Here Comes Your Man"
+ },
+ "f38b2d3eb2": {
+  "album": "We Can't Dance — Genesis",
+  "song": "I Can't Dance"
+ },
+ "09a343c392": {
+  "album": "Justified — Justin Timberlake",
+  "song": "Cry Me a River"
+ },
+ "455b03e52f": {
+  "album": "Stories From The City, Stories From The Sea — PJ Harvey",
+  "song": "Good Fortune"
+ },
+ "d94b565f58": {
+  "album": "All That You Can't Leave Behind — U2",
+  "song": "Beautiful Day"
+ },
+ "b1d1a99a4e": {
+  "album": "Satellite — P.O.D.",
+  "song": "Youth of the Nation"
+ },
+ "cdac022de4": {
+  "album": "OU812 — Van Halen",
+  "song": "When It's Love"
+ },
+ "cf5aeeb712": {
+  "album": "X 100PRE — Bad Bunny",
+  "song": "MIA"
+ },
+ "4132f98cd7": {
+  "album": "MAYHEM — Lady Gaga",
+  "song": "Abracadabra"
+ },
+ "b64157f34d": {
+  "album": "Load — Metallica",
+  "song": "Until It Sleeps"
+ },
+ "ecda1b3ce5": {
+  "album": "Hard Core — Lil' Kim",
+  "song": "No Time"
+ },
+ "601f61c67f": {
+  "album": "Flower Boy — Tyler, The Creator",
+  "song": "See You Again"
+ },
+ "5b2bb71beb": {
+  "album": "Flesh And Blood — Poison",
+  "song": "Something to Believe In"
+ },
+ "66c72ea032": {
+  "album": "Vs. — Pearl Jam",
+  "song": "Daughter"
+ },
+ "a4f73c1e4c": {
+  "album": "IGOR — Tyler, The Creator",
+  "song": "EARFQUAKE"
+ },
+ "00f7a2840d": {
+  "album": "The Fat Of The Land — The Prodigy",
+  "song": "Breathe"
+ },
+ "18e0c5d65b": {
+  "album": "Dutty Rock — Sean Paul",
+  "song": "Get Busy"
+ },
+ "4a8a664418": {
+  "album": "Coloring Book — Chance The Rapper",
+  "song": "No Problem"
+ },
+ "c841fe429d": {
+  "album": "Call Me If You Get Lost — Tyler, The Creator",
+  "song": "WUSYANAME"
+ },
+ "de5cda2ca0": {
+  "album": "Lux — Rosalía",
+  "song": "Berghain"
+ },
+ "349bfd49b8": {
+  "album": "The Great Adventures Of Slick Rick — Slick Rick",
+  "song": "Children's Story"
+ },
+ "245d151e88": {
+  "album": "SremmLife — Rae Sremmurd",
+  "song": "No Type"
+ },
+ "eb4c890df9": {
+  "album": "Superunknown — Soundgarden",
+  "song": "Black Hole Sun"
+ },
+ "285ce8face": {
+  "album": "PRISM — Katy Perry",
+  "song": "Roar"
+ },
+ "5fa57173ef": {
+  "album": "Escape — Enrique Iglesias",
+  "song": "Hero"
+ },
+ "093c495928": {
+  "album": "So Close To What — Tate McRae",
+  "song": "Sports car"
+ },
+ "d860daa201": {
+  "album": "Surf's Up — The Beach Boys",
+  "song": "Surf's Up"
+ },
+ "103096ba28": {
+  "album": "Moods — Neil Diamond",
+  "song": "Song Sung Blue"
+ },
+ "f21f23f59a": {
+  "album": "Carney — Leon Russell",
+  "song": "Tight Rope"
+ },
+ "cd5d4a1a23": {
+  "album": "Spiceworld — Spice Girls",
+  "song": "Spice Up Your Life"
+ },
+ "5ca921ec4e": {
+  "album": "Fire — Ohio Players",
+  "song": "Fire"
+ },
+ "017751c91c": {
+  "album": "Natural High — Commodores",
+  "song": "Three Times a Lady"
+ },
+ "87ccac7ac2": {
+  "album": "I Do Not Want What I Haven't Got — Sinéad O'Connor",
+  "song": "Nothing Compares 2 U"
+ },
+ "852a541de5": {
+  "album": "Promise — Sade",
+  "song": "The Sweetest Taboo"
+ },
+ "f597dd603d": {
+  "album": "Gratitude — Earth, Wind & Fire",
+  "song": "Sing a Song"
+ },
+ "fe788b421f": {
+  "album": "All 'n' All — Earth, Wind & Fire",
+  "song": "Fantasy"
+ },
+ "bf08ae8709": {
+  "album": "Roberta Flack & Donny Hathaway — Roberta Flack",
+  "song": "Where Is the Love"
+ },
+ "42197b3232": {
+  "album": "Infest — Papa Roach",
+  "song": "Last Resort"
+ },
+ "97fd8cda5a": {
+  "album": "Yes I Am — Melissa Etheridge",
+  "song": "Come to My Window"
+ },
+ "7acb419b9d": {
+  "album": "Brothers — The Black Keys",
+  "song": "Tighten Up"
+ },
+ "545912a939": {
+  "album": "Ringo — Ringo Starr",
+  "song": "Photograph"
+ },
+ "565c65785e": {
+  "album": "There Goes Rhymin' Simon — Paul Simon",
+  "song": "Kodachrome"
+ },
+ "650d70bfdd": {
+  "album": "12 Play — R. Kelly",
+  "song": "Bump n' Grind"
  }
 }

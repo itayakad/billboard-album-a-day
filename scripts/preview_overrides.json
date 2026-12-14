@@ -1,5 +1,30 @@
 {
- "c6e4d69002": {"deezerAlbum": "58972642", "note": "? — XXXTENTACION (title is all punctuation)"},
- "5dd0f88c94": {"itunesAlbum": "1443186631", "note": "Third Album — The Jackson 5 (listed as Jackson 5)"},
- "75fadb38c6": {"deezerAlbum": "306469", "note": "Romeo And Juliet — Soundtrack (Nino Rota)"}
+ "c6e4d69002": {
+  "deezerAlbum": "58972642",
+  "note": "? — XXXTENTACION (title is all punctuation)"
+ },
+ "5dd0f88c94": {
+  "itunesAlbum": "1443186631",
+  "note": "Third Album — The Jackson 5 (listed as Jackson 5)"
+ },
+ "75fadb38c6": {
+  "deezerAlbum": "306469",
+  "note": "Romeo And Juliet — Soundtrack (Nino Rota)"
+ },
+ "e21026556b": {
+  "deezerAlbum": "328987157",
+  "note": "Love Story — Soundtrack (album not on streaming; Francis Lai's theme)"
+ },
+ "6128787789": {
+  "deezerAlbum": "114002",
+  "note": "Waiting To Exhale — Soundtrack (not on Apple Music)"
+ },
+ "cbeb319015": {
+  "itunesAlbum": "986942106",
+  "note": "One Nation Under A Groove — Funkadelic (album not on streaming; original track via Young Soul Rebels soundtrack)"
+ },
+ "3a20b98baf": {
+  "deezerAlbum": "360479297",
+  "note": "Dangerous Minds — Soundtrack (not on Apple Music)"
+ }
 }
