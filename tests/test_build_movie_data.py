@@ -64,3 +64,15 @@ def test_build_adds_poster_colors():
     media = {f: {"poster": "/p.jpg", "stills": ["/s.jpg"] * 5} for f in ("a", "b")}
     a, b = build_movie_data.build(cat, ranks, media, colors={"a": ["#112233", "#445566"]})
     assert a["colors"] == ["#112233", "#445566"] and "colors" not in b
+
+
+def test_load_media_applies_hand_corrections(tmp_path):
+    import json
+
+    from build_movie_data import load_media
+
+    (tmp_path / "media.json").write_text(json.dumps({"a": {"runtime": 139, "trailer": "old", "poster": "/p.jpg"}}))
+    (tmp_path / "media_overrides.json").write_text(
+        json.dumps({"a": {"runtime": 229, "note": "full cut"}, "missing": {"runtime": 1}})
+    )
+    assert load_media(tmp_path) == {"a": {"runtime": 229, "trailer": "old", "poster": "/p.jpg"}}

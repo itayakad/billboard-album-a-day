@@ -42,6 +42,18 @@ def load_awards(folder: Path) -> dict:
     return out
 
 
+def load_media(folder: Path) -> dict:
+    """media.json (tmdb_media.py) with media_overrides.json's hand corrections merged in per field
+    ({film_id: {"runtime": 229, "trailer": "<youtube key>", "note": "..."}}), so a re-fetch can't undo them."""
+    f = folder / "media.json"
+    media = json.loads(f.read_text()) if f.exists() else {}
+    o = folder / "media_overrides.json"
+    for fid, fix in (json.loads(o.read_text()) if o.exists() else {}).items():
+        if fid in media:
+            media[fid] = media[fid] | {k: v for k, v in fix.items() if k != "note"}
+    return media
+
+
 def build(
     catalogue: pd.DataFrame,
     rankings: pd.DataFrame,
@@ -97,8 +109,7 @@ SEED = 20261209  # fixed shuffle seed for the weekend order
 
 
 def main() -> None:
-    media_path = MOVIES / "media.json"
-    media = json.loads(media_path.read_text()) if media_path.exists() else {}
+    media = load_media(MOVIES)
     cat = pd.read_csv(MOVIES / "catalogue.csv")
     blurbs_path = MOVIES / "blurbs.json"
     blurbs = json.loads(blurbs_path.read_text()) if blurbs_path.exists() else {}
