@@ -52,7 +52,7 @@
   "song": "The Best of Both Worlds"
  },
  "15362c1448": {
-  "album": "Hannah Montana 2 (Soundtrack)/Meet Miley Cyrus — Miley Cyrus",
+  "album": "Hannah Montana 2: Meet Miley Cyrus — Miley Cyrus",
   "song": "See You Again"
  },
  "3b9974045b": {
@@ -140,7 +140,7 @@
   "song": "One"
  },
  "dd68827712": {
-  "album": "÷ (Divide) — Ed Sheeran",
+  "album": "÷ — Ed Sheeran",
   "song": "Shape of You"
  },
  "a3d6183a06": {
@@ -150,5 +150,9 @@
  "2d19f4ffe7": {
   "album": "Barry Manilow Live — Barry Manilow",
   "song": "Daybreak"
+ },
+ "ea4781b2ee": {
+  "album": "Live And More — Donna Summer",
+  "song": "MacArthur Park"
  }
 }

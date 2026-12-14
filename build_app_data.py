@@ -55,11 +55,21 @@ def itunes_search(term: str, cache: dict, delay: float) -> list:
     return results
 
 
-def score(album_title: str, performer: str, res: dict) -> float:
+MIN_TITLE = 0.7  # an exact artist match can't carry a wrong album ("Yeezus" -> "ye" scored 0.70 overall)
+
+
+def title_score(album_title: str, res: dict) -> float:
     ours, theirs = norm1(album_title), norm1(res.get("collectionName", ""))
     t = SequenceMatcher(None, ours, theirs).ratio()
     if ours and theirs.startswith(ours):  # "Hamilton (Original Broadway Cast Recording)", "21 (Deluxe)"
         t = max(t, 0.95)
+    return t
+
+
+def score(album_title: str, performer: str, res: dict) -> float:
+    t = title_score(album_title, res)
+    if t < MIN_TITLE:
+        return 0.0
     a = SequenceMatcher(None, norm1(performer), norm1(res.get("artistName", ""))).ratio()
     return 0.6 * t + 0.4 * a
 
