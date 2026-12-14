@@ -122,5 +122,8 @@ def test_score_rejects_wrong_album_by_same_artist():
     from build_app_data import score
 
     assert score("Yeezus", "Kanye West", {"collectionName": "ye", "artistName": "Kanye West"}) == 0
-    assert score("Channel Orange", "Frank Ocean", {"collectionName": "Novacane - Single", "artistName": "Frank Ocean"}) == 0
+    assert (
+        score("Channel Orange", "Frank Ocean", {"collectionName": "Novacane - Single", "artistName": "Frank Ocean"})
+        == 0
+    )
     assert score("Yeezus", "Kanye West", {"collectionName": "Yeezus", "artistName": "Kanye West"}) >= 0.6
