@@ -260,6 +260,8 @@ describe("App", () => {
     expect(screen.getByRole("heading", { name: "Tragic Kingdom" })).toBeInTheDocument();
     // the header shows its rank, with a back button
     expect(document.querySelector(".topbar .rank-title")).toHaveTextContent("No. 99 of 3");
+    // centered: back button on the left, a same-width empty slot on the right
+    expect(document.querySelector(".topbar .rank-title + .topbar-slot")).not.toBeNull();
     expect(screen.queryByRole("button", { name: "Calendar" })).toBeNull(); // back button in its place
     expect(screen.getByRole("button", { name: "Clear rating" })).toBeInTheDocument(); // Today's buttons too
     // never this user's album of the day, but its blurb is there already

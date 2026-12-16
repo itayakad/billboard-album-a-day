@@ -5879,3 +5879,33 @@ main > * {
   width: 44px;
   height: 44px;
 }
+
+/* Header titles are centered on the screen: back button on the left, a same-width slot on the right */
+.topbar-title .cal-btn + .date {
+  text-align: center;
+}
+
+/* Album and movie pages: room between the panel dots and the tab bar; the cover gives up the 10px, so
+   the page still never scrolls */
+.panels-wrap .dots {
+  margin-bottom: 10px;
+}
+@media (max-width: 640px) {
+  .today .cover-link {
+    width: round(down, min(78vw, calc(var(--app-h, 100dvh) - 470px)), 2px) !important;
+  }
+}
+@media (max-width: 640px) and (max-height: 720px) {
+  .today .cover-link {
+    width: round(down, min(86vw, calc(var(--app-h, 100dvh) - 510px)), 2px) !important;
+  }
+}
+
+/* Profile: the Albums / Movies switch moved into the top bar and the tab bar is slimmer, so the GOATs and
+   the cover flow get ~100px of that space back */
+.collection {
+  --fit-h: max(calc(var(--app-h, 100dvh) - 408px - env(safe-area-inset-top)), 140px);
+}
+.standalone .collection {
+  --fit-h: max(calc(var(--app-h, 100dvh) - 418px - env(safe-area-inset-top)), 140px);
+}

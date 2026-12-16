@@ -467,6 +467,7 @@ export default function App() {
                 <span className="date" key={tab}>
                   {TAB_LABEL[tab]}
                 </span>
+                <span className="topbar-slot" aria-hidden="true" />
               </>
             ) : viewingMovie || viewingCatalogAlbum ? (
               // a pushed album or movie page: back on the left, its rank centered
@@ -493,6 +494,8 @@ export default function App() {
                     <RankTitle item={shownAlbum} total={albums.length} />
                   )}
                 </span>
+                {/* an empty slot as wide as the back button, so the rank is centered on the screen */}
+                <span className="topbar-slot" aria-hidden="true" />
               </>
             ) : tab === "today" ? (
               <>
