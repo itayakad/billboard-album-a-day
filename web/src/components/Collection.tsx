@@ -5,6 +5,7 @@ import { BACKDROPS, RUSHMORE_SIZE, rated, ratedMovies, setRushmoreSlot } from ".
 import { CoverFlow, type CoverFlowHandle } from "./CoverFlow";
 import { HeatChip } from "./HeatSlider";
 import { Rushmore } from "./Rushmore";
+import { NavIcon } from "./NavIcon";
 import { Sheet } from "./Sheet";
 import { HeatCurveChart } from "./HeatCurveChart";
 
@@ -22,6 +23,8 @@ interface Props {
   onRushmore: (slots: (string | null)[]) => void;
   onMovieRushmore?: (slots: (string | null)[]) => void;
   onBackdrop: (id: BackdropId) => void;
+  /** Open Settings: a round gear beside Customize (no gear without it). */
+  onSettings?: () => void;
 }
 
 /** The Customize sheet, on its Backdrop or Favorites (GOATs) tab; slot = the GOAT spot being filled. */
@@ -47,6 +50,7 @@ export function Collection({
   onRushmore,
   onMovieRushmore,
   onBackdrop,
+  onSettings,
 }: Props) {
   const isMovies = media === "movies";
   const movieById = useMemo(() => new Map(movies.map((m) => [m.id, m])), [movies]);
@@ -168,6 +172,11 @@ export function Collection({
         <button className="all-albums-btn" onClick={() => setOpen({ tab: "backdrop", slot: firstEmpty })}>
           Customize
         </button>
+        {onSettings && (
+          <button className="all-albums-btn settings-btn" aria-label="Settings" onClick={onSettings}>
+            <NavIcon kind="settings" />
+          </button>
+        )}
       </div>
 
       {open && (

@@ -67,13 +67,16 @@ describe("App", () => {
     expect(container.querySelector(".page-sky")).toHaveClass("sky-sunset"); // Settings: the backdrop sky
   });
 
-  it("shows Profile with a Settings gear and an Albums / Movies switch in the page", async () => {
+  it("shows Profile with no title: the Albums / Movies switch on top, the Settings gear beside Customize", async () => {
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
     const { container } = render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
     fireEvent.click(screen.getByRole("button", { name: "Profile" }));
-    expect(container.querySelector(".topbar .date")).toHaveTextContent("Profile");
+    expect(container.querySelector(".topbar .date")).toBeNull(); // no "Profile" title
     expect(container.querySelector(".topbar .cal-btn")).toBeNull(); // nothing on the left
+    expect(container.querySelector(".topbar [role=tablist]")).toHaveAccessibleName("Profile media");
+    expect(container.querySelector(".col-buttons")).toContainElement(screen.getByRole("button", { name: "Settings" }));
+    expect(container.querySelector(".topbar")).not.toContainElement(screen.getByRole("button", { name: "Settings" }));
     expect(screen.getByRole("button", { name: "Profile" })).toHaveAttribute("aria-current", "page");
     fireEvent.click(screen.getByRole("button", { name: "Settings" }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
@@ -102,7 +105,7 @@ describe("App", () => {
     // Settings slides up over Profile, like Customize
     const sheet = screen.getByRole("dialog", { name: "Settings" });
     expect(sheet.querySelector(".settings")).not.toBeNull();
-    expect(container.querySelector(".topbar .date")).toHaveTextContent("Profile");
+    expect(screen.getByRole("tablist", { name: "Profile media" })).toBeInTheDocument(); // on Profile, under the sheet
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog", { name: "Settings" })).toBeNull();
     expect(container.querySelector(".collection")).not.toBeNull();
@@ -174,7 +177,8 @@ describe("App", () => {
     expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-current", "page");
     fireEvent.click(screen.getByRole("button", { name: "Browse" }));
     expect(screen.getByRole("searchbox", { name: "Search albums" })).toBeInTheDocument();
-    expect(document.querySelector(".topbar .date")).toHaveTextContent("Browse");
+    expect(document.querySelector(".topbar .date")).toBeNull(); // no "Browse" title
+    expect(document.querySelector(".topbar [role=tablist]")).toHaveAccessibleName("Browse"); // its switch instead
     expect(document.querySelector(".page-sky")).toHaveClass("sky-sunset"); // themed like Profile
     expect(document.querySelector(".app")).toHaveClass("theme-sunset");
     expect(document.querySelector(".topbar .cal-btn")).toBeNull();
@@ -240,7 +244,7 @@ describe("App", () => {
     expect(container.querySelector(".page-sky")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Profile" }));
     expect(container.querySelector(".page-sky")).toHaveClass("sky-night");
-    expect(container.querySelector(".topbar .date")).toHaveTextContent("Profile");
+    expect(screen.getByRole("tablist", { name: "Profile media" })).toBeInTheDocument();
   });
 
   it("opens and rates any album from All Albums, and goes back to the list with the search kept", async () => {
@@ -371,7 +375,7 @@ describe("App", () => {
   it("shuffles Today to a different genre after the game, rates it on the side, and restores", async () => {
     routes["collection.json"] = COLLECTION.map((a) => ({ ...a, genre: a.id === "a2" ? "Pop" : "Rock" }));
     localStorage.setItem(KEY, JSON.stringify({ version: 2, provider: "spotify", days: {} }));
-    render(<App />);
+    const { container } = render(<App />);
     await screen.findByRole("heading", { name: "Loose" });
     fireEvent.click(screen.getByRole("button", { name: "Shuffle to a different genre" }));
     // Pop -> Rock is 3 steps: a1 or a3 (a1 isn't in history; a3 isn't either)
@@ -384,15 +388,19 @@ describe("App", () => {
       expect(s.days["2026-12-03"]).toMatchObject({ albumId: "a2", shuffle: { shownId: id, seen: [id] } });
       expect(s.days["2026-12-03"].heat).toBeUndefined();
     });
-    // shuffle stays shuffle; undo takes the calendar's place in the top bar
+    // shuffle stays shuffle; the calendar stays on the left and undo appears on the right of the top bar
     expect(screen.getByRole("button", { name: "Shuffle to a different genre" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Calendar" })).toBeNull();
+    const bar = [...container.querySelectorAll(".topbar-title > *")];
+    expect(bar[0]).toHaveAccessibleName("Calendar");
+    expect(bar[1]).toHaveClass("date");
+    expect(bar[2]).toHaveAccessibleName("Undo shuffle");
     fireEvent.click(screen.getByRole("button", { name: "Shuffle to a different genre" }));
     await screen.findByRole("heading", { name: /Tattoo You|Tragic Kingdom/ });
     fireEvent.click(screen.getByRole("button", { name: "Undo shuffle" }));
     expect(await screen.findByRole("heading", { name: "Loose" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Undo shuffle" })).toBeNull();
     expect(screen.getByRole("button", { name: "Calendar" })).toBeInTheDocument();
+    expect(container.querySelector(".topbar-title > .topbar-slot")).not.toBeNull(); // keeps the date centered
   });
 
   it("doesn't offer Shuffle until the game is done", async () => {

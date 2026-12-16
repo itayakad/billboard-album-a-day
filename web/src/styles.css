@@ -5844,3 +5844,38 @@ main > * {
     min-height: 20px;
   }
 }
+
+/* Icon-only tab bar at every size (no labels): the short-screen padding everywhere */
+.tabbar {
+  padding: 4px 8px calc(4px + var(--sab, 0px)) !important;
+}
+.tabbar-item {
+  padding: 6px 0;
+}
+/* The generic `nav button.active, nav button:hover` panel background (top of the file) isn't for the tab bar */
+.tabbar-item.active,
+.tabbar-item:hover {
+  background: none;
+}
+/* Bigger tab bar icons now that there are no labels */
+.tabbar-item svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* Profile: the Albums / Movies switch sits in the top bar (no title), filling the line beside the Settings gear */
+.topbar-title .segmented {
+  flex: 1;
+  margin: 0;
+}
+
+/* Today: calendar always on the left, the date centered, undo shuffle (or an empty slot of the same width) on
+   the right, so undo never takes the calendar's place */
+.topbar-title .undo-btn {
+  margin-right: 0;
+}
+.topbar-slot {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}

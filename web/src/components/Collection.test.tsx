@@ -53,6 +53,18 @@ describe("Collection", () => {
     expect(onOpen).toHaveBeenCalledWith("a1");
   });
 
+  it("puts the Settings gear beside Customize when given onSettings", () => {
+    const onSettings = vi.fn();
+    const { container } = render(
+      <Collection state={STATE} byId={byId} todayDate="2026-12-04" onOpen={vi.fn()} onRushmore={vi.fn()}
+        onBackdrop={vi.fn()} onSettings={onSettings} />,
+    ); // prettier-ignore
+    const row = [...container.querySelectorAll(".col-buttons > button")];
+    expect(row.map((b) => b.textContent || b.getAttribute("aria-label"))).toEqual(["Customize", "Settings"]);
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    expect(onSettings).toHaveBeenCalled();
+  });
+
   it("keeps only Customize in its button row (navigation lives in the tab bar)", () => {
     const { container } = setup();
     expect([...container.querySelectorAll(".col-buttons > button")].map((b) => b.textContent)).toEqual(["Customize"]);

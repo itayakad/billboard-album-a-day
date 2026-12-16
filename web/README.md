@@ -33,7 +33,7 @@ src/
     Collection.tsx      Profile screen: Mount Rushmore (4 favorites on a chosen backdrop), rated-album cover flow,
                         Albums / Movies switch above it, Customize sheet (Backdrop / Favorites tabs)
     NavIcon.tsx         top-bar, tab-bar and Settings icons (today, search, profile, gear, back)
-    TabBar.tsx          bottom tab bar: Today, Browse (All Albums / All Movies), Profile; icon-only on short phones
+    TabBar.tsx          bottom tab bar, icons only: Browse (All Albums / All Movies), Today (middle), Profile
     Segmented.tsx       Albums / Movies switch at the top of Browse and Profile
     Rushmore.tsx        the four covers on the ridge; Backdrop.tsx draws the 4 SVG scenes
     CoverFlow.tsx       swipeable covers (tilt math in lib/coverflow.ts)

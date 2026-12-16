@@ -496,9 +496,12 @@ export default function App() {
               </>
             ) : tab === "today" ? (
               <>
-                {/* shuffled: undo (back to the album of the day) takes the calendar's place */}
+                <CalendarButton onClick={() => setCalOpen(true)} />
+                <FitDate key={shownDate} date={shownDate} />
+                {/* shuffled: undo (back to the album of the day) on the right; otherwise an empty slot of the
+                    same size, so the date stays centered */}
                 {shuffled && !movie ? (
-                  <button className="cal-btn" aria-label="Undo shuffle" onClick={restore}>
+                  <button className="cal-btn undo-btn" aria-label="Undo shuffle" onClick={restore}>
                     <svg
                       width="20"
                       height="20"
@@ -515,21 +518,26 @@ export default function App() {
                     </svg>
                   </button>
                 ) : (
-                  <CalendarButton onClick={() => setCalOpen(true)} />
+                  <span className="topbar-slot" aria-hidden="true" />
                 )}
-                <FitDate key={shownDate} date={shownDate} />
               </>
+            ) : tab === "collection" ? (
+              // Profile: no title; the Albums / Movies switch takes the top line (Settings is beside Customize)
+              <Segmented label="Profile media" value={media} onChange={setMedia} options={MEDIA_OPTIONS} />
+            ) : browsing ? (
+              // Browse: no title either; its Albums / Movies switch takes the top line
+              <Segmented
+                label="Browse"
+                value={tab === "movies" ? "movies" : "albums"}
+                onChange={browseTo}
+                options={MEDIA_OPTIONS}
+              />
             ) : (
-              <span className="date" key={browsing ? "browse" : tab}>
-                {browsing ? "Browse" : TAB_LABEL[tab]}
+              <span className="date" key={tab}>
+                {TAB_LABEL[tab]}
               </span>
             )}
           </div>
-          {tab === "collection" && !viewingCatalogAlbum && !viewingMovie && (
-            <button className="menu-btn nav-btn" aria-label="Settings" onClick={() => setSettingsOpen(true)}>
-              <NavIcon kind="settings" />
-            </button>
-          )}
         </header>
         {page.spinner && <PageLoader />}
         <main
@@ -612,7 +620,6 @@ export default function App() {
           )}
           {tab === "collection" && (
             <div hidden={viewingCatalogAlbum || viewingMovie}>
-              <Segmented label="Profile media" value={media} onChange={setMedia} options={MEDIA_OPTIONS} />
               <Collection
                 key={media}
                 state={state}
@@ -625,12 +632,12 @@ export default function App() {
                 onMovieRushmore={(movieRushmore) => setState((s) => ({ ...s, movieRushmore }))}
                 onBackdrop={(backdrop) => setState((s) => ({ ...s, backdrop }))}
                 onOpenMovie={openMovie}
+                onSettings={() => setSettingsOpen(true)}
               />
             </div>
           )}
           {tab === "catalog" && (
             <div hidden={viewingCatalogAlbum} className="browse">
-              <Segmented label="Browse" value="albums" onChange={browseTo} options={MEDIA_OPTIONS} />
               <Catalog
                 albums={albums}
                 community={communityAlbums}
@@ -641,7 +648,6 @@ export default function App() {
           )}
           {tab === "movies" && (
             <div hidden={viewingMovie} className="browse">
-              <Segmented label="Browse" value="movies" onChange={browseTo} options={MEDIA_OPTIONS} />
               <MovieCatalog
                 movies={movies}
                 community={communityMovies}
