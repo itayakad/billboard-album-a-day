@@ -49,4 +49,22 @@ describe("MovieDetail", () => {
     const rank = [...container.querySelectorAll("dt")].find((d) => d.textContent === "Rank")!.nextElementSibling;
     expect(rank).toHaveTextContent("Fan Pick");
   });
+
+  it("adds the weekend box office chart panel when the movie has a run", () => {
+    const chart = { from: "2019-04-26", to: "2019-05-10", points: [1, null, 3], weeks: [0, null, 2] };
+    const { container, rerender } = render(<MovieDetail movie={movie} onRate={() => {}} />);
+    expect(screen.queryByRole("region", { name: "Chart run" })).toBeNull();
+    rerender(<MovieDetail movie={{ ...movie, chart }} onRate={() => {}} />);
+    expect(screen.getByRole("region", { name: "Chart run" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Weekend box office ranks from 2019 to 2019/ })).toBeInTheDocument();
+    expect(container.querySelectorAll(".dots button").length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("shows a Chart panel with a note for movies before 1982, and none for later movies without a run", () => {
+    const { rerender } = render(<MovieDetail movie={{ ...movie, year: 1972, chart: undefined }} onRate={() => {}} />);
+    expect(screen.getByRole("region", { name: "Chart run" })).toHaveTextContent(/movies before then aren't featured/);
+    expect(screen.getByRole("tab", { name: "Chart" })).toBeInTheDocument();
+    rerender(<MovieDetail movie={{ ...movie, year: 2008, chart: undefined }} onRate={() => {}} />);
+    expect(screen.queryByRole("region", { name: "Chart run" })).toBeNull();
+  });
 });

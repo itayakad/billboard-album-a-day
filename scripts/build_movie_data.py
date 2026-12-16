@@ -3,7 +3,8 @@
 movie_titles.json, every catalogue title (for the scene game's guess search).
 
 Joins movies/catalogue.csv (rank_movies.py), movies/rankings.csv (box office and scores) and movies/media.json
-(scripts/tmdb_media.py: poster, stills, runtime, director, genres). Movies without media yet are left out, so the
+(scripts/tmdb_media.py: poster, stills, runtime, director, genres) and movies/chart_runs.json
+(scripts/boxoffice_weekly.py: weekly box office runs). Movies without media yet are left out, so the
 file grows as tmdb_media.py runs. Order = catalogue rank.
 
     python3 scripts/build_movie_data.py
@@ -61,6 +62,7 @@ def build(
     blurbs: dict | None = None,
     awards: dict | None = None,
     colors: dict | None = None,
+    charts: dict | None = None,
 ) -> list[dict]:
     """One app record per catalogue movie with media, in catalogue order. `rank` is the place in the catalogue."""
     scores = rankings.set_index("film_id")
@@ -92,6 +94,8 @@ def build(
         out[-1] |= {"awards": aw["wins"], "oscars": aw["oscars"]} if aw else {"awards": None, "oscars": None}
         if (colors or {}).get(fid):  # poster colors for the page background (movie_colors.py)
             out[-1]["colors"] = colors[fid]
+        if (charts or {}).get(fid):  # weekly box office run for the chart panel (boxoffice_weekly.py)
+            out[-1]["chart"] = charts[fid]
         if len(m["stills"]) < SCENES:  # too few for the game: in the catalogue, never movie of the day
             out[-1]["excluded"] = True
         b = (blurbs or {}).get(fid)
@@ -116,7 +120,9 @@ def main() -> None:
     awards = load_awards(MOVIES)
     colors_path = MOVIES / "colors.json"
     colors = json.loads(colors_path.read_text()) if colors_path.exists() else {}
-    movies = build(cat, pd.read_csv(MOVIES / "rankings.csv"), media, blurbs, awards, colors)
+    charts_path = MOVIES / "chart_runs.json"
+    charts = json.loads(charts_path.read_text()) if charts_path.exists() else {}
+    movies = build(cat, pd.read_csv(MOVIES / "rankings.csv"), media, blurbs, awards, colors, charts)
     # weekend order: a fixed shuffle (like the albums) so the schedule never hints at the ranking
     random.Random(SEED).shuffle(movies)
     OUT.write_text(json.dumps(movies, ensure_ascii=False, indent=1) + "\n")

@@ -1,4 +1,4 @@
-// Loads reference data (chart_weeks, album_rankings, movie_rankings) for scripts/sync_supabase.py.
+// Loads reference data (chart_weeks, album_rankings, movie_rankings, movie_weeks) for scripts/sync_supabase.py.
 // POST { table, rows, replace? } with header x-load-token: LOAD_TOKEN. The token is checked against its SHA-256
 // in public.load_tokens (no policies: only the service role can read it). With replace, the table is emptied
 // first (send it on the first chunk only). Writes with the service role.
@@ -8,6 +8,7 @@ const TABLES: Record<string, string> = {
   chart_weeks: "album_id,week",
   album_rankings: "album_id",
   movie_rankings: "film_id",
+  movie_weeks: "film_id,week",
 };
 
 Deno.serve(async (req) => {

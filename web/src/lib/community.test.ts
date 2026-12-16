@@ -34,4 +34,13 @@ describe("community items", () => {
       new BuildError("limit"),
     );
   });
+
+  it("keeps a Fan Pick movie's box office run for its chart panel", () => {
+    const chart = { from: "2019-04-26", to: "2019-05-03", points: [1, 2], weeks: [0, 1] };
+    const [m] = fromRows([
+      { kind: "movie", data: { id: "tmdb-1", title: "A", year: 2019, poster: null, chart } },
+    ]).movies;
+    expect(m.chart).toEqual(chart);
+    expect(m.community).toBe(true);
+  });
 });

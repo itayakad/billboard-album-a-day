@@ -3,6 +3,8 @@ import type { Movie } from "../types";
 import { formatMoney } from "../lib/movies";
 import { formatRuntime } from "../lib/runtime";
 import { FAN_PICK } from "../lib/community";
+import { ChartRun } from "./ChartRun";
+import { MOVIE_CHART_FROM } from "../lib/sparkline";
 import { HeatSlider } from "./HeatSlider";
 
 interface Props {
@@ -97,11 +99,14 @@ export function MovieDetail({ movie, entry, onRate, onShare, onClear }: Props) {
   );
 }
 
-/** The album page's swipeable panels for a movie: its blurb (when it has one), then six stats. */
+/** The album page's swipeable panels for a movie: its blurb (when it has one), six stats, then its weekend
+ * box office run (when it has one; before 1982, a note that there's no chart data). */
 export function MoviePanels({ movie }: { movie: Movie }) {
   const ref = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
-  const labels = [movie.blurb && "About", "Stats"].filter(Boolean) as string[];
+  // the Chart panel: the weekend box office run, or (before 1982, when there's no chart data) a note saying so
+  const early = !movie.chart && movie.year < MOVIE_CHART_FROM;
+  const labels = [movie.blurb && "About", "Stats", (movie.chart || early) && "Chart"].filter(Boolean) as string[];
   const GAP = 16; // keep in sync with .panels gap in styles.css
   const go = (i: number) => ref.current?.scrollTo({ left: i * (ref.current.clientWidth + GAP), behavior: "smooth" });
   return (
@@ -151,6 +156,18 @@ export function MoviePanels({ movie }: { movie: Movie }) {
             </div>
           </dl>
         </section>
+        {movie.chart && (
+          <section className="panel chart-panel" aria-label="Chart run">
+            <ChartRun run={movie.chart} movie />
+          </section>
+        )}
+        {early && (
+          <section className="panel chart-panel" aria-label="Chart run">
+            <p className="chart-run-none">
+              Box office charts start in {MOVIE_CHART_FROM}, so movies before then aren't featured.
+            </p>
+          </section>
+        )}
       </div>
       {labels.length > 1 && (
         <div className="dots" role="tablist">

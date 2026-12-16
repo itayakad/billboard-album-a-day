@@ -1,7 +1,8 @@
 // Builds an album or movie page on demand for "Suggest an album/movie" (web/src/components/SuggestSheet.tsx),
 // the same fields the data scripts write: iTunes + Deezer (albums) or TMDB (movies) for media, the Billboard
 // history and ranking tables (chart_weeks, album_rankings, movie_rankings) for rank, chart run and stats,
-// Wikipedia + Gemini for the blurb. Saved in community_items, so each item is built once.
+// Wikipedia + Gemini for the blurb. A movie's weekend box office run comes from movie_weeks, as an album's
+// chart run comes from chart_weeks. Saved in community_items, so each item is built once.
 // POST { kind: "album" | "movie", sourceId } → { item }. Google-signed-in users only; 10 new pages a day each.
 // Admin mode (header x-load-token, checked like load-data): builds and returns the item without saving it or
 // counting toward a limit; scripts/fill_movie_media.py uses it to fill media for new list movies.
@@ -9,6 +10,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import jpeg from "npm:jpeg-js@0.4.4";
 import { AWARDS_QUERY, countAwards } from "../_shared/awards.ts";
+import { movieRun, type MovieWeek } from "../_shared/boxoffice.ts";
 import { palette, pickColors, sample } from "../_shared/colors.ts";
 import { albumId, chartRun, chartStats, titleVariants, type Week } from "../_shared/chart.ts";
 import { ALBUM_PROMPT, MOVIE_PROMPT, clean, fill, isAlbumArticle, isOtherArticle, usable, wikiNorm } from "../_shared/blurb.ts";
@@ -282,6 +284,14 @@ async function tmdb(path: string, params: Record<string, string> = {}) {
   return getJson(u.toString(), bearer ? { headers: { Authorization: `Bearer ${key}` } } : undefined);
 }
 
+/** The movie's weekend box office run from movie_weeks (loaded by scripts/sync_supabase.py), like an album's
+ * from chart_weeks; null for films not on the weekend chart. */
+async function movieChart(db: SupabaseClient, filmId: string | undefined) {
+  if (!filmId) return null;
+  const { data: weeks } = await db.from("movie_weeks").select("week,rank").eq("film_id", filmId).limit(5000);
+  return movieRun((weeks ?? []) as MovieWeek[]);
+}
+
 async function buildMovie(db: SupabaseClient, sourceId: string) {
   const m = await tmdb(`/movie/${encodeURIComponent(sourceId)}`, {
     append_to_response: "images,credits,videos",
@@ -302,7 +312,7 @@ async function buildMovie(db: SupabaseClient, sourceId: string) {
     vids.find((v: { type: string }) => v.type === "Trailer") ??
     vids.find((v: { type: string }) => v.type === "Teaser");
   const [context, source] = await movieContext(m.title, year);
-  const { awards, oscars } = await movieAwards(m.imdb_id ?? null);
+  const [{ awards, oscars }, chart] = await Promise.all([movieAwards(m.imdb_id ?? null), movieChart(db, r?.film_id)]);
   const blurb = await gemini(
     fill(MOVIE_PROMPT, {
       title: m.title,
@@ -336,6 +346,7 @@ async function buildMovie(db: SupabaseClient, sourceId: string) {
     blurb: blurb ?? undefined,
     blurbSource: source,
     trailer: trailer ? `https://www.youtube.com/watch?v=${trailer.key}` : null,
+    chart: chart ?? undefined, // weekend box office run for the chart panel (movie_weeks, _shared/boxoffice.ts)
     excluded: true, // never a movie of the day
   };
 }

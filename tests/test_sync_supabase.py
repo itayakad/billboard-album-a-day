@@ -83,3 +83,20 @@ def test_main_needs_a_token(monkeypatch):
     monkeypatch.setattr("sys.argv", ["sync_supabase.py"])
     with pytest.raises(SystemExit):
         ss.main()
+
+
+def test_movie_weeks_rows_for_matched_ranked_films(tmp_path):
+    pd.DataFrame(
+        [("2019-04-26", 1, "rl1", "Avengers: Endgame", 1), ("2019-05-03", 2, "rl1", "Avengers: Endgame", 2),
+         ("2019-04-26", 5, "rl7", "Unranked Film", 1)],
+        columns=["weekend", "rank", "release_id", "title", "weeks"],
+    ).to_csv(tmp_path / "boxoffice_weekends.csv", index=False)  # fmt: skip
+    pd.DataFrame({"film_id": ["e"], "title": ["Avengers: Endgame"], "year": [2019]}).to_csv(
+        tmp_path / "rankings.csv", index=False
+    )
+    assert ss.movie_weeks(tmp_path) == [
+        {"film_id": "e", "week": "2019-04-26", "rank": 1},
+        {"film_id": "e", "week": "2019-05-03", "rank": 2},
+    ]
+    (tmp_path / "release_overrides.json").write_text(json.dumps({"e": None}))
+    assert ss.movie_weeks(tmp_path) == []

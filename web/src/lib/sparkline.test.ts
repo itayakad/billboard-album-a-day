@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { best, nearest, pathOf, runs, weekStart } from "./sparkline";
+import { best, nearest, pathOf, runs, weekStart, weekendStart } from "./sparkline";
 
 describe("sparkline", () => {
   it("maps rank 1 to the top and 200 to the bottom, across the width", () => {
@@ -32,5 +32,11 @@ describe("sparkline", () => {
   it("dates a chart week by its first day", () => {
     expect(weekStart("1981-09-12", 0)).toBe("1981-09-06");
     expect(weekStart("1981-09-12", 2)).toBe("1981-09-20");
+  });
+
+  it("scales to a smaller chart and dates movie weekends by Friday", () => {
+    expect(runs([1, 50], 100, 50, 50)[0][1].y).toBe(50);
+    expect(weekendStart("2019-04-26", 0)).toBe("2019-04-26");
+    expect(weekendStart("2019-04-26", 18)).toBe("2019-08-30");
   });
 });

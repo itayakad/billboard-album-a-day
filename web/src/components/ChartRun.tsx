@@ -1,6 +1,6 @@
 import { useId, useState, type PointerEvent } from "react";
 import { heatColor } from "../lib/heat";
-import { MAX_RANK, best, nearest, pathOf, runs, weekStart } from "../lib/sparkline";
+import { MAX_RANK, MOVIE_MAX_RANK, best, nearest, pathOf, runs, weekStart, weekendStart } from "../lib/sparkline";
 import type { ChartRun as Run } from "../types";
 
 const monthYear = (d: string) =>
@@ -21,10 +21,12 @@ const H = 100;
  * The album's Billboard 200 run, drawn like the Collection's temperature curve: a thick line in the heat
  * gradient (hot near #1, cold near #200) over a soft fill, labels in the stats tiles' style. Tapping (or
  * hovering, with a mouse) picks the nearest week: the header shows its rank and the week's first day.
+ * `movie`: a weekend box office run instead, drawn to #50, its weeks dated by their Friday.
  */
-export function ChartRun({ run }: { run: Run }) {
+export function ChartRun({ run, movie = false }: { run: Run; movie?: boolean }) {
   const id = useId().replace(/:/g, "");
-  const lines = runs(run.points, W, H);
+  const maxRank = movie ? MOVIE_MAX_RANK : MAX_RANK;
+  const lines = runs(run.points, W, H, maxRank);
   const top = best(run.points);
   const topPt = top ? lines.flat().find((p) => p.rank === top.rank) : undefined;
   const from = run.from.slice(0, 4);
@@ -38,14 +40,20 @@ export function ChartRun({ run }: { run: Run }) {
   const selRank = sel >= 0 ? run.points[sel] : null;
   const selWeek = sel >= 0 ? run.weeks?.[sel] : null;
   const selX = sel >= 0 ? (n === 1 ? 50 : (sel / (n - 1)) * 100) : 0;
-  const selY = selRank != null ? ((selRank - 1) / (MAX_RANK - 1)) * 100 : 0;
+  const selY = selRank != null ? ((selRank - 1) / (maxRank - 1)) * 100 : 0;
 
   return (
     <figure className="chart-run">
       <dl className="chart-run-head">
         {selRank != null ? (
           <div className="chart-run-sel" aria-live="polite">
-            <dt>{selWeek != null ? `Week of ${dayMonthYear(weekStart(run.from, selWeek))}` : "Chart Run"}</dt>
+            <dt>
+              {selWeek == null
+                ? "Chart Run"
+                : movie
+                  ? `Weekend of ${dayMonthYear(weekendStart(run.from, selWeek))}`
+                  : `Week of ${dayMonthYear(weekStart(run.from, selWeek))}`}
+            </dt>
             <dd>#{selRank}</dd>
           </div>
         ) : (
@@ -65,7 +73,7 @@ export function ChartRun({ run }: { run: Run }) {
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="none"
           role="img"
-          aria-label={`Billboard 200 positions from ${from} to ${to}, peaking at #${top?.rank}`}
+          aria-label={`${movie ? "Weekend box office ranks" : "Billboard 200 positions"} from ${from} to ${to}, peaking at #${top?.rank}`}
         >
           <defs>
             <linearGradient id={`${id}-line`} x1="0" x2="0" y1="0" y2={H} gradientUnits="userSpaceOnUse">

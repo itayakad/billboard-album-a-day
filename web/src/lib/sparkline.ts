@@ -1,5 +1,10 @@
 /** Geometry for the chart-run sparkline: position 1 at the top, 200 at the bottom. */
 export const MAX_RANK = 200;
+/** A movie's weekend box office run is drawn to #50 (scripts/boxoffice_weekly.py DEPTH). */
+export const MOVIE_MAX_RANK = 50;
+/** The first year with complete weekend box office charts (scripts/boxoffice_weekends.py FIRST_YEAR); earlier movies
+ * get a Chart panel that says so. */
+export const MOVIE_CHART_FROM = 1982;
 
 export interface Pt {
   x: number;
@@ -8,7 +13,7 @@ export interface Pt {
 }
 
 /** Points laid out across `w`×`h`; null (off the chart) splits the line into separate runs. */
-export function runs(points: (number | null)[], w: number, h: number): Pt[][] {
+export function runs(points: (number | null)[], w: number, h: number, maxRank = MAX_RANK): Pt[][] {
   const n = points.length;
   const out: Pt[][] = [];
   let cur: Pt[] = [];
@@ -19,7 +24,7 @@ export function runs(points: (number | null)[], w: number, h: number): Pt[][] {
       return;
     }
     const x = n === 1 ? w / 2 : (i / (n - 1)) * w;
-    const y = ((r - 1) / (MAX_RANK - 1)) * h;
+    const y = ((r - 1) / (maxRank - 1)) * h;
     cur.push({ x, y, rank: r });
   });
   if (cur.length) out.push(cur);
@@ -53,5 +58,12 @@ export function nearest(points: (number | null)[], fraction: number): number {
 export function weekStart(from: string, weeksAfter: number): string {
   const d = new Date(`${from}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + weeksAfter * 7 - 6);
+  return d.toISOString().slice(0, 10);
+}
+
+/** The Friday of a point's weekend: a movie run's `from` is its first plotted weekend's Friday. */
+export function weekendStart(from: string, weeksAfter: number): string {
+  const d = new Date(`${from}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + weeksAfter * 7);
   return d.toISOString().slice(0, 10);
 }

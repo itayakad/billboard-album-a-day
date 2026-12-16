@@ -8,3 +8,4 @@ web/dist/
 .pytest_cache/
 .wiki_cache.json
 web/public/collection.lock
+movies/.bom_cache/

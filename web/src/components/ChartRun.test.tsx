@@ -35,4 +35,17 @@ describe("ChartRun", () => {
     expect(screen.getByText("Week of Sep 27, 1981")).toBeInTheDocument();
     expect(screen.getByText("#9")).toBeInTheDocument();
   });
+
+  it("draws a movie's weekend run to #50 and dates weekends by their Friday", () => {
+    const { container } = render(
+      <ChartRun run={{ from: "2019-04-26", to: "2019-05-10", points: [1, 50, 25], weeks: [0, 1, 2] }} movie />,
+    );
+    expect(screen.getByRole("img", { name: /Weekend box office ranks/ })).toBeInTheDocument();
+    const plot = container.querySelector(".chart-run-plot")!;
+    plot.getBoundingClientRect = () => ({ left: 0, width: 300, top: 0, height: 100 }) as DOMRect;
+    fireEvent.pointerUp(plot, { clientX: 150 });
+    expect(screen.getByText("Weekend of May 3, 2019")).toBeInTheDocument();
+    const dot = container.querySelector<HTMLElement>(".chart-run-sel-dot")!;
+    expect(dot.style.top).toBe("100%"); // #50 sits at the bottom
+  });
 });

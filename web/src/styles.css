@@ -5909,3 +5909,17 @@ main > * {
 .standalone .collection {
   --fit-h: max(calc(var(--app-h, 100dvh) - 418px - env(safe-area-inset-top)), 140px);
 }
+
+/* Movie Chart panel before 1982 (no weekend chart data): a centered note in place of the chart, white like the
+   blurb panel's text */
+.chart-run-none {
+  flex: 1;
+  margin: 0;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  line-height: 1.4;
+}

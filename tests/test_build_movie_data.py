@@ -76,3 +76,11 @@ def test_load_media_applies_hand_corrections(tmp_path):
         json.dumps({"a": {"runtime": 229, "note": "full cut"}, "missing": {"runtime": 1}})
     )
     assert load_media(tmp_path) == {"a": {"runtime": 229, "trailer": "old", "poster": "/p.jpg"}}
+
+
+def test_build_adds_the_weekly_chart_run():
+    cat = pd.DataFrame({"film_id": ["a", "b"], "title": ["A", "B"], "year": [2019, 2019]})
+    media = {f: {"poster": None, "stills": ["/1.jpg"]} for f in "ab"}
+    run = {"from": "2019-04-26", "to": "2019-05-03", "points": [1, 2], "weeks": [0, 1]}
+    a, b = build_movie_data.build(cat, pd.DataFrame({"film_id": []}), media, charts={"a": run})
+    assert a["chart"] == run and "chart" not in b

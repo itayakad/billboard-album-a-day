@@ -4,7 +4,7 @@ pages on demand (supabase/migrations/20261210010000_chart_data.sql). Run after t
 changes. Sends chunks to the load-data Edge Function; needs LOAD_TOKEN (same value as the function's secret)
 in .env or the environment.
 
-    python3 scripts/sync_supabase.py            # all three tables
+    python3 scripts/sync_supabase.py            # all four tables
     python3 scripts/sync_supabase.py --table album_rankings --dry-run
 """
 
@@ -23,6 +23,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 from rank_albums import normalize  # noqa: E402
 
 URL = "https://yakbmarzvwjdnoncbhae.supabase.co/functions/v1/load-data"
@@ -86,10 +87,23 @@ def movie_rankings(path: Path) -> list[dict]:
     return records(out.sort_values("rank").drop_duplicates("film_id"))
 
 
+def movie_weeks(folder: Path) -> list[dict]:
+    """Every ranked film's weekend box office ranks (movie_chart_history: films matched to their Mojo release)."""
+    import movie_chart_history as mch
+
+    weekends = pd.read_csv(folder / "boxoffice_weekends.csv")
+    o = folder / "release_overrides.json"
+    overrides = json.loads(o.read_text()) if o.exists() else {}
+    matches = mch.match_releases(pd.read_csv(folder / "rankings.csv"), weekends, overrides)
+    df = mch.movie_weeks(matches, weekends).sort_values("rank").drop_duplicates(["film_id", "week"])
+    return records(df.sort_values(["film_id", "week"]))
+
+
 SOURCES = {
     "chart_weeks": lambda: chart_weeks(ROOT / "billboard-200-1967-2026.csv"),
     "album_rankings": lambda: album_rankings(ROOT / "rankings.csv"),
     "movie_rankings": lambda: movie_rankings(ROOT / "movies" / "rankings.csv"),
+    "movie_weeks": lambda: movie_weeks(ROOT / "movies"),
 }
 
 

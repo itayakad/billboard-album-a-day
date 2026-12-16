@@ -63,6 +63,8 @@ export interface Movie {
   excluded?: boolean;
   /** YouTube trailer URL. */
   trailer?: string | null;
+  /** Weekly domestic box office run (scripts/boxoffice_weekly.py); `from`/`to` are weekend Fridays. */
+  chart?: ChartRun;
   /** Built on demand from a listener's suggestion (community_items). */
   community?: boolean;
   /** Community pages: how many movies the ranking holds ("No. 912 of 8,676"). */

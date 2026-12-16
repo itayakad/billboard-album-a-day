@@ -172,3 +172,30 @@ ranks, https artwork, real Spotify links, stats and songs keyed by known album i
 and blurbs named after an existing album id, with no markdown, a Wikipedia source, and at most 60 words
 (`MAX_WORDS` in `blurbs.py`). It also fails if **any** album is missing a cover, Spotify link, top song,
 colors or blurb, listing a few of each. Add a check here when you add a new data file or field.
+
+## Movie chart runs: `boxoffice_weekends.py` → `movie_chart_history.py`
+
+The movie version of the Billboard 200 pipeline above.
+
+1. `boxoffice_weekends.py` scrapes Box Office Mojo's weekend chart, every weekend since 1982 (the first complete year: 1977-81 have only the #1 film on scattered weekends; until 1998 each
+   weekend lists about the top 15-20, from 2002 the whole chart; one page each,
+   listed by `/weekend/by-year/<year>/`), into `movies/boxoffice_weekends.csv`: weekend, rank, release id, title,
+   weeks out. It is the raw table, like `billboard-200-1967-2026.csv`. Pages are cached in `movies/.bom_cache/`
+   (gitignored) at ~4 s a request, so a run can stop and resume. Mojo refuses cloud machines: run it locally.
+   On holiday weekends where the regular page is empty it reads the holiday version (`/occasion/…`). The two
+   weekends Mojo has no chart for at all (Christmas and New Year's 1983) are entered by hand from The Numbers
+   in `movies/boxoffice_manual.csv` and merged in.
+2. `movie_chart_history.py` matches each film to its Mojo release (normalized title, opening within a year of
+   the film's year, the earliest such release, so re-releases don't count; fixes in
+   `movies/release_overrides.json`, `{film_id: "rl…" or null}`) and writes `movies/chart_runs.json`: each
+   catalogue movie's run from the first to the last weekend in the top 50, gaps below it. Mojo files a
+   re-release under the original release, so a run ends at its first gap of more than 8 weekends.
+   `build_movie_data.py` merges it into `movies.json` as `chart`.
+3. `sync_supabase.py` loads every ranked film's weekends as `movie_weeks`; the `build-item` function reads it
+   for Fan Pick movies, as it reads `chart_weeks` for albums (`supabase/functions/_shared/boxoffice.ts` is the
+   same run in TypeScript).
+
+```sh
+python3 scripts/boxoffice_weekends.py && python3 scripts/movie_chart_history.py && python3 scripts/build_movie_data.py
+python3 scripts/sync_supabase.py --table movie_weeks   # needs LOAD_TOKEN
+```
